@@ -723,6 +723,54 @@
       "source_url": "https://github.com/coolstar/electra-ipas/raw/master/Electra1141-1.3.2-A8Xtest2.ipa",
       "archived_date": "2026-12-21",
       "verification": "fetched from the publisher's GitHub; SHA-256 recorded at archive time"
+    },
+    {
+      "id": "web-jakeblair420_totally-not-spyware-213610c",
+      "tool": "TotallyNotSpyware (official team repo)",
+      "version": "213610c",
+      "kind": "web-jailbreak-site (git archive of HEAD)",
+      "filename": "toolbox/web-jailbreaks/JakeBlair420_totally-not-spyware-213610c.tar.gz",
+      "sha256": "25db57b94e160082bc3543aaa37e4479fa96dd9dd6826307c4f68cb204f06dbe",
+      "size_bytes": 14293718,
+      "source_url": "https://github.com/JakeBlair420/totally-not-spyware",
+      "archived_date": "2026-12-21",
+      "notes": "iOS 10 64-bit, Safari WebKit exploit; host on LAN"
+    },
+    {
+      "id": "web-lukezgd_jbme4-09b5ecc",
+      "tool": "JailbreakMe 4.0 rehost (+untethered variant)",
+      "version": "09b5ecc",
+      "kind": "web-jailbreak-site (git archive of HEAD)",
+      "filename": "toolbox/web-jailbreaks/LukeZGD_jbme4-09b5ecc.tar.gz",
+      "sha256": "fddba722ccb7dcf95e843ebc36b1dcace4dae51b73adbdeb5bc3fa7191557e1f",
+      "size_bytes": 18441229,
+      "source_url": "https://github.com/LukeZGD/jbme4",
+      "archived_date": "2026-12-21",
+      "notes": "iOS 9.1-9.3.4 32-bit, Safari; host on LAN over HTTP for old Safari"
+    },
+    {
+      "id": "web-staturnzz_lyncis-f9da36c",
+      "tool": "Lyncis source",
+      "version": "f9da36c",
+      "kind": "web-jailbreak-site (git archive of HEAD)",
+      "filename": "toolbox/web-jailbreaks/staturnzz_lyncis-f9da36c.tar.gz",
+      "sha256": "84c53708deded55679332d1d3d04499d66061217115bf6e882b6539dc3185a69",
+      "size_bytes": 60094,
+      "source_url": "https://github.com/staturnzz/lyncis",
+      "archived_date": "2026-12-21",
+      "notes": "iOS 7.1.x 32-bit untethered jailbreak source"
+    },
+    {
+      "id": "web-staturnzz_lyncis_site-82da5a5",
+      "tool": "Lyncis site + Cydia repo (lyncisjb.com)",
+      "version": "82da5a5",
+      "kind": "web-jailbreak-site (git archive of HEAD)",
+      "filename": "toolbox/web-jailbreaks/staturnzz_lyncis_site-82da5a5.tar.gz",
+      "sha256": "82b8fae81e13db09c4105403b1d0117f1ca7ab526cd176c032b1907904773e48",
+      "size_bytes": 10549621,
+      "source_url": "https://github.com/staturnzz/lyncis_site",
+      "archived_date": "2026-12-21",
+      "notes": "iOS 7.1.x 32-bit, Safari; host on LAN over HTTP"
     }
   ],
   "pending": [
