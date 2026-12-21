@@ -7,8 +7,10 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 
 ## Ground rules
 
-- **Transport.** One MCP server (stdio) on the machine running Claude Code, registered in the repo's
-  `.mcp.json`. It reaches targets through: USB (libimobiledevice / irecovery), SSH (jailbroken iOS,
+- **Transport.** One MCP server (stdio) on the machine running Claude Code, registered with Claude Code per machine
+  (`claude mcp add jailbird --scope local -- <venv>/jailbird-mcp`; the backend setup script does it).
+  MCP tool names use underscores (`fleet_list` for `fleet.list`): clients only accept `[A-Za-z0-9_-]`.
+  It reaches targets through: USB (libimobiledevice / irecovery), SSH (jailbroken iOS,
   any Mac, Linux or Windows machine via OpenSSH), Screen Sharing (VNC) on Macs for GUI-only tools, the backend API,
   and small host agents where SSH alone can't do the job (USB passthrough into VMs, GUI automation
   on Windows).
