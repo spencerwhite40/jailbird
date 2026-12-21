@@ -1,0 +1,487 @@
+{
+ "github": [
+  {
+   "tool": "Dopamine 3.0.13",
+   "repo": "opa334/Dopamine",
+   "tag": "3.0.13",
+   "files": [
+    {
+     "name": "Dopamine.ipa",
+     "size": 55422988,
+     "url": "https://github.com/opa334/Dopamine/releases/download/3.0.13/Dopamine.ipa",
+     "fits_git": true
+    },
+    {
+     "name": "Dopamine.tipa",
+     "size": 55422988,
+     "url": "https://github.com/opa334/Dopamine/releases/download/3.0.13/Dopamine.tipa",
+     "fits_git": true
+    }
+   ],
+   "for": "iPhone/iPad A8-A13+ iOS 15-18.7.1 / 26.0.1"
+  },
+  {
+   "tool": "Dopamine pwnerblu fork",
+   "repo": "pwnerblu/Dopamine",
+   "tag": "3.0.12-fix",
+   "files": [
+    {
+     "name": "Dopamine.tipa",
+     "size": 55431263,
+     "url": "https://github.com/pwnerblu/Dopamine/releases/download/3.0.12-fix/Dopamine.tipa",
+     "fits_git": true
+    }
+   ],
+   "for": "A12/A13 tethered restores iOS 15-16"
+  },
+  {
+   "tool": "Amethyst",
+   "repo": "staturnzz/amethyst",
+   "tag": "v1.1",
+   "files": [
+    {
+     "name": "Amethyst.ipa",
+     "size": 115881245,
+     "url": "https://github.com/staturnzz/amethyst/releases/download/v1.1/Amethyst.ipa",
+     "fits_git": false
+    }
+   ],
+   "for": "A7-A13 iOS 12-13 (1,776 picks)"
+  },
+  {
+   "tool": "Aquila",
+   "repo": "staturnzz/aquila",
+   "tag": "2.1.1",
+   "files": [
+    {
+     "name": "aquila.exe",
+     "size": 29536256,
+     "url": "https://github.com/staturnzz/aquila/releases/download/2.1.1/aquila.exe",
+     "fits_git": true
+    },
+    {
+     "name": "aquila_macos.zip",
+     "size": 10427216,
+     "url": "https://github.com/staturnzz/aquila/releases/download/2.1.1/aquila_macos.zip",
+     "fits_git": true
+    }
+   ],
+   "for": "32-bit iOS 4.3-7.0.6"
+  },
+  {
+   "tool": "Antares",
+   "repo": "theiphoneos1project/Antares",
+   "tag": "1.0.0",
+   "files": [
+    {
+     "name": "Antares_Windows_x64.zip",
+     "size": 22177150,
+     "url": "https://github.com/theiphoneos1project/Antares/releases/download/1.0.0/Antares_Windows_x64.zip",
+     "fits_git": true
+    },
+    {
+     "name": "Antares_macOS_x64.zip",
+     "size": 41406240,
+     "url": "https://github.com/theiphoneos1project/Antares/releases/download/1.0.0/Antares_macOS_x64.zip",
+     "fits_git": true
+    },
+    {
+     "name": "Antares_Linux_x64.zip",
+     "size": 21389261,
+     "url": "https://github.com/theiphoneos1project/Antares/releases/download/1.0.0/Antares_Linux_x64.zip",
+     "fits_git": true
+    }
+   ],
+   "for": "iPhone OS 1.x"
+  },
+  {
+   "tool": "EverPwnage",
+   "repo": "LukeZGD/EverPwnage",
+   "tag": "v2.0.3",
+   "files": [
+    {
+     "name": "EverPwnage-v2.0.3.ipa",
+     "size": 16908118,
+     "url": "https://github.com/LukeZGD/EverPwnage/releases/download/v2.0.3/EverPwnage-v2.0.3.ipa",
+     "fits_git": true
+    }
+   ],
+   "for": "32-bit iOS 7.0-9.3.6"
+  },
+  {
+   "tool": "wtfis",
+   "repo": "TheRealClarity/wtfis",
+   "tag": "1.0-b2",
+   "files": [
+    {
+     "name": "wtfis-1.0-b2.ipa",
+     "size": 10446151,
+     "url": "https://github.com/TheRealClarity/wtfis/releases/download/1.0-b2/wtfis-1.0-b2.ipa",
+     "fits_git": true
+    }
+   ],
+   "for": "64-bit iOS 8.0-8.4.1"
+  },
+  {
+   "tool": "Taurine",
+   "repo": "Odyssey-Team/Taurine",
+   "tag": "1.1.7-3",
+   "files": [
+    {
+     "name": "Taurine.1.1.7-3.ipa",
+     "size": 32244737,
+     "url": "https://github.com/Odyssey-Team/Taurine/releases/download/1.1.7-3/Taurine.1.1.7-3.ipa",
+     "fits_git": true
+    }
+   ],
+   "for": "A9-A14 iOS 14 (Taurine 1.1.3 needed separately for A12/A13 tethered)"
+  },
+  {
+   "tool": "unc0ver (GitHub latest is old)",
+   "repo": "pwn20wndstuff/Undecimus",
+   "tag": "v5.2.0",
+   "files": [
+    {
+     "name": "unc0ver_5.2.0.ipa",
+     "size": 43235739,
+     "url": "https://github.com/pwn20wndstuff/Undecimus/releases/download/v5.2.0/unc0ver_5.2.0.ipa",
+     "fits_git": true
+    }
+   ],
+   "for": "iOS 11-13.5; newer unc0ver (Fugu14 route) is on unc0ver.dev"
+  },
+  {
+   "tool": "palera1n",
+   "repo": "palera1n/palera1n",
+   "tag": "v2.4",
+   "files": [
+    {
+     "name": "palera1n-macos-x86_64",
+     "size": 4853824,
+     "url": "https://github.com/palera1n/palera1n/releases/download/v2.4/palera1n-macos-x86_64",
+     "fits_git": true
+    },
+    {
+     "name": "palera1n-linux-x86_64",
+     "size": 5042624,
+     "url": "https://github.com/palera1n/palera1n/releases/download/v2.4/palera1n-linux-x86_64",
+     "fits_git": true
+    }
+   ],
+   "for": "A8-A11 + T2/Apple TV/HomePod checkm8"
+  },
+  {
+   "tool": "palen1x live ISO",
+   "repo": "palera1n/palen1x",
+   "tag": "v2.4",
+   "files": [
+    {
+     "name": "palen1x-v2.4-x86_64.iso",
+     "size": 32632832,
+     "url": "https://github.com/palera1n/palen1x/releases/download/v2.4/palen1x-v2.4-x86_64.iso",
+     "fits_git": true
+    }
+   ],
+   "for": "Run palera1n from a Windows PC via live USB"
+  },
+  {
+   "tool": "Blackb0x",
+   "repo": "NSSpiral/Blackb0x",
+   "tag": "0.6.2",
+   "files": [
+    {
+     "name": "Blackb0x.app.zip",
+     "size": 27719817,
+     "url": "https://github.com/NSSpiral/Blackb0x/releases/download/0.6.2/Blackb0x.app.zip",
+     "fits_git": true
+    }
+   ],
+   "for": "Apple TV 2/3"
+  },
+  {
+   "tool": "Legacy iOS Kit",
+   "repo": "LukeZGD/Legacy-iOS-Kit",
+   "tag": "latest",
+   "files": [
+    {
+     "name": "Legacy-iOS-Kit_v26.12.32.zip",
+     "size": 14934513,
+     "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/releases/download/latest/Legacy-iOS-Kit_v26.12.32.zip",
+     "fits_git": true
+    }
+   ],
+   "for": "All 32-bit restores/jailbreaks; A12/A13 tethered"
+  },
+  {
+   "tool": "TrollStore",
+   "repo": "opa334/TrollStore",
+   "tag": "2.1.1",
+   "files": [
+    {
+     "name": "TrollStore.tar",
+     "size": 2429438,
+     "url": "https://github.com/opa334/TrollStore/releases/download/2.1.1/TrollStore.tar",
+     "fits_git": true
+    },
+    {
+     "name": "com.opa334.trollstorehelper_2.1.1_iphoneos-arm64.deb",
+     "size": 1920492,
+     "url": "https://github.com/opa334/TrollStore/releases/download/2.1.1/com.opa334.trollstorehelper_2.1.1_iphoneos-arm64.deb",
+     "fits_git": true
+    },
+    {
+     "name": "com.opa334.trollstorehelper_2.1.1_iphoneos-arm.deb",
+     "size": 1920108,
+     "url": "https://github.com/opa334/TrollStore/releases/download/2.1.1/com.opa334.trollstorehelper_2.1.1_iphoneos-arm.deb",
+     "fits_git": true
+    },
+    {
+     "name": "PersistenceHelper_Embedded",
+     "size": 213635,
+     "url": "https://github.com/opa334/TrollStore/releases/download/2.1.1/PersistenceHelper_Embedded",
+     "fits_git": true
+    }
+   ],
+   "for": "Permanent installs iOS 14-16.6.1/17.0"
+  },
+  {
+   "tool": "TrollInstallerX",
+   "repo": "alfiecg24/TrollInstallerX",
+   "tag": "1.0.3",
+   "files": [
+    {
+     "name": "TrollInstallerX.ipa",
+     "size": 6889214,
+     "url": "https://github.com/alfiecg24/TrollInstallerX/releases/download/1.0.3/TrollInstallerX.ipa",
+     "fits_git": true
+    },
+    {
+     "name": "TrollInstallerX-20D50.ipa",
+     "size": 27098183,
+     "url": "https://github.com/alfiecg24/TrollInstallerX/releases/download/1.0.3/TrollInstallerX-20D50.ipa",
+     "fits_git": true
+    }
+   ],
+   "for": "TrollStore install, iOS 15.5-16.6.1"
+  },
+  {
+   "tool": "TrollRestore",
+   "repo": "JJTech0130/TrollRestore",
+   "tag": "1.0",
+   "files": [
+    {
+     "name": "TrollRestore.exe",
+     "size": 36616078,
+     "url": "https://github.com/JJTech0130/TrollRestore/releases/download/1.0/TrollRestore.exe",
+     "fits_git": true
+    },
+    {
+     "name": "TrollRestore_macOS_amd64.zip",
+     "size": 35304578,
+     "url": "https://github.com/JJTech0130/TrollRestore/releases/download/1.0/TrollRestore_macOS_amd64.zip",
+     "fits_git": true
+    },
+    {
+     "name": "TrollRestore_Linux.zip",
+     "size": 7262,
+     "url": "https://github.com/JJTech0130/TrollRestore/releases/download/1.0/TrollRestore_Linux.zip",
+     "fits_git": true
+    }
+   ],
+   "for": "TrollStore install, 15.8.7-15.8.8 / 16.7 RC / 17.0"
+  },
+  {
+   "tool": "futurerestore (standalone)",
+   "repo": "futurerestore/futurerestore",
+   "tag": "194",
+   "files": [
+    {
+     "name": "futurerestore-v194-windows.zip",
+     "size": 4844885,
+     "url": "https://github.com/futurerestore/futurerestore/releases/download/194/futurerestore-v194-windows.zip",
+     "fits_git": true
+    },
+    {
+     "name": "futurerestore-v194-macOS.tar.xz",
+     "size": 1668196,
+     "url": "https://github.com/futurerestore/futurerestore/releases/download/194/futurerestore-v194-macOS.tar.xz",
+     "fits_git": true
+    }
+   ],
+   "for": "Blob restores (Legacy iOS Kit ships its own newer fork)"
+  }
+ ],
+ "web_or_archive": [
+  {
+   "tool": "Carbon",
+   "where": "carbon.sep.lol",
+   "kind": "web page",
+   "note": "Save the site for LAN hosting over HTTP (old Safari can't do modern HTTPS)"
+  },
+  {
+   "tool": "JailbreakMe 4.0 + EverUntether",
+   "where": "lukezgd.github.io/jbme4/untethered.html",
+   "kind": "web page",
+   "note": "Same: archive the page for LAN hosting"
+  },
+  {
+   "tool": "JailbreakMe 3.0 (Saffron) / 2.0 (Star)",
+   "where": "jailbreakme.com (archive mirrors)",
+   "kind": "web page",
+   "note": "2.0 is broken on iOS 4 TLS from the public site"
+  },
+  {
+   "tool": "TotallyNotSpyware",
+   "where": "totally-not.spyware.lol",
+   "kind": "web page",
+   "note": "Archive for LAN hosting"
+  },
+  {
+   "tool": "Lyncis",
+   "where": "staturnzz (web-based, 7.1.x)",
+   "kind": "web page",
+   "note": "Find the current hosting; archive it"
+  },
+  {
+   "tool": "Socket",
+   "where": "socket-jb.app",
+   "kind": "IPA",
+   "note": "Sideloaded"
+  },
+  {
+   "tool": "kok3shi9 + untether package",
+   "where": "kok3shidoll.web.app / kok3shidoll.github.io/kokeshi9",
+   "kind": "IPA + Cydia repo",
+   "note": ""
+  },
+  {
+   "tool": "Electra / ElectraTV",
+   "where": "coolstar.org/electra",
+   "kind": "IPA",
+   "note": ""
+  },
+  {
+   "tool": "unc0ver 8.x + Fugu14 / unc0verTV",
+   "where": "unc0ver.dev",
+   "kind": "IPA",
+   "note": "GitHub release is outdated (5.2.0)"
+  },
+  {
+   "tool": "Taurine 1.1.3",
+   "where": "github.com/Odyssey-Team/Taurine/releases/download/1.1.3/Taurine-1.1.3.ipa",
+   "kind": "IPA",
+   "note": "A12/A13 tethered restores only"
+  },
+  {
+   "tool": "LiberTV",
+   "where": "newosxbook.com/libertv",
+   "kind": "IPA",
+   "note": "Apple TV"
+  },
+  {
+   "tool": "backr00m",
+   "where": "nito.tv/downloads",
+   "kind": "IPA",
+   "note": "Apple TV"
+  },
+  {
+   "tool": "checkra1n 0.12.4",
+   "where": "checkra.in",
+   "kind": "binary (macOS/Linux)",
+   "note": "Mac/Linux only"
+  },
+  {
+   "tool": "odysseyn1x ISO",
+   "where": "github.com/raspberryenvoie/odysseyn1x (moved)",
+   "kind": "live ISO",
+   "note": "checkra1n from a Windows PC"
+  },
+  {
+   "tool": "p0sixspwn 1.0.8 Windows",
+   "where": "ih8sn0w.com/p0sixspwn.html",
+   "kind": "exe",
+   "note": "Mac build already archived; Windows build missing"
+  },
+  {
+   "tool": "Seas0nPass 0.9.8",
+   "where": "firecore.com",
+   "kind": "app",
+   "note": "Apple TV 2 (Legacy iOS Kit can replace it)"
+  },
+  {
+   "tool": "EtasonATV",
+   "where": "etasonatv.tihmstar.net",
+   "kind": "app",
+   "note": "Apple TV (Legacy iOS Kit can replace it)"
+  },
+  {
+   "tool": "redsn0w 0.9.15b3",
+   "where": "iclarified / archive mirrors",
+   "kind": "app + exe",
+   "note": "Official site gone"
+  },
+  {
+   "tool": "evasi0n 1.5.3 / evasi0n7 1.0.8",
+   "where": "archive mirrors (theapplewiki links)",
+   "kind": "app + exe",
+   "note": "Official site gone"
+  },
+  {
+   "tool": "greenpois0n RC6, limera1n RC1b",
+   "where": "web.archive.org / limera1n.com",
+   "kind": "app + exe",
+   "note": "Official sites gone"
+  },
+  {
+   "tool": "Pangu 1.2.x (7.1) / Pangu9 1.3.2",
+   "where": "web.archive.org (en.9.pangu.io)",
+   "kind": "app + exe",
+   "note": "Official site gone"
+  },
+  {
+   "tool": "PwnageTool 5.1.1",
+   "where": "archive mirrors",
+   "kind": "app",
+   "note": "Mac only"
+  },
+  {
+   "tool": "Fugu14",
+   "where": "github.com/LinusHenze/Fugu14 (source; no release)",
+   "kind": "source",
+   "note": "Practical route: unc0ver + Fugu14 guide (AltStore)"
+  },
+  {
+   "tool": "iTunes 11.1.5 (32 + 64-bit)",
+   "where": "secure-appldnld.apple.com (links in recipes)",
+   "kind": "exe",
+   "note": "p0sixspwn Windows route"
+  },
+  {
+   "tool": "Sideloadly",
+   "where": "sideloadly.io",
+   "kind": "installer",
+   "note": "IPA sideloading on Windows/macOS"
+  },
+  {
+   "tool": "Zadig",
+   "where": "zadig.akeo.ie",
+   "kind": "exe",
+   "note": "libusbK driver for Windows DFU tools"
+  },
+  {
+   "tool": "Rufus",
+   "where": "rufus.ie",
+   "kind": "exe",
+   "note": "Make Linux live USBs on Windows"
+  }
+ ],
+ "already_archived": [
+  "p0sixspwn 1.0.8 (macOS)",
+  "p0sixspwn source",
+  "palera1n v2.4 source",
+  "pongoOS 2.6.3 source",
+  "ipwnder_lite source",
+  "libirecovery 1.4.0",
+  "ElleKit 1.1.3 source"
+ ]
+}
