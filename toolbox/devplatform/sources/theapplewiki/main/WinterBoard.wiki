@@ -1,0 +1,41 @@
+Source: https://theapplewiki.com/wiki/WinterBoard
+Revision: 325845 (2026-02-08T23:14:17Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox software
+ | name                   = WinterBoard
+ | title                  = WinterBoard
+ | logo                   = [[File:WinterBoard.png|152px]]
+ | author                 = [[saurik|Jay Freeman]] (saurik)
+ | developer              = Jay Freeman
+ | released               = {{Start date and age|2008|08|02|df=yes}}<ref name="debs">Based on timestamps in http://apt.saurik.com/debs/</ref>
+ | discontinued           = yes
+ | latest release version = 0.9.3919
+ | latest release date    = {{Start date and age|2015|10|31|df=yes}}<ref name="debs" />
+ | repo                   = {{URL|http://gitweb.saurik.com/winterboard.git}}
+ | programming language   = [[wikipedia:Objective-C|Objective-C]]
+ | operating system       = [[iOS]] 2.0 - 9.3.6
+ | language               = English
+ | genre                  = [[wikipedia:Theme (computing)|Operating system theming]]
+ | license                = [[wikipedia:GNU Lesser General Public License|GNU LGPL v3]]
+ | website                = {{URL|http://www.saurik.com/id/9}}
+}}
+'''WinterBoard''' is a file replacement extension for iOS using [[Cydia Substrate]], both of which are developed by [[saurik]]. It is often used for theming GUI elements, such as app icons. See [http://www.saurik.com/id/9 saurik's website] for more information.
+
+It works by injecting replacement files dynamically but without actually replacing the files, though it appears to the iPhone that the files have been replaced. Should [[SpringBoard]] crash, the files will no longer appear to be the changed ones, except for images that iOS caches, such as the [[Notification Center]] and app switcher backgrounds. 
+
+WinterBoard themes are installed to [[Filesystem:/Library/Themes|/Library/Themes]].
+
+WinterBoard's predecessor was SummerBoard; [https://web.archive.org/web/20160304114528/http://appadvice.com/appnn/2008/08/how-to-use-winterboard-summerboard-replacement-a-walkthrough this {{date|2008|08}} article] about the release of WinterBoard has context about SummerBoard.
+
+WinterBoard supports iOS between 2.0 and 9.3.6. While it somewhat works on iOS 10, the [[Anemone]] project, and later [[SnowBoard]], replace it. Both projects initially supported iOS 7.0 and later. WinterBoard's final release was 0.9.3919 on {{date|2015|10|31}}.
+
+== References ==
+<references />
+
+{{stub|software}}
+
+{{Navbox Software}}
+
+[[Category:iOS Software]]
+[[Category:Jailbreaking]]

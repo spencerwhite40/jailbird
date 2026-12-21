@@ -1,0 +1,17 @@
+Source: https://theapplewiki.com/wiki/Dev:AVFoundation.framework
+Revision: 125477 (2022-10-14T16:34:17Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 3.0
+| classID = AV
+}}
+
+Quoting Apple, "AVFoundation is the full featured framework for working with time-based audiovisual media on iOS, macOS, watchOS and tvOS. 
+
+Using AVFoundation, you can easily play, create, and edit QuickTime movies and MPEG-4 files, play HLS streams, and build powerful media functionality into your apps."
+
+*  [https://developer.apple.com/av-foundation/ Official Documentation]
+
+{{Navbox Frameworks}}

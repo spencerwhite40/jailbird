@@ -1,0 +1,28 @@
+Source: https://theapplewiki.com/wiki/Dev:Multifl0w
+Revision: 189305 (2023-11-07T04:13:21Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{historic}}
+
+Multifl0w is the first task switcher to show application snapshots. The goal was to create a more visually pleasing switcher than Kirikae, and to give the iPhone something more on-par with other smart phones.
+
+Multifl0w was created by Charybdis and released on November 22, 2009.
+
+The program is a dynamic library that hooks into Springboard using Mobile Substrate. A screenshot is taken using takeScreenshot, a function added to SpringBoard which takes a snapshot using UIGetScreenImage(). Screenshots are added and removed from an array as necessary, as well as the application identifiers for the screenshot.
+
+Multifl0w adds the void function 'invokemultiflow' to SpringBoard, which opens the Multifl0w interface. If you would like to write a custom method for opening the interface, the following code should get the SpringBoard, and call invokemultiflow to bring up the interface.
+
+<syntaxhighlight lang="c">
+SpringBoard *springBoard = (SpringBoard *)[objc_getClass("SpringBoard") sharedApplication];
+[springBoard invokemultiflow];
+</syntaxhighlight>
+
+And the following will close Multifl0w:
+
+<syntaxhighlight lang="c">
+[springBoard dismissmultiflow];
+</syntaxhighlight>
+
+The official website for multifl0w is here - http://www.multifl0w.com/.
+
+[[Category:Cydia Packages]]

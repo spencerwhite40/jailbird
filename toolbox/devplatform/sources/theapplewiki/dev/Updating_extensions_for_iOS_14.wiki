@@ -1,0 +1,29 @@
+Source: https://theapplewiki.com/wiki/Dev:Updating_extensions_for_iOS_14
+Revision: 218037 (2024-07-08T09:02:23Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Let's collect knowledge like we did with [[Dev:Updating extensions for iOS 13|iOS 13]], [[Dev:Updating extensions for iOS 12|iOS 12]], [[Dev:Updating extensions for iOS 11|iOS 11]], [[Dev:Updating extensions for iOS 10|iOS 10]], [[Dev:Updating extensions for iOS 9|iOS 9]], [[Dev:Updating extensions for iOS 8|iOS 8]] and [[Dev:Updating extensions for iOS 7|iOS 7]] – paste in your notes and share what you've learned, and somebody else will organize it later. :) If you want to ask questions and share tips over chat with other developers, see [[Dev:How to use IRC|How to use IRC]] for how to connect to #theos and #iphonedev.
+
+== IMMessage instantMessageWithText ==
+
+All functions in the IMMessage class that start with "instantMessageWithText" now take an extra parameter, "threadIdentifier". For a message that's not replying to a specific thread, you can just pass in nil for this parameter.
+
+== Toolchain ==
+
+=== Xcode 11 is necessary to support iOS 14 and 13- for arm64e by single package ===
+
+arm64e ABI version is changed in iOS 14 so new arm64e ABI version slice that compiled by Xcode 12 could not load in iOS 13-.
+
+We must compile to old version of arm64e ABI slice to support iOS 14 and 13- using Xcode 11.
+
+If you don't want to have multiple arm64e slices or go to greater length at the moment, use Xcode 11 or lower to compile your tweaks, or use Xcode's Toolchain from Xcode 11 and lower, as done [https://github.com/opa334/Choicy/blob/master/Makefile#L1 in Choicy here].
+
+== Hooking unexported Objective-C functions (objc_direct) ==
+
+Starting from Xcode 12 and iOS 14.0, Apple introduced objc_direct feature to shrink the compiled binary size and in hope to improve performance. As a result, Objective-C methods are not visible to any runtime browsers, any class-dump utilities and any disassemblers, raising a challenge for Objective-C direct methods hooking. Safari application is one of those that Apple transitioned to using objc_direct, making Safari tweaks more difficult to be created.
+
+[https://github.com/opa334/libundirect libundirect] by opa334dev thus is developed to act as a patchfinder (to find an address to the direct method that you want to hook) and as a rebinder (to add back the Objective-C signature to the direct method, providing backward compatibility). Visit [[Dev:libundirect|libundirect]] for how to use it.
+
+{{Navbox Updating Extensions}}
+
+[[Category:IOS 14]]

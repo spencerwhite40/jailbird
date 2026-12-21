@@ -1,0 +1,31 @@
+Source: https://theapplewiki.com/wiki/Dev:NSAutoreleasePool
+Revision: 161345 (2022-11-14T22:09:50Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+The NSAutoreleasePool class is a thin wrapper around the '''NSPushAutoreleasePool''' and '''NSPopAutoreleasePool''' functions.
+
+<syntaxhighlight lang="objc">
+#ifdef __cplusplus
+extern "C" {
+#endif
+void *NSPushAutoreleasePool(NSUInteger capacity);
+void NSPopAutoreleasePool(void* token);
+#ifdef __cplusplus
+}
+#endif
+</syntaxhighlight>
+
+Example:
+
+<syntaxhighlight lang="objc">
+static void MyMethod()
+{
+    void *pool = NSPushAutoreleasePool(0);
+    [[[NSObject alloc] init] autorelease];
+    NSPopAutoreleasePool(pool);
+}
+</syntaxhighlight>
+
+The "capacity" argument of NSPushAutoreleasePool only serves as a hint. It is unused in the current implementation.
+
+{{occlass|library=Foundation.framework}}

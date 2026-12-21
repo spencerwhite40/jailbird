@@ -1,0 +1,440 @@
+{
+ "10": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-10-release-notes.md",
+  "requires_macos": "10.13.6",
+  "ios_sdk": "12.0",
+  "swift": "4.2"
+ },
+ "10.1": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-10_1-release-notes.md",
+  "requires_macos": "10.13.6",
+  "ios_sdk": "12.1",
+  "swift": "4.2.1"
+ },
+ "10.2": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-10_2-release-notes.md",
+  "requires_macos": "10.14.3",
+  "ios_sdk": "12.2",
+  "swift": "5.0"
+ },
+ "10.2.1": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-10_2_1-release-notes.md",
+  "requires_macos": "10.14.3",
+  "ios_sdk": "12.2",
+  "swift": "5.0.1"
+ },
+ "10.3": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-10_3-release-notes.md",
+  "requires_macos": "10.14.3",
+  "ios_sdk": "12.4",
+  "swift": "5.0.1"
+ },
+ "11": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-11-release-notes.md",
+  "requires_macos": "10.14.4",
+  "ios_sdk": "13.0",
+  "swift": "5.1"
+ },
+ "11.1": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-11_1-release-notes.md",
+  "requires_macos": "10.14.4",
+  "ios_sdk": "13.1",
+  "swift": "5.1"
+ },
+ "11.2": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-11_2-release-notes.md",
+  "requires_macos": "10.14.4",
+  "ios_sdk": "13.2",
+  "swift": "5.1.2"
+ },
+ "11.2.1": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-11_2_1-release-notes.md",
+  "requires_macos": "10.14.4",
+  "ios_sdk": "13.2.2",
+  "swift": "5.1.2"
+ },
+ "11.3": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-11_3-release-notes.md",
+  "requires_macos": "10.14.4",
+  "ios_sdk": "13.2.2",
+  "swift": "5.1.3"
+ },
+ "11.3.1": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-11_3_1-release-notes.md",
+  "requires_macos": "10.14.4",
+  "ios_sdk": "13.2.2",
+  "swift": "5.1.3"
+ },
+ "11.4": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-11_4-release-notes.md",
+  "requires_macos": "10.15.2",
+  "ios_sdk": "13.4",
+  "swift": "5.2"
+ },
+ "11.4.1": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-11_4_1-release-notes.md",
+  "requires_macos": "10.15.2",
+  "ios_sdk": "13.4.1",
+  "swift": "5.2.2"
+ },
+ "11.5": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-11_5-release-notes.md",
+  "requires_macos": "10.15.2",
+  "ios_sdk": "13.5",
+  "swift": "5.2.4"
+ },
+ "11.6": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-11_6-release-notes.md",
+  "requires_macos": "10.15.2",
+  "ios_sdk": "13.6",
+  "swift": "5.2.4"
+ },
+ "11.7": {
+  "ios_min_debug": "8",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-11_7-release-notes.md",
+  "requires_macos": "10.15.2",
+  "ios_sdk": "13.7",
+  "swift": "5.2.4"
+ },
+ "12": {
+  "ios_min_debug": "9",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-12-release-notes.md",
+  "requires_macos": "10.15.4",
+  "ios_sdk": "14.0",
+  "swift": "5.3"
+ },
+ "12.0.1": {
+  "ios_min_debug": "9",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-12_0_1-release-notes.md",
+  "requires_macos": "10.15.4",
+  "ios_sdk": "14.0",
+  "swift": "5.3"
+ },
+ "12.1": {
+  "ios_min_debug": "9",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-12_1-release-notes.md",
+  "requires_macos": "10.15.4",
+  "ios_sdk": "14.1",
+  "swift": "5.3"
+ },
+ "12.2": {
+  "ios_min_debug": "9",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-12_2-release-notes.md",
+  "requires_macos": "10.15.4",
+  "ios_sdk": "14.2",
+  "swift": "5.3.1"
+ },
+ "12.3": {
+  "ios_min_debug": "9",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-12_3-release-notes.md",
+  "requires_macos": "10.15.4",
+  "ios_sdk": "14.3",
+  "swift": "5.3.2"
+ },
+ "12.4": {
+  "ios_min_debug": "9",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-12_4-release-notes.md",
+  "requires_macos": "10.15.4",
+  "ios_sdk": "14.4",
+  "swift": "5.3.2"
+ },
+ "12.5": {
+  "ios_min_debug": "9",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-12_5-release-notes.md",
+  "requires_macos": "11.0",
+  "ios_sdk": "14.5",
+  "swift": "5.4"
+ },
+ "12.5.1": {
+  "ios_min_debug": "9",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-12_5_1-release-notes.md",
+  "requires_macos": "11.0",
+  "ios_sdk": "14.5",
+  "swift": "5.4.2"
+ },
+ "13": {
+  "ios_min_debug": "9",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-13-release-notes.md",
+  "requires_macos": "11.3",
+  "ios_sdk": "15.0",
+  "swift": "5.5"
+ },
+ "13.1": {
+  "ios_min_debug": "9",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-13_1-release-notes.md",
+  "requires_macos": "11.3",
+  "ios_sdk": "15.0",
+  "swift": "5.5.1"
+ },
+ "13.2": {
+  "ios_min_debug": "9",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-13_2-release-notes.md",
+  "requires_macos": "11.3",
+  "ios_sdk": "15.2",
+  "swift": "5.5.2"
+ },
+ "13.2.1": {
+  "ios_min_debug": "9",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-13_2_1-release-notes.md",
+  "requires_macos": "11.3",
+  "ios_sdk": "15.2",
+  "swift": "5.5.2"
+ },
+ "13.3": {
+  "ios_min_debug": "15.4",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-13_3-release-notes.md",
+  "ambiguous": "Apple's note gives the SDK version (15.4/15.5) as the debug floor; earlier and later Xcodes say iOS 9/11. Not used for range decisions.",
+  "requires_macos": "12.0",
+  "ios_sdk": "15.4",
+  "swift": "5.6"
+ },
+ "13.3.1": {
+  "ios_min_debug": "15.4",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-13_3_1-release-notes.md",
+  "ambiguous": "Apple's note gives the SDK version (15.4/15.5) as the debug floor; earlier and later Xcodes say iOS 9/11. Not used for range decisions.",
+  "requires_macos": "12.0",
+  "ios_sdk": "15.4",
+  "swift": "5.6"
+ },
+ "13.4": {
+  "ios_min_debug": "15.5",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-13_4-release-notes.md",
+  "ambiguous": "Apple's note gives the SDK version (15.4/15.5) as the debug floor; earlier and later Xcodes say iOS 9/11. Not used for range decisions.",
+  "requires_macos": "12.0",
+  "ios_sdk": "15.5",
+  "swift": "5.6.1"
+ },
+ "13.4.1": {
+  "ios_min_debug": "15.5",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-13_4_1-release-notes.md",
+  "ambiguous": "Apple's note gives the SDK version (15.4/15.5) as the debug floor; earlier and later Xcodes say iOS 9/11. Not used for range decisions.",
+  "requires_macos": "12.0",
+  "ios_sdk": "15.5",
+  "swift": "5.6.1"
+ },
+ "14": {
+  "ios_min_debug": "11",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-14-release-notes.md",
+  "requires_macos": "12.5",
+  "ios_sdk": "16.0",
+  "swift": "5.7"
+ },
+ "14.0.1": {
+  "ios_min_debug": "11",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-14_0_1-release-notes.md",
+  "requires_macos": "12.5",
+  "ios_sdk": "16.0",
+  "swift": "5.7"
+ },
+ "14.1": {
+  "ios_min_debug": "11",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-14_1-release-notes.md",
+  "requires_macos": "12.5",
+  "ios_sdk": "16.1",
+  "swift": "5.7.1"
+ },
+ "14.2": {
+  "ios_min_debug": "11",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-14_2-release-notes.md",
+  "requires_macos": "12.5",
+  "ios_sdk": "16.2",
+  "swift": "5.7.2"
+ },
+ "14.3": {
+  "ios_min_debug": "11",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-14_3-release-notes.md",
+  "requires_macos": "13.0",
+  "ios_sdk": "16.4",
+  "swift": "5.8"
+ },
+ "14.3.1": {
+  "ios_min_debug": "11",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-14_3_1-release-notes.md",
+  "requires_macos": "13.0",
+  "ios_sdk": "16.4",
+  "swift": "5.8.1"
+ },
+ "15": {
+  "ios_min_debug": "12",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-15-release-notes.md",
+  "requires_macos": "13.5",
+  "ios_sdk": "17.0",
+  "swift": "5.9"
+ },
+ "15.0.1": {
+  "ios_min_debug": "12",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-15_0_1-release-notes.md",
+  "requires_macos": "13.5",
+  "ios_sdk": "17.0",
+  "swift": "5.9"
+ },
+ "15.1": {
+  "ios_min_debug": "12",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-15_1-release-notes.md",
+  "requires_macos": "13.5",
+  "ios_sdk": "17.2",
+  "swift": "5.9.2"
+ },
+ "15.2": {
+  "ios_min_debug": "12",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-15_2-release-notes.md",
+  "requires_macos": "13.5",
+  "ios_sdk": "17.2",
+  "swift": "5.9.2"
+ },
+ "15.3": {
+  "ios_min_debug": "12",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-15_3-release-notes.md",
+  "requires_macos": "14.0",
+  "ios_sdk": "17.4",
+  "swift": "5.10"
+ },
+ "15.4": {
+  "ios_min_debug": "12",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-15_4-release-notes.md",
+  "requires_macos": "14.0",
+  "ios_sdk": "17.5",
+  "swift": "5.10"
+ },
+ "16": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-16-release-notes.md",
+  "requires_macos": "14.5",
+  "ios_sdk": "18.0",
+  "swift": "6.0"
+ },
+ "16.1": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-16_1-release-notes.md",
+  "requires_macos": "14.5",
+  "ios_sdk": "18.1",
+  "swift": "6.0.2"
+ },
+ "16.2": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-16_2-release-notes.md",
+  "requires_macos": "14.5",
+  "ios_sdk": "18.2",
+  "swift": "6.0.3"
+ },
+ "16.3": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-16_3-release-notes.md",
+  "requires_macos": "15.2",
+  "ios_sdk": "18.4",
+  "swift": "6.1"
+ },
+ "16.4": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-16_4-release-notes.md",
+  "requires_macos": "15.3",
+  "ios_sdk": "18.5",
+  "swift": "6.1.2"
+ },
+ "26": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-26-release-notes.md",
+  "requires_macos": "15.6",
+  "ios_sdk": "26.0",
+  "swift": "6.2"
+ },
+ "26.0.1": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-26_0_1-release-notes.md",
+  "requires_macos": "15.6",
+  "ios_sdk": "26.0",
+  "swift": "6.2"
+ },
+ "26.1.1": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-26_1-release-notes.md",
+  "requires_macos": "15.6",
+  "ios_sdk": "26.1",
+  "swift": "6.2.1"
+ },
+ "26.2": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-26_2-release-notes.md",
+  "requires_macos": "15.6",
+  "ios_sdk": "26.2",
+  "swift": "6.2.3"
+ },
+ "26.3": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-26_3-release-notes.md",
+  "requires_macos": "15.6",
+  "ios_sdk": "26.2",
+  "swift": "6.2.4"
+ },
+ "26.4": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-26_4-release-notes.md",
+  "requires_macos": "26.2",
+  "ios_sdk": "26.4",
+  "swift": "6.3"
+ },
+ "26.4.1": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-26_4_1-release-notes.md",
+  "requires_macos": "26.2",
+  "ios_sdk": "26.4.1",
+  "swift": "6.3.1"
+ },
+ "26.5": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-26_5-release-notes.md",
+  "requires_macos": "26.2",
+  "ios_sdk": "26.5",
+  "swift": "6.3.2"
+ },
+ "26.6": {
+  "ios_min_debug": "15",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-26_6-release-notes.md",
+  "requires_macos": "26.2",
+  "ios_sdk": "26.5",
+  "swift": "6.3.3"
+ },
+ "27": {
+  "ios_min_debug": "17",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-27-release-notes.md",
+  "requires_macos": "26.6",
+  "ios_sdk": "27.0",
+  "swift": "6.4"
+ },
+ "27.1": {
+  "ios_min_debug": "17",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-27_1-release-notes.md",
+  "requires_macos": "26.6",
+  "ios_sdk": "27.1",
+  "swift": "6.4"
+ },
+ "27.2": {
+  "ios_min_debug": "17",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-27_2-release-notes.md",
+  "requires_macos": "26.6",
+  "ios_sdk": "27.2",
+  "swift": "6.4.2"
+ },
+ "27.3": {
+  "ios_min_debug": "17",
+  "source": "sources/apple/docc/xcode-release-notes/xcode-27_3-release-notes.md",
+  "requires_macos": "26.6",
+  "ios_sdk": "27.3",
+  "swift": "6.4.4"
+ }
+}

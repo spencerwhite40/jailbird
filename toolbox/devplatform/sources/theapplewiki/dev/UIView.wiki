@@ -1,0 +1,154 @@
+Source: https://theapplewiki.com/wiki/Dev:UIView
+Revision: 278711 (2025-01-15T03:40:38Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIView''' is a relatively light wrapper around CALayer. It is the root class of all elements displayed on the screen.
+
+== Getting View Hierarchy Info ==
+There are two ways of getting the view hierarchy info, the "human readable" <tt>-[UIView recursiveDescription]</tt> and "machine readable" <tt>-[UIView scriptingInfoWithChildren]</tt>.
+
+=== -recursiveDescription ===
+{{Function signature
+|signature=-(NSString*)recursiveDescription;
+|firmware=3.0 –
+}}
+Returns the description of the view and its subviews.
+
+Example output:
+
+ <UIWebView: 0x4116bb0; frame = (0 100; 320 230); layer = <CALayer: 0x4116c20>>
+    <UIScroller: 0x411e110; frame = (0 0; 320 230); clipsToBounds = YES; autoresize = H; layer = <CALayer: 0x411e4d0>>
+        <UIImageView: 0x411f460; frame = (0 0; 54 54); transform = [-1, 0, -0, -1, 0, 0]; alpha = 0; opaque = NO; userInteractionEnabled = NO; layer = <CALayer: 0x411f490>>
+        <UIWebDocumentView: 0x4812c00; frame = (0 0; 320 230); layer = <UIWebLayer: 0x41171c0>>
+
+=== -scriptingInfoWithChildren ===
+{{Function signature
+|signature=-(NSDictionary*)scriptingInfoWithChildren;
+|firmware=2.0 –
+}}
+
+This function returns an NSDictionary with contains some information e.g. geometry, class name, etc.
+
+== Animation Blocks ==
+{{see also|Dev:UIViewAnimationState}}
+
+[http://developer.apple.com/iphone/library/documentation/iPhone/Conceptual/iPhoneOSProgrammingGuide/WindowsandViews/WindowsandViews.html#//apple_ref/doc/uid/TP40007072-CH8-SW11 Animation blocks] are implemented by the UIViewAnimationState class with the following correspondences:
+{| class="wikitable"
+|-
+! UIView methods
+! Equivalent call
+|-
+| <tt>[UIView beginAnimations:</tt>''identifier''<tt> context:</tt>''context''<tt>];</tt>
+| <tt>[UIViewAnimationState pushViewAnimationState:</tt>''identifier''<tt> context:</tt>''context''<tt>];</tt>
+|-
+| <tt>[UIView commitAnimations];</tt>
+| <tt>[UIViewAnimationState popAnimationState];</tt>
+|-
+| <tt>[UIView setAnimationStartDate:</tt>''date''<tt>];</tt>
+| <tt>__currentViewAnimationState->_start = [</tt>''date''<tt> timeIntervalSinceReferenceDate];</tt>
+|-
+| <tt>[UIView setAnimationsEnabled:</tt>''enabled''<tt>];</tt>
+| <tt>__animate = </tt>''enabled''<tt>;</tt>
+|-
+| <tt>[UIView setAnimationDelegate:</tt>''delegate''<tt>];</tt>
+| <tt>if (__currentViewAnimationState->_delegate != </tt>''delegate''<tt>) {<br />&nbsp; [__currentViewAnimationState->_delegate release];<br />&nbsp; __currentViewAnimationState->_delegate = [</tt>''delegate''<tt> retain];<br />}</tt>
+|-
+| <tt>[UIView setAnimationWillStartSelector:</tt>''selector''<tt>];</tt>
+| <tt>__currentViewAnimationState->_willStartSelector = </tt>''selector''<tt>;</tt>
+|-
+| <tt>[UIView setAnimationDidStopSelector:</tt>''selector''<tt>];</tt>
+| <tt>__currentViewAnimationState->_didEndSelector = </tt>''selector''<tt>;</tt>
+|-
+| <tt>[UIView setAnimationDuration:</tt>''duration''<tt>];</tt>
+| <tt>__currentViewAnimationState->_duration = </tt>''duration''<tt>;</tt>
+|-
+| <tt>[UIView setAnimationDelay:</tt>''delay''<tt>];</tt>
+| <tt>__currentViewAnimationState->_delay = </tt>''delay''<tt>;</tt>
+|-
+| <tt>[UIView setAnimationCurve:</tt>''curve''<tt>];</tt>
+| <tt>__currentViewAnimationState->_curve = </tt>''curve''<tt>;</tt>
+|-
+| <tt>[UIView setAnimationRepeatCount:</tt>''repeatCount''<tt>];</tt>
+| <tt>__currentViewAnimationState->_repeatCount = </tt>''repeatCount''<tt>;</tt>
+|-
+| <tt>[UIView setAnimationRepeatAutoreverses:</tt>''autoreverses''<tt>];</tt>
+| <tt>__currentViewAnimationState->_autoreverses = </tt>''autoreverses''<tt>;</tt>
+|-
+| <tt>[UIView setAnimationBeginsFromCurrentState:</tt>''value''<tt>];</tt>
+| <tt>__currentViewAnimationState->_useCurrentLayerState = </tt>''value''<tt>;</tt>
+|-
+| <tt>[UIView setAnimationTransition:</tt>''transVal''<tt> forView:</tt>''container''<tt> cache:</tt>''cache''<tt>];</tt>
+| <tt>__currentViewAnimationState->_transition = </tt>''transVal''<tt>;<br />__currentViewAnimationState->_transitionView = [</tt>''container''<tt> retain];<br />__currentViewAnimationState->_cacheTransition = </tt>''cache''<tt>;</tt>
+|-
+| <tt>[UIView areAnimationsEnabled];</tt>
+| <tt>__animate;</tt>
+|}
+In above, <tt>__currentViewAnimationState</tt> is a global variable, which is a [[Dev:UIViewAnimationState|UIViewAnimationState]]. This value is automatically updated after calling <tt>+pushViewAnimationState:context:</tt> and <tt>+popAnimationState</tt>. NULL checks were omitted in the above codes for simplicity.
+
+There are also a few undocumented methods:
+{| class="wikitable"
+|-
+! UIView method
+! Equivalent call
+|-
+| <tt>[UIView beginAnimations:</tt>''identifier''<tt>];</tt>
+| <tt>[UIView beginAnimations:</tt>''identifier''<tt> context:NULL];</tt>
+|-
+| <tt>[UIView setAnimationPosition:</tt>''position''<tt>];</tt>
+| <tt>__currentViewAnimationState->_position = </tt>''position''<tt>;</tt>
+|-
+| <tt>[UIView disableAnimation];</tt>
+| <tt>__animate = NO;</tt>
+|-
+| <tt>[UIView enableAnimation];</tt>
+| <tt>__animate = YES;</tt>
+|-
+| <tt>[UIView setAnimationFrameInterval:</tt>''interval''<tt>];</tt>
+| <tt>__currentViewAnimationState->_frameInterval = </tt>''interval''<tt>;</tt>
+|-
+| <tt>[UIView setAnimationStartTime:</tt>''time''<tt>];</tt>
+| <tt>__currentViewAnimationState->_start = </tt>''time''<tt>;</tt>
+|-
+| <tt>[UIView setAnimationRoundsToInteger:</tt>''rounds''<tt>];</tt>
+| <tt>__currentViewAnimationState->_roundsToInteger = </tt>''rounds''<tt>;</tt>
+|-
+| <tt>[UIView _isInAnimationBlock];</tt><ref><tt>+_isInAnimationBlock</tt> was named as <tt>+_pendingAnimations</tt> prior to 3.2</ref>
+| <tt>__currentViewAnimationState != nil;</tt>
+|-
+| <tt>[UIView _setAnimationAttributes:</tt>''attr''<tt>];</tt><ref name="3.2">These methods are available since 3.2.</ref>
+| <tt>[__currentViewAnimationState setAnimationAttributes:</tt>''attr''<tt>];</tt>
+|-
+| <tt>[UIView _setAnimationFilter:</tt>''filter''<tt> forView:</tt>''view''<tt>];</tt><ref name="3.2"/>
+| <tt>__currentViewAnimationState-&gt;_filter = </tt>''filter''<tt>;<br />__currentViewAnimationState-&gt;_filterView = [</tt>''view''<tt> retain];</tt>
+|-
+| <tt>[UIView _setAnimationFilterValue:</tt>''value''<tt>];</tt><ref name="3.2"/>
+| <tt>__currentViewAnimationState-&gt;_filterValue = </tt>''value''<tt>;</tt>
+|}
+
+There are also a few equivalent (probably deprecated) selectors:
+{| class="wikitable"
+|-
+! Selector !! Equivalent to
+|-
+| <tt>+endAnimations</tt> || <tt>+commitAnimations</tt>
+|-
+| <tt>+setAnimationAutoreverses:</tt> || <tt>+setAnimationRepeatAutoreverses:</tt>
+|-
+| <tt>+setAnimationFromCurrentState:</tt> || <tt>+setAnimationBeginsFromCurrentState:</tt>
+|}
+
+== frame and bounds ==
+<tt>frame</tt> and <tt>bounds</tt> are both properties of a UIView. When the view's <tt>transform</tt> is not identity, the only difference between them is the origin of <tt>bounds</tt> is always zero. 
+
+When <tt>transform</tt> is ''not'' identity, the SDK documentation warns that <tt>frame</tt> is undefined: 
+{{cquote|'''Warning:''' If the <tt>transform</tt> property is not the identity transform, the value of this property is undefined and therefore should be ignored.}}
+However, this is not completely true — the <tt>frame</tt> is actually the rectangle enclosing the ''transformed'' view.
+
+These properties are actually proxies to the corresponding ones of [[Dev:CALayer|CALayer]]. However, while the <tt>bounds</tt> (and <tt>center</tt>) is an internal property, <tt>frame</tt> incurs a transactional lock (spin lock) and an affine transform.
+
+== References ==
+<references />
+* Official documentation: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIView_Class UIView]
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIView2.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

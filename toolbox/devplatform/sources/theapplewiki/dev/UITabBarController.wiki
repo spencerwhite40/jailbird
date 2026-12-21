@@ -1,0 +1,31 @@
+Source: https://theapplewiki.com/wiki/Dev:UITabBarController
+Revision: 161241 (2022-11-14T19:11:47Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UITabBarController''' is a class used for managing a [[Dev:UITabBar|UITabBar]] within a [[Dev:UIViewController|UIViewController]] hierarchy.
+
+== -[UITabBarController _setSelectedViewController:] ==
+
+This method is the main method used for managing selection. It's called, sometimes indirectly, when you tap an item in the tab bar or change the selected controller programatically (even via -setSelectedIndex:). However, popping back to the root controller and similar tasks are handled by other methods.
+
+A reverse-engineered code listing follows:
+
+<syntaxhighlight lang="objc">
+- (void)_setSelectedViewController:(UIViewController *) {
+    if (_transientViewController == nil || _transientViewController == controller) return;
+    if (_selectedViewController == controller) return;
+    
+    BOOL moreController = [[[self moreNavigationController] moreViewControllers] containsObject:controller];
+    
+    [self _setSelectedTabBarItem:[controller tabBarItem]];
+    [self transitionFromViewController:_selectedViewController toViewController:controller];
+    
+    if (moreController && [self _allowSelectionWithinMoreList])
+        [[self moreNavigationController] setDisplayedViewController:nil];
+    
+    if (__UIApplicationLinkedOnOrAfter(4) && [[self delegate] respondsToSelector:@selector(tabBarController:didSelectViewController:)])
+        [[self delegate] tabBarController:self didSelectViewController:controller];
+}
+</syntaxhighlight>
+
+{{occlass|library=UIKit.framework|navbox=1}}

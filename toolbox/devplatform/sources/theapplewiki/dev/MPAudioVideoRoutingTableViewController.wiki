@@ -1,0 +1,15 @@
+Source: https://theapplewiki.com/wiki/Dev:MPAudioVideoRoutingTableViewController
+Revision: 160696 (2022-10-28T20:22:30Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''MPAudioVideoRoutingTableViewController''' is a [[Dev:UITableViewController|UITableViewController]] subclass which takes the number of available 'routes' the audio can be sent through and presents them as options to the user. In other words it is the Airplay options screen you see after pressing the Airplay button).
+
+== Usage ==
+I believe, but have not fully tested, that the '''MPAudioVideoRoutingTableViewController''' is never used directly but rather through 2 other classes.
+On the iPhone '''MPAudioVideoRoutingViewController''' is shown fully screen.
+On the iPad the it is shown using a [[Dev:MPAudioVideoRoutingPopoverController|MPAudioVideoRoutingPopoverController]] in an on screen [[Dev:UIPopoverController|UIPopoverController]].
+
+{{occlass|library=MediaPlayer.framework|navbox=1}}
+
+== References ==
+* Header: https://github.com/nst/iOS-Runtime-Headers/blob/master/Frameworks/MediaPlayer.framework/MPAudioVideoRoutingTableViewController.h

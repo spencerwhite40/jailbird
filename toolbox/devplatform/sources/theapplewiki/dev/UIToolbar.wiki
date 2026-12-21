@@ -1,0 +1,38 @@
+Source: https://theapplewiki.com/wiki/Dev:UIToolbar
+Revision: 278714 (2025-01-15T03:40:44Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+[[Image:UIToolbar.png|right|thumb|The toolbar in [[Dev:MobileSafari.app|MobileSafari]].]]
+'''UIToolbar''' is a view containing buttons or custom views represented by [[Dev:UIBarButtonItem|UIBarButtonItem]]s. It is comparable with [[w:Toolbar|toolbars]] in  standard GUI.
+
+== Animating the trash can icon ==
+{{function signature
+|signature=-(void)animateToolbarItemIndex:(NSUInteger)index duration:(NSTimeInterval)duration target:(id)target didFinishSelector:(SEL)selector;
+|firmware=3.0 –
+}}
+
+You can use the <tt>-[UIToolbar animateToolbarItemIndex:duration:target:didFinishSelector:]</tt> method to animate the trash can icon (UIBarButtonSystemItemTrash). The first call will open the trash can, and the second call closes it.
+
+== User configuration ==
+{{function signature
+|signature=-(void)beginCustomizingItems:(NSArray*)items
+|firmware=2.0 –
+}}
+Calling this method will make a configuration screen similar to that of [[Dev:UITabBar|UITabBar]]. 
+
+== Rounded corners ==
+{{function signature
+|signature=@property(assign,nonatomic) BOOL hasRoundedCorners;
+|firmware=3.0 – 3.1
+}}
+Setting this property to YES will make the lower part of the toolbar appear rounded.
+
+== See also ==
+* [[Dev:UITabBar|UITabBar]], often confused with UIToolbar.
+* [[Dev:UIBarButtonItem|UIBarButtonItem]]
+
+== References ==
+* Official reference: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIToolbar_Class UIToolbar]
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIToolbar2.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

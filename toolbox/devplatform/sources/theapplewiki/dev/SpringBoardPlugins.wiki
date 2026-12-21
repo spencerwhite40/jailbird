@@ -1,0 +1,38 @@
+Source: https://theapplewiki.com/wiki/Dev:SpringBoardPlugins
+Revision: 278679 (2025-01-15T03:19:33Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SpringBoardPlugins''' contains plugins for [[Dev:SpringBoard.app|SpringBoard]]. The exact location for this directory is determined by the method <tt>-[</tt><tt>[[Dev:SpringBoard|SpringBoard]] springBoardPluginsDirectory]</tt>   
+
+SpringBoardPlugins serve many purposes, including these: 
+# Supporting “ZoomTouch”, the accessibility feature that magnifies the screen by two to five times.<ref>Apple - Accessibility - iPhone - Vision http://www.apple.com/accessibility/ios/#vision</ref>
+# Supporting lock screen bundles, such as the Nike and iPod lockscreens. This is the basis of [[Dev:Cydget|Cydget]].
+
+Lock screen bundles have been supported starting in 2.1, and ZoomTouch starting in 3.0. 
+
+See [[Filesystem:/System/Library/SpringBoardPlugins]] for a list of plugins.
+
+== Structure of ZoomTouch bundle ==
+The ZoomTouch bundle must be named <tt>ZoomTouch.bundle</tt>. The principal class should implement the +disableZoom and +enableZoom methods.
+
+=== Enabling ZoomTouch ===
+ZoomTouch is the only non-lockscreen plugin. As such, it is hard-coded into SpringBoard.
+<syntaxhighlight lang="objc">
+...
+// Inside SpringBoard
+[(SpringBoard *)[UIApplication sharedApplication] setZoomTouchEnabled:YES];
+...
+</syntaxhighlight>
+
+== Structure of lock screen bundles ==
+A lock screen bundle must have an extension of <tt>.bundle</tt>. The principle class should implement the +rootViewController method, and returns an [[Dev:SBAwayViewPluginController|SBAwayViewPluginController]].
+
+=== Enabling lock screen bundles ===
+
+Lock screen bundles can be toggled using [[Dev:SpringBoardServices.framework|SpringBoardServices]]'s SBEnableLockScreenBundle() function outside of SpringBoard, and [[Dev:SBAwayController|SBAwayController]]'s -enableLockScreenBundleWithName: and -disableLockScreenBundleWithName: within SpringBoard. When called outside of SpringBoard, the binary must have the <tt>com.apple.springboard.activateawayviewplugins</tt> entitlement.
+
+== References ==
+<references/>
+
+{{Navbox Library}}
+[[Dev:Category:Directories in /System/Library|Category:Directories in /System/Library]]

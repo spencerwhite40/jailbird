@@ -1,0 +1,15 @@
+Source: https://theapplewiki.com/wiki/Dev:PrivateFrameworks
+Revision: 215560 (2024-05-27T10:14:05Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Private frameworks are [[Dev:Frameworks|frameworks]] which Apple does not intend for third-parties to use. Private frameworks are not officially documented or supported, and can be more unstable than public frameworks between [[firmware]] updates, but many of the interesting features of Apple platforms are in the private frameworks. They are very likely to change between releases, even minor ones, so make sure you check which version of iOS, macOS, etc. your code is running on before using private API.
+
+Attempting to use private frameworks in an [[App Store]] app will result in rejection of that application.
+
+{{Navbox Frameworks}}
+
+== List of Private Frameworks ==
+{{main|Filesystem:/System/Library/PrivateFrameworks}}
+
+{{Navbox Library}}
+[[Category:Directories in /System/Library]]

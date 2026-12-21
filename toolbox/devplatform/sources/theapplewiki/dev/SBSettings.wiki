@@ -1,0 +1,46 @@
+Source: https://theapplewiki.com/wiki/Dev:SBSettings
+Revision: 278676 (2025-01-15T03:19:32Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox Package
+|icon=Sbsettingsicon.png
+|screenshot=Sbsfreemem2.png
+|developer=BigBoss
+|version=5.2.1
+|package=sbsettings
+}}
+
+'''SBSettings''' is a [[Dev:MobileSubstrate|MobileSubstrate]] extension for [[Dev:SpringBoard.app|SpringBoard]] which provides a quick way to view and change various settings. SBSettings are launched by swiping the finger across the status bar.
+
+== Toggles ==
+The '''toggles''' are the basic building blocks of SBSettings. Each toggle should create a directory in <tt>/var/mobile/Library/SBSettings/Toggles</tt> with the following structure:
+* <tt>~/Library/SBSettings/Toggles/</tt>
+** ''«Name of your toggle»''/
+*** <tt>Toggle.dylib</tt>
+
+The <tt>Toggle.dylib</tt> contains code to react with users. It must implement and export the following C functions:
+<syntaxhighlight lang="c">
+bool isCapable();            // returns whether this toggle should be shown.
+bool isEnabled();            // returns the ON/OFF state of the toggle.
+void setState(bool enabled); // assign the ON/OFF state.
+float getDelayTime();           // returns the expected time (in seconds) to handle a state change.
+</syntaxhighlight>
+and these are optional:
+<syntaxhighlight lang="c">
+bool getStateFast();         // "approximate" the ON/OFF state.
+bool allowInCall();          // returns whether this toggle can be used in call. Default to true.
+void invokeHoldAction();        // responds to the user long-holding the toggle.
+</syntaxhighlight>
+
+SBSettings will set the current working directory to the path of the active toggle before calling any functions exported by <tt>Toggle.dylib</tt>
+
+Details can be found in BigBoss's [http://thebigboss.org/guides/sbsettings-toggle-spec/ SBSettings Toggle Spec].
+
+== Themes ==
+SBSettings is also themeable. See [http://thebigboss.org/guides/sbsettings-theme-creation/ this page] for more details.
+
+== References ==
+* [http://thebigboss.org/tag/sbsettings/ News of SBSettings]
+
+{{Navbox Library}}
+[[Category:Directories in ~/Library]]

@@ -1,0 +1,38 @@
+Source: https://theapplewiki.com/wiki/Dev:SBAppSwitcherModel
+Revision: 161212 (2022-11-14T19:03:35Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+To get the list of recently opened apps (the list in the app switcher).
+
+== iOS 7 ==
+
+<syntaxhighlight lang=objc>
+[[%c(SBAppSwitcherModel) sharedInstance] identifiers];
+</syntaxhighlight>
+
+== iOS 8 ==
+
+<syntaxhighlight lang=objc>
+[[%c(SBAppSwitcherModel) sharedInstance] snapshotOfFlattenedArrayOfAppIdentifiersWhichIsOnlyTemporary];
+</syntaxhighlight>
+
+== Snapshot ==
+
+<code>-(id)snapshot;</code> returns an NSArray of SBDisplayLayout as seen below
+<syntaxhighlight lang="xml">
+<SBDisplayLayout: 0x170838540> {
+    SBDisplayLayoutDisplayItemsPlistKey =     (
+                {
+            SBDisplayItemDisplayIdentifierPlistKey = \"com.apple.Preferences\";
+            SBDisplayItemTypePlistKey = App;
+        }
+    );
+    SBDisplayLayoutSizePlistKey =     (
+        0
+    );
+},
+</syntaxhighlight>
+
+== References ==
+
+{{occlass|library=SpringBoard.app|navbox=1}}

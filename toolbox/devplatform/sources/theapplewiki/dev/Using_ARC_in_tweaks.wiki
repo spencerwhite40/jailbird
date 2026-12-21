@@ -1,0 +1,81 @@
+Source: https://theapplewiki.com/wiki/Dev:Using_ARC_in_tweaks
+Revision: 161310 (2022-11-14T20:28:25Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+== What is ARC? ==
+
+Quoting from [https://en.wikipedia.org/wiki/Automatic_Reference_Counting the Wikipedia article on Automatic Reference Counting]:
+
+<blockquote>In Objective-C and Swift programming, Automatic Reference Counting (ARC) is a memory management enhancement where the burden of keeping track of an object's reference count is lifted from the programmer to the compiler. In traditional Objective-C, the programmer would send retain and release messages to objects in order to mark objects for deallocation or to prevent deallocation. Under ARC, the compiler does this automatically by examining the source code and then adding the retain and release messages in the compiled code.</blockquote>
+
+== Should I use ARC in tweaks? ==
+
+=== For hooks ===
+
+Yes, use ARC. Writing hooks within a tweak are ''no different'' than using Objective-C methods to swizzle private APIs within an app. As such, in almost all cases '''it is totally fine to use ARC,''' and you should. However, there ''are'' rare cases where you might get unexpected behavior—such as not correctly marking autoreleasing parameters as autoreleasing, or forming a retain cycle, etc. This is not ARC's fault, and it is not unique to hooks. It really comes down to understanding how ARC works and what all the different keywords mean—but that is beyond the scope of this document.
+
+=== For class declarations ===
+
+Yes, use ARC.
+
+=== Generally speaking ===
+
+If you've had someone tell you shouldn't use ARC in tweaks, they are mistaken. Some developers still follow the misguided notion that ARC is unsafe for use in tweaks. Admittedly, some fault lies on this very wiki page for previously advising against ARC. Those people may consider it to be a bad idea to use it ''at all''. Generally, you should just use ARC everywhere unless you have a specific reason not to. Without this approach, cases may arise where the programmer ends up forgetting which files use ARC and which files don't, inevitably leading to memory leaks. One example of this is when you write some code in a file that you thought uses ARC, but actually doesn't.
+
+In a nutshell, just use ARC.
+
+==How ''do'' I use ARC in tweaks?==
+
+
+=== Using Theos ===
+
+'''Recent versions of Theos will use ARC by default. The tweak file name will be Tweak.x instead of Tweak.xm with a necessary compiler flag added. You do not need to do anything further.
+'''
+
+In your Makefile:
+
+<syntaxhighlight lang="bash">
+TweakName_CFLAGS = -fobjc-arc
+</syntaxhighlight>
+
+This applies ARC to <u>all</u> files you are compiling including your tweak file. 
+
+If you only want to use ARC on specific files, you can use one of two solutions. The most straightforward is to set the flag specifically for the file(s) in question:
+
+<syntaxhighlight lang="bash">
+Tweak.xm_CFLAGS = -fobjc-arc
+</syntaxhighlight>
+
+For more complex situations, where a large amount of the code uses ARC, it may be beneficial to separate the projects. [https://github.com/hbang/NewTerm NewTerm], for instance, uses ARC but contains external code that isn't ARC. The latter code is split into a library called <code>libvt100.dylib</code>, which the main NewTerm project then links against:
+
+<syntaxhighlight lang="bash">
+LIBRARY_NAME = libvt100
+# ...
+libvt100_INSTALL_PATH = /Applications/NewTerm.app
+
+APPLICATION_NAME = NewTerm
+# ...
+NewTerm_CFLAGS = -fobjc-arc
+NewTerm_LDFLAGS = -L$(THEOS_OBJ_DIR)
+NewTerm_LIBRARIES = vt100
+
+include $(THEOS_MAKE_PATH)/library.mk
+include $(THEOS_MAKE_PATH)/application.mk
+</syntaxhighlight>
+
+You should pick another install path if your project isn't an app; try <code>/Library/Application Support/PackageName</code>.
+
+=== Without theos ===
+
+This is how the flags would look like in a typical build process:
+
+<syntaxhighlight lang="bash">
+#optional: convert from logos to objective c
+logos.pl tweak.x > tweak.m
+#compile tweak without ARC
+clang -c tweak.m -isysroot /path/to/sdk
+#compile class declaration with ARC
+clang -c YourClass.m -isysroot /path/to/sdk -fobjc-arc
+#link to dylib
+clang -o YouTweak.dylib -dynamiclib tweak.o YourClass.o -framework Foundation -framework UIKit -framework OtherFrameworkYoureUsing -isysroot /path/to/sdk 
+</syntaxhighlight>

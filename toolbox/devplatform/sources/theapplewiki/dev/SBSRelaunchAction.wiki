@@ -1,0 +1,29 @@
+Source: https://theapplewiki.com/wiki/Dev:SBSRelaunchAction
+Revision: 161226 (2022-11-14T19:06:27Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBSRelaunchAction''' objects provide relaunching [[SpringBoard]] action with relaunch URL and style. Available as of iOS 9.3
+
+== Relaunch style ==
+
+<syntaxhighlight lang="objc">
+typedef enum {
+      None                   = 0,
+      RestartRenderServer    = (1 << 0), // also relaunch backboardd
+      SnapshotTransition     = (1 << 1),
+      FadeToBlackTransition  = (1 << 2),
+} SBSRelaunchActionStyle;
+</syntaxhighlight>
+
+== Methods ==
+
+{{function signature
+|signature=+(SBSRelaunchAction *)actionWithReason:(NSString *)reason options:(SBSRelaunchActionStyle)options targetURL:(NSURL *)url;
+|firmware=9.3 —
+}}
+
+== References ==
+
+<references/>
+
+{{occlass|library=SpringBoardServices.framework|navbox=1}}

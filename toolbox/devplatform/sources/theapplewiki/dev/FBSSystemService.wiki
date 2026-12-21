@@ -1,0 +1,37 @@
+Source: https://theapplewiki.com/wiki/Dev:FBSSystemService
+Revision: 161335 (2022-11-14T22:06:04Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''FBSSystemService''' is a private class introduced in iOS 8 for supplying various system actions.
+
+= Methods =
+
+{{function signature
+|signature=+(FBSSystemService *)sharedService;
+|firmware=8.0 —
+}}
+
+Create FBSSystemService singleton.
+
+{{function signature
+|signature=-(void)sendActions:(NSSet *)actions withResult:(id *)result;
+|firmware=8.0 —
+}}
+
+This method can send appropriate system-related actions. For examples, [[Dev:SBSRestartRenderServerAction|SBSRestartRenderServerAction]] and [[Dev:SBSRelaunchAction|SBSRelaunchAction]] actions.
+
+= Relaunch SpringBoard with relaunch URL =
+
+<syntaxhighlight lang=objc>
+	// Also link FrontBoardServices and SpringBoardServices to your project
+	NSURL *relaunchURL = [NSURL URLWithString:@"prefs:root=DISPLAY&path=MAGNIFY"];
+
+        // Fade to black only (iOS 8 Display Zoom's method)
+	SBSRestartRenderServerAction *restartAction = [SBSRestartRenderServerAction restartActionWithTargetRelaunchURL:relaunchURL];
+        // Fade to black, then boot screen
+        SBSRelaunchAction *restartAction = [SBSRelaunchAction actionWithReason:@"RestartRenderServer" options:4 targetURL:relaunchURL];
+
+	[[FBSSystemService sharedService] sendActions:[NSSet setWithObject:restartAction] withResult:nil];
+</syntaxhighlight>
+
+{{occlass|library=FrontBoardServices.framework|navbox=1}}

@@ -1,0 +1,20 @@
+Source: https://theapplewiki.com/wiki/Dev:SBLockScreenViewController
+Revision: 180297 (2023-07-27T19:10:16Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBLockScreenViewController''' is the dedicated controller representing the lock screen, hosting an [[Dev:SBLockScreenView|SBLockScreenView]] meant to be used in iOS 7 - iOS 9. In iOS 10 and later, [[Dev:SBDashBoardViewController|SBDashBoardViewController]] takes place as the main controller, subclassing [[Dev:SBDashBoardPasscodeViewController|SBDashBoardPasscodeViewController]] for this specific purpose.
+
+== Examples ==
+=== Accessing SBLockScreenViewController's SBLockScreenView (iOS 7 - 9) ===
+<syntaxhighlight lang="logos">
+SBLockScreenManager *manager = [%c(SBLockScreenManager) sharedInstance];
+SBLockScreenViewController *lockScreenViewController = [manager lockScreenViewController];
+SBLockScreenView *lockScreenView = [lockScreenViewController lockScreenView];
+</syntaxhighlight>
+
+== References ==
+
+<references/>
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/SpringBoard/SBLockScreenViewController.h{{Dead link|date=July 2023 |bot=InternetArchiveBot |fix-attempted=yes }}
+
+{{occlass|library=SpringBoard.app|navbox=1}}

@@ -1,0 +1,132 @@
+Source: https://theapplewiki.com/wiki/Dev:CAFilter
+Revision: 285291 (2025-02-11T05:57:24Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CAFilter''' is an Objective-C wrapper for creating static or transition image filters. 
+
+== Applying filters to layers ==
+
+Although the SDK says that the <tt>filters</tt> property is unused, you can actually apply filter effects with it, for example, to apply a Gaussian blur filter for a window:
+<syntaxhighlight lang="objc">
+CAFilter* filter = [CAFilter filterWithName:@"gaussianBlur"];
+[filter setValue:[NSNumber numberWithFloat:5] forKey:@"inputRadius"];
+window.layer.filters = [NSArray arrayWithObject:filter];
+</syntaxhighlight>
+
+== Builtin static filters ==
+
+The following is a demo of all 8 built-in static filters available on 4.3
+
+{{scalable image|[[File:CAFilterDemo2.jpg]]}}
+
+=== multiplyColor ===
+
+Multiplies color components to the layer. It accepts 1 input parameter:
+* <tt>inputColor</tt>: Array of 4 floats indicating the RGBA components to multiply.
+
+=== multiplyGradient ===
+
+Multiplies a linear gradient to the layer. It accepts 4 input parameters:
+* <tt>inputColor0</tt>: Array of 4 floats indicating the RGBA components of the first point of the gradient.
+* <tt>inputColor1</tt>: Array of 4 floats indicating the RGBA components of the first second of the gradient.
+* <tt>inputPoint0</tt>: CGPoint (in the range (0,0) to (1,1)) for the location of the first point of the gradient.
+* <tt>inputPoint1</tt>: CGPoint (in the range (0,0) to (1,1)) for the location of the second point of the gradient.
+
+=== colorAdd ===
+
+Add color components to the layer. It accepts 1 input parameter:
+* <tt>inputColor</tt>: Array of 4 floats indicating the RGBA components to add.
+
+=== colorSubtract ===
+
+Subtract color components from the layer. It accepts 1 input parameter:
+* <tt>inputColor</tt>: Array of 4 floats indicating the RGBA components to subtract.
+
+=== colorMonochrome ===
+
+Apply monochrome effect to the layer. It accepts 3 input parameters:
+* <tt>inputColor</tt>: Array of 4 floats indicating the RGBA components of the color to apply.
+* <tt>inputBias</tt>: CGFloat between -1 and 1 for how close should the layer bias to the input color. If this value is -1, the whole layer is blackened. If this value is 0, this effect is equivalent to colorMultiply. If this value is 1, the whole layer is filled with the input color.
+* <tt>inputAmount</tt>: CGFloat between 0 and 1 for the strength of this effect. 1 is maximum, 0 is no-op.
+
+=== gaussianBlur ===
+
+Apply a Gaussian blur effect to the layer. It accepts 2 input parameters:
+* <tt>inputRadius</tt>: Strength of blurring, in pixels.
+* <tt>inputHardEdges</tt>: Boolean indicating whether the edge of the layer should be softened too. Default is NO.
+
+=== lanczosResize ===
+
+Resize the layer using the [http://en.wikipedia.org/wiki/Lanczos_algorithm Lanczos algorithm]. It accepts 1 input parameter:
+* <tt>inputScale</tt>: CGFloat for the resize scale.
+
+=== pageCurl ===
+
+Gives the layer a page curl effect. It accepts 12 float parameters. 3 of them are expected to be modified:
+* <tt>inputTime</tt>: CGFloat between 0 and 1, referring to the time this snapshot is taken when the a page curl animation is played.
+* <tt>inputAngle</tt>: The angle in radian where the layer is curled up towards there. 0 is the +x direction, π/2 is the +y direction.
+* <tt>inputRadius</tt>: The radius in pixel of the page's curvature.
+While changing the other 9 from the default often produce very bad effect:
+* <tt>inputStartAngle</tt>: The initial inclination of the curled page.
+* <tt>inputEndAngle</tt>: The final inclination of the curled page.
+* <tt>inputBackEnabled</tt>: Whether the back of the layer (curled up part) is shown. 
+* <tt>inputBackColor0</tt>: Color of the back of the layer. 
+* <tt>inputBackColor1</tt>: Color of the just curled up part, i.e. the edge between the back and the front of the layer.
+* <tt>inputFrontEnabled</tt>: Whether the front of the layer (uncurled part) is shown. 
+* <tt>inputFrontColor</tt>: Equivalent to applying multiplyColor to the image.
+* <tt>inputShadowColor</tt>: The shadow color that glows around the curled part. 
+* <tt>inputShadowBounds</tt>: CGRect in pixel relative to the origin of the layer where the shadow will glow around this rectangle.
+
+== Availability ==
+
+The following shows the availability of different CAFilters starting from 2.0
+{| class="wikitable"
+|-
+! CAFilter
+! Availability
+|-
+| multiplyColor
+| 2.0–
+|-
+| multiplyGradient
+| 2.0–
+|-
+| colorAdd
+| 4.0–
+|-
+| colorSubtract
+| 4.0–
+|-
+| colorMonochrome
+| 4.0–
+|-
+| gaussianBlur
+| <tt>inputRadius</tt>: 3.0–<br /><tt>inputHardEdges</tt>: 4.2–
+|-
+| lanczosResize
+| 4.0–
+|-
+| pageCurl
+| First 3 arguments: 2.0–;<br />Last 9 arguments: 3.2–<br /><tt>inputShadowRadius, inputShadowErosion</tt>: 3.2 only
+|-
+| fog
+| 2.0–3.2
+|-
+| lighting
+| 2.0–3.2
+|-
+| clear<br />copy<br />sourceOver<br />sourceIn<br />sourceOut<br />sourceAtop<br />destOver<br />destIn<br />destOut<br />destAtop<br />xor<br />plusL<br />multiply
+| 2.0–3.2
+|-
+|}
+
+== Transition filters ==
+
+{{main|Dev:CATransition}}
+Transition filters also uses CAFilter as the interface, as CATransition also has a <tt>filter</tt> property. But the transition filters cannot be treated as static filters and applied to layers directly.
+
+== External links ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/QuartzCore/CAFilter.h
+
+{{occlass|library=QuartzCore.framework|navbox=1}}

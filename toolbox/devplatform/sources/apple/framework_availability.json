@@ -1,0 +1,2147 @@
+{
+ "combine": {
+  "title": "Combine",
+  "abstract": "Customize handling of asynchronous events by combining event-processing operators.",
+  "platforms": [
+   {
+    "introducedAt": "13.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.15",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "6.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "foundation": {
+  "title": "Foundation",
+  "abstract": "Access essential data types, collections, and operating-system services to define the base layer of functionality for your app.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "swift": {
+  "title": "Swift",
+  "abstract": "Build apps using a powerful open language.",
+  "platforms": [
+   {
+    "introducedAt": "8.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "8.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.10",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "corefoundation": {
+  "title": "Core Foundation",
+  "abstract": "Access low-level functions, primitive data types, and various collection types that are bridged seamlessly with the Foundation framework.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "webkit": {
+  "title": "WebKit",
+  "abstract": "Integrate web content seamlessly into your app, and customize content interactions to meet your app\u2019s needs.",
+  "platforms": [
+   {
+    "introducedAt": "16.0",
+    "name": "iOS"
+   },
+   {
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.2",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "cfnetwork": {
+  "title": "CFNetwork",
+  "abstract": "Access network services and handle changes in network configurations. Build on abstractions of network protocols to simplify tasks such as working with BSD sockets, administering HTTP and FTP servers, and managing Bonjour services.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.8",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "safariservices": {
+  "title": "Safari Services",
+  "abstract": "Enable web views and services in your app.",
+  "platforms": [
+   {
+    "introducedAt": "7.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "7.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.12",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "coredata": {
+  "title": "Core Data",
+  "abstract": "Persist or cache data on a single device, or sync data to multiple devices with CloudKit.",
+  "platforms": [
+   {
+    "introducedAt": "3.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "3.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.4",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "javascriptcore": {
+  "title": "JavaScriptCore",
+  "abstract": "Evaluate JavaScript programs from within an app, and support JavaScript scripting of your app.",
+  "platforms": [
+   {
+    "introducedAt": "16.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "16.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.5",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "cloudkit": {
+  "title": "CloudKit",
+  "abstract": "Store structured app and user data in iCloud containers that all users of your app can share.",
+  "platforms": [
+   {
+    "introducedAt": "8.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "8.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.10",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "3.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "metal": {
+  "title": "Metal",
+  "abstract": "Render advanced 3D graphics and compute data in parallel with graphics processors.",
+  "platforms": [
+   {
+    "introducedAt": "8.0",
+    "name": "iOS"
+   },
+   {
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.11",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "arkit": {
+  "title": "ARKit",
+  "abstract": "Integrate hardware sensing features to produce augmented reality apps and games.",
+  "platforms": [
+   {
+    "introducedAt": "11.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "11.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "scenekit": {
+  "title": "SceneKit",
+  "abstract": "Create 3D games and add 3D content to apps using high-level scene descriptions, and easily add animations, physics simulation, particle effects, and realistic physically based rendering.",
+  "platforms": [
+   {
+    "deprecatedAt": "26.0",
+    "introducedAt": "8.0",
+    "name": "iOS"
+   },
+   {
+    "deprecatedAt": "26.0",
+    "introducedAt": "8.0",
+    "name": "iPadOS"
+   },
+   {
+    "deprecatedAt": "26.0",
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "deprecatedAt": "26.0",
+    "introducedAt": "10.8",
+    "name": "macOS"
+   },
+   {
+    "deprecatedAt": "26.0",
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "deprecatedAt": "26.0",
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "deprecatedAt": "26.0",
+    "introducedAt": "3.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "opengles": {
+  "title": "OpenGL ES",
+  "abstract": "Create 3D and 2D graphics effects with this compact, efficient subset of OpenGL.",
+  "platforms": [
+   {
+    "deprecatedAt": "12.0",
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "deprecatedAt": "12.0",
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "deprecatedAt": "12.0",
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "deprecatedAt": "1.0",
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "spritekit": {
+  "title": "SpriteKit",
+  "abstract": "Add high-performance 2D content with smooth animations to your app, or create a game with a high-level set of 2D game-based tools.",
+  "platforms": [
+   {
+    "introducedAt": "7.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "7.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.9",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "mediaplayer": {
+  "title": "Media Player",
+  "abstract": "Find and play songs, audio podcasts, audio books, and more from within your app.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.12.1",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "5.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "mapkit": {
+  "title": "MapKit",
+  "abstract": "Display map or satellite imagery within your app, call out points of interest, and determine placemark information for map coordinates.",
+  "platforms": [
+   {
+    "introducedAt": "3.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "3.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.9",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.2",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "storekit": {
+  "title": "StoreKit",
+  "abstract": "Support Apple In-App Purchases and interactions with the App Store.",
+  "platforms": [
+   {
+    "introducedAt": "3.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "3.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.7",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "6.2",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "usernotifications": {
+  "title": "User Notifications",
+  "abstract": "Push user-facing notifications to the user\u2019s device from a server, or generate them locally from your app.",
+  "platforms": [
+   {
+    "introducedAt": "10.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.14",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "3.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "gamekit": {
+  "title": "GameKit",
+  "abstract": "Enable players to interact with friends, compare leaderboard ranks, earn achievements, and participate in multiplayer games.",
+  "platforms": [
+   {
+    "introducedAt": "3.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "3.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.8",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "3.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "eventkit": {
+  "title": "EventKit",
+  "abstract": "Create, view, and edit calendar and reminder events.",
+  "platforms": [
+   {
+    "introducedAt": "4.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "4.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.8",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "contacts": {
+  "title": "Contacts",
+  "abstract": "Access the user\u2019s contacts, and format and localize contact information.",
+  "platforms": [
+   {
+    "introducedAt": "9.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.11",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "photokit": {
+  "title": "PhotoKit",
+  "abstract": "Work with image and video assets that the Photos app manages, including those from iCloud Photos and Live Photos.",
+  "platforms": [
+   {
+    "introducedAt": "8.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "8.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.11",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "homekit": {
+  "title": "HomeKit",
+  "abstract": "Configure, control, and communicate with home automation accessories.",
+  "platforms": [
+   {
+    "introducedAt": "8.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "8.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "backgroundtasks": {
+  "title": "Background Tasks",
+  "abstract": "Support background processing in your app by wrapping your app\u2019s most critical work in framework-provided tasks.",
+  "platforms": [
+   {
+    "introducedAt": "13.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "externalaccessory": {
+  "title": "External Accessory",
+  "abstract": "Communicate with accessories that connect to a device with the Apple Lightning connector, or with Bluetooth wireless technology.",
+  "platforms": [
+   {
+    "introducedAt": "3.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "3.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.13",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "multipeerconnectivity": {
+  "title": "Multipeer Connectivity",
+  "abstract": "Support peer-to-peer connectivity and the discovery of nearby devices.",
+  "platforms": [
+   {
+    "introducedAt": "7.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "7.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.10",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "corebluetooth": {
+  "title": "Core Bluetooth",
+  "abstract": "Communicate with Bluetooth low energy and BR/EDR (\u201cClassic\u201d) Devices.",
+  "platforms": [
+   {
+    "introducedAt": "5.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "5.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.10",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "4.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "xctest": {
+  "title": "XCTest",
+  "abstract": "Create and run unit tests, performance tests, and UI tests for your Xcode project.",
+  "platforms": [
+   {
+    "introducedAt": "5.0",
+    "name": "xcode"
+   }
+  ]
+ },
+ "accessibility": {
+  "title": "Accessibility",
+  "abstract": "Make your apps accessible to everyone who uses Apple devices.",
+  "platforms": [
+   {
+    "introducedAt": "14.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "11.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "7.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "dispatch": {
+  "title": "Dispatch",
+  "abstract": "Execute code concurrently on multicore hardware by submitting work to dispatch queues managed by the system.",
+  "platforms": [
+   {
+    "introducedAt": "8.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "8.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.10",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "os": {
+  "title": "os",
+  "abstract": "Coordinate the scheduling and synchronization of your app\u2019s tasks, and log information to the console to diagnose issues.",
+  "platforms": [
+   {
+    "introducedAt": "8.0",
+    "name": "iOS"
+   },
+   {
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.10",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "objectivec": {
+  "title": "Objective-C Runtime",
+  "abstract": "Gain low-level access to the Objective-C runtime and the Objective-C root types.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "localauthentication": {
+  "title": "Local Authentication",
+  "abstract": "Authenticate users biometrically or with a passphrase they already know.",
+  "platforms": [
+   {
+    "introducedAt": "8.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "8.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.10",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "cryptokit": {
+  "title": "Apple CryptoKit",
+  "abstract": "Perform cryptographic operations securely and efficiently.",
+  "platforms": [
+   {
+    "introducedAt": "13.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "15.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.15",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "15.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "8.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "speech": {
+  "title": "Speech",
+  "abstract": "Perform speech recognition on live or prerecorded audio, and receive transcriptions, alternative interpretations, and confidence levels of the results.",
+  "platforms": [
+   {
+    "introducedAt": "10.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.15",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "vision": {
+  "title": "Vision",
+  "abstract": "Analyze image and video content in your app using computer vision algorithms for object detection, text recognition, and image segmentation.",
+  "platforms": null
+ },
+ "coreml": {
+  "title": "Core ML",
+  "abstract": "Integrate machine learning models into your app.",
+  "platforms": [
+   {
+    "introducedAt": "11.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "11.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.13",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "11.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "4.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "pushkit": {
+  "title": "PushKit",
+  "abstract": "Respond to push notifications related to your app\u2019s complications, file providers, and VoIP services.",
+  "platforms": [
+   {
+    "introducedAt": "8.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "8.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.15",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "6.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "naturallanguage": {
+  "title": "Natural Language",
+  "abstract": "Analyze natural language text and deduce its language-specific metadata.",
+  "platforms": [
+   {
+    "introducedAt": "12.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "12.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.14",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "12.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "5.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "messages": {
+  "title": "Messages",
+  "abstract": "Create app extensions that allow users to send text, stickers, media files, and interactive messages.",
+  "platforms": [
+   {
+    "introducedAt": "10.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "Mac Catalyst"
+   }
+  ]
+ },
+ "callkit": {
+  "title": "CallKit",
+  "abstract": "Display the system-calling UI for your app\u2019s VoIP services, and coordinate your calling services with other apps and the system.",
+  "platforms": [
+   {
+    "introducedAt": "10.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "addressbook": {
+  "title": "Address Book",
+  "abstract": "Access the centralized database for storing users\u2019 contacts.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.2",
+    "name": "macOS"
+   }
+  ]
+ },
+ "social": {
+  "title": "Social",
+  "abstract": "Post content to supported social networking services, using standard system interfaces.",
+  "platforms": [
+   {
+    "introducedAt": "6.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "6.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.8",
+    "name": "macOS"
+   }
+  ]
+ },
+ "coregraphics": {
+  "title": "Core Graphics",
+  "abstract": "Harness the power of Quartz technology to perform lightweight 2D rendering with high-fidelity output. Handle path-based drawing, antialiased rendering, gradients, images, color management, PDF documents, and more.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.8",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "assetslibrary": {
+  "title": "Assets Library",
+  "abstract": "Access the assets in a user\u2019s media library.",
+  "platforms": [
+   {
+    "introducedAt": "4.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "4.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "Mac Catalyst"
+   }
+  ]
+ },
+ "passkit": {
+  "title": "PassKit (Apple Pay and Wallet)",
+  "abstract": "Process Apple Pay payments in your app, and create and distribute passes for the Wallet app.",
+  "platforms": [
+   {
+    "introducedAt": "6.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "6.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "11.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "iad": {
+  "title": "iAd",
+  "abstract": "The Apple Search Ads iAd Attribution API is a legacy framework for attributing app data that originates from Apple Search Ads campaigns on iOS devices.",
+  "platforms": [
+   {
+    "introducedAt": "4.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "4.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   }
+  ]
+ },
+ "quartzcore": {
+  "title": "Core Animation",
+  "abstract": "Render, compose, and animate visual elements.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.3",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "11.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "coretext": {
+  "title": "Core Text",
+  "abstract": "Create text layouts, optimize font handling, and access font metrics and glyph data.",
+  "platforms": [
+   {
+    "introducedAt": "3.2",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "3.2",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.8",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "imageio": {
+  "title": "Image I/O",
+  "abstract": "Read and write most image file formats, and access an image\u2019s metadata.",
+  "platforms": [
+   {
+    "introducedAt": "4.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "4.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.8",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "coreimage": {
+  "title": "Core Image",
+  "abstract": "Use built-in or custom filters to process still and video images.",
+  "platforms": [
+   {
+    "introducedAt": "5.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "5.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.11",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "coreaudio": {
+  "title": "Core Audio",
+  "abstract": "Use the Core Audio framework to interact with device\u2019s audio hardware.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "3.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "coretelephony": {
+  "title": "Core Telephony",
+  "abstract": "Access information about a user\u2019s cellular service provider, such as its unique identifier and whether the carrier allows VoIP.",
+  "platforms": [
+   {
+    "introducedAt": "4.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "4.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.10",
+    "name": "macOS"
+   }
+  ]
+ },
+ "coremotion": {
+  "title": "Core Motion",
+  "abstract": "Process accelerometer, gyroscope, pedometer, and environment-related events.",
+  "platforms": [
+   {
+    "introducedAt": "4.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "4.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.15",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "systemconfiguration": {
+  "title": "System Configuration",
+  "abstract": "Allow applications to access a device\u2019s network configuration settings. Determine the reachability of the device, such as whether Wi-Fi or cell connectivity are active.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.1",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "uniformtypeidentifiers": {
+  "title": "Uniform Type Identifiers",
+  "abstract": "Provide uniform type identifiers that describe file types for storage or transfer.",
+  "platforms": [
+   {
+    "introducedAt": "14.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "11.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "7.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "audiotoolbox": {
+  "title": "Audio Toolbox",
+  "abstract": "Record or play audio, convert formats, parse audio streams, and configure your audio session.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   }
+  ]
+ },
+ "glkit": {
+  "title": "GLKit",
+  "abstract": "Speed up OpenGL ES or OpenGL app development. Use math libraries, background texture loading, pre-created shader effects, and a standard view and view controller to implement your rendering loop.",
+  "platforms": [
+   {
+    "introducedAt": "5.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "5.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "10.8",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   }
+  ]
+ },
+ "webkitjs": {
+  "title": "WebKit JS",
+  "abstract": "Access and modify DOM elements within a webpage, including touch events and visual effects.",
+  "platforms": [
+   {
+    "name": "Safari Desktop",
+    "introducedAt": "9.0",
+    "current": "18.0"
+   },
+   {
+    "name": "Safari Mobile",
+    "introducedAt": "9.0",
+    "current": "18.0"
+   }
+  ]
+ },
+ "swiftui": {
+  "title": "SwiftUI",
+  "abstract": "Declare the user interface and behavior for your app on every platform.",
+  "platforms": [
+   {
+    "introducedAt": "13.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.15",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "6.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "uikit": {
+  "title": "UIKit",
+  "abstract": "Construct and manage a graphical, event-driven user interface for your iOS, iPadOS, or tvOS app.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "swiftdata": {
+  "title": "SwiftData",
+  "abstract": "Write your model code declaratively to add managed persistence and efficient model fetching.",
+  "platforms": [
+   {
+    "introducedAt": "17.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "17.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "17.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "17.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "widgetkit": {
+  "title": "WidgetKit",
+  "abstract": "Extend the reach of your app by creating widgets, watch complications, Live Activities, and controls.",
+  "platforms": [
+   {
+    "introducedAt": "14.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "11.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "26.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "appintents": {
+  "title": "App Intents",
+  "abstract": "Make content and actions discoverable by Apple Intelligence and support system experiences like Siri, Spotlight, Shortcuts, and widgets.",
+  "platforms": [
+   {
+    "introducedAt": "16.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "16.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "16.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "16.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "observation": {
+  "title": "Observation",
+  "abstract": "Make responsive apps that update the presentation when underlying data changes.",
+  "platforms": [
+   {
+    "introducedAt": "17.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "17.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "17.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "17.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "activitykit": {
+  "title": "ActivityKit",
+  "abstract": "Share live updates from your app as Live Activities that appear in the Dynamic Island and other highly visible locations.",
+  "platforms": [
+   {
+    "introducedAt": "16.1",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "16.1",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "16.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "27.3",
+    "name": "macOS"
+   }
+  ]
+ },
+ "security": {
+  "title": "Security",
+  "abstract": "Secure the data your app manages, and control access to your app.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "network": {
+  "title": "Network",
+  "abstract": "Create network connections to send and receive data using transport and security protocols.",
+  "platforms": [
+   {
+    "introducedAt": "12.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "12.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.14",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "12.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "6.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "corelocation": {
+  "title": "Core Location",
+  "abstract": "Obtain the geographic location and orientation of a device.",
+  "platforms": [
+   {
+    "introducedAt": "2.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.6",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "avfoundation": {
+  "title": "AVFoundation",
+  "abstract": "Work with audiovisual assets, control device cameras, process audio, and configure system audio interactions.",
+  "platforms": [
+   {
+    "introducedAt": "2.2",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "13.1",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "10.7",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "9.0",
+    "name": "tvOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "3.0",
+    "name": "watchOS"
+   }
+  ]
+ },
+ "healthkit": {
+  "title": "HealthKit",
+  "abstract": "Access and share health and fitness data while maintaining the user\u2019s privacy and control.",
+  "platforms": [
+   {
+    "introducedAt": "8.0",
+    "name": "iOS"
+   },
+   {
+    "introducedAt": "8.0",
+    "name": "iPadOS"
+   },
+   {
+    "introducedAt": "17.0",
+    "name": "Mac Catalyst"
+   },
+   {
+    "introducedAt": "14.0",
+    "name": "macOS"
+   },
+   {
+    "introducedAt": "1.0",
+    "name": "visionOS"
+   },
+   {
+    "introducedAt": "2.0",
+    "name": "watchOS"
+   }
+  ]
+ }
+}

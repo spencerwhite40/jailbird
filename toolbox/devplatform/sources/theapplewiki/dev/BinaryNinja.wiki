@@ -1,0 +1,11 @@
+Source: https://theapplewiki.com/wiki/Dev:BinaryNinja
+Revision: 215675 (2024-06-02T02:34:25Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+[https://binary.ninja/ BinaryNinja] Is a Disassembler/Decompiler developed by the company Vector35. It has a myriad use cases when it comes to iOS RE. 
+
+== dyld_shared_cache extraction / individual library opening ==
+
+BinaryNinja can open individual images from iOS shared caches using [https://github.com/cxnder/bn-dyldsharedcache bn-dyldsharedcache].
+
+{{stub|software}}

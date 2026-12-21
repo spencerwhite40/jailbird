@@ -1,0 +1,53 @@
+Source: https://theapplewiki.com/wiki/Dev:UIBarButtonItem
+Revision: 278723 (2025-01-15T03:40:57Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+A '''UIBarButtonItem''' is an abstract object representing a button or custom view on a [[Dev:UIToolbar|UIToolbar]] and [[Dev:UINavigationItem|UINavigationItem]]. 
+== System items ==
+[[Image:UIBarButtonItem100.png|right|frame|UIBarButtonSystemItem, for value = (from left to right) 100 to 104, and 107 to 109]]
+
+Up to firmware 4.3, the iPhoneOS defined 33 system items. 24 of them are [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIBarButtonItem_Class/Reference/Reference.html#//apple_ref/doc/uid/TP40007519-CH3-SW2 documented]. The rest all have values 100 or above:
+{| class="wikitable"
+|-
+! Value
+! Image name
+|-
+| 100
+| UIButtonBarLocate.png
+|-
+| 101
+| UIButtonBarArrowLeft.png
+|-
+| 102
+| UIButtonBarArrowRight.png
+|-
+| 103
+| UIButtonBarArrowUp.png
+|-
+| 104
+| UIButtonBarArrowDown.png
+|-
+| 105
+| UIButtonBarArrowLeft.png
+|-
+| 106
+| UIButtonBarArrowRight.png
+|-
+| 107
+| UIButtonBarPreviousSlide.png
+|-
+| 108
+| UIButtonBarNextSlide.png
+|-
+| 109
+| UIButtonBarPageCurl***.png (no longer available, use <tt>UIBarButtonSystemItemPageCurl = 23</tt> instead)
+|}
+== See also == 
+* [[Dev:UIToolbar|UIToolbar]]
+* [[Dev:UINavigationItem|UINavigationItem]]
+
+== References ==
+* Official header: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIBarButtonItem_Class UIBarButtonItem]
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIBarButtonItem2.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

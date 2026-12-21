@@ -1,0 +1,199 @@
+Source: https://theapplewiki.com/wiki/Dev:Launch_Constraints
+Revision: 214960 (2024-05-21T08:23:42Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Introduced in iOS 16 / macOS Ventura (13.0), Launch Constraints are a security mitigation used to constrain how binaries can be launched.
+
+There are three types of constraints: 
+
+# Self Constraints, which the launched binary itself must meet 
+# Parent Constraints, which the parent process must meet 
+# Responsible Constraints, which the “responsible process” must meet (presumably the process that asked launchd to launch it)
+
+Note that Self, Parent and Responsible Constraints can also be set by the process performing the launch and they can be included in the [[Code signature|code signature]], in the new blob type 0xFADE8181.
+
+In both cases, the constraints are DER encoded (just like the DER entitlements). 
+
+<span id="constraint-categories"></span>
+= Constraint Categories =
+ 
+Each binary is assigned a constraint category. These define a set of launch constraints that apply to it.
+
+In iOS 16, there are 7 documented categories (from Linus Henze), while in iOS 17 there are 18 documented categories (from Csaba Fitzl).
+
+<span id="ios-16"></span>
+== iOS 16 ==
+{| class="wikitable"
+|-
+! Category
+! Self Constraint
+! Parent Constraint
+! Responsible Constraint
+|-
+| 0
+| No Constraints
+| N/A
+| N/A
+|-
+| 1
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; launch-type == 1 &amp;&amp; validation-category == 1
+| is-init-proc
+|
+|-
+| 2
+| on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume
+|
+|
+|-
+| 3
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; (launch-type == 0 <nowiki>||</nowiki> launch-type == 1) &amp;&amp; validation-category == 1
+|
+|
+|-
+| 4
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; (launch-type == 0 <nowiki>||</nowiki> launch-type == 1) &amp;&amp; validation-category == 1
+| (on-system-volume &amp;&amp; signing-identifier == “com.apple.mbfloagent” &amp;&amp; validation-category == 1) <nowiki>||</nowiki> is-init-proc
+|
+|-
+| 5
+| validation-category == 1
+| (on-system-volume &amp;&amp; signing-identifier == “com.apple.mbfloagent” &amp;&amp; validation-category == 1) <nowiki>||</nowiki> is-init-proc
+|
+|-
+| 6
+| (!in-tc-with-constraint-category <nowiki>||</nowiki> is-sip-protected <nowiki>||</nowiki> on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; launch-type == 1 &amp;&amp; validation-category == 1
+| (apple-internal &amp;&amp; entitlements[“com.apple.private.set-launch-type.internal”] == 1) <nowiki>||</nowiki> is-init-proc
+|
+|-
+| 7
+| validation-category == 1
+|
+|
+|}
+
+<span id="ios-17"></span>
+== iOS 17 ==
+
+{| class="wikitable"
+|-
+! Category
+! Self Constraint
+! Parent Constraint
+|-
+| 0
+| N/A
+| N/A
+|-
+| 1
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; launch-type == 1 &amp;&amp; validation-category == 1
+| is-init-proc
+|-
+| 2
+| on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume
+|
+|-
+| 3
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; (launch-type == 0 <nowiki>||</nowiki> launch-type == 1) &amp;&amp; validation-category == 1
+|
+|-
+| 4
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; (launch-type == 0 <nowiki>||</nowiki> launch-type == 1) &amp;&amp; validation-category == 1
+| (on-system-volume &amp;&amp; signing-identifier == “com.apple.mbfloagent” &amp;&amp; validation-category == 1) <nowiki>||</nowiki> is-init-proc
+|-
+| 5
+| validation-category == 1
+| (on-system-volume &amp;&amp; signing-identifier == “com.apple.mbfloagent” &amp;&amp; validation-category == 1) <nowiki>||</nowiki> is-init-proc
+|-
+| 6
+| (!in-tc-with-constraint-category <nowiki>||</nowiki> is-sip-protected <nowiki>||</nowiki> on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; launch-type == 1 &amp;&amp; validation-category == 1
+| (apple-internal &amp;&amp; entitlements[“com.apple.private.set-launch-type.internal”] == 1) <nowiki>||</nowiki> is-init-proc
+|-
+| 7
+| validation-category == 1
+|
+|-
+| 8
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; launch-type == 2 &amp;&amp; validation-category == 1
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; (signing-identifier == “com.apple.sysdiagnose” <nowiki>||</nowiki> signing-identifier == “com.apple.sysdiagnose”) &amp;&amp; validation-category == 1
+|-
+| 9
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; apple-internal == 1 &amp;&amp; (launch-type == 0 <nowiki>||</nowiki> launch-type == 2) &amp;&amp; validation-category == 1
+|
+|-
+| 10
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; (launch-type == 0 <nowiki>||</nowiki> launch-type == 2) &amp;&amp; validation-category == 1
+|
+|-
+| 11
+| Same as 10?
+| Same as 10?
+|-
+| 12
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; (launch-type == 0 <nowiki>||</nowiki> launch-type == 1 <nowiki>||</nowiki> launch-type == 2) &amp;&amp; validation-category == 1
+|
+|-
+| 13
+| (launch-type == 0 <nowiki>||</nowiki> launch-type == 2) &amp;&amp; validation-category == 1
+|
+|-
+| 14
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; launch-type == 3 &amp;&amp; validation-category == 1
+| is-init-proc
+|-
+| 15
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; (launch-type == 0 <nowiki>||</nowiki> launch-type == 3) &amp;&amp; validation-category == 1
+| is-init-proc
+|-
+| 16
+| launch-type == 3 &amp;&amp; validation-category == 1
+| is-init-proc
+|-
+| 17
+| (((is-sip-protected <nowiki>||</nowiki> on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; validation-category == 1) <nowiki>||</nowiki> apple-internal == 1) &amp;&amp; launch-type == 2
+|
+|-
+| 18
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; developer-mode &amp;&amp; validation-category == 1
+| ((is-init-proc <nowiki>||</nowiki> signing-identifier == “com.apple.CoreDevice.dtdebugproxyd”) &amp;&amp; validation-category == 1) <nowiki>||</nowiki> apple-internal
+|-
+| 19
+| Same as 2?
+| Same as 2?
+|-
+| 20
+| (on-authorized-authapfs-volume <nowiki>||</nowiki> on-system-volume) &amp;&amp; (launch-type == 0 <nowiki>||</nowiki> launch-type == 1 <nowiki>||</nowiki> launch-type == 3) &amp;&amp; validation-category == 1
+|
+|}
+
+<span id="launch-type"></span>
+== Launch Type ==
+
+Launch types are a type of launch constraint that are checked by AMFI on launch. They can be set via posix_spawn by calling the [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/libsyscall/wrappers/spawn/posix%20spawn.c posix_spawnattr_set_launch_type_np function.]{{Dead link|date=May 2024 |bot=InternetArchiveBot |fix-attempted=yes }}
+
+CS_LAUNCH_TYPE_NONE = 0
+
+CS_LAUNCH_TYPE_SYSTEM_SERVICE = 1
+
+CS_LAUNCH_TYPE_SYSDIAGNOSE = 2
+
+CS_LAUNCH_TYPE_APPLICATION = 3
+
+<span id="validation-categories"></span>
+== Validation Categories ==
+
+Validation categories are a type of launch constraint that are set by AMFI during code signature validation.
+
+There are 10 categories:
+
+# Binary from TrustCache
+# TestFlight Development or Production signed – Requires amfid validation
+# Signed by an Apple Developer (Production) – Requires amfid validation 
+# AppStore fast path
+# Signed with an iPhone Distribution Certificate – Requires amfid validation
+# Signed with a trusted Certificate and not 2, 3, 5 or 10 – Requires amfid validation
+#  Locally-signed fast path (Rosetta)
+# ??? (apparently unused) 
+# OOP-JIT fast path 
+# From compilation service, untrusted or iPhone VPN App Production signed
+
+&lt; Todo: Show how TC format changed, how to reverse constraint categories from TCv2 &gt;

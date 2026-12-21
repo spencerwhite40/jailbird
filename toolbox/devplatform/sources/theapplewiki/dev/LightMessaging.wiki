@@ -1,0 +1,122 @@
+Source: https://theapplewiki.com/wiki/Dev:LightMessaging
+Revision: 161162 (2022-11-14T18:39:45Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+LightMessaging is a work-in-progress [[Dev:IPC|inter-process communication]] header-only library by [[User:Rpetrich|Ryan Petrich]]. According to its [https://github.com/rpetrich/LightMessaging GitHub page], it is a "simple low-level replacement for CFMessagePort".
+
+== How to use this library ==
+
+Headers are available from [https://github.com/rpetrich/LightMessaging LightMessaging's GitHub project]. If using Theos, place the headers in <code>$THEOS/include/LightMessaging</code>.
+
+=== Include directive ===
+
+<syntaxhighlight lang="objc">
+#import <LightMessaging/LightMessaging.h>
+</syntaxhighlight>
+
+=== RocketBootstrap ===
+
+LightMessaging uses RocketBootstrap by default, so be sure to have it set up ([[Dev:RocketBootstrap#How_to_use_this_library|instructions here]]). To have LightMessaging '''''not''''' use RBS, add the following directive before including the LM header:
+
+<syntaxhighlight lang="objc">
+#define LIGHTMESSAGING_USE_ROCKETBOOTSTRAP 0
+</syntaxhighlight>
+
+=== Timeouts ===
+
+Use this directive (before including the LM header) to set the timeout:
+
+<syntaxhighlight lang="objc">
+#define LIGHTMESSAGING_TIMEOUT 500 // 500 ms timeout
+</syntaxhighlight>
+
+== Server ==
+
+This must be done in a non-sandboxed process. Typically, this is done in [[Dev:SpringBoard.app|SpringBoard]] or a ''non-sandboxed'' [[Dev:Daemons|daemon]]. If you put the server anywhere other than SpringBoard, then you must register the service in SpringBoard using <code>rocketbootstrap_unlock</code>. [[Dev:RocketBootstrap#Usage_notes|More info here]].
+
+'''Disclaimer''': The server interface is not finished yet; it may change in a future version.
+
+=== The Callback ===
+
+<syntaxhighlight lang="objc">
+void some_callback(CFMachPortRef port, LMMessage *message, CFIndex size, void *info) {
+	// get the reply port
+	mach_port_t replyPort = message->head.msgh_remote_port;
+
+	// Check validity of message
+	if (!LMDataWithSizeIsValidMessage(message, size)) {
+		LMSendReply(replyPort, NULL, 0);
+		LMResponseBufferFree((LMResponseBuffer *)message);
+		return;
+	}
+    
+	// Get the data you received
+	void *data = LMMessageGetData(message);
+	size_t length = LMMessageGetDataLength(message);
+	// Make it into a CFDataRef object
+	CFDataRef cfdata = CFDataCreateWithBytesNoCopy(kCFAllocatorDefault, (const UInt8 *)data ?: (const UInt8 *)&data, length, kCFAllocatorNull);
+
+	// Send some data back
+	const char *msg = "lol";
+	LMSendReply(replyPort, msg, strlen(msg) + 1);
+
+	// Free the CFDataRef object
+	if (cfdata) {
+		CFRelease(cfdata);
+	}
+	// Free the response buffer
+	LMResponseBufferFree((LMResponseBuffer *)message);
+}
+</syntaxhighlight>
+
+=== Starting the Server ===
+
+<syntaxhighlight lang="objc">
+LMStartService("net.iphonedevwiki.some.server", CFRunLoopGetCurrent(), (CFMachPortCallBack)some_callback);
+</syntaxhighlight>
+
+== Client ==
+
+This can be run anywhere; like a command line program, sandboxed process, daemon, etc.
+
+<syntaxhighlight lang="objc">
+// setup connection
+LMConnection connection = {
+	MACH_PORT_NULL,
+	"net.iphonedevwiki.some.server"
+};
+
+//send message
+LMResponseBuffer buffer;
+const char *msg = "lol wtf";
+SInt32 messageId = 0x1111; // this is arbitrary i think
+LMConnectionSendTwoWay(&connection, messageId, msg, strlen(msg) + 1, &buffer);
+LMMessage *response = &(buffer.message);
+
+// do whatever you want !!!!
+const char *data = LMMessageGetData(response);
+
+//cleanup
+LMResponseBufferFree(&buffer);
+</syntaxhighlight>
+
+== Type helpers ==
+
+There are some cool helper functions for if you want to send Images / PropertyLists / etc instead of just strings. Look at the [https://github.com/rpetrich/LightMessaging/blob/master/LightMessaging.h header file] or other examples to see how to use them.
+
+''(this section should be expanded)''
+
+== Examples ==
+
+* [https://github.com/r-plus/libcanopenurl/blob/master/LCCanOpenURL.x libcanopenurl]
+* [https://github.com/rpetrich/AppList/blob/master/ALApplicationList.x AppList]
+* [https://github.com/a3tweaks/Flipswitch/blob/master/FSSwitchMainPanel.m#L750 FlipSwitch]
+
+== External links ==
+
+* [https://rpetri.ch/jbcon2016/JailbreakCon2016.pdf rpetrich's JailbreakCon 2016 keynote on IPC]
+* [https://github.com/rpetrich/LightMessaging/blob/master/LightMessaging.h LightMessaging.h]
+
+{{Navbox Library}}
+
+[[Category:Directories in /Library]]

@@ -1,0 +1,21 @@
+Source: https://theapplewiki.com/wiki/Dev:IOSurface
+Revision: 313074 (2025-09-30T22:03:51Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{about|the CoreFoundation class|the framework|Dev:IOSurface.framework}}
+
+'''IOSurface''' is an object encompassing a kernel-managed rectangular pixel buffer in the [[Dev:IOSurface.framework|IOSurface]] framework. It is a thin wrapper on top of an '''IOSurfaceClient''' object which actually interfaces with the kernel.
+
+== Converting IOSurfaces into normal images ==
+{{function signature
+|signature=CGImageRef UICreateCGImageFromIOSurface(IOSurfaceRef ioSurface);
+|firmware=3.0 –
+}}
+{{function signature
+|signature=-(id)initWithIOSurface:(IOSurfaceRef)ioSurface; // UIImage method.
+|firmware=3.0 –
+}}
+In [[Dev:UIKit.framework|UIKit]] there are functions to convert an IOSurface to CGImage and [[Dev:UIImage|UIImage]].
+
+== References ==
+{{occlass|library=IOSurface.framework|navbox=1}}

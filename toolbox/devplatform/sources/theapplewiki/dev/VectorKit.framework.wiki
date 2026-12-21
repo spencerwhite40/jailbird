@@ -1,0 +1,26 @@
+Source: https://theapplewiki.com/wiki/Dev:VectorKit.framework
+Revision: 296326 (2025-07-07T05:43:38Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 6.0
+}}
+VectorKit is a private framework that handles all graphical rendering for Apple Maps.
+It parses and renders vector map tiles, stylesheets, and [[Apple Maps icons|icon packs]].
+
+A lot of the code is written in C++, presumably shared with server-side components.
+In particular, there's some functions to ''encode'' files which are likely not used on the client-side,
+which only needs to decode data retrieved from the server.
+
+== C++ namespaces ==
+* <code>esl</code>: "Easel library", seems to have C++ wrappers for CoreGraphics
+* <code>gcl</code>: ?
+* <code>gdc</code>: GeoDisplayCore
+* <code>ggl</code>: GeoGL (was OpenGL renderer, now has the Metal implementation)
+* <code>grl</code>: GeoResourceLib
+* <code>gss</code>: GeoCSS (style sheets)
+* <code>md</code>: ?
+* <code>md::ita</code>: ?
+* <code>md::ls</code>: ?
+* <code>md::mun</code>: Munin (Look Around)

@@ -1,0 +1,959 @@
+Source: https://theapplewiki.com/wiki/Dev:Coprocessors
+Revision: 173667 (2023-02-27T06:13:35Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{historic}}
+
+This page describes various instructions associated to coprocessors on the ARM chip. <ref>ARM,1176jzf-s: http://infocenter.arm.com/help/topic/com.arm.doc.ddi0301g/ch03s02s01.html; ARM,Cortex-A8: http://infocenter.arm.com/help/topic/com.arm.doc.ddi0344j/ch03s02s01.html</ref>
+
+== CP15: System Control Coprocessor ==
+Most operations are done using opcode "0". To read data from the coprocessor to the register <tt>rD</tt>, use the assembly
+ mrc p15, 0, <rD>, <cN>, <cM>, <opcode2>
+To write data into coprocessor from <tt>rS</tt>, so
+ mcr p15, 0, <rS>, <cN>, <cM>, <opcode2>
+
+=== Notable usage ===
+In the iPhoneOS user-land, the most prominent use of CP15 is to provide thread-local storage via the "User read-only thread and process ID" register. For instance, in [[Dev:libSystem.dylib|libSystem.dylib]], <tt>pthread_self()</tt> is implemented as
+<syntaxhighlight lang="asm">
+_pthread_self:
+	mrc	p15, 0, r0, c13, c0, 3
+	bx	lr
+</syntaxhighlight>
+
+=== Register allocation for Opcode 0 ===
+
+{| class="wikitable sortable"
+|-
+! cN
+! cM
+! opcode2
+! Register
+! Readable (mrc)
+! Writable (mcr)
+! Comments
+|-
+| c0
+| c0
+| 0
+| Main ID
+| {{yes|Privileged}}
+| {{no}}
+| Contains vendor, architecture, part number, etc.<ref>http://infocenter.arm.com/help/topic/com.arm.doc.ddi0211h/I65012.html</ref>
+|-
+| c0
+| c0
+| 1
+| Cache type
+| {{yes|Privileged}}
+| {{no}}
+| Size and architecture of cache.<ref>http://infocenter.arm.com/help/topic/com.arm.doc.ddi0211h/I67616.html</ref>
+|-
+| c0
+| c0
+| 2
+| Tightly coupled memory (TCM) status
+| {{yes|Privileged}} 
+| {{no}}
+|
+|-
+| c0
+| c0
+| 3
+| Translation look-aside buffer (TLB) type
+| {{yes|Privileged}} 
+| {{no}}
+|
+|-
+| c0
+| c0
+| 5
+| Multiprocessor ID
+| {{yes|Privileged}} 
+| {{no}}
+| (Cortex only.)
+|-
+| c0
+| c1
+| 0
+| Processor feature 0
+| {{yes|Privileged}} 
+| {{no}}
+|
+|-
+| c0
+| c1
+| 1
+| Processor feature 1
+| {{yes|Privileged}} 
+| {{no}}
+|
+|-
+| c0
+| c1
+| 2
+| Debug feature 0
+| {{yes|Privileged}} 
+| {{no}}
+|
+|-
+| c0
+| c1
+| 3
+| Auxiliary feature 0
+| {{yes|Privileged}} 
+| {{no}}
+|
+|-
+| c0
+| c1
+| 4
+| Memory model feature 0
+| {{yes|Privileged}} 
+| {{no}}
+|
+|-
+| c0
+| c1
+| 5
+| Memory model feature 1
+| {{yes|Privileged}} 
+| {{no}}
+|
+|-
+| c0
+| c1
+| 6
+| Memory model feature 2
+| {{yes|Privileged}} 
+| {{no}}
+|
+|-
+| c0
+| c1
+| 7
+| Memory model feature 3
+| {{yes|Privileged}} 
+| {{no}}
+|
+|-
+| c0
+| c2
+| 0
+| Instruction set features 0
+| {{yes|Privileged}} 
+| {{no}}
+| 
+|-
+| c0
+| c2
+| 1
+| Instruction set features 1
+| {{yes|Privileged}} 
+| {{no}}
+| 
+|-
+| c0
+| c2
+| 2
+| Instruction set features 2
+| {{yes|Privileged}} 
+| {{no}}
+| 
+|-
+| c0
+| c2
+| 3
+| Instruction set features 3
+| {{yes|Privileged}} 
+| {{no}}
+| 
+|-
+| c0
+| c2
+| 4
+| Instruction set features 4
+| {{yes|Privileged}} 
+| {{no}}
+| 
+|-
+| c1
+| c0
+| 0
+| Control
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| Controls whether MMU, cache, etc. are enabled or not.
+|-
+| c1
+| c0
+| 1
+| Auxiliary control
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c1
+| c0
+| 2
+| Coprocessor access control
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c1
+| c1
+| 0
+| Secure configuration
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c1
+| c1
+| 1
+| Secure debug enable
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c1
+| c1
+| 2
+| Non-secure access control
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c2
+| c0
+| 0
+| Translation table base 0 (TTBR0)
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c2
+| c0
+| 1
+| Translation table base 1 (TTBR1)
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c2
+| c0
+| 2
+| Translation table base control
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c3
+| c0
+| 0
+| Domain access control
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c5
+| c0
+| 0
+| Data fault status (D-FSR)
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c5
+| c0
+| 1
+| Instruction fault status (I-FSR)
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c5
+| c1
+| 0
+| Data auxiliary fault status
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| (Cortex only.)
+|-
+| c5
+| c1
+| 1
+| Instruction auxiliary fault status
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| (Cortex only.)
+|-
+| c6
+| c0
+| 0
+| Fault address (FAR)
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c6
+| c0
+| 1
+| Watchpoint fault address (W-FAR)
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| (ARM11 only.)
+|-
+| c6
+| c0
+| 2
+| Instruction fault address (I-FAR)
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c0
+| 4
+| Wait for interrupt
+| {{no}}
+| {{yes|Privileged}}
+| (ARM11 only.)
+|-
+| c7
+| c4
+| 0
+| Physical address (PA)
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c5
+| 0
+| Invalidate entire instruction cache
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c5
+| 1
+| Invalidate instruction line by modified virtual address (MVA)
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c5
+| 2
+| Invalidate instruction line by index
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c5
+| 4
+| Flush prefetch buffer
+| {{no}}
+| {{yes}}
+| 
+|-
+| c7
+| c5
+| 6
+| Flush entire branch target cache
+| {{no}}
+| {{yes|Privileged}}
+| (ARM11 only.)
+|-
+| c7
+| c5
+| 7
+| Flush branch target cache entry by MVA
+| {{no}}
+| {{yes|Privileged}}
+|  (ARM11 only.)
+|-
+| c7
+| c6
+| 0
+| Invalidate entire data cache
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c6
+| 1
+| Invalidate data cache line by MVA
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c6
+| 2
+| Invalidate data cache line by index
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c7
+| 0
+| Invalidate both caches
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c8
+| 0
+| VA to PA translation in the current world for privileged read permission
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c8
+| 1
+| VA to PA translation in the current world for privileged write permission
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c8
+| 2
+| VA to PA translation in the current world for user read permission
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c8
+| 3
+| VA to PA translation in the current world for user write permission
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c8
+| 4
+| VA to PA translation in the other world for privileged read permission
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c8
+| 5
+| VA to PA translation in the other world for privileged write permission
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c8
+| 6
+| VA to PA translation in the other world for user read permission
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c8
+| 7
+| VA to PA translation in the other world for user write permission
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c10
+| 0
+| Clean entire data cache
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c10
+| 1
+| Clean data cache line by MVA
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c10
+| 2
+| Clean data cache line by index
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c10
+| 3
+| Data synchronization barrier
+| {{no}}
+| {{yes}}
+| Ensure all outstanding explicit memory transactions complete before any following instructions begin. 
+|-
+| c7
+| c10
+| 4
+| Data memory barrier
+| {{no}}
+| {{yes}}
+| Ensure that all outstanding explicit memory transactions complete before any following explicit memory transactions begin. 
+|-
+| c7
+| c10
+| 5
+| Cache dirty status
+| {{yes|Privileged}}
+| {{no}}
+| 
+|-
+| c7
+| c13
+| 1
+| Prefetch instruction cache line
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c14
+| 0
+| Clean and invalidate entire data cache
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c14
+| 1
+| Clean and invalidate data cache line by MVA
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c7
+| c14
+| 2
+| Clean and invalidate data cache line by index
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c8
+| c5
+| 0
+| Invalidate instruction TLB unlocked entries
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c8
+| c5
+| 1
+| Invalidate instruction TLB entry by MVA
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c8
+| c5
+| 2
+| Invalidate instruction TLB entry on ASID match
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c8
+| c6
+| 0
+| Invalidate data TLB unlocked entries
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c8
+| c6
+| 1
+| Invalidate data TLB entry by MVA
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c8
+| c6
+| 2
+| Invalidate data TLB entry on ASID match
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c8
+| c7
+| 0
+| Invalidate unified TLB unlocked entries
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c8
+| c7
+| 1
+| Invalidate unified TLB entry by MVA
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c8
+| c7
+| 2
+| Invalidate unified TLB entry on ASID match
+| {{no}}
+| {{yes|Privileged}}
+| 
+|-
+| c9
+| c0
+| 0
+| Data cache lockdown
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c9
+| c0
+| 1
+| Instruction cache lockdown
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c9
+| c1
+| 0
+| Data TCM region
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c9
+| c1
+| 1
+| Instruction TCM region
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c9
+| c1
+| 2
+| Data TCM non-secure control access
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c9
+| c1
+| 3
+| Instruction TCM non-secure control access
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c9
+| c2
+| 0
+| TCM selection
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c9
+| c8
+| 0
+| Cache behavior override
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c10
+| c0
+| 0
+| TLB lockdown
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c10
+| c2
+| 0
+| Primary region memory remap register
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c10
+| c2
+| 1
+| Normal region memory remap register
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c11
+| c0
+| 0
+| DMA present
+| {{yes|Privileged}}
+| {{no}}
+| 
+|-
+| c11
+| c0
+| 1
+| DMA queued
+| {{yes|Privileged}}
+| {{no}}
+| 
+|-
+| c11
+| c0
+| 2
+| DMA running
+| {{yes|Privileged}}
+| {{no}}
+| 
+|-
+| c11
+| c0
+| 3
+| DMA interrupting
+| {{yes|Privileged}}
+| {{no}}
+| 
+|-
+| c11
+| c1
+| 0
+| DMA user accessibility
+| {{yes|Privileged}}
+| {{no}}
+| 
+|-
+| c11
+| c2
+| 0
+| DMA channel number
+| {{yes}}
+| {{yes}}
+| 
+|-
+| c11
+| c3
+| 0
+| DMA start
+| {{no}}
+| {{yes}}
+| 
+|-
+| c11
+| c3
+| 1
+| DMA stop
+| {{no}}
+| {{yes}}
+| 
+|-
+| c11
+| c3
+| 2
+| DMA clear
+| {{no}}
+| {{yes}}
+| 
+|-
+| c11
+| c4
+| 0
+| DMA control
+| {{yes}}
+| {{yes}}
+| 
+|-
+| c11
+| c5
+| 0
+| DMA internal start address
+| {{yes}}
+| {{yes}}
+| 
+|-
+| c11
+| c6
+| 0
+| DMA external start address
+| {{yes}}
+| {{yes}}
+| 
+|-
+| c11
+| c7
+| 0
+| DMA internal end address
+| {{yes}}
+| {{yes}}
+| 
+|-
+| c11
+| c8
+| 0
+| DMA channel status
+| {{yes}}
+| {{no}}
+| 
+|-
+| c11
+| c15
+| 0
+| DMA context ID
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c12
+| c0
+| 0
+| Secure or non-secure vector base address
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c12
+| c0
+| 1
+| Monitor vector base address
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| 
+|-
+| c12
+| c1
+| 0
+| Interrupt status
+| {{yes|Privileged}}
+| {{no}}
+| 
+|-
+| c13
+| c0
+| 0
+| Fast context switch extension (FSCE) PID
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+| Deprecated.
+|-
+| c13
+| c0
+| 1
+| Context ID
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+|
+|-
+| c13
+| c0
+| 2
+| User read/write thread and process ID
+| {{yes}}
+| {{yes}}
+|
+|-
+| c13
+| c0
+| 3
+| User read-only thread and process ID
+| {{yes}}
+| {{yes|Privileged}}
+| Used to implement <tt>pthread_self()</tt> in the iPhoneOS.
+|-
+| c13
+| c0
+| 4
+| Privileged only thread and process ID
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+|
+|-
+| c15
+| c2
+| 4
+| Peripheral port memory remap
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+|
+|-
+| c15
+| c9
+| 0
+| Secure user and non-secure access validation control
+| {{yes|Privileged}}
+| {{yes|Privileged}}
+|
+|-
+| c15
+| c12
+| 0
+| Performance monitor control
+| {{yes}}
+| {{yes}}
+|
+|-
+| c15
+| c12
+| 1
+| Cycle counter
+| {{yes}}
+| {{yes}}
+|
+|-
+| c15
+| c12
+| 2
+| Count 0
+| {{yes}}
+| {{yes}}
+|
+|-
+| c15
+| c12
+| 3
+| Count 1
+| {{yes}}
+| {{yes}}
+|
+|}
+
+c15 is also involved in other operations using opcode 1 and above which are not reproduced here.
+
+== CP14: Debug Register ==
+Not to be included here.
+
+== CP10 & CP11: Vector floating point coprocessor ==
+Both CP10 and CP11 are used for the VFP11 coprocessor. CP10 is for single-precision and CP11 for double-precision.
+
+
+
+== References ==
+<references/>

@@ -1,0 +1,41 @@
+Source: https://theapplewiki.com/wiki/Dev:CSPageViewController
+Revision: 173936 (2023-03-04T05:08:23Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CSPageViewController''' is a class representing a page on the lockscreen. You should not directly create an instance of it; subclass it instead.
+
+As of iOS 15.2.1, two subclasses of CSPageViewController are present:
+# CSTodayPageViewController (displays widgets)
+# SBDashBoardCameraPageViewController (provides access to the camera)
+
+== Creating a New Page ==
+<syntaxhighlight lang=objc>
+%subclass MyPageViewController : CSPageViewController
+
+// Override methods here as needed.
+
+%end
+</syntaxhighlight>
+
+== Adding Your New Page ==
+After creating your page subclass you can add it to the lockscreen by hooking:
+ -(id)initWithPageViewControllers:(id)arg0 mainPageContentViewController:(id)arg1 context:(id)arg2 ;
+within [[Dev:CSCoverSheetViewController|CSCoverSheetViewController]]. Simply append a new instance of your subclass into arg1 - note that you will need a mutable copy of it.
+<syntaxhighlight lang=objc>
+%hook CSCoverSheetViewController
+-(id)initWithPageViewControllers:(id)arg0 mainPageContentViewController:(id)arg1 context:(id)arg2 {
+  NSMutableArray *pages = [arg0 mutableCopy];
+  
+  MyPageViewController *newPage = [[%c(MyPageViewController) alloc] init];
+  
+  [pages insertObject:newPage atIndex:1];
+
+  return %orig(pages, arg1, arg2);
+}
+%end
+</syntaxhighlight>
+
+== References ==
+
+* Header: https://developer.limneos.net/index.php?ios=15.2.1&framework=CoverSheet.framework&header=CSPageViewController.h
+{{occlass|library=CoverSheet.framework|navbox=2}}

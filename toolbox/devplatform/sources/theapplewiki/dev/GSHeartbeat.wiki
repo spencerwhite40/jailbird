@@ -1,0 +1,27 @@
+Source: https://theapplewiki.com/wiki/Dev:GSHeartbeat
+Revision: 161202 (2022-11-14T18:59:53Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{occlass|library=GraphicsServices.framework}}
+
+'''GSHeartbeat''' is a group of C functions that allows you to register a callback function when the display is updated. It has the same purpose as [http://developer.apple.com/iPhone/library/documentation/QuartzCore/Reference/CADisplayLink_ClassRef/Reference/Reference.html CADisplayLink], but they have nothing in common otherwise.
+
+GSHeartbeat is mainly used for updating the scroller.
+
+== Example code ==
+
+<syntaxhighlight lang="c">
+static int counter;
+
+static void heartbeatCallback(void* pCounter, GSHeartbeatTime time) {
+  printf("%lg: counter = %d\n", time, *(int*)pCounter);
+  ++ *(int*)pCounter;
+}
+
+...
+GSHeartbeatRef heartbeat = GSHeartbeatCreate(heartbeatCallback, kCFRunLoopDefaultMode, NO, &counter);
+...
+</syntaxhighlight>
+
+== Header ==
+* http://github.com/kennytm/iphone-private-frameworks/blob/master/GraphicsServices/GSHeartbeat.h

@@ -1,0 +1,185 @@
+Source: https://theapplewiki.com/wiki/Zebra
+Revision: 356792 (2026-12-21T01:43:54Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox software
+ | name                   = Zebra
+ | title                  = Zebra
+ | screenshot             = [[File:Zebra-b15_screenshot.png|256px]]
+ | caption                = Home tab in Zebra 1.0 beta 15.
+ | author                 = Wilson Styres and [[User:Kirb|kirb]]
+ | developer              = Zebra Team
+ | released               = {{Start date and age|2019|04|12|df=yes}}
+ | latest release version = 1.1.37
+ | latest release date    = {{Start date and age|2026|08|07|df=yes}}
+ | programming language   = [[wikipedia:Objective-C|Objective-C]]
+ | operating system       = [[iOS]]
+ | genre                  = [[wikipedia:Package manager|Package manager]]
+ | license                = [[wikipedia:GNU General Public License#Version 3|GNU GPL v3]]
+ | website                = https://getzbra.com/
+}}
+
+'''Zebra''' is a package manager application, similar to [[Cydia.app|Cydia]] and [[Sileo]]. It supports iOS 9 and up. Zebra provides much of the functionality of Cydia and Sileo while maintaining a simple interface. A built-in dark mode is available, as well as multiple icons.
+
+Zebra was originally developed by Wilson Styres. Development was taken over by [[User:Kirb|kirb]] on {{date|2021|07|05}}.
+
+==Release History==
+{| class="wikitable"
+|-
+! Version and changes
+! Date
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.0 1.0]
+| {{date|2020|01|01}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.0.1 1.0.1]
+| {{date|2020|01|02}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.0.2 1.0.2]
+| {{date|2020|01|03}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.0.3 1.0.3]
+| rowspan="2" | {{date|2020|01|05}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.0.4 1.0.4]
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.0.5 1.0.5]
+| {{date|2020|01|10}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.0.6 1.0.6]
+| {{date|2020|01|19}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.0.7 1.0.7]
+| {{date|2020|02|05}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.0.8 1.0.8]
+| {{date|2020|04|15}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1 1.1]
+| {{date|2020|05|04}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.1 1.1.1]
+| {{date|2020|05|11}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.2 1.1.2]
+| rowspan="2" | {{date|2020|05|13}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.3 1.1.3]
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.4 1.1.4]
+| {{date|2020|05|14}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.5 1.1.5]
+| rowspan="2" | {{date|2020|05|18}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.6 1.1.6]
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.7 1.1.7]
+| {{date|2020|05|21}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.8 1.1.8]
+| {{date|2020|05|23}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.9 1.1.9]
+| {{date|2020|05|24}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.10 1.1.10]
+| {{date|2020|06|02}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.11 1.1.11]
+| {{date|2020|08|08}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.12 1.1.12]
+| {{date|2020|08|11}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.13 1.1.13]
+| {{date|2020|09|04}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.14 1.1.14]
+| rowspan="2" | {{date|2020|11|19}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.15 1.1.15]
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.16 1.1.16]
+| {{date|2021|04|05}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.17 1.1.17]
+| {{date|2021|04|08}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.18 1.1.18]
+| {{date|2021|04|15}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.19 1.1.19]
+| rowspan="2" | {{date|2021|05|26}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v2.0-alpha1 2.0-alpha1]
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v2.0-alpha2 2.0-alpha2]
+| {{date|2021|05|31}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v2.0-alpha3 2.0-alpha3]
+| {{date|2021|06|04}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.20 1.1.20]
+| {{date|2021|06|26}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.21 1.1.21]
+| {{date|2021|07|17}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.22 1.1.22]
+| {{date|2021|11|26}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.23 1.1.23]
+| {{date|2022|01|12}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.24 1.1.24]
+| {{date|2022|02|05}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.25 1.1.25]
+| {{date|2022|02|08}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.26 1.1.26]
+| {{date|2022|02|28}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.27 1.1.27]
+| rowspan="3" | {{date|2022|05|23}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.27-2 1.1.27-2]
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.28 1.1.28]
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.29 1.1.29]
+| {{date|2022|12|13}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.30 1.1.30]
+| {{date|2022|12|19}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.31 1.1.31]
+| {{date|2023|05|03}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.32 1.1.32]
+| {{date|2023|06|02}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.33 1.1.33]
+| {{date|2023|06|03}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.34 1.1.34]
+| {{date|2023|06|15}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.35 1.1.35]
+| {{date|2023|06|18}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.36 1.1.36]
+| {{date|2023|09|10}}
+|-
+| [https://github.com/zbrateam/Zebra/releases/tag/v1.1.37 1.1.37]
+| {{date|2026|08|07}}
+|}
+
+{{stub|software}}
+{{Navbox Software}}
+
+[[Category:iOS Software]]
+[[Category:Software]]
+[[Category:Jailbreaking]]
+[[Category:Package Manager]]

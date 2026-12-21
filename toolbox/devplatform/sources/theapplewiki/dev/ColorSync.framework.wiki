@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/Dev:ColorSync.framework
+Revision: 164236 (2022-12-21T05:19:28Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 16.0
+| classID = N/a
+}}
+
+"Reproduce colors accurately across a range of input, output, and display devices." Little documentation of this framework exists. It is a pure-C framework.
+
+
+*  [https://developer.apple.com/documentation/colorsync Official Documentation]
+
+{{Navbox Frameworks}}

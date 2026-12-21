@@ -1,0 +1,235 @@
+Source: https://theapplewiki.com/wiki/Dev:Cycript
+Revision: 180406 (2023-08-01T02:53:40Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox Package
+|developer=saurik
+|package=cycript
+|version=0.9.594
+}}
+
+'''Cycript''' is a JavaScript interpreter which also understands Objective-C syntax. The <tt>cycript</tt> binary is also a [http://en.wikipedia.org/wiki/Read-eval-print_loop REPL] for this language.
+
+Besides evaluating scripts, Cycript can also hook into a running process (using <tt>cycript -p </tt>''process'') and modify its property. 
+
+Official documentation can be found on [http://www.cycript.org/manual cycript.org].
+
+Presentations about Cycript: [http://www.youtube.com/watch?v=5d1cK0nq4GY saurik explaining how to use Cycript on OS X, targeting the iOS simulator]; [http://www.youtube.com/watch?v=Ox09rWJTuCA Adam Bell explaining how to use Cycript to prototype a tweak] ([https://github.com/b3ll/JailbreakCon2013 example code]).
+
+== JS/ObjC Object Bridging ==
+
+Some native JavaScript types are bridged to the corresponding Objective-C types for convenient, so you can use
+<syntaxhighlight lang="javascript">[[41,"foo",true,[8,6],{a:12,b:46},36] indexOfObject:"foo"]</syntaxhighlight>
+instead of
+<syntaxhighlight lang="objc">[[NSArray arrayWithObjects:
+  [NSNumber numberWithInt:41],
+  "foo",
+  [NSNumber numberWithBool:YES],
+  [NSArray arrayWithObjects:[NSNumber numberWithInt:8], [NSNumber numberWithInt:6], nil],
+  [NSDictionary dictionaryWithObjectsAndKeys:
+    [NSNumber numberWithInt:12], "a",
+    [NSNumber numberWithInt:46], "b",
+  nil],
+  [NSNumber numberWithInt:36],
+nil] indexOfObject:"foo"]</syntaxhighlight>
+
+{| class="wikitable"
+|-
+! JS type
+! ObjC type
+|-
+| number
+| NSNumber (CFNumber)
+|-
+| boolean
+| NSNumber (CFBoolean)
+|-
+| string
+| NSString
+|-
+| Array
+| NSArray
+|-
+| object (Associative array)
+| NSDictionary
+|}
+<tt>null</tt> in Cycript is equivalent to <tt>nil</tt> in Objective-C. Additionally, <tt>nil</tt>, <tt>YES</tt> and <tt>NO</tt> are also defined in Cycript.
+
+== JavaScript 1.6+ Features ==
+
+Cycript supports the following JavaScript 1.6+ features extended by Mozilla:
+* [https://developer.mozilla.org/en/Core_JavaScript_1.5_Reference/Statements/for_each...in <tt>for each/in</tt>] {{webarchive|url=https://web.archive.org/web/20081122075338/https://developer.mozilla.org/en/Core_JavaScript_1.5_Reference/Statements/for_each...in |date=1227340418 }} (JS1.6)
+* [https://developer.mozilla.org/en/New_in_JavaScript_1.7#Array_comprehensions Array comprehensions] {{webarchive|url=https://web.archive.org/web/20100106122057/https://developer.mozilla.org/en/New_in_JavaScript_1.7#Array_comprehensions |date=1262780457 }} (JS1.7)
+<!-- * [https://developer.mozilla.org/en/New_in_JavaScript_1.7#Block_scope_with_let <tt>let</tt> statement] (JS1.7) -->
+* E4X (not available on iPhoneOS).
+
+== Additional syntax ==
+
+{| class="wikitable"
+|-
+! New Syntax
+! Meaning
+! "Desugared" representation
+|-
+| [''obj'' ''msg'':''var'']
+| Sends ''msg'' to ''obj'' with parameters ''var''. This is the Objective-C's message sending syntax.
+| <tt>objc_msgSend(</tt>''obj''<tt>, @selector(</tt>''msg''<tt>).value, </tt>''var''<tt> ...)</tt>
+|-
+| <tt>@import(</tt>''module''<tt>)</tt>
+| colspan="2" | Import a .cy file. Similar to JavaScript's ''require()'' function. 
+|-
+| <tt>@selector(</tt>''selname''<tt>)</tt>
+| Returns the selector named ''selname'' with Objective-C syntax. 
+| <tt>new Selector("</tt>''selname''<tt>");</tt>
+|-
+| ''obj''<tt>-&gt;</tt>''ivar''
+| Obtain the instant variable ''ivar'' of an Objective-C object ''obj''. 
+| ''obj''<tt>.$cyi.</tt>''ivar''
+|-
+| <tt>*</tt>''ptr''
+| Dereference the pointer, or list all ivars of an object (so that you can access them using <tt>(*</tt>''obj''<tt>).</tt>''ivar'').
+| ''ptr''<tt>.$cyi</tt>
+|-
+| ''obj''<tt>-&gt;[</tt>''key''<tt>]</tt>
+| colspan="2" | Equivalent to <tt>(*</tt>''obj''<tt>)[</tt>''key''<tt>]</tt>. 
+|-
+| <tt>&amp;</tt>''var''
+| Takes the address of a variable. Only instances of ObjC class can have addresses.
+| ''var''<tt>.$cya()</tt>
+|-
+| style="white-space:nowrap;" | <tt>@class </tt>''classname''<tt> : </tt>''superclass''<tt> {}<br />+ </tt>''methodname''<tt> {</tt> ''function body'' <tt>}<br />- </tt>''methodname''<tt> {</tt> ''function body'' <tt>}<br />...<br />@end</tt>
+| colspan="2" | Declare an Objective-C class. The ''classname'' can be omitted, where an anonymous class will be declared. 
+|-
+| <tt>@class </tt>''existingclass''<tt><br />+ </tt>''methodname''<tt> {</tt> ''function body'' <tt>}<br />- </tt>''methodname''<tt> {</tt> ''function body'' <tt>}<br />...<br />@end</tt>
+| colspan="2" | Insert extra methods to an existing class. The ''existingclass'' itself can be an expression e.g. <tt>@class ([obj class]) ...</tt>.
+|-
+| <tt>new </tt>''classname''
+| colspan="2" | Although not exactly a new syntax, this construction has a new meaning for Objective-C classes. This is similar to <tt>[</tt>''classname''<tt> alloc]</tt>, but the resource will be managed by JavaScriptCore's garbage collector. To fully initialize the class, you need to call <tt>[new </tt>''classname''<tt> initWithFoo:...]</tt>.
+|-
+| <tt>@"</tt>''str''<tt>"</tt>
+| colspan="2" | Equivalent to <tt>"</tt>''str''<tt>"</tt>. 
+|-
+| <tt>[super</tt> ...<tt>]</tt>
+| A local variable representing the superclass.
+| <tt>objc_msgSend(???,</tt> ... <tt>)</tt>
+|-
+| <tt>0b</tt>''xxxxxx''
+| colspan="2" | Binary literal.
+|}
+
+== REPL-only additions ==
+
+These are used for debugging.
+
+{| class="wikitable"
+|-
+! Line
+! Usage
+|-
+| <tt>?debug</tt>
+| Toggles debug output.
+|-
+| <tt>?bypass</tt>
+| Bypass syntax error pretty-printing.
+|-
+| <tt>?expand</tt>
+| Toggles whether to display the line break characters, etc. as really a line break or just <tt>\n</tt>.
+|-
+| <tt>?gc</tt>
+| Force a JavaScript garbage collection.
+|-
+| <tt>?syntax</tt>
+| Toggle syntax highlighting.
+|}
+
+== Additional types ==
+
+{| class="wikitable"
+|-
+! Type/Constructor
+! Usage
+|-
+| <tt>Selector</tt>(''selname'')
+| Declare a selector.
+|-
+| style="white-space: nowrap;" | <tt>Functor</tt>(''function body'', ''type encoding'')
+| Associate an Objective-C type encoding to a function, e.g. <tt>new Functor(function(x,y){return (x+y).toString(16);}, "*dd");</tt> to declare a ('''double''', '''double''') &rarr; '''char*''' function.
+|-
+| <tt>Pointer</tt>(''address'', ''type encoding'')
+| Treat the input number as a pointer. Like C pointers, the result can be dereferenced using <tt>*</tt> and subscripted using <tt>[</tt>''i''<tt>]</tt>, but pointer arithmetic is not directly supported.
+|-
+| <tt>Type</tt>(''type encoding'')
+| Create a type. The resulting value can be <tt>new</tt>-ed to get a <tt>Pointer</tt>, e.g. <tt>var p = new new Type("d");</tt>. To deallocate the pointer, use the <tt>free()</tt> function.
+|-
+| <tt>Instance</tt>(''address'')
+| Treat the address as an instance of Objective-C object. 
+|-
+| <tt>Super</tt>(''self'', ''selector'')
+| Returns an object which, when being sent a message, will be forwarded to ''self'''s superclass.
+|}
+Additionally, the identifiers like <tt>int</tt>, <tt>id</tt>, <tt>char</tt>, <tt>double</tt>, etc. are predefined to the corresponding types (<tt>new Type("i")</tt>, etc). Therefore, to allocator a pointer you may simply use <tt>new int</tt> or even <tt>new int[42]</tt>.
+
+== Additional variables and methods ==
+
+{| class="wikitable"
+|-
+! Variable
+! Meaning
+|-
+| <tt>_</tt>
+| Last evaluated value (REPL only).
+|-
+| <tt>ObjectiveC.images</tt>
+| An associative array, with keys beings the path of loaded libraries, and value is the classes of this library.
+|-
+| <tt>ObjectiveC.classes</tt>
+| An associative array of classes. The keys are class names and the values are the classes themselves.
+|-
+| <tt>ObjectiveC.protocols</tt>
+| An associative array of protocols. The keys are protocol names and the values are the protocols themselves.
+|-
+| ''obj''<tt>.toJSON()</tt>
+| Convert the object to JSON.
+|-
+| ''obj''<tt>.toCYON()</tt>
+| Convert the object to CYON (Cycript object notation).
+|-
+| ''obj''<tt>.value</tt>
+| For some objects, returns the address.
+|-
+| ''class''<tt>.messages</tt>
+| Contains an associative array of messages in the class. The keys are the selector names and the values are implementations (<tt>function</tt>s).
+|-
+| <tt>system.print(</tt>''string''<tt>)</tt>
+| Print the string to syslog.
+|-
+| <tt>system.args</tt>
+| Parameters of the executable
+|-
+| ''selector''<tt>.type(</tt>''class''<tt>)</tt>
+| Returns the type encoding for the ''selector'' in ''class''. For example, <tt>@selector(copyWithZone:).type(NSString)</tt> returns <tt>@12@0:4^{_NSZone=}8</tt>.
+|}
+
+== Other uses ==
+
+The cycript binary can be used to "compile" Cycript into standard JavaScript 1.5 with the <tt>-c</tt> flag, e.g.
+<syntaxhighlight lang="bash">
+Your-iPhone:~ mobile$ echo "[x*x for each(x in [1,2,3])]" | cycript -c > x.js
+Your-iPhone:~ mobile$ cat x.js
+(function($cyv,x){$cyv=[];(function($cys){$cys=[1,2,3];for(x in $cys){x=$cys[x];$cyv.push(x*x)}})();return $cyv})()
+</syntaxhighlight>
+
+== Considerations ==
+
+* Every command typed into the console is run in an autorelease pool so variables "declared" in one command might be deallocated by the time the next command that uses it is run.
+
+== See also ==
+
+* [[Dev:Cycript Tricks|Cycript Tricks]]
+
+== External links ==
+
+* [http://www.cycript.org/ Official website]
+* Source: http://gitweb.saurik.com/cycript.git (git://git.saurik.com/cycript.git)
+
+{{Navbox ObjCBridges}}

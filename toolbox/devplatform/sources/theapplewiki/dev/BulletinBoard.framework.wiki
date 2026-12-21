@@ -1,0 +1,111 @@
+Source: https://theapplewiki.com/wiki/Dev:BulletinBoard.framework
+Revision: 254638 (2024-10-15T21:40:31Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 5.0
+| classID = BB
+| bundle = com.apple.bulletinboard
+}}
+'''BulletinBoard''' is a private framework which handles Local and Push notifications.
+
+== Common tasks ==
+{{update|section|date=October 2024}}
+
+=== Default action of a BBBulletin ===
+<syntaxhighlight lang=objc>
+@interface BBBulletin : NSObject
+@property (nonatomic, copy) BBAction *defaultAction;
+@end
+
+BBBulletin *bulletin;
+bulletin.defaultAction;
+</syntaxhighlight>
+
+=== Sub-actions ===
+Sub-actions are the additional buttons displayed when the notification is long pressed or swiped down.
+
+<syntaxhighlight lang=objc>
+BBBulletin *bulletin;
+[bulletin supplementaryActions];
+</syntaxhighlight>
+
+=== Observe new notifications as they arrive ===
+<syntaxhighlight lang=objc>
+%hook BBServer
+-(void)publishBulletin:(id)arg1 destinations:(unsigned long long)arg2 {
+	/* code */
+}
+%end
+</syntaxhighlight>
+
+=== Get response to a BBAction ===
+The response indicates the action the user selected.
+
+<syntaxhighlight lang=objc>
+BBBulletin *bulletin;
+BBResponse *bbresponse = [bulletin responseForAction:action];
+</syntaxhighlight>
+
+=== Set predefined reply text in BBResponse ===
+Edit REPLY_TEXT to your liking.
+
+<syntaxhighlight lang=objc>
+NSMutableDictionary *context = [bbresponse.context mutableCopy];
+if(context == nil)
+	context = [[NSMutableDictionary alloc] init];
+
+context[@"userResponseInfo"] = @{@"UIUserNotificationActionResponseTypedTextKey": REPLY_TEXT };
+bbresponse.context = context;
+</syntaxhighlight>
+
+=== Handle a BBResponse (respond to a BBAction) ===
+<syntaxhighlight lang=objc>
+BBServer *bulletinServer;
+NSMutableSet *observers = [bulletinServer valueForKey:@"_observers"];
+BBObserverClientProxy *observer = [observers anyObject];
+[observer handleResponse:bbresponse withCompletion:nil];
+</syntaxhighlight>
+
+=== Remove a notification ===
+This should be done after handling a BBResponse.
+
+If __BBServerQueue isn't used, an error would be fired (as of iOS 9).
+
+This is placed at the beginning of the header/source file:
+
+<syntaxhighlight lang=objc>
+extern dispatch_queue_t __BBServerQueue;
+</syntaxhighlight>
+
+This is placed where removing the notification is required:
+
+<syntaxhighlight lang=objc>
+dispatch_sync(__BBServerQueue, ^{
+	BBServer *bulletinServer;
+	[bulletinServer _clearBulletinIDs:@[bulletin.bulletinID] forSectionID:bulletin.sectionID shouldSync:YES];
+});
+</syntaxhighlight>
+
+=== Determine whether BBAction has a text response field ===
+<syntaxhighlight lang=objc>
+BBAction *action;
+if (action.behavior == UIUserNotificationActionBehaviorTextInput) {
+	/* code */
+}
+</syntaxhighlight>
+
+=== Find a BBAction's title ===
+<syntaxhighlight lang=objc>
+BBAction *action;
+NSString *title = action.appearance.title;
+</syntaxhighlight>
+
+=== Find the contents of a BBBulletin ===
+<syntaxhighlight lang=objc>
+BBContent *content = bulletin.content;
+</syntaxhighlight>
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

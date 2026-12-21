@@ -1,0 +1,14 @@
+Source: https://theapplewiki.com/wiki/Dev:AutomaticAssessmentConfiguration.framework
+Revision: 125837 (2022-10-14T16:37:58Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 13.4
+| classID = AE
+}}
+
+
+*  [https://developer.apple.com/documentation/automaticassessmentconfiguration Official Documentation]
+
+{{Navbox Frameworks}}

@@ -1,0 +1,83 @@
+Source: https://theapplewiki.com/wiki/Rootless
+Revision: 341890 (2026-07-28T04:08:10Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{about|the filesystem scheme for jailbreak packages|the macOS feature originally codenamed "rootless"|System Integrity Protection}}
+
+'''Rootless''' is a scheme designed and implemented by the [[Procursus]] project. Since the very start of jailbreaking, packages have always been installed directly to the [[Filesystem:/|system partition]] of the device. This had advantages in ensuring package files are organised in expected locations in the filesystem, typically in [[Filesystem:/Applications|/Applications]], [[Filesystem:/Library|/Library]], and [[Filesystem:/usr|/usr]], allowing [[sandbox]] rules to work as intended. This mixed user-installed packages with the base operating system install, and [[Filesystem:/private/etc/fstab|write access]] to the system volume is now mitigated by the implementation of [[Signed System Volume]] in iOS 15. Rootless moves all jailbreak packages to '''/var/jb''', predominantly as a long-term solution to the problem posed by SSV. Rootless is implemented starting with [[palera1n]] 2.0.<ref name="mastermike">https://www.reddit.com/r/jailbreak/comments/110le54/discussion_what_does_rootless_mean_for_end_users/ {{webarchive|url=https://web.archive.org/web/20230214175625/https://www.reddit.com/r/jailbreak/comments/110le54/discussion_what_does_rootless_mean_for_end_users/ |date=1676397385 }}</ref><ref name="idb">https://www.idownloadblog.com/2022/05/13/f-a-q-rootless-ios-15-jailbreak/</ref>
+
+== /var/jb ==
+{{main|Filesystem:/private/var/jb}}
+
+[[Filesystem:/private/var/jb|/var/jb]] is a symbolic link to a path located at [[Filesystem:/private/preboot/$boot-manifest-hash$/procursus|/private/preboot/''$boot-manifest-hash$''/procursus]]. The goal of this is two-fold: to install to a path that is writable, but not affected by [[sandbox]] rules that forbid the execution of binaries in [[Filesystem:/private/var|/var]], and to allow the link to be quickly and safely deleted to evade [[Bypassing Jailbreak Detection|jailbreak detection]].
+
+== Packaging ==
+Packages intended for installation on rootless iOS use a [[Dev:Packaging|deb]] <code>Architecture</code> value of <code>iphoneos-arm'''64'''</code>, to differentiate them from the original <code>iphoneos-arm</code>, now referred to by the community as "rootful". The architecture name is misleading - this ''does not'' change anything relating to arm64 packages prior to iOS 15. [[APT]] and [[dpkg]]'s excellent support for multiple architectures allows a package to be released simultaneously for both rootful and rootless devices, while retaining the same package identifier and version numbers. APT will only install the version of the package that matches the appropriate architecture, even if it has an older version number, and dpkg will refuse to install a package of an architecture it hasn't been configured to support.
+
+=== Releasing on a self-hosted repo ===
+To release a rootless package on a self-hosted repo, edit <code>Release</code> to declare support for the new architecture:
+
+<syntaxhighlight lang="debcontrol">
+Architecture: iphoneos-arm iphoneos-arm64
+</syntaxhighlight>
+
+If your repository have <code>Architecture: all</code> or <code>Architecture: any</code> packages, they will be available on both rootless and rootful. As the paths
+for rootless and rootful are different, this is usually not the desired outcome. In this case, it is recommended that repos/suites for rootless
+and rootful are seperated.
+
+Zebra currently doesn't check this field, however, Sileo, Cydia, and <code>apt</code>/<code>apt-get</code> require it to include the device's expected architecture, and will display an error message during refresh if it doesn't.
+
+Once the repository has declared support for the architecture, you can release rootless packages on it just as you would have released a rootful package.
+
+If your package still supports rootful in addition to rootless, you can release both packages on the one repo, even if the package identifier and version number are identical. If you intend to discontinue your rootful package and continue only with rootless, you can likewise continue to use the same package identifier and version numbering. APT knows to ignore packages released for architectures not supported by the device.
+
+== Ecosystem support ==
+{{see also|Dev:Updating extensions for iOS 15/16}}
+
+As can be expected, rootless requires a concerted community effort to fully support. The status of some critical pillars of the community are indicated below.
+
+This list is intended only to document areas of the ecosystem that require attention. Specific tweaks should not be added to this list.
+
+{| class="wikitable"
+|-
+! Package !! Support !! Notes
+|-
+! [[Sileo]]
+| {{yes}}
+| Fully supported as of [https://github.com/Sileo/Sileo/releases/tag/2.4.2 2.4.2], partially supported in nightly builds prior to that. Previous versions are not guaranteed to handle multiple architectures correctly.
+|-
+! [[Zebra]]
+| {{yes}}
+| Supported as of [https://github.com/zbrateam/Zebra/releases/tag/v1.1.29 1.1.29]. Previous versions are not guaranteed to handle multiple architectures correctly.
+|-
+! [[Cydia Installer|Cydia]]
+| {{no}}
+| A rootless release of Cydia is currently not expected to be implemented. Packages released as both rootful and rootless will display twice in search results, section lists, etc. However, tapping either item will display the package with the correct architecture for the device.
+|-
+! [[Dev:Theos|Theos]]
+| {{yes}}
+| Supported as of {{date|2023|03|26}}.
+|-
+! [[ElleKit]]
+| {{yes}}
+| [https://github.com/evelyneee/ellekit ElleKit] is used as the hooking platform of [[palera1n]] 2.x and [[Dopamine]].
+|-
+! [[Substitute]]
+| {{no}}
+| A rootless release of Substitute is currently not expected to be implemented.
+|-
+! [[BigBoss]] repo
+| {{yes}}
+| Supported as of {{date|2023|04|06}}.<ref>https://twitter.com/opa334dev/status/1643999366464565248</ref>
+|-
+! [[Chariz]] repo
+| {{yes}}
+| Supported as of {{date|2023|03|18}}.
+|-
+! [[Havoc]] repo
+| {{yes}}
+| Supported as of {{date|2023|03|15}}.
+|}
+
+== References ==
+<references />

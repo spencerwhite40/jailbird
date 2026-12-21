@@ -1,0 +1,17 @@
+Source: https://theapplewiki.com/wiki/Cydia
+Revision: 325846 (2026-02-08T23:22:56Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+The '''Cydia''' brand name is used for several projects:
+
+* [[Cydia Installer]], the package management app
+** [[Cydia SHSH Server]], a service provided for backing up [[SHSH]] to [[:Category:Downgrading|downgrade]] iOS at a later date
+** Cydia Store, a service that formerly accepted purchases for packages in Cydia
+* [[Cydia Substrate]], the safe code modification platform used by jailbreak [[tweaks]]
+* [[Cydia Impactor]], a multifunction tool to manage [[iOS]] and [[Android]] devices
+* [[Cydia Eraser]], a tool to erase and revert all modifications to a jailbroken iOS device
+
+Information for developers and repository maintainers can be found at [[Dev:Cydia]].
+
+{{Disambig}}
+[[Category:Jailbreaking]]

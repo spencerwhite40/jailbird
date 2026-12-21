@@ -1,0 +1,40 @@
+Source: https://theapplewiki.com/wiki/Dev:Cydget
+Revision: 213375 (2024-03-26T08:00:53Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{historic}}
+
+Quoting from '''Cydget''''s description in Cydia:
+
+<blockquote>Cydget is a flexible and powerful replacement system for [[WinterBoard]] Lock Widgets, allowing users to have multiple lockscreen displays active and to cycle between them. Developers and web designers can make "cydgets" using either native code or HTML with JavaScript and [[Dev:Cycript|Cycript]] (a JavaScript superset that allows flexible access to Objective-C).</blockquote>
+
+<blockquote>Cydget is built on Apple's "[[Dev:SpringBoardPlugins|SpringBoard plugin]]" mechanism, so it does not conflict with other Apple-provided lockscreens, including VoiceRecorder and Nike+. However, some jailbreak lockscreen extensions are not compatible with Cydget, which may cause humorously overlapping displays if you have multiple lockscreen extensions active at the same time.</blockquote>
+
+<blockquote>Some of Cydget's core benefits (over WinterBoard Widgets):
+
+* configuration allows HTML scrolling
+* multiple cydgets can be rotated
+* they stop running when screen dims
+* Cycript embedding for library calls
+</blockquote>
+
+== Unofficial documentation ==
+
+Posts by JunesGraphics:
+
+* [http://cydgets.blogspot.com/2013/09/what-is-cydget.html What is a Cydget?] - "Cydgets is Winterboard for Lockscreens...Cydgets opens up Lockscreens to more iPhone features. When HTML is run via winterboard it is run in a mobile view, also alot of features are not available. Things like Popups, Keyboards, EntryFields, LocalStorage, Fullpage views, and much more. These are available for us in Cydgets."
+* [http://cydgets.blogspot.com/2013/09/editing-winterboard-lockscreens-to-work.html Editing Winterboard Lockscreens to work with Cydgets]
+* [http://cydgets.blogspot.com/2013/09/using-keyboard-for-data-in-cydgets.html Using keyboard for data in Cydgets]
+* [http://cydgets.blogspot.com/2013/09/using-localstorage-with-cydgets.html Using LocalStorage with Cydgets]
+* [http://cydgets.blogspot.com/2013/09/access-to-camera-roll-and-dealing-photo.html Access to the camera roll and dealing photo binary data]
+* [http://cydgets.blogspot.com/2013/09/editing-any-lockscreen-to-use-image-set.html Editing any lockscreen to use image set from setbackground.cydget]
+* [http://cydgets.blogspot.com/2013/09/cycript.html Cycript] (links to [http://cydgets.blogspot.com/p/cycript-pronounced-ssscript.html this page explaining Cycript for Cydget makers])
+* [http://cydgets.blogspot.com/2013/09/running-cycript-from-cydgets.html Running Cycript from Cydgets]
+* [http://cydgets.blogspot.com/2014/02/a-few-cycripts.html A few cycripts]
+* [http://cydgets.blogspot.com/2014/02/using-preference-bundle-in-cydget.html Using a preference bundle in cydget] - see also [[Dev:PreferenceLoader|PreferenceLoader]]
+
+Other posts:
+
+* [https://www.reddit.com/r/iOSthemes/comments/2f941d/preview_texttime_my_first_cydget/ck73zjb Suggestions from ibbignerd]{{Dead link|date=March 2024 |bot=InternetArchiveBot |fix-attempted=yes }}
+
+[[Category:Cydia Packages]]

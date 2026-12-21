@@ -1,0 +1,17 @@
+Source: https://theapplewiki.com/wiki/Dev:SBClockApplicationIcon
+Revision: 128324 (2022-10-14T17:27:57Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+== SBClockApplicationIconImageView ==
+
+The Clock Icon in iOS 7 has live watch hands by default. Those are implemented in <code>SBClockApplicationIconImageView</code> (https://github.com/thomasfinch/iOS-7-SpringBoard-Headers/blob/master/SpringBoardHeaders/SBClockApplicationIconImageView.h).
+
+== SBClockApplicationIcon ==
+
+<code>SBClockApplicationIcon</code> is merely a subclass of <code>SBApplicationIcon</code> returning <code>SBClockApplicationIconImageView</code> as the icon image view class. The Clock app (MobileTimer.app) has a special key called <code>SBIconClass</code> in its Info.plist, the value is <code>SBClockAppicationIcon</code>. This sets the clock icon class to the live icon.
+
+== References ==
+
+<references/>
+
+{{occlass|library=SpringBoard.app|navbox=1}}

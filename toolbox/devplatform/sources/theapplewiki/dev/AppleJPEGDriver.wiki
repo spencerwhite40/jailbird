@@ -1,0 +1,59 @@
+Source: https://theapplewiki.com/wiki/Dev:AppleJPEGDriver
+Revision: 278647 (2025-01-15T03:19:22Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''AppleJPEGDriver''' is a kernel-extension providing the acceleration of encoding and decoding JPEG images via [[Dev:IOSurface.framework|IOSurface]]s, especially for ones with [http://en.wikipedia.org/wiki/YUV422 YUV color space]. It powers the [[Dev:AppleJPEG.framework|AppleJPEG]] for decoding, [[Dev:Camera.framework|Camera]] for encoding, and [[Dev:Celestial.framework|Celestial]] for both.
+
+== Methods ==
+{| class="wikitable"
+|-
+! Selector
+! Action
+! Input
+! Output
+|-
+| 0
+| initializeDecoder
+| -
+| -
+|-
+| 1
+| startDecoder
+| struct JPEGDriverArgs (40 bytes)
+| 40 bytes of stuff
+|-
+| 2
+| initializeEncoder
+| -
+| -
+|-
+| 3
+| startEncoder
+| struct JPEGDriverArgs (40 bytes)
+| 40 bytes of stuff.
+|}
+where
+<syntaxhighlight lang="c">
+struct JPEGDriverArgs {
+  int must_be_zero_1;
+  IOSurfaceID src_surface /*in*/;
+  size_t src_size /*in*/;
+  int must_be_zero_2;
+  IOSurfaceID dest_surface /*in*/;
+  size_t dest_size /*in*/;
+  size_t result_size /*out*/;
+  size_t dest_width /*in*/;
+  size_t dest_height /*in*/;
+  int quality /*in: 4 gives decent quality */;
+};
+</syntaxhighlight>
+
+For best results, use an IOSurface that has the kIOSurfaceCacheMode property set to kIOMapInhibitCache.
+
+== Code making use of this interface ==
+* [https://github.com/bazad/AppleJPEGDriver-memleak AppleJPEGDriver-memleak] calls AppleJPEGDriver to perform an exploit on iOS 10.1.1.
+* [https://gist.github.com/alyssarosenzweig/7d8099cdb227d2de0a9e83b7de34c7f8 demo.m] from Alyssa Rosenzweig uses the memleak struct definition to decode an image on M1.
+
+It is unknown why the struct definitions appear to differ from the above in the two examples (probably just an upgrade). As with other IOKit classes, you use <code>IOConnectCallStructMethod</code> to call the methods.
+
+{{occlass|library=IOKit.framework|navbox=1}}

@@ -1,0 +1,26 @@
+Source: https://theapplewiki.com/wiki/Dev:SBIcon
+Revision: 278675 (2025-01-15T03:19:32Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBIcon''' is a class representing an icon displayed by [[Dev:SpringBoard.app|SpringBoard]]. It is not typically used directly; instead, its various subclasses are used: [[Dev:SBApplicationIcon|SBApplicationIcon]], [[Dev:SBBookmarkIcon|SBBookmarkIcon]], [[Dev:SBDownloadingIcon|SBDownloadingIcon]], and [[Dev:SBDestinationHole|SBDestinationHole]] (which is a blank space used when rearranging icons).
+
+In iOS 5 Apple split up SBIcon, creating a separate class for [[Dev:SBIconView|SBIconView]], and just leaving SBIcon with behind the scenes stuff.
+
+== Launching an Application using SBIcon ==
+<syntaxhighlight lang=objc>
+[icon launchFromLocation:iconLocation];
+</syntaxhighlight>
+
+For SBIcon locations, see [[Dev:SBIconView#SBIconViewLocation]].
+
+== Getting an SBIcon ==
+<syntaxhighlight lang=objc>
+SBIconController *controller = [%c(SBIconController) sharedInstance];
+SBIconModel *model = [controller model];
+SBIcon *icon = [model expectedIconForDisplayIdentifier:iconIdentifier];
+</syntaxhighlight>
+
+== References ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/SpringBoard/SBIcon.h
+{{occlass|library=SpringBoard.app|navbox=1}}

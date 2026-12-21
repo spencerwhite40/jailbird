@@ -1,0 +1,83 @@
+Source: https://theapplewiki.com/wiki/Dev:Singleton_pattern
+Revision: 255825 (2024-11-09T12:31:56Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+The modern approach to creating a singleton class is the following:
+
+<syntaxhighlight lang="objc">
++ (instancetype)sharedInstance {
+  static dispatch_once_t onceToken;
+  static XXXClass *sharedInstance;
+  dispatch_once(&onceToken, ^{
+    sharedInstance = [[self alloc] init];
+  });
+  return sharedInstance;
+}
+</syntaxhighlight>
+
+Or in Swift:
+
+<syntaxhighlight lang="swift">
+static let shared = XXXClass()
+
+// Hides the init() method from other classes to ensure XXXClass.shared is always used.
+private init() {}
+</syntaxhighlight>
+
+Note that <code>static let</code> are lazy-loaded, so the implementation is identical to the Objective-C example.
+
+== Other Methods (Discouraged) ==
+The traditional singleton creation
+<syntaxhighlight lang="objc">
++ (XXXClass *)sharedInstance {
+  static XXXClass* XXXClass_sharedInst = nil;
+  @synchronized(self) {
+    if (XXXClass_sharedInst == nil) {
+      XXXInitialize(&XXXClass_sharedInst);
+    } 
+  }
+  return __sharedInst;
+}
+</syntaxhighlight>
+is extremely inefficient because <tt>@synchronized</tt> not only lock a mutex, but also insert an exception handler (try/catch block). If you don't care about exceptions and willing to use C functions, [http://www.opengroup.org/onlinepubs/007908799/xsh/pthread_once.html <tt>pthread_once()</tt>] is a better alternative:
+<syntaxhighlight lang="objc">
+static XXXClass *XXXClass_sharedInst = nil;
+static pthread_once_t XXXClass_onceControl = PTHREAD_ONCE_INIT;
+static void XXXInitializeOnce(void) { XXXInitialize(&XXXClass_sharedInst); }
+...
++ (XXXClass *)sharedInstance {
+  pthread_once(&XXXClass_onceControl, &XXXInitializeOnce);
+  return XXXClass_sharedInst;
+}
+</syntaxhighlight>
+<tt>pthread_once()</tt> is implemented using a spin lock (which leads to a <tt>syscall_thread_switch()</tt> kernel call in the worst case).
+
+If it is safe to create multiple copies of the singleton and destroy the extra ones, you may even use [http://developer.apple.com/mac/library/documentation/Darwin/Reference/ManPages/man3/atomic.3.html CAS] {{webarchive|url=https://web.archive.org/web/20100116053022/http://developer.apple.com/mac/library/DOCUMENTATION/Darwin/Reference/ManPages/man3/atomic.3.html |date=1263619822 }}:
+<syntaxhighlight lang="objc">
++ (XXXClass *)sharedInstance {
+  static XXXClass* XXXClass_sharedInst = nil;
+  if (XXXClass_sharedInst == nil) {
+    XXXClass* tmp;
+    XXXInitialize(&tmp);
+    if (!OSAtomicCompareAndSwapPtrBarrier(nil, tmp, (void*volatile*)&XXXClass_sharedInst)))
+      XXXDestroy(tmp);
+  }
+  return XXXClass_sharedInst;
+}
+</syntaxhighlight>
+Unfortunately, <tt>OSAtomicCompareAndSwapPtrBarrier()</tt> on ARMv4 is implemented using a ''global'' spin lock, so in principle this is nowhere faster than <tt>pthread_once()</tt>, and is even more error-prone. On ARMv6 it is implemented as a LDREX/STREX pair<ref>http://www.opensource.apple.com/source/Libc/Libc-583/arm/sys/OSAtomic.s {{Webarchive|url=https://web.archive.org/web/20151202051559/http://www.opensource.apple.com/source/Libc/Libc-583/arm/sys/OSAtomic.s |date=2015-12-02 }}</ref>:
+<syntaxhighlight lang="asm">
+ENTRY_POINT(_OSAtomicCompareAndSwapPtrBarrier)
+1:	ldrex	r3, [r2]	// load existing value and tag memory
+	teq	r3, r0		// is it the same as oldValue?
+	movne	r0, #0		// if not, return 0 immediately
+	bxne	lr	    
+	strex	r3, r1, [r2]	// otherwise, try to store new value
+	cmp	r3, #0		// check if the store succeeded
+	bne	1b		// if not, try again
+	mov	r0, #1		// return true
+	bx	lr
+</syntaxhighlight>
+
+== References ==
+<references/>

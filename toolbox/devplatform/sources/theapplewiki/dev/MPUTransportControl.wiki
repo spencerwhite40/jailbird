@@ -1,0 +1,38 @@
+Source: https://theapplewiki.com/wiki/Dev:MPUTransportControl
+Revision: 161170 (2022-11-14T18:42:56Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''MPUTransportControl''' is a class which is used when displaying a MPUControlCenterTransportButton
+
+<syntaxhighlight lang="objc">
+MPUTransportControl *transportControl = [[NSClassFromString(@"MPUTransportControl") alloc] initWithType:9 group:3];
+</syntaxhighlight>
+
+Creating a MPUtransportControl requires knowing the type of button you want and the group where you want it displayed, tested on iOS 9 and 10
+
+<syntaxhighlight lang="objc">
+// Type's
+
+// 0 none
+// 1 Rewind
+// 2 15 sec rewind
+// 3 Play
+// 4 Forward
+// 5 15 sec forward
+// 6 Hamburger menu - does nothing
+// 7 Show up next - no image - does nothing
+// 8 Share button - has image does nothing
+// 9 Repeat - No Image but works - manually set image if desired
+// 10 Shuffl - No Image but works - manually set image if desired
+// 11 Contextual Menu - No Image - Haven't tested
+// 12 Playback rate - No Image - Haven't tested
+// 13 sleep timer - No image - Haven't tested
+// 14 Add to library - No image - Haven't tested
+
+// Group
+// 1 Left
+// 2 Middle
+// 3 Right
+</syntaxhighlight>
+
+{{occlass|library=MPUFoundation.framework|navbox=1}}

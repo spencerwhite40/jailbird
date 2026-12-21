@@ -1,0 +1,37 @@
+Source: https://theapplewiki.com/wiki/Dev:CAAtom
+Revision: 278650 (2025-01-15T03:19:23Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CAAtom''' refers to a string for identification in [[Dev:QuartzCore.framework|QuartzCore]]. As of 3.1, there are over 300 internal atoms.
+
+== Converting atoms to and from strings ==
+{{function signature
+| signature=NSString* CAAtomGetString(uint32_t atomicValue);
+| firmware=2.0 –
+}}
+{{function signature
+|signature=uint32_t CAInternAtom(NSString* atommicString);
+|firmware=2.0 –
+}} 
+
+There are only two exported C functions for CAAtom, <tt>CAAtomGetString()</tt> and <tt>CAInternAtom()</tt>, which convert a CAAtom between an integer and its corresponding string value. Most internal code in QuartzCore is identified using atoms. For example, a portion of disassembled code may read:
+ -[CAGradientLayer setLocations:]:
+ ;
+ +00000 0008d9cc             stmdb             sp!,{r7,lr}
+ +00004 0008d9d0             add               r7,sp,#0x0
+ +00008 0008d9d4             mov               r1,#0xad
+ +0000c 0008d9d8             bl                CALayer_setter_kCAValueCopiedPointer
+ +00010 0008d9dc             ldmia             sp!,{r7,pc}                       ; return
+Here, the magic number 0xAD is in fact an atom, which is unsurprisingly the value "locations":
+<syntaxhighlight lang="javascript">
+cy# CAAtomGetString(0xad)
+"locations"
+</syntaxhighlight>
+
+The CAAtom of 0 always returns <tt>&lt;nil&gt;</tt>, and that of an undefined atom is <tt>&lt;unknown&gt;</tt>. Custom atom values are always larger than the built-in ones.
+
+== External links ==
+
+* [https://github.com/kennytm/Miscellaneous/blob/master/dump_stuff.py dump_stuff.py] script to dump internal CAAtom's from the QuartzCore binary.
+
+{{occlass|library=QuartzCore.framework|navbox=1}}

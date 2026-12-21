@@ -1,0 +1,49 @@
+Source: https://theapplewiki.com/wiki/Dev:UIKeyboardImpl
+Revision: 161237 (2022-11-14T19:11:05Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+recursiveDefinition example on 7.1.2:
+<syntaxhighlight lang=boo>
+<UIKeyboardImpl: frame = (0 0; 320 216);>
+   | <UIKeyboardLayoutStar: frame = (0 0; 320 216);>
+   |    | <UIKBBackgroundView: frame = (0 0; 320 216);>
+   |    | <UIKBKeyplaneView: frame = (0 0; 320 216);>
+   |    |    | <UIKBKeyView: frame = (1 119; 40 42);>
+   |    |    | <UIKBKeyView: frame = (279 119; 40 42);>
+   |    |    | <UIKBKeyView: frame = (1 173; 38 42);>
+   |    |    | <UIKBKeyView: frame = (41 173; 38 42);>
+   |    |    | <UIKBKeyView: frame = (81 173; 158 42);>
+   |    |    | <UIKBKeyView: frame = (241 173; 78 42);>
+   |    | <UIKBDimmingView: frame = (0 0; 320 216);>
+</syntaxhighlight>
+
+== Accessing the shared instance ==
+{{Function signature|signature=+ (UIKeyboardImpl *)sharedInstance;|firmware=2.0 –}}
+
+This method is used to access the shared UIKeyboardImpl instance.
+
+== Programmatically inserting text ==
+
+{{Function signature|signature=- (void)addInputString:(NSString *)string;|firmware=2.0 –}}
+
+You can use this method to insert text into the current text field or text view.<ref>https://code.google.com/p/hid-support/source/browse/trunk/hidspringboard/Tweak.xm#789</ref>
+
+<br />
+
+'''As of iOS 13, this method no longer works.''' The following code can produce the same result on iOS 13 and later:
+
+<syntaxhighlight lang="objc">
+__block UIKeyboardImpl *kb = [%c(UIKeyboardImpl) sharedInstance];
+UIKeyboardTaskQueue *queue = kb.taskQueue;
+
+[queue addTask:^(UIKeyboardTaskExecutionContext *context, int arg2)
+{
+	[kb addInputString:insert withFlags:0 executionContext:context];
+}];
+</syntaxhighlight>
+
+<br />
+----
+<references />
+
+{{occlass|library=UIKit.framework|navbox=on}}

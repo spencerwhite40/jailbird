@@ -1,0 +1,712 @@
+{
+ "about": "Dev-platform rules for building anything that must run on a jailbroken iOS device. Every rule cites files in sources/ with a regex that must match the archived text; build_devplatform.py refuses to build if any citation no longer matches. 'ios' ranges are inclusive and refer to the iOS version the code will RUN on. 'arch' values are the device CPU architecture from AppleDB.",
+ "rules": [
+  {
+   "id": "ARCH-ARMV6",
+   "category": "architecture",
+   "statement": "armv6 devices (original iPhone, iPhone 3G, iPod touch 1st/2nd gen) need armv6 binaries. Xcode 4.5 and later cannot produce armv6; the last Apple toolchain that does is Xcode 4.4.1. Theos documents that Xcode 27's linker cannot link armv6 at all.",
+   "applies": {
+    "arch": [
+     "armv6"
+    ]
+   },
+   "require": {
+    "ARCHS": "armv6",
+    "xcode_max": "4.4.1",
+    "deployment_target_max_supported_by_xcode_4_5": "4.3"
+   },
+   "cite": [
+    {
+     "file": "apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md",
+     "match": "This version of Xcode does not generate armv6 binaries"
+    },
+    {
+     "file": "apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md",
+     "match": "The minimum deployment target is iOS 4.3"
+    },
+    {
+     "file": "theos.dev/32-bit-Deployment.md",
+     "match": "`armv6` is no longer supported by the linker"
+    }
+   ]
+  },
+  {
+   "id": "ARCH-ARMV6-SLICE-IOS41",
+   "category": "architecture",
+   "statement": "On iOS 4.1 and older, binaries must contain an armv6 slice even when the device is armv7-capable. iOS 4.2 dropped that requirement.",
+   "applies": {
+    "ios_max": "4.1"
+   },
+   "require": {
+    "ARCHS_must_include": "armv6"
+   },
+   "cite": [
+    {
+     "file": "theapplewiki/main/ARMv7.wiki",
+     "match": "iOS 4.1 and older require binaries to contain ARMv6 instructions"
+    }
+   ]
+  },
+  {
+   "id": "ARCH-ARMV7S",
+   "category": "architecture",
+   "statement": "armv7s is the A6/A6X extension of armv7. Xcode 4.5 added it to the default architectures. armv7 binaries also run on armv7s devices.",
+   "applies": {
+    "arch": [
+     "armv7s"
+    ]
+   },
+   "require": {
+    "ARCHS": "armv7 armv7s"
+   },
+   "cite": [
+    {
+     "file": "theapplewiki/main/ARMv7s.wiki",
+     "match": "Upon release of \\[\\[Xcode\\]\\] 4.5, the default list of architectures"
+    },
+    {
+     "file": "theapplewiki/main/ARMv7.wiki",
+     "match": "Processors that support ARMv7 instructions maintain backwards compatibili"
+    }
+   ]
+  },
+  {
+   "id": "ARCH-32BIT-END",
+   "category": "architecture",
+   "statement": "32-bit (armv7/armv7s) devices top out at iOS 10. Xcode 9 stops building a 32-bit slice once the deployment target is iOS 11. Xcode 14 no longer supports building armv7/armv7s at all. Theos: Xcode 26.6 or earlier still has ld-classic for armv7/armv7s; Xcode 27 removed ld64/ld-classic, and armv7 links from it crash on iOS 5/6.",
+   "applies": {
+    "arch": [
+     "armv7",
+     "armv7s"
+    ]
+   },
+   "require": {
+    "ARCHS": "armv7 (+armv7s on A6)",
+    "deployment_target_max": "10.3.4",
+    "xcode_max_official": "13.4.1",
+    "xcode_max_with_ld_classic_per_theos": "26.6"
+   },
+   "cite": [
+    {
+     "file": "apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md",
+     "match": "Apps with a deployment target of iOS 11 no longer build a 32-bit slice"
+    },
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-14-release-notes.md",
+     "match": "Building iOS projects with deployment targets for the armv7, armv7s, and i386 architectures is no longer supported"
+    },
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-27-release-notes.md",
+     "match": "The ld64 linker has been removed and the `-ld_classic` option is no longer supported"
+    },
+    {
+     "file": "theos.dev/32-bit-Deployment.md",
+     "match": "Use Xcode 26.6 or earlier"
+    },
+    {
+     "file": "theos.dev/32-bit-Deployment.md",
+     "match": "crashes on older iOS versions \\(such as iOS 5 and 6\\)"
+    }
+   ]
+  },
+  {
+   "id": "DEPLOY-MIN-XCODE45",
+   "category": "toolchain",
+   "statement": "Xcode 4.5 and later accept iOS 4.3 as the lowest deployment target. Anything that must run on iOS 3.0–4.2.x (any CPU) is built with Xcode 4.4.1 or older.",
+   "applies": {
+    "ios_max": "4.2.10"
+   },
+   "require": {
+    "xcode_max": "4.4.1"
+   },
+   "cite": [
+    {
+     "file": "apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md",
+     "match": "The minimum deployment target is iOS 4.3"
+    }
+   ]
+  },
+  {
+   "id": "ARCH-ARM64-MIN",
+   "category": "architecture",
+   "statement": "arm64 (A7–A11) binaries need a deployment target of iOS 5.1.1 or later (Xcode 5.0 said iOS 6; Xcode 5.0.1 lowered it to 5.1.1). Xcode 5.1 added arm64 to the default architectures.",
+   "applies": {
+    "arch": [
+     "arm64",
+     "arm64e"
+    ]
+   },
+   "require": {
+    "ARCHS_includes": "arm64",
+    "deployment_target_min_for_arm64_slice": "5.1.1",
+    "xcode_min": "5.0.1"
+   },
+   "cite": [
+    {
+     "file": "apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md",
+     "match": "iOS 64-bit compatible applications are only supported with a minimum deployment target of iOS 5.1.1"
+    },
+    {
+     "file": "apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md",
+     "match": "arm64 is included in the default"
+    }
+   ]
+  },
+  {
+   "id": "ARCH-ARM64E",
+   "category": "architecture",
+   "statement": "arm64e (A12 and newer) implements pointer authentication. It is only needed for code injected into Apple's own arm64e system processes, such as SpringBoard tweaks. App Store apps and ordinary CLI binaries stay arm64. arm64 and arm64e are not interchangeable for injection.",
+   "applies": {
+    "arch": [
+     "arm64e"
+    ]
+   },
+   "require": {
+    "tweaks_into_system_processes_ARCHS": "arm64 arm64e",
+    "apps_and_cli_ARCHS": "arm64"
+   },
+   "cite": [
+    {
+     "file": "theos.dev/arm64e-Deployment.md",
+     "match": "supported by the Apple A12 and newer processors"
+    },
+    {
+     "file": "theos.dev/arm64e-Deployment.md",
+     "match": "backwards compatibility with arm64 \\(armv8.0\\) binaries is not implemented"
+    },
+    {
+     "file": "theos.dev/Rootless.md",
+     "match": "It does not apply to App Store apps or regular CLI binaries"
+    },
+    {
+     "file": "apple/docc/security/preparing-your-app-to-work-with-pointer-authentication.md",
+     "match": "arm64e"
+    }
+   ]
+  },
+  {
+   "id": "ARCH-ARM64E-ABI-SPLIT",
+   "category": "architecture",
+   "statement": "The arm64e ABI changed with iOS 14 / Xcode 12 (clang 12). arm64e built with Xcode 12+ does NOT run on iOS 12.0–13.7. For arm64e code that must run on iOS 12–13, build with Xcode 11.7 (old ABI), or use allemande or oldabi as a last resort. Rootless (iOS 15+) requires the new ABI.",
+   "applies": {
+    "arch": [
+     "arm64e"
+    ],
+    "ios_min": "12.0",
+    "ios_max": "13.7"
+   },
+   "require": {
+    "xcode_for_arm64e": "11.7 (old ABI)",
+    "theos_TARGET": "iphone:clang:<sdk>:12.0 with DEVELOPER_DIR=Xcode-11.7"
+   },
+   "cite": [
+    {
+     "file": "theos.dev/arm64e-Deployment.md",
+     "match": "With iOS 14.0 and Xcode 12.0 .* the ABI .* of arm64e changed"
+    },
+    {
+     "file": "theos.dev/arm64e-Deployment.md",
+     "match": "Install Xcode 11.7"
+    },
+    {
+     "file": "theos.dev/Rootless.md",
+     "match": "The iOS 14 arm64e ABI mentioned in"
+    },
+    {
+     "file": "allemande/README.md",
+     "match": "."
+    }
+   ]
+  },
+  {
+   "id": "TOOL-ONDEVICE-DEBUG",
+   "category": "toolchain",
+   "statement": "Xcode can only debug on devices at or above its documented floor: Xcode 10–11 debug iOS 8+, 12–13.2 iOS 9+, 14 iOS 11+, 15 iOS 12+, 16/26 iOS 15+, 27 iOS 17+. For older iOS, debug on the device itself (debugserver/lldb from the jailbreak) or use an older Xcode.",
+   "applies": {},
+   "require": {
+    "see": "xcode_debug_floor table in DEV_PLATFORM_BY_DEVICE"
+   },
+   "cite": [
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-10-release-notes.md",
+     "match": "supports on-device debugging for iOS 8 and later"
+    },
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-12-release-notes.md",
+     "match": "supports on-device debugging for iOS 9 and later"
+    },
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-14-release-notes.md",
+     "match": "supports on-device debugging in iOS 11 and later"
+    },
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-15-release-notes.md",
+     "match": "supports on-device debugging in iOS 12 and later"
+    },
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-16-release-notes.md",
+     "match": "supports on-device debugging in iOS 15 and later"
+    },
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-27-release-notes.md",
+     "match": "supports on-device debugging in iOS 17 and later"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-HOST-MACOS",
+   "category": "toolchain",
+   "statement": "Every Xcode has a minimum macOS. Old Xcodes needed for old targets (4.4.1, 11.7, 13.4.1) need an older Mac/macOS or their toolchain extracted. Xcode 11.7 won't launch as an app on macOS 12+, but its toolchain still works.",
+   "applies": {},
+   "require": {
+    "see": "sources/xcodereleases_xcode_releases.json requires_macos per Xcode"
+   },
+   "cite": [
+    {
+     "file": "theos.dev/arm64e-Deployment.md",
+     "match": "On macOS Monterey \\(12.0\\) and newer, Xcode 11.7 will have a no-sign"
+    },
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-14-release-notes.md",
+     "match": "Xcode 14 requires a Mac"
+    }
+   ]
+  },
+  {
+   "id": "TOOL-NO-WINDOWS-NEW-ABI",
+   "category": "toolchain",
+   "statement": "arm64e new-ABI binaries can only be linked on macOS with Xcode, because the ld64 changes aren't open source. On Linux or Windows use GitHub Actions macOS runners, a macOS VM, or allemande.",
+   "applies": {
+    "arch": [
+     "arm64e"
+    ],
+    "ios_min": "14.0"
+   },
+   "require": {
+    "build_host": "macOS + Xcode (or GitHub Actions macOS runner)"
+   },
+   "cite": [
+    {
+     "file": "theos.dev/Rootless.md",
+     "match": "it's only possible to build for the new ABI on macOS"
+    }
+   ]
+  },
+  {
+   "id": "LANG-OBJC-CXX",
+   "category": "language",
+   "statement": "Objective-C and C work on every iOS version. For C++: libc++ needs iOS 5.0+, libstdc++ was deprecated in Xcode 8 and is unsupported when targeting iOS from Xcode 10. So C++ for iOS 4.x needs libstdc++ and Xcode 9 or older.",
+   "applies": {},
+   "require": {
+    "cxx_stdlib": "libc++ if iOS >= 5.0; libstdc++ (Xcode <= 9) if iOS < 5.0"
+   },
+   "cite": [
+    {
+     "file": "apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md",
+     "match": "The libc\\+\\+ library is available only on iOS 5.0 and later"
+    },
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-10-release-notes.md",
+     "match": "Building with libstdc\\+\\+ was deprecated with Xcode 8 and is not supported in Xcode 10 when targeting iOS"
+    }
+   ]
+  },
+  {
+   "id": "LANG-SWIFT-FLOOR",
+   "category": "language",
+   "statement": "Swift's floor is iOS 7. On iOS 7 through 12.1, Swift needs its runtime embedded in the app, or for tweaks the libswift package as a dependency (Theos: Depends: firmware (>= 12.2) | ${LIBSWIFT}). iOS 12.2+ ships the Swift runtime. Below iOS 7, Swift is impossible: use Objective-C.",
+   "applies": {},
+   "require": {
+    "swift_allowed_if_ios_min": "7.0",
+    "swift_runtime_bundled_from": "12.2"
+   },
+   "cite": [
+    {
+     "file": "secondary/swift-1.0-deployment-target.md",
+     "match": "target back to OS X Mavericks or iOS 7"
+    },
+    {
+     "file": "swift.org/abi-stability-and-apple.md",
+     "match": "Apps deploying back to earlier OS releases will have a copy of the Swift runtime embedded inside them"
+    },
+    {
+     "file": "theos.dev/Swift.md",
+     "match": "The runtime is bundled with iOS as of iOS 12.2"
+    }
+   ]
+  },
+  {
+   "id": "LANG-SWIFT-ARMV7-XCODE13",
+   "category": "language",
+   "statement": "Xcode 13.0/13.1: Swift libraries could fail to build for armv7, and Combine-dependent ones for armv7/i386. Fixed in 13.2. For 32-bit Swift, use Xcode 13.2–13.4.1 or older.",
+   "applies": {
+    "arch": [
+     "armv7",
+     "armv7s"
+    ]
+   },
+   "require": {
+    "xcode_avoid": "13.0, 13.1"
+   },
+   "cite": [
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-13-release-notes.md",
+     "match": "Swift libraries may fail to build for iOS targets that use armv7"
+    },
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-13_2-release-notes.md",
+     "match": "Fixed an issue that prevented Swift libraries depending on Combine from building for targets including armv7"
+    }
+   ]
+  },
+  {
+   "id": "LANG-SWIFT-CONCURRENCY",
+   "category": "language",
+   "statement": "Swift async/await, actors and tasks: iOS 15+ with Xcode 13.0/13.1; back-deployed to iOS 13+ from Xcode 13.2. Below iOS 13 there is no Swift Concurrency, so use GCD/callbacks.",
+   "applies": {},
+   "require": {
+    "concurrency_ios_min": "13.0",
+    "xcode_min_for_back_deploy": "13.2"
+   },
+   "cite": [
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-13-release-notes.md",
+     "match": "Swift Concurrency requires a deployment target of macOS 12, iOS 15"
+    },
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-13_2-release-notes.md",
+     "match": "You can now use Swift Concurrency in applications that deploy to macOS Catalina 10.15, iOS 13"
+    }
+   ]
+  },
+  {
+   "id": "UI-FRAMEWORK-AVAILABILITY",
+   "category": "frameworks",
+   "statement": "A framework can only be used on iOS at or above its introducedAt. Examples: UIKit 2.0, SwiftUI 13.0, Combine 13.0, WidgetKit 14.0, SwiftData 17.0, Network.framework 12.0. The full table is generated per device.",
+   "applies": {},
+   "require": {
+    "see": "sources/apple/FRAMEWORK_AVAILABILITY.md"
+   },
+   "cite": [
+    {
+     "file": "apple/FRAMEWORK_AVAILABILITY.md",
+     "match": "\\| SwiftUI \\| 13.0 \\|"
+    },
+    {
+     "file": "apple/FRAMEWORK_AVAILABILITY.md",
+     "match": "\\| UIKit \\| 2.0 \\|"
+    }
+   ]
+  },
+  {
+   "id": "UI-IB-IOS6",
+   "category": "frameworks",
+   "statement": "From Xcode 9, Interface Builder won't compile storyboards/XIBs for iOS 6 or earlier. For iOS 6 and below, build UI in code, or compile IB files with Xcode 8 or older.",
+   "applies": {
+    "ios_max": "6.1.6"
+   },
+   "require": {
+    "ui_construction": "programmatic UIKit, or Xcode <= 8 for IB"
+   },
+   "cite": [
+    {
+     "file": "apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md",
+     "match": "Interface Builder no longer compiles for targets targeting iOS 6 or earlier"
+    }
+   ]
+  },
+  {
+   "id": "UI-EMBEDDED-FRAMEWORKS",
+   "category": "frameworks",
+   "statement": "Embedded frameworks/dylibs inside an app bundle are supported only on iOS 8+. Below iOS 8, link libraries statically. Jailbreak tweaks/libraries installed in the filesystem are a separate mechanism.",
+   "applies": {
+    "ios_max": "7.1.2"
+   },
+   "require": {
+    "linking": "static libraries inside apps"
+   },
+   "cite": [
+    {
+     "file": "apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md",
+     "match": "Embedded frameworks and dylibs are supported only on iOS 8 and later"
+    }
+   ]
+  },
+  {
+   "id": "LINK-CHAINED-FIXUPS",
+   "category": "toolchain",
+   "statement": "Binaries built with deployment target iOS 15+ use chained fixups and won't load on older iOS. Xcode 15's new linker also miscompiles weak symbols for iOS 14 and older (workaround: -Wl,-ld_classic, which Xcode 27 removed). Set the deployment target to the oldest iOS you actually run on.",
+   "applies": {},
+   "require": {
+    "rule": "IPHONEOS_DEPLOYMENT_TARGET = oldest iOS in your device set"
+   },
+   "cite": [
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-13-release-notes.md",
+     "match": "iOS 15 or later now use the chained fixups format"
+    },
+    {
+     "file": "apple/docc/xcode-release-notes/xcode-15-release-notes.md",
+     "match": "Binaries using symbols with a weak definition crash at runtime on iOS 14"
+    }
+   ]
+  },
+  {
+   "id": "TWEAK-HOOK-API",
+   "category": "tweak",
+   "statement": "Write hooks against the Cydia Substrate API (substrate.h / Logos %hook). Every hooking framework a jailbreak ships implements it: Cydia Substrate itself, Substitute (Electra-era), libhooker (substrate-shim), ElleKit (iOS 15+). That way one tweak source works across eras.",
+   "applies": {},
+   "require": {
+    "hook_api": "substrate.h / Logos"
+   },
+   "cite": [
+    {
+     "file": "theapplewiki/main/Cydia_Substrate.wiki",
+     "match": "supporting iOS 2.0 through 10.3.4"
+    },
+    {
+     "file": "theapplewiki/dev/Substitute.wiki",
+     "match": "substitute for \\[\\[Cydia Substra"
+    },
+    {
+     "file": "libhooker/substrate-shim.c",
+     "match": "MSFindSymbol"
+    },
+    {
+     "file": "ellekit/README.md",
+     "match": "A Substrate and libhooker API reimplementation"
+    },
+    {
+     "file": "theapplewiki/dev/Cydia_Substrate.wiki",
+     "match": "MSHookMessageEx"
+    }
+   ]
+  },
+  {
+   "id": "TWEAK-ROOTFUL",
+   "category": "packaging",
+   "statement": "iOS 14 and below (and rootful iOS 15+ jailbreaks such as palera1n -f) are rootful: files install to the system partition (/Library/MobileSubstrate/DynamicLibraries, /Library/Themes). Debian architecture iphoneos-arm.",
+   "applies": {
+    "scheme": "rootful"
+   },
+   "require": {
+    "THEOS_PACKAGE_SCHEME": "(unset)",
+    "deb_Architecture": "iphoneos-arm",
+    "install_prefix": "/"
+   },
+   "cite": [
+    {
+     "file": "theos.dev/Packaging.md",
+     "match": "Use `iphoneos-arm` for rootful iOS"
+    },
+    {
+     "file": "theapplewiki/main/Rootless.wiki",
+     "match": "packages have always been installed directly to the"
+    }
+   ]
+  },
+  {
+   "id": "TWEAK-ROOTLESS",
+   "category": "packaging",
+   "statement": "Rootless (iOS 15+, Dopamine and palera1n default): everything lives under /var/jb, libraries use @rpath, Debian architecture iphoneos-arm64, THEOS_PACKAGE_SCHEME=rootless. Use rootless.h ROOT_PATH macros (libroot) instead of hardcoded paths. Always run `make clean` when switching schemes. A repo must list iphoneos-arm64 in its Release Architectures.",
+   "applies": {
+    "scheme": "rootless"
+   },
+   "require": {
+    "THEOS_PACKAGE_SCHEME": "rootless",
+    "deb_Architecture": "iphoneos-arm64",
+    "install_prefix": "/var/jb",
+    "TARGET": "iphone:clang:latest:15.0",
+    "ARCHS": "arm64 arm64e"
+   },
+   "cite": [
+    {
+     "file": "theos.dev/Rootless.md",
+     "match": "Rootless introduces a new target location, `/var/jb/`"
+    },
+    {
+     "file": "theos.dev/Rootless.md",
+     "match": "Setting the package architecture to `iphoneos-arm64`"
+    },
+    {
+     "file": "theos.dev/Rootless.md",
+     "match": "This new rootless scheme only supports iOS 15\\+"
+    },
+    {
+     "file": "theos.dev/Rootless.md",
+     "match": "You must run `make clean` when switching between a rootful and rootless build"
+    },
+    {
+     "file": "theapplewiki/main/Rootless.wiki",
+     "match": "Architecture: iphoneos-arm iphoneos-arm64"
+    },
+    {
+     "file": "dopamine/README.md",
+     "match": "A rootless semi-untethered jailbreak for iOS 15.0"
+    }
+   ]
+  },
+  {
+   "id": "TWEAK-ROOTHIDE",
+   "category": "packaging",
+   "statement": "Roothide (Dopamine-roothide): the bootstrap path is randomized and must never be hardcoded. Use jbroot() from roothide.h. Debian architecture iphoneos-arm64e, which has nothing to do with the arm64e CPU. Build with roothide/theos and THEOS_PACKAGE_SCHEME=roothide.",
+   "applies": {
+    "scheme": "roothide"
+   },
+   "require": {
+    "THEOS_PACKAGE_SCHEME": "roothide",
+    "deb_Architecture": "iphoneos-arm64e",
+    "path_api": "jbroot()"
+   },
+   "cite": [
+    {
+     "file": "theapplewiki/main/Roothide.wiki",
+     "match": "is always randomized, so it should not be hardcoded"
+    },
+    {
+     "file": "theapplewiki/main/Roothide.wiki",
+     "match": "iphoneos-arm'''64e'''"
+    },
+    {
+     "file": "roothide/README.md",
+     "match": "THEOS_PACKAGE_SCHEME=roothide"
+    }
+   ]
+  },
+  {
+   "id": "TWEAK-SCHEMES-IOS15",
+   "category": "packaging",
+   "statement": "On iOS 15+, which scheme a device can have depends on its jailbreak. palera1n (checkm8: A8–A11, arm64) offers both fakefs-rootful and rootless. Dopamine is rootless. Roothide is its own Dopamine-based variant. A12+ (arm64e) has no rootful option. Build the package for the scheme the device actually runs; the Hub reads it from the device.",
+   "applies": {
+    "ios_min": "15.0"
+   },
+   "require": {
+    "arm64": "rootless | rootful (palera1n fakefs) | roothide",
+    "arm64e": "rootless | roothide"
+   },
+   "cite": [
+    {
+     "file": "palera1n/palera1n.1",
+     "match": "is able to jailbreak the device in fakefs-rootful mode"
+    },
+    {
+     "file": "ellekit/README.md",
+     "match": "palera1n \\(jailbreak for A8-A11 on iOS 15.0\\+\\)"
+    },
+    {
+     "file": "dopamine/README.md",
+     "match": "A rootless semi-untethered jailbreak"
+    },
+    {
+     "file": "theapplewiki/main/Roothide.wiki",
+     "match": "Currently based on \\[\\[Dopamine\\]\\]"
+    }
+   ]
+  },
+  {
+   "id": "PKG-MANAGERS",
+   "category": "packaging",
+   "statement": "Package-manager floors: Cydia covers every rootful era. Zebra supports iOS 9+ (its README says it was built for iOS 9 up to 14). Sileo supports iOS 12+. Zebra doesn't check a repo's Release Architectures; Sileo, Cydia and apt do.",
+   "applies": {},
+   "require": {
+    "see": "sources/package-managers/deployment_targets.json"
+   },
+   "cite": [
+    {
+     "file": "theapplewiki/main/Zebra.wiki",
+     "match": "It supports iOS 9 and up"
+    },
+    {
+     "file": "zebra/README.md",
+     "match": "built to support iOS 9 up to iOS 14"
+    },
+    {
+     "file": "theapplewiki/main/Sileo.wiki",
+     "match": "Sileo supports all devices running iOS 12 and later"
+    },
+    {
+     "file": "theapplewiki/main/Rootless.wiki",
+     "match": "Zebra currently doesn't check this field"
+    }
+   ]
+  },
+  {
+   "id": "THEME-ENGINES",
+   "category": "theming",
+   "statement": "Theme engines: WinterBoard covers iOS 2.0–9.3.6 (themes in /Library/Themes). Anemone and SnowBoard replace it from iOS 7.0. One source asset set gets packaged per engine (per CLAUDE.md).",
+   "applies": {},
+   "require": {
+    "engine_by_ios": "<=6.x WinterBoard; 7.0-9.3.6 WinterBoard or Anemone/SnowBoard; >=10 Anemone/SnowBoard"
+   },
+   "cite": [
+    {
+     "file": "theapplewiki/main/WinterBoard.wiki",
+     "match": "WinterBoard supports iOS between 2.0 and 9.3.6"
+    },
+    {
+     "file": "theapplewiki/main/WinterBoard.wiki",
+     "match": "Both projects initially supported iOS 7.0 and later"
+    },
+    {
+     "file": "theapplewiki/main/WinterBoard.wiki",
+     "match": "WinterBoard themes are installed to"
+    }
+   ]
+  },
+  {
+   "id": "NET-TLS-ROOTS",
+   "category": "networking",
+   "statement": "Devices below iOS 10 don't trust ISRG Root X1, so they can't validate Let's Encrypt certificates. Below iOS 16 they don't trust ISRG Root X2 (the ECDSA chain). The backend check-in endpoint must offer a path old devices can use: plain HTTP on the LAN, or a certificate chain their trust store accepts.",
+   "applies": {
+    "ios_max": "9.3.6"
+   },
+   "require": {
+    "checkin_transport": "HTTP (LAN) or legacy-trusted chain; never Let's Encrypt-only HTTPS"
+   },
+   "cite": [
+    {
+     "file": "letsencrypt/certificate-compatibility.md",
+     "match": "iOS >= \\[10\\]"
+    },
+    {
+     "file": "letsencrypt/certificate-compatibility.md",
+     "match": "iOS >= \\[16\\]"
+    }
+   ]
+  },
+  {
+   "id": "NET-ATS",
+   "category": "networking",
+   "statement": "App Transport Security (blocks plain HTTP) applies to apps linked against the iOS 9.0 SDK or later. A Hub client that talks HTTP to the backend needs NSAppTransportSecurity exceptions when built with SDK 9+.",
+   "applies": {},
+   "require": {
+    "Info.plist": "NSAppTransportSecurity exception for the backend host if HTTP"
+   },
+   "cite": [
+    {
+     "file": "apple/docc/bundleresources/information-property-list/nsapptransportsecurity.md",
+     "match": "ATS operates by default for apps linked against the iOS 9.0"
+    }
+   ]
+  },
+  {
+   "id": "PORT-PER-ERA",
+   "category": "porting",
+   "statement": "Each major iOS release has a community porting guide listing what broke for tweaks. Read the guide for every iOS version you target.",
+   "applies": {},
+   "require": {
+    "see": "sources/theapplewiki/dev/Updating_extensions_for_iOS_*.wiki"
+   },
+   "cite": [
+    {
+     "file": "theapplewiki/dev/Updating_extensions_for_iOS_7.wiki",
+     "match": "."
+    },
+    {
+     "file": "theapplewiki/dev/Updating_extensions_for_iOS_15_16.wiki",
+     "match": "."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+Source: https://theapplewiki.com/wiki/Dev:Cynject
+Revision: 161264 (2022-11-14T19:25:29Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Injects a dynamic library into an already running process
+
+= Usage =
+
+    usage: cynject <pid> <dylib> [args...]
+
+= Example =
+
+== Description ==
+
+We want to get the bundle identifier for a certain process. 
+
+== Creating a dylib ==
+
+First we create a dylib. We have two different approaches to this. First is to use [[Dev:Theos|Theos]] and create a tweak. 
+
+<syntaxhighlight lang="logos">
+%ctor {
+	HBLogDebug(@"Bundle Identifier: %@", [%c(NSBundle) mainBundle].bundleIdentifier);
+}
+</syntaxhighlight>
+
+After installation, the dylib will be in <code>/Library/MobileSubstrate/DynamicLibraries</code>
+
+We could also use clang with [https://github.com/Stilldabomb/SSL-Data-Sniffing/blob/master/install.sh this install script] and create the dylib manually. 
+
+== Injecting ==
+
+Once we have the dylib
+
+# <code>cynject 443 absolute_path/to/your_dylib_path.dylib</code>
+
+== Profit ==
+
+The bundle identifier should appear in the syslog

@@ -1,0 +1,27 @@
+Source: https://theapplewiki.com/wiki/Dev:UIGlassButton
+Revision: 180495 (2023-08-07T01:35:05Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+[[Image:UIGlassButton.png|right|framed|A set of UIGlassButtons with different tint.]]
+
+'''UIGlassButton''' is a subclass of [[Dev:UIButton|UIButton]] which is a button with glassy look. It was once a public class in the 2.0 SDK beta period, but was dropped for some unknown reason. It remained as an undocumented class in UIKit until iOS 5.1.<ref>[http://stackoverflow.com/questions/9785586/problems-uiglassbutton-on-ios5-1 "Problems UIGlassButton on ios5.1"] {{webarchive|url=https://web.archive.org/web/20120619103300/http://stackoverflow.com/questions/9785586/problems-uiglassbutton-on-ios5-1 |date=1340101980 }}</ref>
+
+== Using UIGlassButton ==
+Since UIGlassButton is a UIButton, it can be used like a normal UIButton. UIGlassButton provides an additional property, <code>tintColor</code>, which you can use to change the color of the button.
+
+Example code:
+<syntaxhighlight lang="objc">
+UIGlassButton* glassButton1 = [[UIGlassButton alloc] initWithFrame:CGRectMake(20, 20, 200, 40)];
+[glassButton1 setTitle:@"Foo" forState:UIControlStateNormal];
+glassButton1.tintColor = [UIColor redColor];
+[glassButton1 addTarget:self action:@selector(dismiss) forControlEvents:UIControlEventTouchUpInside];
+[myView addSubview:glassButton1];
+[glassButton1 release];
+</syntaxhighlight>
+
+== References ==
+* Header: https://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIGlassButton.h
+
+<references/>
+
+{{occlass|library=UIKit.framework|navbox=on}}

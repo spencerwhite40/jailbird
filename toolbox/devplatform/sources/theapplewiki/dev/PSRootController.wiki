@@ -1,0 +1,51 @@
+Source: https://theapplewiki.com/wiki/Dev:PSRootController
+Revision: 161182 (2022-11-14T18:48:04Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''PSRootController''' is an abstract class that represents the root controller in a Preferences-like application.
+
+== Subclassing ==
+
+A subclass of PSRootController should override <tt>-setupRootListForSize:</tt>. According to how [[Dev:Preferences.app|Preferences.app]] is implemented, the method should look like this:
+
+<syntaxhighlight lang="objc">
+@interface MyRootController : PSRootController
+@end
+@implementation MyRootController
+-(void)setupRootListForSize:(CGSize)size {
+	PSSpecifier* spec = [[PSSpecifier alloc] init];
+		
+	PSListController* root = [[myFirstListController alloc] initForContentSize:size];
+	[spec setTarget:root];
+	root.rootController = self;
+	[root viewWillBecomeVisible:spec];
+	[spec release];
+	root.parentController = self;
+	
+	[self pushController:root];
+	[root release];
+}
+@end
+</syntaxhighlight>
+
+== Using ==
+
+To add the root controller view to your app, use this code:
+
+<syntaxhighlight lang="objc">
+-(void)applicationDidFinishLaunching:(UIApplication *)application {
+...
+	window.frame = [UIScreen mainScreen].applicationFrame;
+...
+	MyRootController* rootCtrler = [[MyRootController alloc] initWithTitle:@"Some Title" identifier:@"com.yourcompany.appName"];
+	[window addSubview:[rootCtrler contentView]];
+...
+}
+</syntaxhighlight>
+
+== External links ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/Preferences/PSRootController.h
+
+{{occlass|library=Preferences.framework|navbox=1}}
+[[Category:Preferences]]

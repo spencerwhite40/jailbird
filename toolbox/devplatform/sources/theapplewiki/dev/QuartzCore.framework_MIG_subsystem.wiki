@@ -1,0 +1,58 @@
+Source: https://theapplewiki.com/wiki/Dev:QuartzCore.framework/MIG_subsystem
+Revision: 278670 (2025-01-15T03:19:30Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+This page lists all known [[Dev:MIG subsystem|MIG subsystem]]s of [[Dev:QuartzCore.framework|QuartzCore]] in version 3.1. 
+
+== Core Animation Render Services ==
+=== General characteristics ===
+{| class="wikitable"
+|-
+! Bootstrap service name
+| <tt>com.apple.CARenderServer</tt>
+|-
+! Subsystem server symbol
+| <tt>CASCARenderServices_subsystem</tt>
+|-
+! Server prefix
+| CAS
+|-
+! Client prefix
+| _CAS
+|-
+! Routine IDs
+| 40,200 – 40,215
+|-
+! Routines count
+| 16
+|-
+! Client interface
+| [[Dev:QuartzCore.framework|QuartzCore.framework]]
+|}
+
+=== Routines ===
+{| class="wikitable"
+|-
+! ID
+! Routine & Arguments
+! High-level server receiver
+! High-level client call
+{{MIGSubsysRow|40,200|Ping||<tt>return;</tt>|{{ObjcCall|CATransaction|synchronize|Category=CATransactionPrivate}}, <tt>commit_buffer(_CAImageQueue*, CAImageQueueBuffer*, bool)</tt>}}
+{{MIGSubsysRow|40,201|RegisterClient||<tt>CA::Render::Server::register_client(unsigned, unsigned, unsigned, unsigned, CFDictionaryRef, unsigned*, unsigned*)</tt>|{{ObjcCall|CAContextImpl|initRemoteWithOptions:}}}}
+{{MIGSubsysRow|40,202|RegisterClientOptions||<tt>CA::Render::Server::register_client(unsigned, unsigned, unsigned, unsigned, CFDictionaryRef, unsigned*, unsigned*)</tt>|{{ObjcCall|CAContextImpl|initRemoteWithOptions:}}}}
+{{MIGSubsysRow|40,203|DeleteClient|||{{ObjcCall|CAContextImpl|invalidate}}, <tt>CA::Context::~Context()</tt>}}
+{{MIGSubsysRow|40,204|UpdateClient|||<tt>CAImageQueuePing(_CAImageQueue*)</tt>}}
+{{MIGSubsysRow|40,205|SetFence||<tt>CA::Render::Context::set_fence(unsigned, bool, unsigned, unsigned)</tt>|<tt>CA::Transaction::commit()</tt>}}
+{{MIGSubsysRow|40,206|CreateSlot|||{{ObjcCall|CAContextImpl|createSlot}}}}
+{{MIGSubsysRow|40,207|RenderClient|||CARenderServerRenderClient}}
+{{MIGSubsysRow|40,208|RenderClientList|||CARenderServerRenderClientList}}
+{{MIGSubsysRow|40,209|RenderDisplay|||CARenderServerRenderDisplay}}
+{{MIGSubsysRow|40,210|GetDisplays|||{{ObjcCall|CADisplay|displays|ClassMethod=1}}, {{ObjcCall|CADisplay|TVOutDisplay|ClassMethod=1}}, {{ObjcCall|CADisplay|mainDisplay|ClassMethod=1}}}}
+{{MIGSubsysRow|40,211|GetDisplayBounds|||{{ObjcCall|CADisplay|bounds}}}}
+{{MIGSubsysRow|40,212|GetFrameCounter||CAGetFrameCounter|CARenderServerGetFrameCounter}}
+{{MIGSubsysRow|40,213|GetDebugFlags||CAGetDebugFlags|CARenderServerGetDebugFlags}}
+{{MIGSubsysRow|40,214|SetDebugFlags||CASetDebugFlags|CARenderServerSetDebugFlags}}
+{{MIGSubsysRow|40,215|ImageProviderGetNeededSubImage|||<tt>CAImageProviderThread(void*)</tt>}}
+|}
+
+{{Navbox Classes|{{#titleparts:{{PAGENAME}}|1}}}}

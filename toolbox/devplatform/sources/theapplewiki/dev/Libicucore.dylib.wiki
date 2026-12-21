@@ -1,0 +1,35 @@
+Source: https://theapplewiki.com/wiki/Dev:Libicucore.dylib
+Revision: 161302 (2022-11-14T19:59:27Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{lowercase}}
+'''libicucore''' is a C/C++ library providing Unicode support.
+
+== Versions ==
+{| class="wikitable"
+|-
+! Firmware
+| 2.0
+| 2.1
+| 2.2
+| 3.0
+| 3.1
+| 3.2
+|-
+! ICU version
+| colspan="3" | 3.6
+| colspan="2" | 4.0
+| 4.2
+|-
+! dylib version
+| colspan="3" | 36 
+| colspan="2" | 40 
+| 42.1
+|}
+
+== References ==
+* Official website: http://site.icu-project.org/
+* API reference for version 4.0: http://icu-project.org/apiref/icu4c40/
+
+{{Navbox Frameworks}}
+[[Category:Dynamic Libraries]]

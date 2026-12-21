@@ -1,0 +1,119 @@
+Source: https://theapplewiki.com/wiki/Dev:CATransition
+Revision: 278728 (2025-01-15T03:44:40Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CATransition''' is an Objective-C wrapper for creating view transitions. As of 3.1.2, there are 11 types of transitions. 4 of them are SDK-compatible, but are the most boring ones. The following shows all 11 types of transition from picture "A" to "B" at 40%. The subtypes, if any, is "fromLeft".
+
+<gallery>
+Image:CATransition_cameraIris.png|cameraIris
+Image:CATransition_cube.png|cube
+Image:CATransition_fade.png|fade (kCATransitionFade)
+Image:CATransition_moveIn.png|moveIn (kCATransitionMoveIn)
+Image:CATransition_oglFlip.png|oglFlip
+Image:CATransition_pageCurl.png|pageCurl
+Image:CATransition_pageUnCurl.png|pageUnCurl
+Image:CATransition_push.png|push (kCATransitionPush)
+Image:CATransition_reveal.png|reveal (kCATransitionReveal)
+Image:CATransition_rippleEffect.png|rippleEffect
+Image:CATransition_suckEffect.png|suckEffect
+</gallery>
+
+== Subtype and filter ==
+
+{{main|Dev:CAFilter}}
+
+Many transitions have are further divided into several discrete subtypes. They often control the movement direction of the animation. 
+
+Some transitions accept addition arguments through the filter property, for example, you can set the location of suckEffect using
+<syntaxhighlight lang="objc">
+...
+CAFilter* filter = [CAFilter filterWithName:@"suckEffect"];
+[filter setValue:[NSValue valueWithCGPoint:CGPointMake(160, 240)] forKey:@"inputPosition"];
+transition.filter = filter;
+...
+</syntaxhighlight>
+
+{| class="wikitable"
+|-
+! Transition
+! Subtypes
+! Accepted parameters
+|-
+| moveIn<br />push<br />reveal
+| '''''fromLeft''''', fromRight, fromBottom, fromTop
+| -
+|-
+| pageCurl, pageUnCurl
+| fromLeft, fromRight, fromTop, '''''fromBottom'''''
+| <tt>float inputColor[];</tt>
+|-
+| cube<br />alignedCube
+| '''''fromLeft''''', fromRight, fromTop, fromBottom
+| <tt>float inputAmount;</tt> (perspective)
+|-
+| flip<br />alignedFlip<br />oglFlip
+| '''''fromLeft''''', fromRight, fromTop, fromBottom
+| <tt>float inputAmount;</tt>
+|-
+| cameraIris
+| -
+| <tt>CGPoint inputPosition;</tt>
+|-
+| rippleEffect
+| -
+| -
+|-
+| rotate
+| 90cw, 90ccw, 180cw, 180ccw
+| -
+|-
+| suckEffect
+| -
+| <tt>CGPoint inputPosition;</tt>
+|}
+
+== Availability ==
+<!-- 2.x: Check function _CARenderTransitionLookup -->
+<!-- 3.0+: Check function __ZN2CA6Render10Transition17lookup_transitionEj -->
+
+The following shows the availability of different CATransitions starting from 2.0:
+{| class="wikitable"
+|-
+! CATransition
+! Availability
+|-
+| fade<br />moveIn<br />push<br />reveal
+| (Public API) 2.0–
+|-
+| flip<br />alignedFlip<br />oglFlip
+| 2.0–
+|-
+| cube<br />alignedCube
+| 2.0–
+|-
+| pageCurl<br />pageUnCurl
+| 2.0–
+|-
+| rippleEffect
+| 2.0–
+|-
+| suckEffect
+| 2.0–
+|-
+| cameraIris<br />cameraIrisHollowOpen<br />cameraIrisHollowClose
+| 2.0–
+|-
+| rotate
+| 4.0–
+|-
+| spewEffect<br />genieEffect<br />unGenieEffect<br />twist<br />swirl<br />charminUltra<br />reflection<br /> zoomyIn<br />zoomyOut <br />mapCurl<br />mapUnCurl<br />oglApplicationSuspend<br />cameraIrisHollow
+| 2.0–2.2
+|-
+|}
+
+== External links ==
+
+* Official reference: [http://developer.apple.com/iphone/library/documentation/GraphicsImaging/Reference/CATransition_Class CATransition]
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/QuartzCore/CATransition2.h
+
+{{occlass|library=QuartzCore.framework|navbox=1}}

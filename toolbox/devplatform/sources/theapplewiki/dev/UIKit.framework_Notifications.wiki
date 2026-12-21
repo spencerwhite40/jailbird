@@ -1,0 +1,76 @@
+Source: https://theapplewiki.com/wiki/Dev:UIKit.framework/Notifications
+Revision: 160876 (2022-10-30T23:23:07Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+== Local Notifications ==
+{| class="wikitable sortable"
+|-
+! Name
+! Description
+! Firmware
+|-
+| UIApplicationSuspendedNotification
+| -
+| 2.0 –
+|-
+| [https://developer.apple.com/documentation/uikit/uiapplicationdidfinishlaunchingnotification UIApplicationDidFinishLaunchingNotification]
+| Posts after app launches.
+| 2.0 –
+|-
+| [https://developer.apple.com/documentation/uikit/uidevicebatteryleveldidchangenotification UIDeviceBatteryLevelDidChangeNotification]
+|Posts when battery level changes.
+| 3.0 — 
+|-
+| UIKeyboardCurrentInputModeDidChangeNotification
+| ''object'' of this notification is the [[Dev:UIKeyboardImpl|UIKeyboardImpl]] shared instance.
+| 2.0 –
+|-
+| UIKeyboardCandidateCorrectionDidChangeNotification
+| ''userInfo'' may contain a key '''correction''', whose value is a [[Dev:UIAutocorrectInlinePrompt|UIAutocorrectInlinePrompt]].
+| 3.0 –
+|-
+| UITextSelectionWillScroll
+| -
+| 3.0 –
+|- 
+| [https://developer.apple.com/documentation/uikit/uiwindowdidbecomevisiblenotification UIWindowDidBecomeVisibleNotification]
+| Posts when UIWindow is shown.
+| 2.0 –
+|-
+| [https://developer.apple.com/documentation/uikit/uiwindowdidresignkeynotification UIWindowDidResignKeyNotification]
+|Posts when UIWindow is no longer main window.
+| 2.0 –
+|-
+| [https://developer.apple.com/documentation/uikit/uiwindowdidbecomekeynotification UIWindowDidBecomeKeyNotification]
+| Posts when UIWindow is the main window.
+| 2.0 –
+|-
+| [https://developer.apple.com/documentation/uikit/uiwindowdidbecomehiddennotification UIWindowDidBecomeHiddenNotification]
+| Posts when UIWindow becomes hidden.
+| 2.0 –
+|-
+| [https://developer.apple.com/documentation/uikit/uiapplicationdidbecomeactivenotification UIApplicationDidBecomeActiveNotification]
+| Posts when app becomes active.
+| 2.0 –
+|}
+
+== Darwin Notifications ==
+{| class="wikitable sortable"
+|-
+! Name
+! Firmware
+|-
+| __UIKitDesktopImageChangedNotification
+| 2.0 –
+|-
+| AppleKeyboardsPreferencesChangedNotification
+| 2.0 –
+|-
+| com.apple.UIHierarchyDump.finished
+| 2.0 –
+|-
+| com.apple.UIScreenDump.finished
+| 2.0 –
+|}
+
+{{navbox Classes|UIKit.framework}}

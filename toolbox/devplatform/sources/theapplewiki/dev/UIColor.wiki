@@ -1,0 +1,165 @@
+Source: https://theapplewiki.com/wiki/Dev:UIColor
+Revision: 324193 (2026-01-02T20:31:37Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+<small>'''Languages: English &bull; [[Dev:UIColor/fr|français]]''' &bull; '''[[Dev:UIColor/th|ไทย]]'''</small>
+
+'''UIColor''' is a class representing a solid color or a pattern, similar to brushes in Windows GDI.
+
+== Predefined colors ==
+UIColor defines a list of commonly accessed colors. They can be received using {{ObjcCall|UIColor|''someColor''|ClassMethod=1}}, as listed below:
+
+=== Documented solid colors ===
+{| class="wikitable" style="text-align: left; width: 100%;"
+|- style="height: 50px;"
+| style="color: inherit; background-color: black;" width="5%" | 
+| width="15%" | <tt>blackColor</tt><br />0.000
+| style="color: inherit; background-color: #555;" width="5%" | 
+| width="15%" | <tt>darkGrayColor</tt><br />0.333
+| style="color: inherit; background-color: #AAA;" width="5%" | 
+| width="15%" | <tt>lightGrayColor</tt><br />0.667
+| style="color: inherit; background-color: white;" width="5%" | 
+| width="15%" | <tt>whiteColor</tt><br />1.000
+| style="color: inherit; background-color: #808080;" width="5%" | 
+| width="15%" | <tt>grayColor</tt><br />0.500
+
+|- style="height: 50px;"
+| style="color: inherit; background-color: red;" | 
+| <tt>redColor</tt><br />1.00, 0.00, 0.00
+| style="color: inherit; background-color: lime;" | 
+| <tt>greenColor</tt><br />0.00, 1.00, 0.00
+| style="color: inherit; background-color: blue;" |
+| <tt>blueColor</tt><br />0.00, 0.00, 1.00
+| style="color: inherit; background-color: cyan;" |
+| <tt>cyanColor</tt><br />0.00, 1.00, 1.00
+| style="color: inherit; background-color: yellow;" |
+| <tt>yellowColor</tt><br />1.00, 1.00, 0.00
+
+|- style="height: 50px;"
+| style="color: inherit; background-color: magenta;" | 
+| <tt>magentaColor</tt><br />1.00, 0.00, 1.00
+| style="color: inherit; background-color: #FF8000;" | 
+| <tt>orangeColor</tt><br />1.00, 0.50, 0.00
+| style="color: inherit; background-color: purple;" |
+| <tt>purpleColor</tt><br />0.50, 0.00, 0.50
+| style="color: inherit; background-color: #963;" |
+| <tt>brownColor</tt><br />0.60, 0.40, 0.20
+| style="color: inherit; background-color: white;" |
+| <tt>clearColor</tt><br />0.000 [0% alpha]
+
+|- style="height: 50px;"
+| style="color: inherit; background-color: white;" | 
+| <tt>lightTextColor</tt><br />1.000 [60% alpha]
+| style="color: inherit; background-color: black;" | 
+| <tt>darkTextColor</tt><br />0.000
+|}
+
+=== Undocumented solid colors ===
+
+{| class="wikitable" style="text-align: left; width: 100%;"
+|- style="height: 50px;"
+| style="color: inherit; background-color: #ABABAB;" width="5%" | 
+| width="20%" | <tt>tableSeparatorDarkColor</tt><br />0.67, 0.67, 0.67
+| style="color: inherit; background-color: #E0E0E0;" width="5%" | 
+| width="20%" | <tt>tableSeparatorLightColor</tt><br />0.88, 0.88, 0.88
+| style="color: inherit; background-color: white;" width="5%" | 
+| width="20%" | <tt>tableBackgroundColor</tt><br />1.00, 1.00, 1.00
+| style="color: inherit; background-color: #296ED4;" width="5%" | 
+| width="20%" | <tt>tableSelectionColor</tt><br /> 0.16, 0.43, 0.83
+
+|- style="height: 50px;"
+| style="color: inherit; background-color: #858f94;" | 
+| <tt>sectionListBorderColor</tt><br />0.52, 0.56, 0.58 [60% alpha]
+| style="color: inherit; background-color: #e6edfc;" | 
+| <tt>sectionHeaderBackgroundColor</tt><br />0.90, 0.93, 0.99 [80% alpha]
+| style="color: inherit; background-color: #ebf0fc;" | 
+| <tt>sectionHeaderOpaqueBackgroundColor</tt><br />0.92, 0.94, 0.99
+| style="color: inherit; background-color: #d9dee8;" | 
+| <tt>sectionHeaderBorderColor</tt><br />0.85, 0.87, 0.91
+
+|- style="height: 50px;"
+| style="color: inherit; background-color: #385487;" |
+| <tt>tableCellBlueTextColor</tt><br />0.22, 0.33, 0.53
+| style="color: inherit; background-color: #808080;" |
+| <tt>tableCellGrayTextColor</tt><br />0.50, 0.50, 0.50
+| style="color: inherit; background-color: #2957ff;" |
+| <tt>textFieldAtomBlueColor</tt><br />0.16, 0.34, 1.00
+| style="color: inherit; background-color: #6900bd;" |
+| <tt>textFieldAtomPurpleColor</tt><br />0.41, 0.00, 0.74
+
+|- style="height: 50px;"
+| style="color: inherit; background-color: #4d576b;" |
+| <tt>infoTextOverPinStripeTextColor</tt><br />0.30, 0.34, 0.42
+| style="color: inherit; background-color: #385487;" |
+| <tt>tableCellValue1BlueColor</tt><br />0.22, 0.33, 0.53
+| style="color: inherit; background-color: #526691;" |
+| <tt>tableCellValue2BlueColor</tt><br />0.32, 0.40, 0.57
+| style="color: inherit; background-color: black;" |
+| <tt>tableGroupedSeparatorLightColor</tt><br />0.00, 0.00, 0.00 [18% alpha]
+
+|- style="height: 50px;"
+| style="color: inherit; background-color: white;" |
+| <tt>tableCellPlainBackgroundColor</tt><br />1.00, 1.00, 1.00
+| style="padding: 0;" | <table width="100%" cellspacing="0"><tr><td style="color: inherit; background-color: #f7f7f7; height:21px; border-width: 0;"> </td></tr><tr><td style="color: inherit; background-color: white; height:21px; border-width: 0;"> </td></tr></table>
+| <tt>tableCellGroupedBackgroundColor</tt><br /><span style="font-size:0.5em;">0.97, 0.97, 0.97 (iPad) / 1.00, 1.00, 1.00 (iPhone)</span>
+| style="color: inherit; background-color: #ffffe8;" |
+| <tt>tableShadowColor</tt><br />1.00, 1.00, 0.91
+| style="color: inherit; background-color: black;" |
+| <tt>tableGroupedTopShadowColor</tt><br />0.00, 0.00, 0.00 [8% alpha]
+
+|- style="height: 50px;"
+| style="color: inherit; background-color: #0054a6;" |
+| <tt>selectionTintColor</tt><br />0.00, 0.33, 0.65 [20% alpha]
+| style="padding: 0;" | <table width="100%" cellspacing="0"><tr><td style="color: inherit; background-color: #426bf2; height:21px; border-width: 0;"> </td></tr><tr><td style="color: inherit; background-color: #684f45; height:21px; border-width: 0;"> </td></tr></table>
+| <tt>textCaretColor</tt><br /><span style="font-size:0.5em;">0.26, 0.42, 0.95 / 0.41, 0.31, 0.27 (MobileNotes)</span>
+| style="color: inherit; background-color: #426bf2;" |
+| <tt>selectionCaretColor</tt><br />0.26, 0.42, 0.95
+| style="color: inherit; background-color: #70a8fc;" |
+| <tt>selectionHighlightColor</tt><br />0.44, 0.66, 0.99 [18% alpha]
+
+|- style="height: 50px;"
+| style="color: inherit; background-color: #058cf5;" |
+| <tt>tableSelectionGradientStartColor</tt><br />0.02, 0.55, 0.96
+| style="color: inherit; background-color: #0a5ee8;" |
+| <tt>tableSelectionGradientEndColor</tt><br />0.04, 0.37, 0.91
+|}
+
+=== Patterns ===
+
+{| class="wikitable" 
+|- style="height: 52px;"
+| rowspan="6" style="padding:0px;" | [[Image:UIColorPatterns.png]]
+| <tt>pinStripeColor</tt> || UIPinStripe.png
+|- style="height: 51px;"
+| <tt>viewFlipsideBackgroundColor</tt><br />(Public) || UIStockImageWidgetBacksideBackground.png
+|- style="height: 51px;"
+| <tt>underPageBackgroundColor</tt> || UIStockImageUnderPageBackground.png
+|- style="height: 51px;"
+| <tt>noContentLightGradientBackgroundColor</tt> || UIStockImageNoContentLightGradientBackgroundColor.png
+|- style="height: 51px;"
+| <tt>noContentDarkGradientBackgroundColor</tt> || UIStockImageNoContentDarkGradientBackgroundColor.png
+|- style="height: 51px;"
+| <tt>scrollViewTexturedBackgroundColor</tt><br />(Public) || UIStockImageScrollViewTexturedBackgroundColor.png
+|}
+
+Note: the public colors {{ObjcCall|UIColor|scrollViewTexturedBackgroundColor|ClassMethod=1}} and {{ObjcCall|UIColor|groupTableViewBackgroundColor|ClassMethod=1}} return <tt>pinStripeColor</tt> on iPhone and <tt>clearColor</tt> on iPad.
+
+==== Custom Patterns ====
+
+If the default textures or colors don't suit, and you don't want a solid color, an image file can be loaded to behave similar to the Patterns above via {{ObjcCall|UIColor|colorWithPatternImage:|ClassMethod=1}}.
+
+If an image is too small to fit, the OS will tile the image over the screen, and this technique can be used to make backgrounds from small image files. If a image is too large, it continues off the screen.
+
+== CSS colors ==
+{{Function_signature
+|signature=-(NSString*)styleString
+|firmware=2.0 –
+}}
+
+UIColors can be converted to CSS colors by the <tt>-styleString</tt> method. For example, <tt>[[UIColor lightTextColor] styleString]</tt> gives <tt>@"rgba(255,255,255,153)"</tt>.
+
+== References ==
+* Official documentation: http://developer.apple.com/iphone/library/documentation/uikit/reference/UIColor_Class/Reference/Reference.html
+* Extra header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIColor2.h
+
+{{occlass|library=UIKit.framework|navbox=on}}

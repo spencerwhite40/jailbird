@@ -1,0 +1,25 @@
+Source: https://theapplewiki.com/wiki/Dev:UINavigationButton
+Revision: 285293 (2025-02-11T05:57:26Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UINavigationButton''' is a subclass of [[Dev:UIButton|UIButton]] which is the actual control that the [[Dev:UIBarButtonItem|UIBarButtonItem]]s represents.
+
+== Styles and bar styles ==
+{{scalable image|[[File:UINavigationButtons.png|center|framed|Showcase of different types of navigation buttons. <tt>s=</tt> here means the <tt>style</tt> and <tt>b=</tt> means <tt>barStyle</tt>. The first 4 rows are the rendering in iPhone mode and the last 4 rows are in iPad mode.]]}}
+
+As of 3.2, a UINavigationButton can accept 5 different kinds of styles, and 4 different kinds of bar styles, as shown above. The styles are:
+* '''0:''' Normal
+* '''1:''' Back
+* '''2:''' Done
+* '''3:''' Cancel
+* '''4:''' White (3.2 –)
+and the bar styles are:
+* '''0:''' UIBarStyleDefault
+* '''1:''' UIBarStyleBlack
+* '''2:''' UIBarStyleBlackTranslucent
+* '''3:''' Popover (3.2 –)
+
+== References ==
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UINavigationButton.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

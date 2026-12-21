@@ -1,0 +1,17 @@
+Source: https://theapplewiki.com/wiki/Dev:RemotePairing.framework
+Revision: 215691 (2024-06-02T13:50:46Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox Framework
+ | vis = Private
+ | since = ?
+ | classID = ?
+ | bundle = com.apple.RemotePairing
+ }}
+
+'''RemotePairing''' is a part of the developer tools that allow an iOS device to be paired via a shared iCloud account.
+
+{{stub|framework}}
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

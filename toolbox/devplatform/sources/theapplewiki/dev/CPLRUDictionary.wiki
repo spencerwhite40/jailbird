@@ -1,0 +1,31 @@
+Source: https://theapplewiki.com/wiki/Dev:CPLRUDictionary
+Revision: 278732 (2025-01-15T03:44:41Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CPLRUDictionary''' is a dictionary storing a limited set of data, with extra data filted out by last accessed time. LRU stands for Least Recently Used<ref name="tn">http://en.wikipedia.org/wiki/Cache_algorithms#Least_Recently_Used</ref>.
+
+<syntaxhighlight lang="objc">
+CPLRUDictionary* dict = [[CPLRUDictionary alloc] initWithMaximumCapacity:4];
+
+[dict setObject:@"1" forKey:@"first"];
+[dict setObject:@"2" forKey:@"second"];
+[dict setObject:@"3" forKey:@"third"];
+[dict setObject:@"4" forKey:@"fourth"];
+[dict objectForKey:@"first"];	// Bump "first" as most recently used.
+[dict setObject:@"5" forKey:@"fifth"];
+[dict setObject:@"6" forKey:@"sixth"]; 
+
+NSLog(@"%@", [dict allKeys]);	// Should have "first", "fourth", "fifth" and "sixth" in any order.
+
+[dict release];
+</syntaxhighlight>
+
+== References ==
+
+<references/>
+
+== External links ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/AppSupport/CPLRUDictionary.h
+
+{{occlass|library=AppSupport.framework|navbox=1}}

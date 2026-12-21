@@ -1,0 +1,24 @@
+Source: https://theapplewiki.com/wiki/Dev:Searchd
+Revision: 180299 (2023-07-27T19:12:02Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Runs as mobile user and is located in <code>/System/Library/PrivateFrameworks/Search.framework/searchd</code>
+
+= Bundle Identifier =
+
+<tt>com.apple.Search.framework</tt>
+
+= Research and Tweaks =
+
+[[Dev:SearchLoader|SearchLoader]]<ref>[http://theiostream.tumblr.com/post/54299348185/searchloader SearchLoader History] {{webarchive|url=https://web.archive.org/web/20140625102210/http://theiostream.tumblr.com/post/54299348185/searchloader |date=1403691730 }}</ref> was created by [[User:theiostream|theiostream]] from his research<ref>[http://theiostream.tumblr.com/post/36905860826/hacking-the-ios-spotlight Hacking the iOS Spotlight] {{webarchive|url=https://web.archive.org/web/20140625050404/http://theiostream.tumblr.com/post/36905860826/hacking-the-ios-spotlight |date=1403672644 }}</ref><ref>[http://theiostream.tumblr.com/post/54339870761/hacking-the-ios-spotlight-v2 Hacking the iOS Spotlight v2] {{webarchive|url=https://web.archive.org/web/20140625142501/http://theiostream.tumblr.com/post/54339870761/hacking-the-ios-spotlight-v2 |date=1403706301 }}</ref> in order to create additional SearchBundles
+
+[https://github.com/twodayslate/twerkdefined twerkdefined] was created for [[Dev:Tweak Battles|Tweak Battles]] and is an example of a tweak that adds search results to an already existing section ''while in the SpringBoard process''.
+
+= References =
+<references/>
+
+= External links =
+
+* [https://github.com/twodayslate/searchd-headers Class dumped headers]
+
+[[Category:Daemons]]

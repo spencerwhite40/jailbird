@@ -1,0 +1,14 @@
+Source: https://theapplewiki.com/wiki/ARM64
+Revision: 345719 (2026-09-12T22:20:44Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+The '''ARM64''' family of processors is a 64-bit variant of the 32-bit [[ARM]] processor family.
+
+== Devices ==
+* [[ARMv8]]: [[A7]], [[A8]], [[A8X]], [[A9]], [[A9X]], [[A10]], [[A10X]], [[T2]], [[A11]]
+* [[ARMv8.23|ARM64e]]: [[A12]], [[T8027|A12X/A12Z]], [[A13]], [[A14]], [[M1]], [[M1 Pro]], [[M1 Max]], [[M1 Ultra]], [[A14]], [[M2]], [[M2 Pro]], [[M2 Max]], [[M2 Ultra]], [[A16]], [[M3]], [[M3 Pro]], [[M3 Max]], [[M3 Ultra]], [[A17 Pro]], [[M4]], [[M4 Pro]], [[M4 Max]], [[A18]], [[A18 Pro]],  [[M5]], [[M5 Pro]], [[M5 Max]], [[M5 Ultra]], [[A19]], [[A19 Pro]], [[M6]], [[A20 Pro]]
+
+== See Also ==
+* [[ARM]]
+
+{{stub|hardware}}

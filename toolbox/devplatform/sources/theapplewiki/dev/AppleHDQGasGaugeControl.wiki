@@ -1,0 +1,79 @@
+Source: https://theapplewiki.com/wiki/Dev:AppleHDQGasGaugeControl
+Revision: 160594 (2022-10-28T12:45:12Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''AppleHDQGasGaugeControl''' is a kernel extension for managing the gas gauge device that monitors the battery.
+
+== Methods ==
+{| class="wikitable"
+|-
+! Selector !! Action !! Input !! Output
+|-
+| 0
+|  reset
+|  int flag
+| -
+|-
+| 1
+|  getHDQState
+| -
+|  uint64_t state
+|-
+| 2
+|  getDeviceConfiguration
+| -
+|  354 bytes of stuff
+|-
+| 3
+|  enableCurrentLog
+| -
+| - 
+|-
+| 6
+|  hdqBreak
+| -
+| -
+|-
+| 7
+|  hdqReadWriteByte
+| -
+| - 
+|-
+| 8
+|  hdqReadWord
+| -
+| - 
+|-
+| 9
+|  readBlock
+| -
+| -
+|-
+| 10
+|  ctlWriteWord
+| -
+| -
+|-
+| 11
+|  ctlReadWord
+| -
+| -
+|-
+| 14
+|  drainDataLog
+| -
+| -
+|-
+| 15
+|  writeBlock
+| -
+| -
+|-
+| 16
+|  interrupts
+| -
+| -
+|-
+|}
+
+'''NOTE:''' this table currently is only showing the selectors, the input / output will be documented later.

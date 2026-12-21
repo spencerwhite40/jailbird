@@ -1,0 +1,19 @@
+Source: https://theapplewiki.com/wiki/Dev:SpringBoardUIServices.framework
+Revision: 278681 (2025-01-15T03:19:34Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = ?
+| classID = SBUI / SBSUI
+}}
+
+'''SpringBoardUIServices.framework''' is a C (and partially Objective-C) library that allows you to invoke functions in [[Dev:SpringBoard.app|SpringBoard]] via IPC (Mach messages via [[Dev:MIG subsystem|MIG subsystem]]). 
+
+
+== SBSUI functions ==
+
+{{Function signature|signature=CFStringRef SBSUIWallpaperSetImageAsWallpaperForLocations(CGImage image, NSInteger locations);|firmware=old - 16.0}}
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

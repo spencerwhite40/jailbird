@@ -1,0 +1,104 @@
+Source: https://theapplewiki.com/wiki/Procursus
+Revision: 332880 (2026-04-17T23:41:55Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox software
+ | logo                   = [[File:Procursus.svg|150px]]
+ | author                 = {{plainlist|
+* [https://procursus.social/@hayden Hayden Seay]
+* [[User:kirb|Adam Demasi]]
+}}
+ | developer              = {{plainlist|
+* [https://procursus.social/@cameron Cameron Katri]
+* [https://procursus.social/@hayden Hayden Seay]
+}}
+ | released               = {{Start date and age|2020|06|03|df=yes}}
+ | repo                   = {{URL|https://github.com/ProcursusTeam/Procursus}}
+ | operating system       = [[Darwin]]
+ | language               = English
+ | genre                  = Bootstrap distribution
+ | website                = {{URL|https://docs.procurs.us/}}
+}}
+
+'''Procursus''' is a distribution of [[Wikipedia:Unix|Unix]] software for [[iOS]], [[macOS]], [[tvOS]], and other [[Darwin]]-based OSes.
+
+== Jailbreaks/Tools including Procursus ==
+{| class="wikitable"
+|-
+! Jailbreak/Tool
+! Supported systems
+|-
+| [[Chimera]]
+| iOS 12.0–12.5.5 (A7–A11)<br />iOS 12.0–12.1.4 (A12)<br />iOS 12.5.6–12.5.7 (with unofficial patch)
+|-
+| [[Odyssey]]
+| iOS/iPadOS 13.0–13.7
+|-
+| [[Taurine]]
+| iOS/iPadOS 14.0–14.3
+|-
+| [[Odysseyra1n]]
+| iOS/iPadOS 12.0–14.8.1
+|-
+| [[Palera1n]] [[rootless]]
+| iOS/iPadOS 15.0–16.3.1 (A8–A11)
+|-
+| [[Dopamine]] [[rootless]]
+| iOS/iPadOS 15.0-16.7.15 (arm64), iOS/iPadOS 15.0-16.5 (arm64e), iOS/iPadOS 15.0-16.5.1 (A12-A14)
+|}
+
+The following jailbreaks also include a version of Procursus, but the copy of Procursus has been modified.
+{| class="wikitable"
+|-
+! Jailbreak
+! Supported systems
+! Comment
+|-
+| [[Palera1n]] rootful
+| iOS/iPadOS 15.0–16.3.1 (A8–A11)
+| Uses a slightly modified iOS 14 rootful Procursus bootstrap with custom bootstrap repository with resigned packages
+|-
+| [[XinaA15]]
+| iOS/iPadOS 15.0–15.1.1 (A12–A15)
+| Uses an iOS 13 rootful Procursus bootstrap with various invasive patches and dyld hooks to run on rootless
+|}
+
+macOS does not require [[Jailbreak|jailbreaking]] to use Procursus.
+
+== Supported systems ==
+The following systems have binary repositories available on Procursus.
+{| class="wikitable"
+! System
+! Suite
+! Currently supported
+|-
+| iOS 12 Rootful
+| <code>iphoneos-arm64/1500</code>
+| {{no}}
+|-
+| iOS 13 Rootful
+| <code>iphoneos-arm64/1600</code>
+| {{no}}
+|-
+| iOS 14 Rootful
+| <code>iphoneos-arm64/1700</code>
+| {{yes}}
+|-
+| iOS 15 Rootless
+| <code>1800</code>
+| {{yes}}
+|-
+| iOS 16 Rootless
+| <code>1900</code>
+| {{yes}}
+|-
+| macOS 11–13
+| <code>big_sur</code>
+| {{yes}}
+|}
+
+''Note:'' There are some empty binary repositories for unsupported systems.
+
+{{Navbox Repositories}}
+
+[[Category:APT Repositories]]

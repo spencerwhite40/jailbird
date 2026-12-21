@@ -1,0 +1,43 @@
+Source: https://theapplewiki.com/wiki/Dev:CPPhoneNumber
+Revision: 278735 (2025-01-15T03:44:41Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CPPhoneNumber''' is a set of utility functions in [[Dev:AppSupport.framework|AppSupport]] for handling phone numbers.
+
+== Normalizing ==
+
+{{Function signature|signature=char *CPPhoneNumberCopyNormalized(char *);|firmware=? –}}
+CPPhoneNumberCopyNormalized returns a normalized copy<ref name="tn">https://developer.apple.com/library/mac/documentation/CoreFoundation/Conceptual/CFMemoryMgmt/Concepts/Ownership.html</ref> of a phone number.
+
+<syntaxhighlight lang="cpp">
+extern "C" char *CPPhoneNumberCopyNormalized(const char* number);
+
+char *pn = CPPhoneNumberCopyNormalized("+1 (555) 555-5555");
+printf("%s\n", pn); // 15555555555
+free(pn);
+
+</syntaxhighlight>
+
+== Comparing ==
+
+{{Function signature|signature=BOOL CPPhoneNumbersEqual(const char* number1,const char* number2, CFStringRef country);|firmware=? –}}
+CPPhoneNumbersEqual compares two phone numbers. It will automatically normalize the number, and add an country code if the number does not contain one. It is extremely useful, if you have to compare an incoming call against an user supplied phone number. 
+
+You could compare two German phone numbers like this:
+
+<syntaxhighlight lang="cpp">
+extern "C" CFStringRef CPPhoneNumberCopyHomeCountryCode();
+extern "C" BOOL CPPhoneNumbersEqual(const char* number1, const char* number2, CFStringRef country);
+
+BOOL equal = CPPhoneNumbersEqual("+49302270", "0302270", CPPhoneNumberCopyHomeCountryCode()); //should return YES, if you're phone is in Germany/using a german SIM Card
+</syntaxhighlight>
+
+== References ==
+
+<references/>
+
+== External links ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/AppSupport/CPPhoneNumber.h
+
+{{occlass|library=AppSupport.framework|navbox=1}}

@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/Dev:CoreMIDI.framework
+Revision: 164210 (2022-12-21T05:19:26Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 4.2
+| classID = MIDI
+}}
+
+Framework for communicating with MIDI devices.
+
+
+*  [https://developer.apple.com/documentation/coremidi Official Documentation]
+
+{{Navbox Frameworks}}

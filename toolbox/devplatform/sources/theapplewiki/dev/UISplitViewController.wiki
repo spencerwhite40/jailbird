@@ -1,0 +1,21 @@
+Source: https://theapplewiki.com/wiki/Dev:UISplitViewController
+Revision: 278719 (2025-01-15T03:40:50Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UISplitViewController''' is used for displaying two view controllers together. It should only be used for the iPad.
+
+== Showing the Master Controller in Portrait Mode ==
+{{function signature
+|signature=@property(assign,nonatomic) BOOL hidesMasterViewInPortrait;
+|firmware=3.2 —
+}}
+
+By default the master (left) controller is hidden in a pop-over in portrait mode. To make it appear in portrait mode too, one needs to set this property to YES.
+
+This is the mechanism used in [[Dev:Preferences.app|Preferences]].
+
+== References ==
+* Official reference: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISplitViewController_Class UISplitViewController]
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UISplitViewController.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

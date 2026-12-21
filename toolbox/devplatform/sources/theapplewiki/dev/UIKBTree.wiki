@@ -1,0 +1,482 @@
+Source: https://theapplewiki.com/wiki/Dev:UIKBTree
+Revision: 129000 (2022-10-14T17:30:34Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIKBTree''' is an undocumented class as of iOS 5.0 which represents iOS keyboard elements such as character key, shift key, delete key, language switch key and so on.
+
+== Types ==
+More than one classification Apple has made to UIKBTree, here are known:
+
+=== Generic Types ===
+The list is determined by the method <code>+[UIKBTree_Compile stringEnumForType:]</code>
+
+This kind of type is specified when creating an instance of UIKBTree: <code>UIKBTree *tree = [[UIKBTree alloc] initWithType:genericType]</code>
+{| class="wikitable"
+! Type
+! String Enumeration
+! Availability
+|-
+| 1
+| UIKBTreeTypeKeyboard
+|
+|-
+| 2
+| UIKBTreeTypeKeyplane
+|
+|-
+| 3
+| UIKBTreeTypeKeylayout
+|
+|-
+| 4
+| UIKBTreeTypeKeySet
+|
+|-
+| 5
+| UIKBTreeTypeGeometrySet
+|
+|-
+| 6
+| UIKBTreeTypeAttributeSet
+|
+|-
+| 7
+| UIKBTreeTypeList
+|
+|-
+| 8
+| UIKBTreeTypeKey
+|
+|-
+| 9
+| UIKBTreeTypeShape
+|
+|-
+| 10
+| UIKBTreeTypeAttributes
+|
+|-
+| 11
+| UIKBTreeTypeIdentifiers
+|
+|-
+| 12
+| UIKBTreeTypeAdaptiveKey
+| iOS 7.0+
+|-
+| 13
+| UIKBTreeTypeMergePolicy
+| iOS 8.0+
+|}
+
+=== Display Types ===
+The list is determined by the private C function <code>NSInteger displayTypeFromString(NSString *)</code>
+
+The display type is a property of any UIKBTree instance: <code>@property(assign) NSInteger displayType</code>
+{| class="wikitable"
+! colspan="2" | Display type
+! rowspan="2" | String representation
+! rowspan="2" | Availability
+|-
+! iOS 5.0 - 8.3
+! iOS 9.0+
+|-
+| colspan="2" | 0
+| String
+|
+|-
+| colspan="2" | 1
+| CandidateList
+|
+|-
+| colspan="2" | 2
+| Command
+|
+|-
+| colspan="2" | 3
+| Delete
+|
+|-
+| colspan="2" | 4
+| Dictation
+|
+|-
+| colspan="2" | 5
+| Dismiss
+|
+|-
+| colspan="2" | 6
+| Drag
+|
+|-
+| colspan="2" | 7
+| DualString
+|
+|-
+| colspan="2" | 8
+| DynamicString
+|
+|-
+| colspan="2" | 9
+| Emoji
+|
+|-
+| colspan="2" | 10
+| TenKeyKeyplaneSwitchOff
+|
+|-
+| colspan="2" | 11
+| TenKeyKeyplaneSwitchOn
+|
+|-
+| colspan="2" | 12
+| Handwriting
+|
+|-
+| colspan="2" | 13
+| International
+|
+|-
+| colspan="2" | 14
+| KeyplaneSwitch
+|
+|-
+| colspan="2" | 15
+| LeftDarkAndNoRightDivider
+|
+|-
+| colspan="2" | 16
+| LightBottom
+|
+|-
+| colspan="2" | 17
+| LightBottomAndRight
+|
+|-
+| colspan="2" | 18
+| More
+|
+|-
+| colspan="2" | 19
+| NoRightDivider
+|
+|-
+| colspan="2" | 20
+| NumberPad
+|
+|-
+| colspan="2" | 21
+| Return
+|
+|-
+| colspan="2" | 22
+| ReverseVerticalDark
+|
+|-
+| colspan="2" | 23
+| Shift
+|
+|-
+| colspan="2" | 24
+| SmallKana
+|
+|-
+| colspan="2" | 25
+| Space
+|
+|-
+| colspan="2" | 26
+| Tab
+|
+|-
+| colspan="2" | 27
+| Top-Level-Domain
+|
+|-
+| colspan="2" | 28
+| Top-Level-Domain-Variant
+|
+|-
+| colspan="2" | 29
+| TwoVerticalDark
+|
+|-
+| colspan="2" | 30
+| TwoVerticalLight
+|
+|-
+| colspan="2" | 31
+| VoicedKey
+|
+|-
+| colspan="2" | 32
+| MultitapComplete
+|
+|-
+| colspan="2" | 33
+| MultitapReverse
+|
+|-
+| colspan="2" | 34
+| WALongVowelSign
+|
+|-
+| colspan="2" | 35
+| TenKeyRoman
+|
+|-
+| colspan="2" | 36
+| EmojiInputView
+| iOS 6.0+
+|-
+| colspan="2" | 37
+| EmojiCategoryControl
+| iOS 6.0+
+|-
+| colspan="2" | 38
+| Letter-Line
+| iOS 8.0+
+|-
+| colspan="2" | 39
+| Bold
+| iOS 8.0+
+|-
+| colspan="2" | 40
+| Italic
+| iOS 8.0+
+|-
+| colspan="2" | 41
+| Underline
+| iOS 8.0+
+|-
+| colspan="2" | 42
+| Cut
+| iOS 8.0+
+|-
+| colspan="2" | 43
+| Copy
+| iOS 8.0+
+|-
+| colspan="2" | 44
+| Paste
+| iOS 8.0+
+|-
+| colspan="2" | 45
+| LeftArrow
+| iOS 8.0+
+|-
+| colspan="2" | 46
+| RightArrow
+| iOS 8.0+
+|-
+| colspan="2" | 47
+| PredictionActive
+| iOS 8.0+
+|-
+| -
+| 48
+| UCBSelectionBackground
+| iOS 9.0+
+|-
+| 48
+| 49
+| BIU
+| iOS 8.3+
+|-
+| 49
+| 50
+| Divider
+| iOS 8.3+
+|-
+| -
+| 51
+| Caps-Lock
+| iOS 9.0+
+|-
+| -
+| 52
+| Dictation-Display
+| iOS 9.3+
+|-
+| -
+| 53
+| MessageWriteboard
+| iOS 10.0+
+|}
+
+=== Interaction Types ===
+The list is determined by the private C function <code>NSInteger interactionTypeFromString(NSString *)</code>
+
+The interaction type is a property of any UIKBTree instance: <code>@property(assign) NSInteger interactionType</code>
+{| class="wikitable"
+! Display type
+! String representation
+! Availability
+|-
+| 0
+| None
+|
+|-
+| 1
+| String
+|
+|-
+| 2
+| Popup
+|
+|-
+| 3
+| CandidateList
+|
+|-
+| 4
+| Delete
+|
+|-
+| 5
+| Dictation
+|
+|-
+| 6
+| Dismiss
+|
+|-
+| 7
+| Drag
+|
+|-
+| 8
+| Handwriting
+|
+|-
+| 9
+| International
+|
+|-
+| 10
+| KeyplaneSwitch
+|
+|-
+| 11
+| More
+|
+|-
+| 12
+| Redo
+|
+|-
+| 13
+| Return
+|
+|-
+| 14
+| Shift
+|
+|-
+| 15
+| Space
+|
+|-
+| 16
+| Flick
+|
+|-
+| 17
+| Undo
+|
+|-
+| 18
+| EmojiInputView
+| iOS 6.0+
+|-
+| 19
+| EmojiCategoryControl
+| iOS 6.0+
+|-
+| 20
+| MultitapComplete
+| iOS 7.0+
+|-
+| 21
+| MultitapReverse
+| iOS 7.0+
+|-
+| 22
+| RecentInput
+| iOS 7.0+
+|-
+| 23
+| Clear
+| iOS 7.0+
+|-
+| 24
+| RevealHiddenCandidates
+| iOS 7.0+
+|-
+| 25
+| SelectNextCandidate
+| iOS 7.0+
+|-
+| 26
+| SelectPreviousCandidate
+| iOS 7.0+
+|-
+| 27
+| AcceptAutocorrection*
+| iOS 7.0+
+|-
+| 28
+| Bold
+| iOS 8.0+
+|-
+| 29
+| Italic
+| iOS 8.0+
+|-
+| 30
+| Underline
+| iOS 8.0+
+|-
+| 31
+| Cut
+| iOS 8.0+
+|-
+| 32
+| Copy
+| iOS 8.0+
+|-
+| 33
+| Paste
+| iOS 8.0+
+|-
+| 34
+| LeftArrow
+| iOS 8.0+
+|-
+| 35
+| RightArrow
+| iOS 8.0+
+|-
+| 36
+| AssertLayoutTag
+| iOS 8.0+
+|-
+| 37
+| Tab
+| iOS 9.0+
+|-
+| 38
+| Caps-Lock
+| iOS 9.0+
+|-
+| 39
+| Dictation-Display
+| iOS 9.3+
+|-
+| 40
+| MessageWriteboard
+| iOS 10.0+
+|}
+Note (*): It was AcceptAutoCorrection prior to iOS 8.0
+
+{{occlass|library=UIKit.framework|navbox=1}}

@@ -1,0 +1,30 @@
+Source: https://theapplewiki.com/wiki/Entitlements
+Revision: 214089 (2024-04-25T14:14:02Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Entitlements are held by binaries and are used to grant specific privileges to them. For example, an entitlement is required to be able to use some of [[Dev:CoreTelephony.framework|CoreTelephony.framework]]'s calling APIs, but a different entitlement is required to be able to read and write NVRAM data.
+
+They are verified using the [https://opensource.apple.com/source/libsecurity_codesigning/libsecurity_codesigning-55037.6/lib/SecTask.h SecTaskCopyValueForEntitlement] {{webarchive|url=https://web.archive.org/web/20220815090932/https://opensource.apple.com/source/libsecurity_codesigning/libsecurity_codesigning-55037.6/lib/SecTask.h |date=1660554572 }} function from [[Dev:Security.framework|Security.framework]].
+
+Entitlements were stored in XML format until iOS 15 (and equivalent operating system versions), where Apple changed to using DER-formatted entitlements inside binaries. However, using [[Dev:ldid|ldid]], you can still specify an XML file with your entitlements for pseudo-signing a binary.
+
+Each provisioning profile using in code-signing has its own collection of entitlements that it is allowed to grant binaries. If you try to sign a binary with entitlements that are not allowed in the provisioning profile, you will not be able to obtain a valid code signature on your binary.
+
+== How to dump from binaries ==
+
+Using [[Dev:ldid|ldid]] you can extract a property list containing the entitlements of a binary. To do so, you can do:
+ ldid -e binary
+
+For example, to dump SpringBoard's entitlements you would do:
+ ldid -e /System/Library/CoreServices/SpringBoard.app/SpringBoard
+
+== Known entitlements ==
+{{empty section | date=April 2024 | comment=This section could contain a table of binaries with their respective entitlements, their types (boolean or array), iOS versions where they exist, "Used by" and "Checked by". }}
+
+== External Links ==
+
+* [http://networkpx.blogspot.com/2009/06/incomplete-list-of-entitlement-keys.html KennyTM's incomplete list]
+* [[Apple Developer]] documentation:
+** [https://developer.apple.com/library/mac/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/AboutEntitlements.html About Entitlements]
+** [https://developer.apple.com/library/ios/documentation/IDEs/Conceptual/AppDistributionGuide/AddingCapabilities/AddingCapabilities.html Adding Capabilities]
+* [http://newosxbook.com/ent.jl OS X/iOS Entitlement Database]

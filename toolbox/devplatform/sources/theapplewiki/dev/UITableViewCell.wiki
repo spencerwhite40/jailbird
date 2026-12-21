@@ -1,0 +1,25 @@
+Source: https://theapplewiki.com/wiki/Dev:UITableViewCell
+Revision: 278717 (2025-01-15T03:40:49Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UITableViewCell''' is a view that displays a cell (row) in a [[Dev:UITableView|UITableView]]. 
+
+== Using text field in table cells ==
+{{function signature
+|signature=@property(readonly, retain, nonatomic) UITextField* editableTextField;
+|firmware=3.0 –
+}}
+You can associate a text field to a table view cell by initializing it with 
+<syntaxhighlight lang="objc">
+cell = [[[UITableViewCell alloc] initWithStyle:1000 reuseIdentifier:@"..."] autorelease];
+</syntaxhighlight>
+The properties of the extra text field can be edited via the <tt>editableTextField</tt> property. 
+
+Note that this text field is not very "smart". The table view won't scroll to a suitable position when the keyboard appears, for example. 
+
+== References ==
+* See also [[Dev:UITableViewCellLayoutManager|UITableViewCellLayoutManager]] for custom styling.
+* Official reference: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableViewCell_Class UITableViewCell]
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UITableViewCell2.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

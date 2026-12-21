@@ -1,0 +1,20 @@
+Source: https://theapplewiki.com/wiki/Dev:EmergencyAlerts.framework
+Revision: 349184 (2026-10-25T04:37:24Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 13.0
+}}
+
+EmergencyAlerts.framework is a private framework exclusive to iOS. It is a safety framework used to provide the user with Wireless Emergency Alerts from national and state level governments and/or emergency management agencies. Emergency alerts were initally added in iOS 6.1 with AT&T in 2013<ref>https://www.iphonejd.com/iphone_jd/2013/07/wireless-emergency-alerts-iphone.html</ref>, however this framework only appeared with iOS 13.
+
+In the United States, all alerts are relayed by the [[w:Integrated Public Alert and Warning System|FEMA Integrated Public Alert and Warning System]], and can originate from any civil authority, with the UK Government relaying alerts themself.
+
+It uses the [[SafetyAlerts.framework|SafetyAlerts]] framework to push the notification when received, causing the notification to open as a full alert on the user's screen to grab their immediate attention, without the need to require the user's touch (excluding in the [[Lock screen]] or on [[StandBy]] mode). SafetyAlerts also require an alert hash (called the <code>WeaHash</code>), and the <code>WeaMessage</code> itself.
+
+No matter the country the user may be in, it plays the [[w:Emergency Alert System|Emergency Alert System]]'s attention tone (a combination of both 853Hz and 962.5Hz sine waves) two times at full volume.
+
+{{stub|software}}
+
+{{Navbox Frameworks}}

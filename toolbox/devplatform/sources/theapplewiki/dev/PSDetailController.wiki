@@ -1,0 +1,53 @@
+Source: https://theapplewiki.com/wiki/Dev:PSDetailController
+Revision: 161186 (2022-11-14T18:49:00Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''PSDetailController''' is a view controller controlling a custom [[Dev:PSEditingPane|editing pane]]. 
+
+== Detail controller in Specifier plist ==
+
+PSDetailController is in fact a misnomer, because the ''detail'' key in the [[Dev:preferences specifier plist|preferences specifier plist]] can be any [[Dev:PSViewController|PSViewController]] (usually a subclass of [[Dev:PSListController|PSListController]]). Actually, the only requirement of the ''detail'' key is the class must adopt the informal protocol
+
+<syntaxhighlight lang="objc">
+@protocol PSDetailController <PSViewController>
+-(id)initForContentSize:(CGSize)size;
+-(void)viewWillBecomeVisible:(PSSpecifier*)spec;
+-(void)handleURL:(NSURL*)url;
+@optional
++(void)validateSpecifier:(PSSpecifier*)srcSpecifier;
+@end
+</syntaxhighlight>
+
+The ''detail'' controller class will be sent a <tt>+validateSpecifier:</tt> message if one exists right after the bundle is lazy-loaded:
+
+<syntaxhighlight lang="objc">
+@implementation PSRootController
+...
+-(void)lazyLoadBundle:(PSSpecifier*)srcSpecifier {
+        ...
+        if ([srcSpecifier->detailControllerClass respondsToSelector:@selector(validateSpecifier:)])
+                [srcSpecifier->detailControllerClass validateSpecifier:srcSpecifier];
+}
+...
+@end
+</syntaxhighlight>
+
+Whenever a view becomes visible, a detail controller class instance will be allocated with <tt>-initForContentSize:</tt>, and then call <tt>-viewWillBecomeVisible:</tt> to notify that the view becomes visibile. There is also some other calls to the controller but you'd better leave them untouched.
+
+<syntaxhighlight lang="objc">
+...
+id<PSDetailController> detailController = [[[spec->detailControllerClass alloc]
+                                                                         initForContentSize:someListController.view.bounds.size]
+                                                                         autorelease];
+detailController.rootController = _parentController.rootController;
+detailController.parentController = _parentController;
+[detailController viewWillBecomeVisible:spec];
+...
+</syntaxhighlight>
+
+== External links ==
+
+* Header: https://github.com/kennytm/iphone-private-frameworks/blob/master/Preferences/PSDetailController.h
+
+{{occlass|library=Preferences.framework|navbox=1}}
+[[Category:Preferences]]

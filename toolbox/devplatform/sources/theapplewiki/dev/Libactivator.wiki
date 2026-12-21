@@ -1,0 +1,386 @@
+Source: https://theapplewiki.com/wiki/Dev:Libactivator
+Revision: 190102 (2023-12-05T04:51:55Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{lowercase}}
+{{Infobox Package
+|developer=[[User:Rpetrich|Ryan Petrich]]
+|version=1.9.0
+|package=libactivator
+}}
+
+'''libactivator''' is a library that provides a centralized system of activation methods for all of our jailbroken extensions. To accomplish this, the hooks of the activation methods are in one centralized Substrate plugin, which uses small bundles and preference panes to select the activation method for each plugin.
+
+'''libactivator''' works by connecting an event (represented by an <code>LAEvent</code>) to one or multiple actions (represented by <code>LAListener</code>). Developers can create new events or actions to extend the functionality of a device.
+
+== How to use this library ==
+
+Headers are available from [https://github.com/rpetrich/libactivator Activator's GitHub project], and the library can be found at <code>/usr/lib/libactivator.dylib</code> on a device where Activator is installed. If using Theos, place the headers in <code>$THEOS/include/libactivator</code>, the library in <code>$THEOS/lib/</code>. 
+
+=== Include directive ===
+
+<syntaxhighlight lang="objc">
+#import <libactivator/libactivator.h>
+</syntaxhighlight>
+
+=== Makefile ===
+
+Add to your Makefile:
+
+* <code>activator</code> to the <code>XXX_LIBRARIES</code> variable.
+
+=== Packaging ===
+
+Packages that provide Activator actions or events (especially if this is their primary purpose) should set up a dependency on the earliest version of Activator they support, add to your package's control file:
+
+* <code>, mobilesubstrate (>= 0.9.5000), libactivator (>= 1.8.3)</code> to the <code>Depends</code> field.
+
+Packages that work without Activator installed but still provide some level of Activator integration should conflict with older versions of Activator that they are untested with, add to your package's control file:
+
+* <code>, mobilesubstrate (>= 0.9.5000)</code> to the <code>Depends</code> field.
+* <code>, libactivator (< 1.8.3)</code> to the <code>Conflicts</code> field.
+
+== Observing Events (via LAListener) ==
+
+There are three steps to follow: describing the action, implementing the code, and allowing users to change activation methods. Optionally, you can also add a method to register your plugin for a certain event on installation, which allows you to implement libactivator without confusing prior users.
+
+Listeners can only be registered within SpringBoard so if you need to operate within an application you will need to divide your project into a listener that acts as server and a client that receives data from the server. Use the [[Dev:IPC|IPC]] method that suits best for your necessities.
+
+=== Describing an Action ===
+
+Provide information about your listener to libactivator by specifying the group it belongs to, its name and a short description, along with metadata and an icon.
+
+==== Title and Description ====
+
+Provide all the textual information about your listener. You can do so by using a plist or a tweak-like package.
+
+===== Method One: No Code =====
+
+Create a file in the directory <code>/Library/Activator/Listeners/your.listener.identifier/</code> named <code>Info.plist</code> with the following contents:
+<syntaxhighlight lang="javascript">
+{
+    group = "My Listener Group";
+    title = "My Listener";
+    description = "Human Readable Description";
+    "compatible-modes" = ("springboard", "lockscreen", "application");
+}
+</syntaxhighlight>
+
+''To do: add a nice table specifying all the valid keys.''
+
+===== Method Two: Some Code =====
+
+The <code>LAListener</code> protocol contains a number of optional methods that are queried by Activator. These can be used if the exact title and description of listeners aren't known until runtime.
+
+<syntaxhighlight lang="objc">
+- (NSString *)activator:(LAActivator *)activator requiresLocalizedGroupForListenerName:(NSString *)listenerName {
+	return @"My Listener Group";
+}
+- (NSString *)activator:(LAActivator *)activator requiresLocalizedTitleForListenerName:(NSString *)listenerName {
+	return @"My Listener";
+}
+- (NSString *)activator:(LAActivator *)activator requiresLocalizedDescriptionForListenerName:(NSString *)listenerName {
+	return @"Human Readable Description";
+}
+- (NSArray *)activator:(LAActivator *)activator requiresCompatibleEventModesForListenerWithName:(NSString *)listenerName {
+	return [NSArray arrayWithObjects:@"springboard", @"lockscreen", @"application", nil];
+}
+</syntaxhighlight>
+
+''To do: add more API methods, and a short commented description about them.''
+
+=== Icon ===
+
+Provide a visual description of your listener. There are two available options to do so: PNG or PDF.
+
+===== Method One: No Code =====
+
+Place your icons in <code>/Library/Activator/Listeners/your.listener.identifier/</code>
+
+For the PNG, make a 29x29 pixels image named <code>icon-small.png</code>. Optionally an @2x version, <code>icon-small@2x.png</code>.
+
+For the PDF, make a vector image named <code>glyph.pdf</code>.
+
+===== Method Two: Some Code =====
+
+The <code>LAListener</code> protocol contains a number of optional methods that are queried by Activator. These can be used if the icon images of listeners aren't known until runtime.
+
+<syntaxhighlight lang="objc">
+//  Fast path that supports scale
+- (NSData *)activator:(LAActivator *)activator requiresIconDataForListenerName:(NSString *)listenerName scale:(CGFloat *)scale;
+- (NSData *)activator:(LAActivator *)activator requiresSmallIconDataForListenerName:(NSString *)listenerName scale:(CGFloat *)scale;
+//  Legacy
+- (NSData *)activator:(LAActivator *)activator requiresIconDataForListenerName:(NSString *)listenerName;
+- (NSData *)activator:(LAActivator *)activator requiresSmallIconDataForListenerName:(NSString *)listenerName;
+//  For cases where PNG data isn't available quickly
+- (UIImage *)activator:(LAActivator *)activator requiresIconForListenerName:(NSString *)listenerName scale:(CGFloat)scale;
+- (UIImage *)activator:(LAActivator *)activator requiresSmallIconForListenerName:(NSString *)listenerName scale:(CGFloat)scale;
+
+- (id)activator:(LAActivator *)activator requiresGlyphImageDescriptorForListenerName:(NSString *)listenerName;
+</syntaxhighlight>
+
+''To do: explain image-provider API.''
+
+=== Receiving Raw Events ===
+
+Receiving raw events causes the original event behaviour to be suppressed, even in cases where it could leave users "trapped" inside of the application. Listeners that support receiving raw event should specify 'receives-raw-events' = 1; in their listener's Info.plist. Most listeners '''should not''' need to receive raw events.
+
+[https://github.com/akeaswaran/ReachWeather/commit/ec0abf61#commitcomment-14259377 rpetrich comments on this and tells us the proper way to do it.]
+
+=== Implementing the Code ===
+
+Implementing the code can be done in two different methods, depending on your plugin. If you have an object that is always in memory, you can use method one, otherwise, use method two.
+
+==== Method One: Add the Code ====
+
+First, <code>#import <libactivator/libactivator.h></code> and have your class implement the LAListener protocol.
+
+To register for events, you must add a piece of code to your init method, replacing the parts as needed:
+<syntaxhighlight lang="objc">
+[LASharedActivator registerListener:YOUR_SHARED_OBJECT forName:@"your.listener.identifier"];
+</syntaxhighlight>
+
+Then, you must also implement two simple delegate methods:
+
+<syntaxhighlight lang="objc">
+- (void)activator:(LAActivator *)activator receiveEvent:(LAEvent *)event;
+- (void)activator:(LAActivator *)activator abortEvent:(LAEvent *)event;
+</syntaxhighlight>
+
+In the first method, you should first check if your plugin is already active. If it is active, you should deactivate your plugin and return. Otherwise, just activate your plugin. In addition, in the activator:recieveEvent: method, you must call [event setHandled:YES] if you wish to disable the default OS action for that activation event. If you do not set handled then receive event may be called twice for the same event. In the second method you should simply deactivate your plugin. 
+
+The implementation of these methods is left completely up to the programmer. The LAEvent objects can be used to discover more information about the event, such as the type, if you wish to perform a different action based on the type of event. Use the event's <code>userInfo</code> dictionary to get extra information. Do not use that information to disable certain types of events for your plugin!
+
+==== Method Two: New Object ====
+
+The second method of implementing '''libactivator''' is to insert a new class in your code, one instance of which is always initialized, and informs your main classes when an activation event has occurred (so your main plugin can activate). A sample class is provided below with placeholder comments where additional code would be needed:
+
+<syntaxhighlight lang="objc">
+#import <libactivator/libactivator.h>
+#import <UIKit/UIKit.h>
+
+@interface LAExample : NSObject <LAListener>
+@end
+
+@implementation LAExample
+
+- (void)activator:(LAActivator *)activator receiveEvent:(LAEvent *)event {
+	if (/* your plugin is activated */) {
+		// Dismiss your plugin
+		return;
+	}
+	
+	// Activate your plugin
+
+	[event setHandled:YES]; // To prevent the default OS implementation
+}
+
+- (void)activator:(LAActivator *)activator abortEvent:(LAEvent *)event {
+	// Dismiss your plugin
+}
+
++ (void)load {
+	if ([LASharedActivator isRunningInsideSpringBoard]) {
+		[LASharedActivator registerListener:[self new] forName:@"your.listener.identifier"];
+	}
+}
+
+@end
+</syntaxhighlight>
+
+==== Default Activation Methods ====
+
+To implement default activation methods, call <code>assignEvent:toListenerWithName:</code> before registering your listener:
+
+<syntaxhighlight lang="objc">
+if (![LASharedActivator hasSeenListenerWithName:@"your.listener.identifier"]) {
+	[LASharedActivator assignEvent:[LAEvent eventWithName:@"libactivator.motion.shake"] toListenerWithName:@"your.listener.identifier"];
+}
+</syntaxhighlight>
+
+=== Allowing Activator Assignment from a Settings Pane ===
+
+{{main|Dev:PreferenceLoader}}
+
+''Modern versions of Activator (1.1 and later) support assigning actions from the settings pane provided via Activator. This section provided for packages that wish to provide integration with their existing settings panes or apps.''
+
+==== Simple Method ====
+
+The simplest method to allow users to change activation methods is if you use [[Dev:PreferenceLoader|PreferenceLoader]] and a simple plist format. Then, you can just paste in this code to create a cell that when tapped will allow users to select an activation method (again replacing the package id with the correct one):
+<syntaxhighlight lang="xml">
+<dict>
+	<key>cell</key>
+	<string>PSLinkCell</string>
+	<key>label</key>
+	<string>Activation Methods</string>
+	<key>isController</key>
+	<true/>
+	<key>bundle</key>
+	<string>LibActivator</string>
+	<key>activatorListener</key>
+	<string>your.listener.identifier</string>
+</dict>
+</syntaxhighlight>
+
+If you are assigning a [[Dev:flipswitch|flipswitch]], it will be: <code>switch-flip.your.listener.identifier</code>
+
+==== Advanced Method ====
+
+A more complex method is to integrate the settings pane directly into your application's navigation controller:
+
+<syntaxhighlight lang="objc">
+LAListenerSettingsViewController *vc = [[LAListenerSettingsViewController new] autorelease];
+vc.listenerName = @"your.listener.identifier";
+[myNavigationController pushViewController:vc animated:YES];
+</syntaxhighlight>
+
+== Sending Events (via LAEvent) ==
+There are 2 steps to follow: dispatching event and providing metadata.
+
+=== Dispatching Events ===
+Custom events can be sent to assigned listeners by constructing an <code>LAEvent</code> object and passing it to the <code>sendEventToListener:</code> method. Activator will take care of looking up which listeners are assigned and delivering the event to them.
+
+Example event dispatch using the <code>_awayControllerUnlocked:</code> method of <code>SBIconController</code>
+<syntaxhighlight lang="objc">
+%hook SBIconController
+
+- (void)_awayControllerUnlocked:(id)unlocked {
+        LAEvent *event = [LAEvent eventWithName:@"your.event.identifier" mode:[LASharedActivator currentEventMode]];
+        [LASharedActivator sendEventToListener:event];
+        if (event.handled) {
+                NSLog(@"Event was handled by an assignment in Activator!");
+        }
+        %orig();
+}
+
+%end
+</syntaxhighlight>
+
+If the device is locked and one of the assigned listeners does not support receiving events at the lock screen, Activator will attempt to unlock the device. If a passcode is set, the user will be prompted to enter it.
+
+=== Providing Event Metadata ===
+Activator requires metadata on which events are possible to allow assignment through the settings pane.
+
+Create a file in the directory /Library/Activator/Events/your.event.identifier/ named Info.plist with the following contents:
+
+<syntaxhighlight lang="javascript">
+{
+	title = "Unlock Succeeded";
+	group = "Unlocking";
+	description = "Device unlock succeeded";
+}
+</syntaxhighlight>
+
+Alternatively, event metadata can be setup by passing an object conforming to <code>LAEventDataSource</code> to <code>LAActivator</code>'s <code>registerEventDataSource:forEventName:</code> method. This allows for adding and removing events based on runtime conditions.
+
+Equivalent example, performed in code:
+<syntaxhighlight lang="objc">
+@interface SomeDataSource: NSObject <LAEventDataSource>
+@end
+
+@implementation SomeDataSource
+
+static SomeDataSource *myDataSource;
+
++ (void)load
+{
+        @autoreleasepool {
+                myDataSource = [[SomeDataSource alloc] init];
+        }
+}
+
+- (id)init {
+        if ((self = [super init])) {
+                [LASharedActivator registerEventDataSource:self forEventName:@"your.event.identifier"];
+        }
+        return self;
+}
+
+- (void)dealloc {
+        [LASharedActivator unregisterEventDataSourceWithEventName:@"your.event.identifier"];
+        [super dealloc];
+}
+
+- (NSString *)localizedTitleForEventName:(NSString *)eventName {
+        return @"Unlock Succeeded";
+}
+
+- (NSString *)localizedGroupForEventName:(NSString *)eventName {
+        return @"Unlocking";
+}
+
+- (NSString *)localizedDescriptionForEventName:(NSString *)eventName {
+        return @"Device unlock succeeded";
+}
+
+@end
+</syntaxhighlight>
+
+Registering <code>LAEventDataSource</code>s must be performed from within SpringBoard.
+
+== Runtime access to Activator ==
+
+If you do not want to depend on libactivator being installed, you can use the following snippet as a starting line, to access Activator APIs:
+
+<syntaxhighlight lang="c">
+...
+dlopen("/usr/lib/libactivator.dylib", RTLD_LAZY);
+Class la = objc_getClass("LAActivator");
+if (la) { //libactivator is installed
+	...
+} else {  //libactivator is not installed
+	...
+}
+...
+</syntaxhighlight>
+
+== Examples ==
+
+=== LAListeners ===
+
+{| class="wikitable"
+|-
+! Project
+! Author
+|-
+| [https://github.com/hbang/BrightVol BrightVol]
+| [https://github.com/hbang HASHBANG]
+|-
+| [https://github.com/nickfrey/NowNow NowNow]
+| [https://github.com/nickfrey Nick Frey]
+|-
+| [https://github.com/twodayslate/slideback slideback]
+| [https://github.com/twodayslate twodayslate]
+|-
+| [https://github.com/c-ryan747/SpeakTime SpeakTime]
+| [https://github.com/c-ryan747 Callum Ryan]
+|-
+| [https://github.com/Sassoty/theos-examples/tree/master/activatorlistener ActivatorPopup]
+| [https://github.com/Sassoty Sassoty]{{Dead link|date=August 2023 |bot=InternetArchiveBot |fix-attempted=yes }}
+|}
+
+=== LAEvents ===
+
+{| class="wikitable"
+|-
+! Project
+! Author
+|-
+| [https://github.com/uroboro/UnlockEvents UnlockEvents]
+| [https://github.com/uroboro uroboro]
+|-
+| [https://github.com/r-plus/GeoEvent-for-Activator GeoEvent for Activator]
+| [https://github.com/r-plus/ r_plus]
+|-
+| [https://github.com/MiloSovoy/Dropped Dropped]
+| [https://github.com/MiloSovoy/ James-Isaac-Neutron] {{webarchive|url=https://web.archive.org/web/20230313063235/https://github.com/MiloSovoy/ |date=1678689155 }}
+|}
+
+== External links ==
+
+* [http://github.com/rpetrich/libactivator/tree/master/ libactivator GitHub]
+* [http://github.com/rpetrich/libactivator/blob/master/libactivator.h libactivator.h]
+* [http://jontelang.com/blog/2016/09/06/activator-101.html Tutorial to get started with Activator]
+
+{{Navbox Library}}
+[[Category:Directories in /Library]]

@@ -1,0 +1,22 @@
+Source: https://theapplewiki.com/wiki/Dev:Frameworks
+Revision: 215562 (2024-05-27T10:18:35Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''Frameworks''' are bundles that contain a linkable library (usually a dylib) and the associated resources and headers for development. 
+
+There are “public” and [[Dev:PrivateFrameworks|“private”]] frameworks. The former are usually well documented and prepared for use by general developers, while the latter are (supposed to be) restricted for internal use only. Public frameworks can be found in <code>/System/Library/Frameworks</code>, and private ones in <code>/System/Library/PrivateFrameworks</code>. Other than this artificial division, there are no differences between public and private frameworks.
+
+Since [[iPhone OS]] 3.1 and [[macOS]] 11 Big Sur, all libraries (both public and private) have been combined into a big cache file in <code>/System/Library/dyld/dyld_shared_cache_X</code> (where X is an architecture) to improve performance. See [[Dev:dyld_shared_cache|dyld_shared_cache]]. The original libraries are no longer useful for non-on-device-developers, so they are eliminated from the system. The framework folders still contain other resources, such as localization strings.
+
+Frameworks have an extension of <code>.framework</code>. Headers, if any, can be found in the SDK, stored in a subdirectory in the framework called <code>Headers</code>. 
+
+{{Navbox Frameworks}}
+
+== List of Frameworks ==
+{{main|Filesystem:/System/Library/Frameworks}}
+
+== References ==
+* [https://developer.apple.com/iphone/library/documentation/General/Conceptual/DevPedia-CocoaCore/Framework.html Apple's definition of frameworks]
+
+{{Navbox Library}}
+[[Category:Directories in /System/Library]]

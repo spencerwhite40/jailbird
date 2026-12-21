@@ -1,0 +1,13 @@
+Source: https://theapplewiki.com/wiki/Dev:AppTrackingTransparency.framework
+Revision: 125752 (2022-10-14T16:37:54Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 14.0
+| classID = AT
+}}
+
+*  [https://developer.apple.com/documentation/apptrackingtransparency Official Documentation]
+
+{{Navbox Frameworks}}

@@ -1,0 +1,14 @@
+Source: https://theapplewiki.com/wiki/Dev:FrontBoardServices.framework
+Revision: 278658 (2025-01-15T03:19:26Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = ?
+| classID = FB / FBS
+}}
+
+[[Dev:FrontBoardServices.framework|FrontBoardServices.framework]] is a C (and partially Objective-C) library that allows you to invoke functions in [[Dev:FrontBoard.app|FrontBoard]] via IPC (Mach messages via [[Dev:MIG subsystem|MIG subsystem]]). 
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

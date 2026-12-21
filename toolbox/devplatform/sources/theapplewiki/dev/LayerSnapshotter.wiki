@@ -1,0 +1,42 @@
+Source: https://theapplewiki.com/wiki/Dev:LayerSnapshotter
+Revision: 180504 (2023-08-07T04:16:10Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox Package
+|developer=Ryan Petrich
+|version=1.0
+|package=com.rpetrich.layersnapshotter
+}}
+
+'''LayerSnapshotter ''' adds APIs to snapshot UIViews and CALayers.
+
+== LayerSnapshotter Header ==
+<syntaxhighlight lang="logos">
+#import <UIKit/UIKit.h>
+#import <QuartzCore/QuartzCore.h>
+
+@interface CALayer (Snapshot)
+- (UIImage *)renderSnapshotWithScale:(CGFloat)scale;
+@end
+
+@interface UIView (Snapshot)
+- (UIImage *)renderSnapshot;
+@end
+
+@interface UIImage (Saving)
+- (BOOL)writeToFile:(NSString *)path atomically:(BOOL)atomically;
+@end
+</syntaxhighlight>
+
+== Example Use ==
+<syntaxhighlight lang="logos">
+UIView *newView = [[UIView alloc] initWithFrame:CGRectMake(0,0,320,480)];
+UIImage *imageOfView = [newView renderSnapshot];
+</syntaxhighlight>
+
+== References ==
+
+[http://modmyi.com/cydia/com.rpetrich.layersnapshotter ModMyI Package Info for LayerSnapShotter] {{webarchive|url=https://web.archive.org/web/20130513083015/http://modmyi.com/cydia/com.rpetrich.layersnapshotter |date=1368433815 }}<br />
+[https://github.com/rpetrich/JailbreakCon-Talk-2013/blob/master/18-layersnapshotter.h rpetrich Slide from WWJC 2013]
+
+{{Navbox Library}}

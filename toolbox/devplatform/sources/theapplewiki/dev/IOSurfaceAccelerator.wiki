@@ -1,0 +1,18 @@
+Source: https://theapplewiki.com/wiki/Dev:IOSurfaceAccelerator
+Revision: 278664 (2025-01-15T03:19:28Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''IOSurfaceAccelerator''' is an object for managing hardware accelerated transfers/scales between [[Dev:IOSurface|IOSurface]]s in the [[Dev:IOSurface.framework|IOSurface]] framework. It is only compatible with surfaces that have k32BGRAPixelFormat or k16LE565PixelFormat. Unlike IOSurface, it is not available on Snow Leopard.
+
+== Functions ==
+{{function signature
+|signature=OSReturn IOSurfaceAcceleratorCreate(CFAllocatorRef allocator, int type, IOSurfaceAcceleratorRef *outAccelerator);
+|firmware=3.0 –
+}}
+{{function signature
+|signature=OSReturn IOSurfaceAcceleratorTransferSurface(IOSurfaceAcceleratorRef accelerator, IOSurfaceRef source, IOSurfaceRef dest, CFDictionaryRef, void *);
+|firmware=3.0 –
+}}
+
+== References ==
+{{occlass|library=IOSurface.framework|navbox=1}}

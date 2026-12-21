@@ -1,0 +1,32 @@
+Source: https://theapplewiki.com/wiki/Dev:UISearchBar
+Revision: 278720 (2025-01-15T03:40:51Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UISearchBar''' is a rounded text field which a search icon.
+
+[[Image:UISearchBarSamples.png|right|frame|Examples of some UISearchBars. '''Top:''' having custom backgroundImage, contentInset and modified cancelButton. '''Bottom:''' usesEmbeddedAppearance]]
+
+== More control on appearance ==
+The SDK only provides methods to change the search bar's tint color, but there are undocumented methods for stronger controls.
+=== usesEmbeddedAppearance ===
+{{function signature|signature=@property(nonatomic,assign) BOOL usesEmbeddedAppearance;|firmware=3.0 –}}
+Setting this property to true will make the search bar appear as embedded, like within MobileMail.
+
+=== backgroundImage ===
+{{function signature|signature=@property(nonatomic,retain) UIImage* backgroundImage;|firmware=3.0 –}}
+Use this property to set any background for your search bar. Note that the image is always scaled, even if you make a stretched copy.
+
+=== contentInset ===
+{{function signature|signature=@property(nonatomic,assign) UIEdgeInsets contentInset;|firmware=3.0 –}}
+Set the padding between the text field and the background. Default is {0, 5, 0, 5}.
+
+=== cancelButton, searchField ===
+{{function signature|signature=@property(nonatomic,retain) UINavigationButton* cancelButton;|firmware=3.0 –}}
+{{function signature|signature=@property(nonatomic,readonly) UITextField* searchField;|firmware=3.0 –}}
+The cancel button and the text field can also be customized. In particular, the searchField's rightView is ''that'' bookmark button, which you can replace with your own.
+
+== References ==
+* Official reference: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UISearchBar_Class UISearchBar]
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UISearchBar2.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

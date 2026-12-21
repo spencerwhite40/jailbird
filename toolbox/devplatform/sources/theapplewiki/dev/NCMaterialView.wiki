@@ -1,0 +1,8 @@
+Source: https://theapplewiki.com/wiki/Dev:NCMaterialView
+Revision: 127638 (2022-10-14T16:56:09Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''NCMaterialView''' provides the blurred background and light header view for Notification UI Elements in iOS 10. This includes Banners, Notifications on the LockScreen and in Notification Center along with the background of the Control Center
+
+
+{{occlass|library=UserNotificationsUIKit.framework|navbox=1}}

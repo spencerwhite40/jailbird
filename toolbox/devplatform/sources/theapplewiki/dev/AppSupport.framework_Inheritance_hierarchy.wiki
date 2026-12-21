@@ -1,0 +1,29 @@
+Source: https://theapplewiki.com/wiki/Dev:AppSupport.framework/Inheritance_hierarchy
+Revision: 160597 (2022-10-28T12:51:46Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{IH boilerplate|tree=
+* [[Dev:NSObject|NSObject]]
+** [[Dev:CPExclusiveLock|CPExclusiveLock]]
+** [[Dev:CPRegularExpression|CPRegularExpression]]
+** [[Dev:_CPPowerAssertion|_CPPowerAssertion]]
+** [[Dev:CPDistributedNotificationCenter|CPDistributedNotificationCenter]]
+** [[Dev:CPDistributedMessagingCenter|CPDistributedMessagingCenter]]
+** [[Dev:CPDistributedMessagingCallout|CPDistributedMessagingCallout]]
+** [[Dev:CPNetworkObserver|CPNetworkObserver]]
+** [[Dev:_ReachabilityRequest|_ReachabilityRequest]]
+** [[Dev:CPAggregateDictionary|CPAggregateDictionary]]
+** [[Dev:InvocationTrampoline|InvocationTrampoline]]
+*** [[Dev:CapturedInvocationTrampoline|CapturedInvocationTrampoline]]
+*** [[Dev:OperationQueueInvocationTrampoline|OperationQueueInvocationTrampoline]]
+*** [[Dev:DelayedInvocationTrampoline|DelayedInvocationTrampoline]]
+*** [[Dev:ThreadedInvocationTrampoline|ThreadedInvocationTrampoline]]
+** [[Dev:CPSearchMatcher|CPSearchMatcher]]
+** [[Dev:PEPServiceConfiguration|PEPServiceConfiguration]]
+** [[Dev:CPLRUDictionary|CPLRUDictionary]]
+** [[Dev:CPLRUDictionaryNode|CPLRUDictionaryNode]]
+* [[Dev:NSThread|NSThread]]
+** [[Dev:_CPPowerAssertionThread|_CPPowerAssertionThread]]
+* [[Dev:NSOperation|NSOperation]]
+** [[Dev:CPDistributedMessagingAsyncOperation|CPDistributedMessagingAsyncOperation]]
+}}

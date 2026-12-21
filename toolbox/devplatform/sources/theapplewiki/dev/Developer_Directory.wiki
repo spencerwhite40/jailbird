@@ -1,0 +1,275 @@
+Source: https://theapplewiki.com/wiki/Dev:Developer_Directory
+Revision: 253881 (2024-10-06T23:59:51Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+This is a table showing a directory of tweak developers. This will include their handle, Twitter account, GitHub profile, and projects where applicable. This list was first made with tweak developers who have created a tweak of their own, and updated or released a tweak since evasi0n7 (7.0).
+
+This isn't intended to be a complete list. If you're a developer who has made tweaks or other notable project releases in this community, you can <span class="plainlinks">[{{fullurl: {{FULLPAGENAME}} | action=edit }} add yourself]</span> to this table. Make sure to keep the table in alphabetical order. Feel free to update your own entry as needed.
+
+{| class="wikitable sortable"
+! Name/Handle !! Twitter !! GitHub !! Recent Work
+|-
+| _Matchstic (Matt Clarke) || [https://twitter.com/_Matchstic @_Matchstic] || - || Convergance
+|-
+| _mxms (Maximus) || - || - || -
+|-
+| aarzee (Carlos Liam) || [https://twitter.com/carlosaarzee @carlosaarzee] || [https://github.com/aarzee @aarzee]{{Dead link|date=August 2023 |bot=InternetArchiveBot |fix-attempted=yes }} || Contractor
+|-
+| ac3xx (James Long) || [https://twitter.com/ac3xx @ac3xx] || [https://github.com/ac3xx @ac3xx] || -
+|-
+| Adolfoi_ || - || - || -
+|-
+| Adrian Granados || - || - || -
+|-
+| Aehmlo (Aehmlo Lxaitn) || [https://twitter.com/aehmlo @Aehmlo] || [https://github.com/Aehmlo @Aehmlo] || Badger 7, PowerDown Enhancer 2
+|-
+| alexzielenski (Alex Zielenski) || [https://twitter.com/alexzielenski @alexzielenski] || [https://github.com/alexzielenski @alexzielenski] || Zeppelin, ThemeEngine, Mousecape, artFileTool, sartFileTool, TinyBar
+|-
+| Alltim3h4ckers || - || - || -
+|-
+| ashikase (Lance Fetters) || [https://twitter.com/ashikase @ashikase] || [https://github.com/ashikase @ashikase] || CrashReporter
+|-
+| b3ll (Adam Bell) || [https://twitter.com/b3ll @b3ll] || [https://github.com/b3ll @b3ll] || -
+|-
+| Bailey Seymour || [http://twitter.com/baileyseymour_ @baileyseymour_] || [https://github.com/s0ulp1xel @s0ulp1xel]{{Dead link|date=August 2023 |bot=InternetArchiveBot |fix-attempted=yes }} || AppDye, UIColors
+|-
+| bd452 (Bryce Dougherty) || [https://twitter.com/bd452 @bd452] || [https://github.com/bd452 @bd452] || -
+|-
+| ben_gerard (Ben Gerard) || - || - || -
+|-
+| bensge (Benno Kraus) || [https://twitter.com/bensge @bensge] || [https://github.com/bensge @bensge] || -
+|-
+| Brogan Miner || [https://twitter.com/BroganMinerDev @BroganMinerDev] || [https://github.com/broha22 @broha22] || -
+|-
+| Callum Ryan || - || - || -
+|-
+| [mailto:me@cameronkatri.com Cameron Katri] || [https://twitter.com/KatriCameron @KatriCameron] || [https://github.com/CRKatri @CRKatri] || [https://git.cameronkatri.com/tweaks/tree/ QuickActions, BatteryPercent, HapticKeyboard] {{Webarchive|url=https://web.archive.org/web/20220819083257/https://git.cameronkatri.com/tweaks/tree/ |date=2022-08-19 }}
+|-
+| Christopher Anderson || [https://twitter.com/ChristopherA8 @ChristopherA8] || [https://github.com/ChristopherA8 @ChristopherA8] || Atlas, ChatWall
+|-
+| CoolStar || [https://twitter.com/coolstarorg @coolstarorg] || [https://github.com/coolstar @coolstar] || -
+|-
+| Cornelius Koetting || [https://twitter.com/C0rne1ius4 @C0rne1ius4] || [https://github.com/Bananastudios/ @Bananastudios] || Wolfram, Rhodium, Tatton, WhoPaysForLenses?, Palin, NoEmergency
+|-
+| Cykey (David Murray) || [http://twitter.com/icykey @iCykey] || [https://github.com/cykey @cykey] || Smart Search
+|-
+| Daniel Turner || - || - || -
+|-
+| Dave van Wijk || [https://twitter.com/DaveWijk @DaveWijk] || [https://github.com/vanwijkdave @vanwijkdave] || QuickLS, QuitAll, Ainsworth
+|-
+| DoK (Salvatore Ansani) || [https://twitter.com/DoK @DoK] || [https://github.com/ansani @ansani] || KiK Camera Sender / Shot From Camera
+|-
+| Elias Limneos || [https://twitter.com/limneos @limneos] || [https://github.com/limneos @limneos] || -
+|-
+| Esquilli || [https://twitter.com/Esquilli @Esquilli] || [https://github.com/Esquilli @Esquilli] || Scorpion, Viper, Lisa
+|-
+| Evan Swick || [http://twitter.com/e_swick @e_swick] || [https://github.com/eswick @eswick] || OS Experience, Harbor
+|-
+| evilgoldfish (Evan) || [https://twitter.com/evilgoldfish01 @evilgoldfish01] || [https://github.com/evilgoldfish @evilgoldfish] || -
+|-
+| EvilPenguin (James Emrich) || [https://twitter.com/EvilPenguin_ @EvilPenguin_] || [https://github.com/EvilPenguin @EvilPenguin] || -
+|-
+| expr (Fionn Kelleher) || - || - || -
+|-
+| F0u4d || - || - || -
+|-
+| FilippoBiga (Filippo Bigarella) || - || - || -
+|-
+| Finn Gaida || [https://twitter.com/fga @fga] || [https://github.com/finngaida @finngaida] || TwitterNotificationAnimation, Keyhook, Breadcrumb10
+|-
+| flux (Aditya K.) || - || - || -
+|-
+| freemanrepo (Majd Alfhaily) || - || - || -
+|-
+| Friggog (Charlie Hewitt) || [https://twitter.com/Friggog @Friggog] || [https://github.com/Friggog @Friggog] || -
+|-
+| Frostbitee08 (Rocco Del Priore) || - || - || -
+|-
+| Gabriele Filipponi || - || - || -
+|-
+| gertab || - || - || CallShortcut
+|-
+| GreenPaperClip (jonathan yazinski) || - || - || -
+|-
+| Guillermo Morán || [https://twitter.com/fr0st @fr0st] || [https://github.com/fr0stdev @fr0stdev] || Eclipse (1-4), AppDrawer
+|-
+| Haifisch (Dylan Laws) || [http://twitter.com/0x8badfl00d @0x8badfl00d] || [https://github.com/Haifisch @Haifisch] || RePower, SnowBoard
+|-
+| Hiraku || [http://twitter.com/hiraku_dev @hiraku_dev] || [https://github.com/hirakujira @hirakujira] || iKeywi, Pasithea, Apple File Conduit "2" (iOS 11+, arm64)
+|-
+| iakd || - || - || -
+|-
+| IAmOrion || - || - || -
+|-
+| Ian Burns (ianb821) || [https://twitter.com/ianb821 @ianb821] || [https://github.com/ianb821 @ianb821] || QRConversation, AlternateControls, MessageHeads, Vertex, GuestMode
+|-
+| ichitaso || [https://twitter.com/ichitaso @ichitaso] || [https://github.com/ichitaso @ichitaso] || NotifyWiFiX, IconTweak, Pasithea, PrimalFolder
+|-
+| iKilledAppl3 (J.K Hayslip) || [http://twitter.com/iKilledAppl3 @iKilledAppl3] || [https://github.com/iKilledAppl3 @iKilledAppl3] || CCWallCustomizer, NCWallCustomizer, StyloPowerDown
+|-
+| iKyle (Kyle Howells) || [http://twitter.com/freerunnering @freerunnering] || [https://github.com/freerunnering @freerunnering] {{webarchive|url=https://web.archive.org/web/20150815052414/https://github.com/freerunnering |date=1439616254 }} || Alympus, SwipeSelection
+|-
+| ilendemli (Muhammet Ilendemli) || - || - || -
+|-
+| iMokhles (Mokhlas Hussein) || [http://twitter.com/imokhles @iMokhles] || [https://github.com/iMokhles @iMokhles] || WAEnhancer, Rendarya, VBEnhancer, PHEnhancer
+|-
+| iNasser (Nasser Aldeen) || [http://twitter.com/v000000000 @v000000000] || [https://github.com/iNasser0 @iNasser0] || Predix, DockColor, iDevice Wise, Instant Compose
+|-
+| iNeal || - || - || -
+|-
+| insanj (Julian Weiss) || - || - || -
+|-
+| iOSMarvin || - || - || -
+|-
+| its_not_herpes (Ethan Arbuckle) || - || - || -
+|-
+| Ivano Bilenchi (Exile.90) || [https://twitter.com/ivanobilenchi @IvanoBilenchi] || [https://github.com/IvanoBilenchi @IvanoBilenchi] || iCleaner, iCleaner Pro
+|-
+| J_W97 (Jack Willis) || - || - || -
+|-
+| Jailpod || - || - || -
+|-
+| Jeepston || - || - || -
+|-
+| Jerry En || - || - || -
+|-
+| Jontelang (Jonathan Winger-Lang) || - || - || -
+|-
+| jzplusplus (Jay Zuerndorfer) || - || - || -
+|-
+| Karen Tsai (angelXwind) || [https://twitter.com/angelXwind @angelXwind] || [https://github.com/angelXwind @angelXwind] || mikoto, Forecast, JellyLock Unified, AirSpeaker, IneffectivePower, PreferenceOrganizer 2
+|-
+| kat || [https://twitter.com/arm64e @arm64e] || [https://github.com/KritantaDev @KritantaDev] || -
+|-
+| Kinan Saeb || [https://twitter.com/Kinan_iOS @Kinan_iOS] || - || Youtube Essentials
+|-
+| kirb (Adam Demasi) || [https://twitter.com/hbkirb @hbkirb] || [https://github.com/kirb @kirb] || Theos, Zebra, Cephei, Alderis
+|-
+| LacertosusDeus || [https://twitter.com/LacertosusDeus @LacertosusDeus] || [https://github.com/LacertosusRepo @LacertosusRepo] || Libellum, NowPlayingIcon
+|-
+| Majd Alfhaily || - || - || -
+|-
+| Marvin Schwalzik || - || - || -
+|-
+| max_katzmann (Max Katzmann) || - || - || -
+|-
+| merdok || [https://twitter.com/merdok_dev @merdok_dev] || - || UnlockSound, Appcon, Iconizer, Speak Notification, HUD Customizer, Badgomizer, Wake Info 2
+|-
+| MichaelSP1991 (Michael Poole) || [https://twitter.com/MichaelSP1991 @MichaelSP1991] || - || SubtleLock, WebShare, Ringdom
+|-
+| ming9010 || - || - || -
+|-
+| MPow (ManzoPower) || - || - || -
+|-
+| MTAC || [https://twitter.com/mtac8 @MTAC8] || [https://github.com/MTACS @MTACS] || Lynx, FingerLock, MagSafe, N95, DopeConvos
+|-
+| NoahDev || [https://twitter.com/NoahDev @NoahDev] || [https://github.com/NoahDev @NoahDev] || NoSpotlightBlur
+|-
+| Noeliel || [https://twitter.com/NoelielDev @NoelielDev] || - || Centered, QuickPass, StatusPeek, vHome
+|-
+| NoInfo07 (Nathan Parker) || [https://twitter.com/Nathan_Parker_ @Nathan_Parker_] || - || CustomMessages
+|-
+| nullpixel (Jamie Bishop) || [https://twitter.com/nullriver @nullriver] || [https://github.com/nullpixel1 @nullpixel1]{{Dead link|date=August 2023 |bot=InternetArchiveBot |fix-attempted=yes }} || NoBTCC, NoLowPowerLock, contribute to Limitless
+|-
+| openmind (Dimitar Marinov) || - || - || -
+|-
+| Optimo || [https://twitter.com/0ptimo @0ptimo] || - || BigBoss repository maintainer
+|-
+| phillipten (Phillip Tennen) || [https://twitter.com/phillipten @phillipten] || [https://github.com/Codyd51 @Codyd51] || Acute, Hermes, CamText
+|-
+| pimskeks (Nikias Bassen) || - || - || -
+|-
+| pod2g || - || - || -
+|-
+| PoomSmart || [https://twitter.com/PoomSmart @PoomSmart] || [https://github.com/PoomSmart @PoomSmart] || EmojiPort, YouPiP
+|-
+| pull3rb0y (Julian Rehorn) || [https://twitter.com/pull3rb0y @pull3rb0y] || [https://github.com/pull3rb0y @pull3rb0y] || pullbre4k
+|-
+| qwertyoruiop (Luca Todesco) || - || - || -
+|-
+| r0r0 (Rohit M.) || [https://twitter.com/r0r0m0ney @r0r0m0ney] || [https://github.com/r0r0 @r0r0] || Twitter Essentials, Mega Runner, iMessage7
+|-
+| r333d || [https://twitter.com/rweichler @rweichler] || [https://github.com/rweichler @rweichler] || Cylinder, [https://eqe.fm/about EQE] {{webarchive|url=https://web.archive.org/web/20190404204521/https://eqe.fm/about |date=1554410721 }}, jjjj
+|-
+| r_idn (RiDan) || - || - || -
+|-
+| rabih96 (Rabih M.) || [https://twitter.com/rabih96 @rabih96] || [https://github.com/rabih96 @rabih96] || MyBatteryAlerts, CCScale, VolumeStatus
+|-
+| Razzile || [https://twitter.com/Razzilient @Razzilient] || [https://github.com/Razzile @Razzile] || Candy Crusher, EasyRespring, KillSwitcher
+|-
+| rdrnt || [https://twitter.com/_rdrnt @_rdrnt] || [https://github.com/rdrnt @rdrnt] || Superslam, Trudeau
+|-
+| rob311 || [https://twitter.com/rob311apps @rob311apps] || - || OneThumb, ListeningLauncher, StopCCinApp
+|-
+| robottomdev || - || - || -
+|-
+| Ron Thakrar || [https://twitter.com/ronthakrar @ronthakrar] || - || ChangeAwake, AboutUDID, Controls for Spotify
+|-
+| rpetrich (Ryan Petrich) || [https://twitter.com/rpetrich @rpetrich] || [https://github.com/rpetrich @rpetrich] || <!-- [http://rpetri.ch/repo/ link] || [mailto:rpetrich@gmail.com] || --> -
+|-
+| RTech || - || - || -
+|-
+| rud0lf77 || - || - || -
+|-
+| Ruslan Ardashev || [https://twitter.com/ruse_Ardashev @ruse_Ardashev] || [https://github.com/ruslan120101 @ruslan120101] {{webarchive|url=https://web.archive.org/web/20160204045036/https://github.com/ruslan120101 |date=1454561436 }} || panicLock (free), panicLock Pro [iOS 7, iOS 8], nupsidedown, reachabilityToggles
+|-
+| rviraj (Raviraj Minawala) || [https://twitter.com/rv1raj @rv1raj] || [https://github.com/ravirajm @ravirajm] || -
+|-
+| ryebread761 || - || - || -
+|-
+| Sassoty (Noah Saso) || [https://twitter.com/Sassoty @Sassoty] || [https://github.com/Sassoty @Sassoty]{{Dead link|date=August 2023 |bot=InternetArchiveBot |fix-attempted=yes }} || ConvoProtect, GlowBadge, PulltoRespring, TypeRead, ScreenPainter, CamText
+|-
+| saurik (Jay Freeman) || [https://twitter.com/saurik @saurik] || [https://github.com/saurik @saurik] || -
+|-
+| sharedRoutine (Janosch H&uuml;bner) || [https://twitter.com/sharedRoutine @sharedRoutine] || [https://github.com/sharedRoutine @sharedRoutine] || AppHeads, MSGAutosave8
+|-
+| Shrugs (Matt Condon) || - || - || -
+|-
+| Simon Selg || [https://twitter.com/accuratweaks @AccuraTweaks] || [https://github.com/Cr4zyS1m0n @Cr4zyS1m0n]{{Dead link|date=August 2023 |bot=InternetArchiveBot |fix-attempted=yes }} || BetterWiFi7, QRMode, Call Enhancer, AutoRotateVideos (beta)
+|-
+| SkittyBlock || [https://twitter.com/skittyblock @Skittyblock] || [https://github.com/skittyblock @skittyblock] || -
+|-
+| Skylerk99 || - || - || -
+|-
+| SpiritOfLogic || - || - || -
+|-
+| Sticktron || - || - || -
+|-
+| Suhaib Alfaqeeh || - || - || -
+|-
+| switchpwn (Mustafa Gezen) || - || - || -
+|-
+| termus1997 || [https://twitter.com/termus1997 @termus1997] || - || AutoLoadTweets, NoNotificationCenterBlur
+|-
+| theiostream || - || - || -
+|-
+| TheJailPad || [https://twitter.com/TheJailPadApple @TheJailPadApple] || - || BatterySafe, CCBackground, PlayTask
+|-
+| TheNinjaprawn (George Dan) || [http://twitter.com/theninjaprawn @TheNinjaprawn] || [https://github.com/ninjaprawn @ninjaprawn] || ColorBar, FolderSwipe7, Voltage
+|-
+| tomf64 (Thomas Finch) || [https://twitter.com/tomf64 @tomf64] || [https://github.com/thomasfinch @thomasfinch] || Priority Hub, Dim
+|-
+| tweakcc (Alan Yip) || [https://twitter.com/tweakcc @tweakcc] || [https://github.com/a1anyip @a1anyip] || ProWidgets, StatusHUD 2
+|-
+| twodayslate || [https://twitter.com/twodayslate @twodayslate] || [https://github.com/twodayslate @twodayslate] || -
+|-
+| unlimapps || [https://twitter.com/unlimapps @unlimapps] || [https://github.com/eni9889 @eni9889] || -
+|-
+| uroboro || [https://twitter.com/uroboro845 @uroboro845] || [https://github.com/uroboro @uroboro] || FlipNC, 2048oard
+|-
+| VedBoon (Javier Brito) || - || - || -
+|-
+| VladMax Soft || - || - || -
+|-
+| vmanot (Vatsal Manot) || [https://twitter.com/vatsal_manot @vatsal_manot] || [https://github.com/vmanot @vmanot] || Athena 2, Disable Parallax Effect, Menu Button Emulator, Power Button Emulator, Verbal
+|-
+| winocm || [https://twitter.com/winocm @winocm] || [https://github.com/winocm @winocm] || -
+|-
+| xTM3x (Wilson) || [https://twitter.com/xtm3x @xTM3x] || [https://github.com/xthemaster3x @xthemaster3x] {{webarchive|url=https://web.archive.org/web/20160126191859/https://github.com/xthemaster3x |date=1453835939 }} || NoBlur, Dye, BIM, PAG
+|-
+| Zanif || - || - || -
+|}
+
+== External Links ==
+
+* A [http://www.reddit.com/r/jailbreak/wiki/twitter list] on the [http://www.reddit.com/r/jailbreak r/jailbreak] {{webarchive|url=https://web.archive.org/web/20130912133317/http://www.reddit.com/r/jailbreak |date=1378992797 }} wiki

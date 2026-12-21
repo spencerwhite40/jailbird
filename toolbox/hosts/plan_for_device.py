@@ -148,7 +148,24 @@ def plan(state, host, with_requirements=False):
                                  "note": "Tool is in the matrix but has no recipe entry (no AppleDB guide link)."})
     else:
         out["result"] = "No public jailbreak for this device on this or any reachable version."
+    out["dev_platform"] = dev_profile(row, choice)
     return out
+
+
+DEVP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "devplatform", "dev_profiles.json")
+
+
+def dev_profile(row, choice):
+    """What anything built for this device must follow, for the iOS it will END UP on (after any restore)."""
+    import re as _re
+    if not os.path.exists(DEVP) or row.get("family") not in ("iPhone", "iPad", "iPod touch"):
+        return None
+    profiles = load(DEVP)
+    ver = choice.get("target_version") if choice.get("action") != "stay" else row.get("version")
+    arch = (row.get("arch") or "").split(".")[0].replace("armv8", "arm64")
+    m = _re.match(r"[0-9.]+", ver or "")
+    p = profiles.get("%s|%s" % (arch, m.group(0) if m else ""))
+    return dict(p, guide="toolbox/devplatform/DEV_PLATFORM.md") if p else None
 
 
 def to_md(p):
@@ -167,6 +184,7 @@ def to_md(p):
     if p.get("device_context"):
         L.append("\n**From the device:**")
         L += [f"- {n['text']} _[{n['confidence']}]_" for n in p["device_context"]]
+    dp = p.get("dev_platform")
     for s in p["steps"]:
         L.append(f"\n## {s['phase'].title()}: {s.get('route') or s.get('tool')}")
         envs = s["env"] if isinstance(s.get("env"), list) else ([s["env"]] if s.get("env") else [])
@@ -174,6 +192,18 @@ def to_md(p):
             L.append(RE.to_md(e))
         if s.get("note"):
             L.append(s["note"])
+    if dp:
+        b, l, t = dp["build"], dp["language"], dp["tweak"]
+        L += ["\n## Building for this device afterwards (" + dp["arch"] + ", iOS " + dp["ios"] + ")",
+              f"- ARCHS: `{b['ARCHS']}` · deployment target `{b['IPHONEOS_DEPLOYMENT_TARGET']}` · Theos `TARGET = {b['theos_TARGET']}`",
+              f"- Xcode: {b['xcode']}" + (f" (must include {b['ARCHS_must_include']})" if b.get("ARCHS_must_include") else ""),
+              f"- Swift: {l['swift']} · C++: {l['cxx_stdlib']} · Concurrency: {l['swift_concurrency']}",
+              f"- UI: {dp['frameworks']['ui']}",
+              "- Package scheme(s): " + "; ".join(f"{k} → `{v['deb_Architecture']}`" for k, v in t["schemes"].items()),
+              "- Theme engines: " + ", ".join(dp["theming"]["engines"]),
+              f"- Backend link: " + dp["network"].get("checkin_transport", "HTTPS OK (Let's Encrypt X1 trusted)"),
+              f"- Porting guide: {dp['porting_guide']}" if dp.get("porting_guide") else "- Porting guide: none for this era",
+              f"- Rules applied: {', '.join(dp['rules'])} — see {dp['guide']}"]
     return "\n".join(L) + "\n"
 
 

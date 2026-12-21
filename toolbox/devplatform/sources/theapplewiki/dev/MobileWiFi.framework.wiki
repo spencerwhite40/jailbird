@@ -1,0 +1,120 @@
+Source: https://theapplewiki.com/wiki/Dev:MobileWiFi.framework
+Revision: 161344 (2022-11-14T22:09:40Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 3.0
+}}
+
+'''MobileWiFi''' is the framework that manages WiFi functionality on iOS. It powers [[Dev:WiFiPicker.servicebundle|WiFiPicker.servicebundle]], the Wi-Fi settings page and more. Its main purpose is to be a front-end to [[Dev:wifid|wifid]], which acquires its data directly from the kernel drivers. It replaces the obsolete '''Apple80211''' framework, but its methods are still available in IPConfiguration.bundle and bypasses wifid.
+
+MobileWiFi is a C API but [[Dev:WiFiKit.framework|WiFiKit.framework]] offers its functionality in a higher level ObjC API.
+
+For examples on how to use this framework, see the [[#Example Code|Example Code]] section of this page.
+
+* '''Note''': Your program needs the ''com.apple.wifi.manager-access'' entitlement to use '''any''' of the WiFiManager functions.
+
+= Example Code =
+
+This section includes example code that uses this framework. For more in-depth examples, see the following open-source projects:
+* [https://github.com/Cykey/wifi WiFi]
+* [https://github.com/Cykey/airscan Airscan]
+
+== Retrieving a list of known networks ==
+<syntaxhighlight lang="c">
+#include <MobileWiFi.h>
+
+WiFiManagerRef manager = WiFiManagerClientCreate(kCFAllocatorDefault, 0);
+
+CFArrayRef networks = WiFiManagerClientCopyNetworks(manager);
+
+NSLog(@"networks: %@", networks);
+
+CFRelease(manager);
+CFRelease(networks);
+</syntaxhighlight>
+
+== Getting the WiFi signal strength ==
+<syntaxhighlight lang="c">
+#include <math.h>
+#include <MobileWiFi.h>
+
+WiFiManagerRef manager = WiFiManagerClientCreate(kCFAllocatorDefault, 0);
+CFArrayRef devices = WiFiManagerClientCopyDevices(manager);
+
+WiFiDeviceClientRef client = (WiFiDeviceClientRef)CFArrayGetValueAtIndex(devices, 0);
+CFDictionaryRef data = (CFDictionaryRef)WiFiDeviceClientCopyProperty(client, CFSTR("RSSI"));
+CFNumberRef scaled = (CFNumberRef)WiFiDeviceClientCopyProperty(client, kWiFiScaledRSSIKey);
+
+CFNumberRef RSSI = (CFNumberRef)CFDictionaryGetValue(data, CFSTR("RSSI_CTL_AGR"));
+
+int raw;
+CFNumberGetValue(RSSI, kCFNumberIntType, &raw);
+
+float strength;
+CFNumberGetValue(scaled, kCFNumberFloatType, &strength);
+CFRelease(scaled);
+
+strength *= -1;
+
+// Apple uses -3.0.
+int bars = (int)ceilf(strength * -3.0f);
+bars = MAX(1, MIN(bars, 3));
+
+
+printf("WiFi signal strength: %d dBm\n\t Bars: %d\n", raw,  bars);
+
+CFRelease(data);
+CFRelease(scaled);
+CFRelease(devices);
+CFRelease(manager);
+
+</syntaxhighlight>
+
+== Scanning for nearby networks ==
+
+<syntaxhighlight lang="c">
+
+#include <MobileWiFi.h>
+
+static WiFiManagerRef _manager;
+static void scan_callback(WiFiDeviceClientRef device, CFArrayRef results, CFErrorRef error, void *token);
+
+int main(int argc, char **argv)
+{
+	_manager = WiFiManagerClientCreate(kCFAllocatorDefault, 0);
+
+	CFArrayRef devices = WiFiManagerClientCopyDevices(_manager);
+	if (!devices) {
+		fprintf(stderr, "Couldn't get WiFi devices. Bailing.\n");
+		exit(EXIT_FAILURE);
+	}
+
+	WiFiDeviceClientRef client = (WiFiDeviceClientRef)CFArrayGetValueAtIndex(devices, 0);
+
+	WiFiManagerClientScheduleWithRunLoop(_manager, CFRunLoopGetCurrent(), kCFRunLoopDefaultMode);
+	WiFiDeviceClientScanAsync(client, (CFDictionaryRef)[NSDictionary dictionary], scan_callback, 0);
+
+	CFRelease(devices);
+
+	CFRunLoopRun();
+
+        return 0;
+}
+
+static void scan_callback(WiFiDeviceClientRef device, CFArrayRef results, CFErrorRef error, void *token)
+{
+	NSLog(@"Finished scanning! networks: %@", results);
+
+	WiFiManagerClientUnscheduleFromRunLoop(_manager);
+	CFRelease(_manager);
+
+	CFRunLoopStop(CFRunLoopGetCurrent());
+}
+</syntaxhighlight>
+
+== References ==
+* Header: https://github.com/Cykey/ios-reversed-headers/blob/master/MobileWiFi/MobileWiFi.h
+
+{{Navbox Frameworks}}

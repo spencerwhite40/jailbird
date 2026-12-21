@@ -1,0 +1,14 @@
+Source: https://theapplewiki.com/wiki/Dev:CarPlay.framework
+Revision: 126098 (2022-10-14T16:38:16Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 12.0
+| classID = CP
+}}
+
+
+*  [https://developer.apple.com/documentation/carplay Official Documentation]
+
+{{Navbox Frameworks}}

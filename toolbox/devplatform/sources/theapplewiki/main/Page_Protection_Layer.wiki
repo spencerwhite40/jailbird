@@ -1,0 +1,11 @@
+Source: https://theapplewiki.com/wiki/Page_Protection_Layer
+Revision: 352383 (2026-11-29T22:56:00Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+The '''Page Protection Layer''' (PPL) is a security feature introduced in 2017 on A11-A14, M1, and S3-S10 processors on platforms other than macOS, running at a higher privilege level than the kernel, designed to deny user-space code modification after signature verification.<ref>https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf</ref> That is, its goal is to prevent an attacker from modifying a process's executable code or page tables, even after it obtains kernel RWX (read/write/execute) privileges. It accomplishes this by leveraging the proprietary APRR register to create a "kernel inside the kernel" to keep page tables read-only except from within PPL routines to limit entry points into kernel code that can modify page tables.<ref>{{Cite web|first=Brandon|last=Azad|title=The core of Apple is PPL: Breaking the XNU kernel's kernel|url=https://projectzero.google/2020/07/the-core-of-apple-is-ppl-breaking-xnu.html|date=2020-07-31|publisher=Google Project Zero}}</ref> This feature has been superseded by the [[Secure Page Table Monitor]] on all later processors, and in iOS 27, superseded by it on A13-A14 and M1 as well.
+
+== References ==
+
+{{reflist}}
+
+{{stub}}

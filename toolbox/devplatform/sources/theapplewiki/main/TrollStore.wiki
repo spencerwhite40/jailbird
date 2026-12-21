@@ -1,0 +1,429 @@
+Source: https://theapplewiki.com/wiki/TrollStore
+Revision: 331642 (2026-04-01T12:15:28Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox software
+| name = TrollStore
+| title = TrollStore
+| logo = {{appicon|[[File:TrollStore.png|85px]]}}
+| developer = [https://github.com/opa334 opa334], [https://github.com/alfiecg24 alfiecg24]
+| released = {{Start date|2022|09|03|df=yes}}
+| latest release version = 2.1.1
+| latest release date = {{Start date and age|2026|04|01|df=yes}}
+| repo = [https://github.com/opa334/TrollStore GitHub]
+| operating system = [[iOS]]
+| language = English
+| genre = Sideloading tool
+| website = https://github.com/opa334/TrollStore
+}}
+
+'''TrollStore''' is an on-device sideloading tool for [[iOS]] and [[iPadOS]]. It is used to install applications that are permanently-signed and that can possess arbitrary [[entitlements]]. This is only possible through exploitation of a CoreTrust bypass, which allows bypassing code-signing checks and appear as an App Store-signed binary. The original TrollStore used the [[CoreTrust Root Certificate Validation Vulnerability]], whereas TrollStore 2.0.0+ uses the [[CoreTrust Multiple Signer Validation Vulnerability]].
+
+It currently supports iOS 14.0 - iOS 16.6.1, 16.7 RC (20H18), and 17.0; an installation guide can be found [https://ios.cfw.guide/installing-trollstore here].
+
+Seemingly after the first two CoreTrust bugs were used for TrollStore, iOS 17.6 and 18.0 introduced a mitigation that prevents binaries not running as root from spawning binaries as root (using the <code>com.apple.private.persona-mgmt</code> entitlement). This means even with a CoreTrust bug, TrollStore may not work anymore on these versions despite a CoreTrust bypass, because it relies on a root helper for several tasks (e.g. app installations, refreshing icon cache). This change is viewable in the XNU source code [https://github.com/apple-oss-distributions/xnu/blob/8d741a5de7ff4191bf97d57b9f54c2f6d4a15585/bsd/kern/kern_exec.c#L3278 here].
+
+{{clear}}
+== Release History ==
+{| class="wikitable"
+! Version
+! Release Date
+! Change log
+! Download URL
+|-
+| 1.0
+| {{date|2022|09|02}}
+|
+* Initial release
+| [https://github.com/opa334/TrollStore/releases/download/1.0/com.opa334.trollstorehelper_1.0_iphoneos-arm.deb com.opa334.trollstorehelper_1.0_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.0/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.0/TrollStore.tar TrollStore.tar]
+|-
+| 1.0.1
+| rowspan="3" | {{date|2022|09|03}}
+|
+* Prevent opening undownloaded iCloud drive files
+* Fix a bug where TrollStore would crash when installing big apps
+* Show detailed error when an app install fails
+* (Hopefully) fix a bug where TrollStore would wrongly abort an app install because it thinks an app with the id is already installed
+
+TrollStore Installer silent update 09/03/2022, 03:23 PST
+
+* Support A12Z iPad Pro thanks to @udevsharold
+* Support A10 iPads thanks to @lunjielee
+| [https://github.com/opa334/TrollStore/releases/download/1.0.1/com.opa334.trollstorehelper_1.0_iphoneos-arm.deb com.opa334.trollstorehelper_1.0_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.1/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.1/TrollStore.tar TrollStore.tar]
+|-
+| 1.0.2
+|
+TrollStore changes:
+
+* Rework uicache code to work better, fixes bug in TrollStore installed apps (rebuild icon cache after updating)
+* Add force install option on already installed error
+* Some more bug fixes and stuff
+
+TrollInstaller changes:
+
+* Support for more iPads, if it still doesn't work for you, check https://gist.github.com/opa334/192dc36e8a6db4c0fe316de271d91a5f
+| [https://github.com/opa334/TrollStore/releases/download/1.0.2/com.opa334.trollstorehelper_1.0.2_iphoneos-arm.deb trollstorehelper_1.0.2_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.2/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.2/TrollStore.tar TrollStore.tar]
+|-
+| 1.0.3
+|
+* Fix installation (sorry about that)
+* Entitlement dumping no longer needs ldid installed
+* Use ldid -s flag instead of -S -M
+* Add "Uninstall TrollStore" option to persistence helper
+| [https://github.com/opa334/TrollStore/releases/download/1.0.3/com.opa334.trollstorehelper_1.0.3_iphoneos-arm.deb com.opa334.trollstorehelper_1.0.3_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.3/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.3/TrollStore.tar TrollStore.tar]
+|-
+| 1.0.4
+| rowspan="2" | {{date|2022|09|04}}
+|
+* Fix an issue where the ldidless entitlement dumping code would not work on non FAT binaries
+| [https://github.com/opa334/TrollStore/releases/download/1.0.4/com.opa334.trollstorehelper_1.0.4_iphoneos-arm.deb com.opa334.trollstorehelper_1.0.4_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.4/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.4/TrollStore.tar TrollStore.tar]
+|-
+| 1.0.5
+|
+Installer:
+
+* <s>Should work on A15 iPads now</s>
+* silent update: added ipod 7 support
+
+Store:
+
+* Installed apps should now get notification permissions (Notifications work now, but App Plugins still don't, so support is limited) (For already installed apps, just open the IPA in TrollStore once more)
+* Fix (un)installation of apps with weird file permissions (e.g. unc0ver)
+* Fix installing IPAs that are on iCloud Drive
+| [https://github.com/opa334/TrollStore/releases/download/1.0.5/com.opa334.trollstorehelper_1.0.5_iphoneos-arm.deb com.opa334.trollstorehelper_1.0.5_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.5/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.5/TrollStore.tar TrollStore.tar]
+|-
+| 1.0.6
+| {{date|2022|09|05}}
+|
+* Fix app plugins
+To make app plugins work for already installed apps, select "Rebuild Icon Cache" in TrollStore settings
+| [https://github.com/opa334/TrollStore/releases/download/1.0.6/com.opa334.trollstorehelper_1.0.6_iphoneos-arm.deb com.opa334.trollstorehelper_1.0.6_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.6/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.6/TrollStore.tar TrollStore.tar]
+|-
+| 1.0.7
+| {{date|2022|09|06}}
+|
+* Don't resign an app when the main binary is already signed with a fake root certificate
+* Don't resign an app when the Info.plist has a TSBundlePreSigned key that's set to YES
+* If ldid is not installed and an app is unsigned, throw an error instead of installing it because it would just crash on launch anyways
+* Improve entitlement dumping by using a system API instead of homebrewed file parsing code
+* This update mostly consists of contributions by @luken11 !
+
+Silent update:
+
+* Add iPad Mini 6 support to TrollInstaller
+| [https://github.com/opa334/TrollStore/releases/download/1.0.7/com.opa334.trollstorehelper_1.0.7_iphoneos-arm.deb com.opa334.trollstorehelper_1.0.7_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.7/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.7/TrollStore.tar TrollStore.tar]
+|-
+| 1.0.8
+| {{date|2022|09|09}}
+|
+* Pretend apps installed through TrollStore are ad hoc signed, not sure if this improves anything but I found some checks for it
+* Remove apple owned URL schemes when installing apps, prevents apps from breaking system functionality (if you have such an app installed, reinstall the IPA after updating to TrollStore 1.0.8)
+* Prevent deletion of group containers when another app is still uses it
+* Fix another small file permission problem when installing some very specific IPAs
+* Add a pop up when pressing an app in the list, currently only has an uninstall option
+* Code improvments, more detailed error messages on installation failure
+| [https://github.com/opa334/TrollStore/releases/download/1.0.8/com.opa334.trollstorehelper_1.0.8_iphoneos-arm.deb com.opa334.trollstorehelper_1.0.8_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.8/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.8/TrollStore.tar TrollStore.tar]
+|-
+| 1.0.9
+| rowspan="2" | {{date|2022|09|12}}
+|
+* Work around an ldid bug where the entitlements of root helpers would be stripped when signing them
+* Improve app list in apps tab (icons, versions, bundle identifiers) (partitially thanks to contributions from @tylinux)
+* Add an option to open an app to the menu that appears when pressing on an app in the apps tab (thanks to contributions from @SerenaKit)
+| [https://github.com/opa334/TrollStore/releases/download/1.0.9/com.opa334.trollstorehelper_1.0.9_iphoneos-arm.deb com.opa334.trollstorehelper_1.0.9_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.9/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.9/TrollStore.tar TrollStore.tar]
+|-
+| 1.0.10
+|
+* Work around an ldid bug where the entitlements of root helpers would be stripped when signing them
+* Improve app list in apps tab (icons, versions, bundle identifiers) (partitially thanks to contributions from @tylinux)
+* Add an option to open an app to the menu that appears when pressing on an app in the apps tab (thanks to contributions from @SerenaKit)
+| [https://github.com/opa334/TrollStore/releases/download/1.0.10/com.opa334.trollstorehelper_1.0.10_iphoneos-arm.deb com.opa334.trollstorehelper_1.0.10_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.10/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.0.10/TrollStore.tar TrollStore.tar]
+|-
+| 1.1
+| {{date|2022|09|22}}
+|
+* Sort app list by name
+* Improve app borders even more, they should look like the ones in App Store now
+* Fix an issue where apps with wrong icon sizes would appear incorrectly in TrollStore
+* Fix incorrect icon sizes on iPads
+* Kill apps when they are uninstalled
+* Improve uicache implementation a bit (should not bring any notable improvements though)
+* When a new TrollStore update is available, it will now show in both TrollStore settings and inside the (persistence) helper app alongside a button to install it
+| [https://github.com/opa334/TrollStore/releases/download/1.1/com.opa334.trollstorehelper_1.1_iphoneos-arm.deb com.opa334.trollstorehelper_1.1_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.1/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.1/TrollStore.tar TrollStore.tar]
+|-
+| 1.1.1
+| {{date|2022|09|29}}
+|
+* Work around some connectivity issues in TrollHelper and TrollStore on chinese devices
+* Fix a bug where an app could not be uninstalled if it doesn't have an Info.plist
+| [https://github.com/opa334/TrollStore/releases/download/1.1.1/com.opa334.trollstorehelper_1.1.1_iphoneos-arm.deb com.opa334.trollstorehelper_1.1.1_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.1.1/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.1.1/TrollStore.tar TrollStore.tar]
+|-
+| 1.1.2
+| {{date|2022|09|30}}
+|
+* Support opening/installing .tipa files, these are just .ipa files but renamed, unlike .ipa files they can be airdropped to your device however
+| [https://github.com/opa334/TrollStore/releases/download/1.1.2/com.opa334.trollstorehelper_1.1.2_iphoneos-arm.deb com.opa334.trollstorehelper_1.1.2_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.1.2/TrollInstaller.ipa TrollInstaller.ipa]<br />[https://github.com/opa334/TrollStore/releases/download/1.1.2/TrollStore.tar TrollStore.tar]
+|-
+| 1.2
+| {{date|2022|10|11}}
+|
+* Support detecting persistence helper installed into TrollHelperOTA user app
+* Actually fix chinese connectivity issues(?), thanks to @Halo-Michael
+* Fix persistence helper black screen when it's installed into apps that use a SceneDelegate
+TrollInstaller is now DEPRECATED and superseeded by TrollHelperOTA, installation guide available in README.
+| [https://github.com/opa334/TrollStore/releases/download/1.2/com.opa334.trollstorehelper_1.2_iphoneos-arm.deb com.opa334.trollstorehelper_1.2_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.2/TrollStore.tar TrollStore.tar]
+|-
+| 1.2.1
+| {{date|2022|10|17}}
+|
+* New safety features ensuring it's impossible to install IPAs that have the same identifier as system applications already installed on the device
+* Don't patch the Info.plist of TrollStore itself when updating TrollStore (important change to fix issues with updating to future updates)
+| [https://github.com/opa334/TrollStore/releases/download/1.2.1/com.opa334.trollstorehelper_1.2.1_iphoneos-arm.deb com.opa334.trollstorehelper_1.2.1_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.2.1/TrollStore.tar TrollStore.tar]
+|-
+| 1.2.2
+| {{date|2022|10|18}}
+|
+* Improve the safety checks added in the previous version, now they only affect system apps that are immutable (any apps that are not stored inside /var/containers)
+| [https://github.com/opa334/TrollStore/releases/download/1.2.2/com.opa334.trollstorehelper_1.2.2_iphoneos-arm.deb com.opa334.trollstorehelper_1.2.2_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.2.2/TrollStore.tar TrollStore.tar]
+|-
+| 1.3
+| {{date|2022|10|29}}
+|
+* Show alert with a lot of info about an app before installing it (Also available for already installed apps under "Show Details" when pressing them)
+* Add plus button to top right of app list, allows installing an app from either the files app or from a URL
+* Replace a system URL scheme that can be used by websites to directly open IPAs in TrollStore (Check README for more info)
+* Add a search bar at the top of the app list
+* Work around an issue where apps could become restricted for some reason (#292), if this happens to you, press "Reload Icon Cache" in TrollStore settings and it should fix itself
+* Add an option to temporarily register a TrollStore installed app as "User" (It will not launch in this state, but it's useful for adjusting it's settings, using iTunes file sharing or using Apps Manager on it)
+* Massive internal code refactors
+* Add a launch screen to fix a broken animation when opening the TrollStore app
+* Fix a bug where the persistence helper wouldn't show the uninstall button when injected into a system app
+NOTE: If you were not on 1.2.2 before installing this update, you will need to install the TrollStore tar twice (one time when you are already on 1.3) in order to get the URL scheme to work.
+| [https://github.com/opa334/TrollStore/releases/download/1.3/com.opa334.trollstorehelper_1.3_iphoneos-arm.deb com.opa334.trollstorehelper_1.3_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.3/TrollStore.tar TrollStore.tar]
+|-
+| 1.3.1
+| rowspan="2" | {{date|2022|10|30}}
+|
+* Fix crash on pressing cancel button on install alert
+* Fix installing IPAs from iCloud Drive when using the in app option
+| [https://github.com/opa334/TrollStore/releases/download/1.3.1/com.opa334.trollstorehelper_1.3.1_iphoneos-arm.deb com.opa334.trollstorehelper_1.3.1_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.3.1/TrollStore.tar TrollStore.tar]
+|-
+| 1.3.2
+|
+* Allow TrollStore to access Metal, fixes app crashes when bold text is enabled
+* Add info about what TCC apis / MobileGestalt keys an app can access, contributed by @luken11
+| [https://github.com/opa334/TrollStore/releases/download/1.3.2/com.opa334.trollstorehelper_1.3.2_iphoneos-arm.deb com.opa334.trollstorehelper_1.3.2_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.3.2/TrollStore.tar TrollStore.tar]
+|-
+| 1.3.4
+| {{date|2022|10|31}}
+|
+* Fix Fugu15 not working when installed through TrollStore
+* Make app details a little more accurate
+NOTE: The previously existant TSRootBinaries Info.plist is now depecrated and no longer needed, you might still want to include it to support older TrollStore versions
+
+NOTE: 1.3.3 had a bug where the update process was broken, if you updated to it and are in a broken state, use TrollHelper(OTA) to update to 1.3.4, sorry for the inconveniences.
+| [https://github.com/opa334/TrollStore/releases/download/1.3.4/com.opa334.trollstorehelper_1.3.4_iphoneos-arm.deb com.opa334.trollstorehelper_1.3.4_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.3.4/TrollStore.tar TrollStore.tar]
+|-
+| 1.3.5
+| {{date|2022|11|06}}
+|
+* Fix #336 (Trollstore shows the size of the software which multiplied by the number of times "Show Details" is clicked.)
+* Fix a bug with the update option in settings where it could wrongfully "update" to an outdated version of TrollStore in some rare edge cases
+| [https://github.com/opa334/TrollStore/releases/download/1.3.5/com.opa334.trollstorehelper_1.3.5_iphoneos-arm.deb com.opa334.trollstorehelper_1.3.5_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.3.5/TrollStore.tar TrollStore.tar]
+|-
+| 1.4
+| {{date|2022|11|19}}
+|
+* Adapt FuguInstall method for installing apps as it may be a little bit better (This only applies to NEWLY installed apps, but it shouldn't matter too much, if you for some reason want an app to be installed through this new method, you need to uninstall it and then reinstall the IPA)
+* Add a switch to enable / disable the TrollStore URL scheme (closes #344)
+* Add an option to configure when installation confirmation alerts should be shown
+* Fix an issue where apps in some cases could still replace system URL schemes, which would break system functionality
+* TrollStore installed apps can now be uninstalled from home screen
+* When uninstalling TrollStore, there now is an option to preserve the apps installed through it
+* Various code improvements and other smaller fixes
+| [https://github.com/opa334/TrollStore/releases/download/1.4/com.opa334.trollstorehelper_1.4_iphoneos-arm.deb com.opa334.trollstorehelper_1.4_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.4/TrollStore.tar TrollStore.tar]
+|-
+| 1.4.1
+| rowspan="2" | {{date|2022|11|20}}
+|
+* Fix all problems with apps getting restricted on iOS 14 once and for all
+* Disable home screen uninstallations of TrollStore apps again, because doing this would also cause the app to get restricted
+(If you already have an issue with restricted apps, reload icon cache once after installing this update)
+| [https://github.com/opa334/TrollStore/releases/download/1.4.1/com.opa334.trollstorehelper_1.4.1_iphoneos-arm.deb com.opa334.trollstorehelper_1.4.1_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.4.1/TrollStore.tar TrollStore.tar]
+|-
+| 1.4.2
+|
+* Fix an issue where apps could sometimes not be correctly marked as TrollStore apps, causing them to not appear in the TrollStore app list
+* Fix a theoretical issue that could maybe happen in some rare cases while adding an app to icon cache
+| [https://github.com/opa334/TrollStore/releases/download/1.4.2/com.opa334.trollstorehelper_1.4.2_iphoneos-arm.deb com.opa334.trollstorehelper_1.4.2_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.4.2/TrollStore.tar TrollStore.tar]
+|-
+| 1.4.3
+| {{date|2022|11|21}}
+|
+* Fix app group and plugin containers not being removed when uninstalling an app
+| [https://github.com/opa334/TrollStore/releases/download/1.4.3/com.opa334.trollstorehelper_1.4.3_iphoneos-arm.deb com.opa334.trollstorehelper_1.4.3_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.4.3/TrollStore.tar TrollStore.tar]
+|-
+| 1.4.4
+| {{date|2022|11|22}}
+|
+* Revert to old installation method, as the FuguInstall method caused too many weird unexplainable issues
+| [https://github.com/opa334/TrollStore/releases/download/1.4.4/com.opa334.trollstorehelper_1.4.4_iphoneos-arm.deb com.opa334.trollstorehelper_1.4.4_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.4.4/TrollStore.tar TrollStore.tar]
+|-
+| 1.4.5
+| {{date|2022|12|01}}
+|
+* Fix issues when installing apps that have a "com.apple" identifier prefix
+* Fix an issue in the uicache implementation that would cause group containers to not get removed when uninstalling an app from Home Screen (Home Screen uninstallations have therefore been reenabled but only on iOS 15, because iOS 14 still has the restriction issue)
+* Fix an issue where the Fugu15 app could show as a destination for the persistence helper
+* The option to refresh registrations in TrollHelper will now also show in the case where TrollStore itself has been uninstalled, but there are still TrollStore installed apps on the system
+* Add an option to copy a debug log in case of installation failures
+| [https://github.com/opa334/TrollStore/releases/download/1.4.5/com.opa334.trollstorehelper_1.4.5_iphoneos-arm.deb com.opa334.trollstorehelper_1.4.5_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.4.5/TrollStore.tar TrollStore.tar]
+|-
+| 1.5.0
+| {{date|2023|01|29}}
+|
+* Add „Advanced“ settings tab, contains the ability to switch between „installd“ and „Custom“ (un)installation methods
+Separate ldid updates from TrollStore updates, newest ldid version fixes a bug that TrollStore previously had to ship a hacky workaround for, this workaround was removed now
+* ldid will now be automatically installed/updated on TrollStore app launch when it’s either not installed already or the installed version is too outdated for the TrollStore version to support it
+* Fix an issue where uninstalling some applications could fail
+* Automatically make the „Reload Icon Cache“ button fix a stock iOS issue where a bloated icon cache could cause app installs and updates to cause severe system wide lag spikes (previously reloading icon cache did not fix this bloat issue, now it does)
+* Fix a bug where the group containers of app plugins could be incorrectly registered
+* Switch to TrollStore’s own CoreTrust certificate in favour of the previous „Worth doing badly“ certificate
+| [https://github.com/opa334/TrollStore/releases/download/1.5.0/com.opa334.trollstorehelper_1.5.0_iphoneos-arm.deb com.opa334.trollstorehelper_1.5.0_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.5.0/TrollStore.tar TrollStore.tar]
+|-
+| 1.5.1
+| {{date|2023|02|14}}
+|
+* Fix crash on uninstallation
+| [https://github.com/opa334/TrollStore/releases/download/1.5.1/com.opa334.trollstorehelper_1.5.1_iphoneos-arm.deb com.opa334.trollstorehelper_1.5.1_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/1.5.1/TrollStore.tar TrollStore.tar]
+|-
+| 2.0
+| rowspan="2" | {{date|2023|11|27}}
+|
+DO NOT INSTALL THIS ON IOS 14!!!!!!!!!!!!!!!!!!!!!!<br />
+DO NOT INSTALL THIS ON IOS 14!!!!!!!!!!!!!!!!!!!!!!<br />
+DO NOT INSTALL THIS ON IOS 14!!!!!!!!!!!!!!!!!!!!!!
+* Add support for iOS 15.5 - 16.6.1, 17.0 thanks to CVE-2023-41991 (Note that not all devices / versions have an install method, kfd devices will get one shortly by misaka, checkm8 devices can use the TrollHelper package, the arm64e OTA method has been updated to support a few more versions of iOS 15, which exactly we do not know yet, but 15.5 is definitely supported by it now)
+* Fix some minor bug where TrollStore wouldn't delete an apps data container when uninstalling it
+* Remove dependency on ldid
+* Add donation links
+Uses ChOma library for MachO parsing (not in the best state right now but it works for applying the bypass :D): https://github.com/opa334/ChOma
+
+Big thanks to @alfiecg24 for providing the bypass and helping with automating it using ChOma and @TheRealClarity for some minor contributions to ChOma.
+
+For early installing: If you can manage to replace a removable system app with PersistenceHelper_Embedded (using MDC / kfd), then reboot the device and run it afterwards, the replaced app can be used to install TrollStore.
+| [https://github.com/opa334/TrollStore/releases/download/2.0/com.opa334.trollstorehelper_2.0.0_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.0_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0/com.opa334.trollstorehelper_2.0.0_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.0_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.1
+|
+* Fix an issue with signing binaries that have load commands that ChOma doesn't understand (e.g. oobPCI inside Dopamine)
+* Fix an edge case that could cause trollstorehelper to crash when it can't find the code directory (as with the case above)
+| [https://github.com/opa334/TrollStore/releases/download/2.0.1/com.opa334.trollstorehelper_2.0.1_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.1_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.1/com.opa334.trollstorehelper_2.0.1_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.1_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.1/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.1/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.2
+| rowspan="6" | {{date|2023|11|28}}
+|
+* Reintroduce ldid as the signing method on iOS 14 because apparently the CodeSigning APIs TrollStore uses now were only introduced in iOS 15 :/, the previous two updates were broken so badly on iOS 14 that you cannot even update to this one using the app or a persistence helper installed into a system app anymore, to update use the method you originally installed TrollStore with, e.g. GTA Car Tracker or TrollHelper package if jailbroken, iOS 14 users who are still on 1.x can update to this one fine, sorry for the inconvienience!
+| [https://github.com/opa334/TrollStore/releases/download/2.0.2/com.opa334.trollstorehelper_2.0.2_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.2_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.2/com.opa334.trollstorehelper_2.0.2_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.2_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.2/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.2/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.3
+|
+* Use ldid on all versions again because there was a problem with Security.framework related to signing embedded frameworks that I couldn't find the fix for, when signing with ldid this problem does not occur so it will be used for the time being until I can find a fix or better solution
+| [https://github.com/opa334/TrollStore/releases/download/2.0.3/com.opa334.trollstorehelper_2.0.3_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.3_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.3/com.opa334.trollstorehelper_2.0.3_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.3_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.3/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.3/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.4
+|
+* Apparently ldid signed binaries do not work on iOS 16+ so we use Security.framework on iOS 16+ again (and yes, this still has the issue with embedded frameworks, that fix is still pending :/ but at least it doesn't affect 14-15 for now)
+| [https://github.com/opa334/TrollStore/releases/download/2.0.4/com.opa334.trollstorehelper_2.0.4_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.4_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.4/com.opa334.trollstorehelper_2.0.4_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.4_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.4/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.4/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.5
+|
+* Switch all versions back to ldid since the root cause of it not working on 15.5+ was that the ldid binary hosted on my GitHub wasn't signed with the new CoreTrust bug.... So ldid works on all versions now and that should fix all app crashing issues now (Make sure you update ldid to v2.1.5-procursus7-new in settings)
+| [https://github.com/opa334/TrollStore/releases/download/2.0.5/com.opa334.trollstorehelper_2.0.5_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.5_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.5/com.opa334.trollstorehelper_2.0.5_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.5_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.5/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.5/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.6
+|
+* Fix all installed apps getting the same data container (Apps installed with TrollStore 2.0.0 - 2.0.5 need to be reinstalled for this to be fixed for them)
+* Sync latest uicache changes from Procursus (Had one additional bug fix)
+* Fix some more uicache inaccuracies with data containers that I only noticed now due to the new data container fix now
+| [https://github.com/opa334/TrollStore/releases/download/2.0.6/com.opa334.trollstorehelper_2.0.6_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.6_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.6/com.opa334.trollstorehelper_2.0.6_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.6_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.6/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.6/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.7
+|
+* Restore support for apps that have the com.apple.private.security.no-sandbox entitlement (got broken in 2.0.6) (e.g. Dopamine, TrollSpeed, etc.)
+| [https://github.com/opa334/TrollStore/releases/download/2.0.7/com.opa334.trollstorehelper_2.0.7_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.7_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.7/com.opa334.trollstorehelper_2.0.7_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.7_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.7/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.7/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.8
+| {{date|2023|11|29}}
+|
+* Fix chinese wifi issues on iOS 16+ (Contributed by @Halo-Michael)
+* Deprecate TSBundlePreSigned in favour of TSPreAppliedExploitType (1 for signed with old bug, 2 for signed with new bug) TSBundlePreSigned=1 is treated as TSPreAppliedExploitType=1 (Contributed by @luken11)
+| [https://github.com/opa334/TrollStore/releases/download/2.0.8/com.opa334.trollstorehelper_2.0.8_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.8_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.8/com.opa334.trollstorehelper_2.0.8_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.8_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.8/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.8/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.9
+| {{date|2024|01|11}}
+|
+* Add the ability for TrollStore itself to enable developer mode on iOS 16+ (Contributed by @dhinakg)
+* Add an error message when encrypted binaries are found
+| [https://github.com/opa334/TrollStore/releases/download/2.0.9/com.opa334.trollstorehelper_2.0.9_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.9_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.9/com.opa334.trollstorehelper_2.0.9_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.9_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.9/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.9/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.10
+| rowspan="2" | {{date|2024|01|12}}
+|
+* Fix a 2.0.9 regression where app installations would fail with error 175 if any of the binaries contained inside the app had no entitlements at all
+* Improve encryption detection code to not produce an error if only some binaries are encrypted, now as long as the main binary is decrypted, only a warning will be shown
+| [https://github.com/opa334/TrollStore/releases/download/2.0.10/com.opa334.trollstorehelper_2.0.10_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.10_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.10/com.opa334.trollstorehelper_2.0.10_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.10_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.10/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.10/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.11
+|
+* Fix a UI bug where app icons could appear in the wrong row under certain conditions
+| [https://github.com/opa334/TrollStore/releases/download/2.0.11/com.opa334.trollstorehelper_2.0.11_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.11_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.11/com.opa334.trollstorehelper_2.0.11_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.11_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.11/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.11/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.12
+| {{date|2024|01|26}}
+|
+* Add an option to launch an app with JIT (Only shown when the app has the get-task-allow entitlement) (Contributed by @khanhduytran0)
+* Add a URL scheme to launch an app with JIT (apple-magnifier://enable-jit?bundle-id=<Bundle_ID>), this can allow a sandboxed app to semi-automatically get JIT, it will switch to TrollStore and then back to the app with JIT enabled (Only works when URL scheme is enabled in TrollStore settings!) (Contributed by @khanhduytran0)
+* Fix a UI bug where icons of newly (un)installed applications would not update until restarting TrollStore if an icon had already been previously cached
+| [https://github.com/opa334/TrollStore/releases/download/2.0.12/com.opa334.trollstorehelper_2.0.12_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.12_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.12/com.opa334.trollstorehelper_2.0.12_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.12_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.12/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.12/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.13
+| {{date|2024|03|03}}
+|
+* Don’t apply CoreTrust bypass to DWARF MachO files
+* Add skip-uicache option to the TrollStore root helper
+* Apply CoreTrust bypass using OpenSSL instead of a template signature blob (contributed by @dhinakg)
+| [https://github.com/opa334/TrollStore/releases/download/2.0.13/com.opa334.trollstorehelper_2.0.13_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.13_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.13/com.opa334.trollstorehelper_2.0.13_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.13_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.13/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.13/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.14
+| {{date|2024|03|27}}
+|
+* Fix inaccurate pre-applied exploit type identification (contributed by @luken11)
+* Fix ldid and the CoreTrust bypass sharing the same error code
+| [https://github.com/opa334/TrollStore/releases/download/2.0.14/com.opa334.trollstorehelper_2.0.14_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.14_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.14/com.opa334.trollstorehelper_2.0.14_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.14_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.14/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.14/TrollStore.tar TrollStore.tar]
+|-
+| 2.0.15
+| {{date|2024|03|30}}
+|
+* Fix inaccurate error description when installing an app with additional encrypted binaries (2.0.14 regression)
+* Add option in the root helper to specify root helper and persistence helper executable paths when installing a persistence helper
+| [https://github.com/opa334/TrollStore/releases/download/2.0.15/com.opa334.trollstorehelper_2.0.15_iphoneos-arm.deb com.opa334.trollstorehelper_2.0.15_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.15/com.opa334.trollstorehelper_2.0.15_iphoneos-arm64.deb com.opa334.trollstorehelper_2.0.15_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.15/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.0.15/TrollStore.tar TrollStore.tar]
+|-
+| 2.1
+| {{date|2024|09|02}}
+|
+* Introduce TrollStore Lite (https://havoc.app/package/trollstorelite) for jailbroken iOS versions
+* Add support for transferring installed apps between TrollStore and TrollStore Lite (So people using TrollStore for versions it was never intended for can switch to TrollStore Lite seamlessly)
+* Add 'Refresh App Registrations' option inside TrollStore settings
+| [https://github.com/opa334/TrollStore/releases/download/2.1/com.opa334.trollstorehelper_2.1_iphoneos-arm.deb com.opa334.trollstorehelper_2.1_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.1/com.opa334.trollstorehelper_2.1_iphoneos-arm64.deb com.opa334.trollstorehelper_2.1_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.1/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.1/TrollStore.tar TrollStore.tar]
+|-
+| 2.1.1
+| {{date|2026|04|01}}
+|
+* TrollStore Lite: Fix a typo in an entitlement that would make installed apps not work as excepted when the device is jailbroken with Dopamine
+| [https://github.com/opa334/TrollStore/releases/download/2.1.1/com.opa334.trollstorehelper_2.1.1_iphoneos-arm.deb com.opa334.trollstorehelper_2.1.1_iphoneos-arm.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.1.1/com.opa334.trollstorehelper_2.1_iphoneos-arm64.deb com.opa334.trollstorehelper_2.1.1_iphoneos-arm64.deb]<br />[https://github.com/opa334/TrollStore/releases/download/2.1.1/PersistenceHelper_Embedded PersistenceHelper_Embedded]<br />[https://github.com/opa334/TrollStore/releases/download/2.1.1/TrollStore.tar TrollStore.tar]
+|}
+
+{{Navbox Software}}
+
+[[Category:iOS Software]]

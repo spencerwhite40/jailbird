@@ -1,0 +1,7 @@
+Source: https://theapplewiki.com/wiki/Dev:PogoPlank
+Revision: 189304 (2023-11-07T04:12:12Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''PogoPlank''' was a tweak that replaced the Springboard UI, compatible up to iOS 4.1. See [http://thebigboss.org/pogoplank-a-springboard-ui-replacement the description from the developer here]. PogoPlank was extendable through the use of widgets - see [[Dev:Plankets|Plankets]] for details.
+
+[[Category:Cydia Packages]]

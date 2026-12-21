@@ -1,0 +1,39 @@
+Source: https://theapplewiki.com/wiki/Dev:SBSAccelerometer
+Revision: 161224 (2022-11-14T19:06:07Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBSAccelerometer''' is a class in the [[Dev:SpringBoardServices.framework|SpringBoardServices.framework]] which can be used to create an own [[Dev:SBAccelerometerInterface|SBAccelerometerInterface]], even from within [[Dev:SpringBoard.app|SpringBoard.app]]. It's advantage above hooking "accelerometer"-methods in SpringBoard is that a delegate can be chosen.
+
+== Creating an instance of SBSAccelerometer and the delegate ==
+
+Once an instance of SBSAccelerometer has been created you can use <tt>_checkIn</tt> to activate it; to deactivate it you send <tt>_checkOut</tt>. Example:
+
+<syntaxhighlight lang="objc">
+SBSAccelerometer *acc = [[SBSAccelerometer alloc] init];
+acc.accelerometerEventsEnabled = YES;
+acc.updateInterval = 0.1;
+acc.xThreshold = 0.2;
+acc.yThreshold = 0.2;
+acc.zThreshold = 0.2;
+acc._orientationEventsEnabled = NO;
+acc.delegate = myAccDelegateInstance;
+[acc _checkIn];
+</syntaxhighlight>
+
+The delegate has to implement:
+<syntaxhighlight lang="objc">
+- (void)accelerometer:(SBSAccelerometer*)accelerometer didAccelerateWithTimeStamp:(NSTimeInterval)timestamp
+	x:(CGFloat)x y:(CGFloat)y z:(CGFloat)z eventType:(unsigned)type
+</syntaxhighlight>
+
+For orientation Events you need to enable <tt>_orientationEventsEnabled</tt> and implement the following method in your delegate:
+<syntaxhighlight lang="objc">
+- (void)accelerometer:(SBSAccelerometer*)accelerometer didChangeDeviceOrientation:(UIDeviceOrientation)newOrientation
+</syntaxhighlight>
+
+== References ==
+
+<references/>
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/SpringBoardServices/SBSAccelerometer.h
+
+{{occlass|library=SpringBoardServices.framework|navbox=1}}

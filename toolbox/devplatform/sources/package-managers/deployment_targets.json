@@ -1,0 +1,17 @@
+{
+ "Sileo": {
+  "IPHONEOS_DEPLOYMENT_TARGET values in project.pbxproj": [
+   "11.0",
+   "12.0",
+   "12.1"
+  ],
+  "commit": "c9f70158a037dc76b91c450e72af2de0514dd3ee 2024-10-08"
+ },
+ "Zebra": {
+  "IPHONEOS_DEPLOYMENT_TARGET values in project.pbxproj": [
+   "9.0",
+   "15.0"
+  ],
+  "commit": "e2f3c2725db8f98989ffd892c5913a58fb34fa70 2026-11-15"
+ }
+}

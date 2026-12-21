@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/ARMv7
+Revision: 312188 (2025-09-22T18:00:24Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+[[ARMv7]] is the processor instruction set used starting with the [[S5L8920]] in the [[iPhone 3GS]], [[S5L8922]], [[A4]], [[A5]], [[A5X]], [[A6]], and [[S1]] devices. Processors that support ARMv7 instructions maintain backwards compatibility with [[ARMv6]] instructions.
+
+== Benefits ==
+The instructions are more efficient and numerous than the older [[ARMv6]] instructions, resulting in a smaller binary and faster execution time. The official SDK allows developers to choose to compile for only [[ARMv6]] or a universal [[ARMv6]]/ARMv7 binary.
+
+== Implementation drawback ==
+iOS 4.1 and older require binaries to contain ARMv6 instructions, regardless if the program is intended only for an ARMv7-capable device. iOS 4.2 drops this requirement, as ARMv6 support was dropped in the following version of iOS.
+
+== Notes ==
+Despite the fact that iOS supports universal binaries, iOS system binaries are not universal; they will only work with their intended architecture. This helps keep file sizes down, and prevents older processors from using newer features without the possibility of enabling such functionality.
+
+{{stub|hardware}}

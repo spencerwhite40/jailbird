@@ -1,0 +1,25 @@
+Source: https://theapplewiki.com/wiki/Dev:NSSet5413174
+Revision: 180281 (2023-07-27T18:58:52Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{occlass|library=Foundation.framework}}
+
+'''NSSet5413174''' is a mutable array pretending to be a mutable set. Therefore, searching, insertion and deletion would cost O(N) instead of O(log N) as guaranteed by CFSet. Nevertheless, you gain the property that enumeration is always in the insertion order.
+
+== Example ==
+<syntaxhighlight lang="objc">
+	NSSet5413174* xset = [[NSSet5413174 alloc] init];
+	[xset addObject:@"d"];
+	[xset addObject:@"a"];
+	[xset addObject:@"c"];
+	[xset addObject:@"b"];
+	[xset addObject:@"a"];
+	[xset removeObject:@"a"];
+	for (NSString* obj in xset) {
+		NSLog(@"%@", obj);	// prints d, c, b.
+	}
+	[xset release];
+</syntaxhighlight>
+
+== Header ==
+* http://ericasadun.com/iPhoneDocs300/_n_s_set5413174_8h-source.html{{Dead link|date=July 2023 |bot=InternetArchiveBot |fix-attempted=yes }}

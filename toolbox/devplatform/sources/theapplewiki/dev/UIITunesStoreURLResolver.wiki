@@ -1,0 +1,17 @@
+Source: https://theapplewiki.com/wiki/Dev:UIITunesStoreURLResolver
+Revision: 161236 (2022-11-14T19:10:36Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIITunesStoreURLResolver''' is a singleton class that can compute whether an iTunes Store link would link to AppStore or not.
+
+Example usage:
+<syntaxhighlight lang="objc">
+NSURL* url = [NSURL URLWithString:@"http://itunes.apple.com/WebObjects/MZStore.woa/wa/viewSoftware?id=1&mt=8"];
+UIITunesStoreURLType urlType = [[UIITunesStoreURLResolver sharedResolver] urlTypeForURL:url];
+assert(urlType == UIITunesStoreURLTypeAppStore);
+</syntaxhighlight>
+
+== Reference ==
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIITunesStoreURLResolver.h
+
+{{occlass|library=UIKit.framework|navbox=on}}

@@ -1,0 +1,45 @@
+Source: https://theapplewiki.com/wiki/Dev:UIWindow
+Revision: 278749 (2025-01-15T03:47:00Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIWindow''' is a specialized [[Dev:UIView|UIView]] that represents a root node in the view hierarchy. There may be multiple UIWindows. 
+
+== Non-rectangular windows ==
+{{Function signature
+|signature=-(BOOL)acceptsGlobalPoint:(CGPoint)point;
+|firmware=2.0 – 3.1
+}}
+
+By default UIWindows are rectangular. While you may modify the interaction shape of a UIView by overriding -pointInside:withEvent:, this method will be ignored in UIWindow. Instead, there is an undocumented method -acceptsGlobalPoint: that does this job:
+<syntaxhighlight lang="objc">
+@interface MyWindow : UIWindow { ... }
+-(BOOL)acceptsGlobalPoint:(CGPoint)pt;
+@end
+
+@implementation MyWindow
+// Makes the window interacts like a circle.
+-(BOOL)acceptsGlobalPoint:(CGPoint)pt {
+  CGFloat dx = pt.x - 160, dy = pt.y - 240;
+  return (dx*dx+dy*dy <= 100*100);
+}
+@end
+</syntaxhighlight>
+The global point is always in portrait coordinate.
+
+== Getting an array of all windows ==
+You can use the following class method to get an array of all windows.
+{{function signature
+|signature=+ (NSArray *)allWindowsIncludingInternalWindows:(BOOL)internal onlyVisibleWindows:(BOOL)visible;
+|firmware=4.0 –
+}}
+
+<syntaxhighlight lang=objc>
+NSArray *windows = [UIWindow allWindowsIncludingInternalWindows:YES onlyVisibleWindows:NO];
+</syntaxhighlight>
+
+
+== References ==
+* Official reference: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIWindow_Class UIWindow].
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIWindow2.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

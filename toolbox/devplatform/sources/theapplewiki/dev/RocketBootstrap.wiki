@@ -1,0 +1,200 @@
+Source: https://theapplewiki.com/wiki/Dev:RocketBootstrap
+Revision: 213377 (2024-03-26T08:20:35Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox Package
+|developer=[[User:Rpetrich|Ryan Petrich|User:Rpetrich|Ryan Petrich]]
+|version=1.0.10~beta1
+|package=com.rpetrich.rocketbootstrap
+}}
+
+'''RocketBootstrap''' is a library that solves a denied lookup error of [[Dev:IPC|IPC]] services on iOS 7 and above<ref>[[Dev:Updating_extensions_for_iOS_7#Inter-process_communication|Updating extensions for iOS 7 - Inter-process communication]]</ref>.
+
+''"One common way processes communicate with each other on iOS and OS X is through a messaging system called mach ports. Each port is a channel that can either receive or send messages. There is a central registration system for these ports called bootstrap, where ports can be registered and accessed by a service name assigned to them. Recent versions of iOS restrict which names a process can access—MobileMail, MobileSafari and App Store apps are only allowed to access a very specific set of services that come with iOS. RocketBootstrap adds a secondary lookup service that doesn't restrict which processes can access which services."'' <ref>[https://www.reddit.com/r/jailbreak/comments/1tv0qw/activator_182_rc1_released_with_rocketbootstrap/cebqh9p rpetrich's reddit post for RocketBootstrap's release]{{Dead link|date=March 2024 |bot=InternetArchiveBot |fix-attempted=yes }}</ref>
+
+== How to use this library ==
+
+Headers are available from [https://github.com/rpetrich/RocketBootstrap/tree/master RocketBootstrap's GitHub project] and the library can be found at <code>/usr/lib/librocketbootstrap.dylib</code> on a device where RocketBootstrap is installed. If using Theos, place the headers in <code>$THEOS/include/RocketBootstrap</code>, the library in <code>$THEOS/lib/</code>.
+
+=== Include directive ===
+
+<syntaxhighlight lang="objc">
+#import <rocketbootstrap/rocketbootstrap.h>
+</syntaxhighlight>
+
+=== Makefile ===
+
+Add to your Makefile:
+
+* <code>rocketbootstrap</code> to the <code>XXX_LIBRARIES</code> variable.
+* <code>AppSupport</code> to the <code>XXX_PRIVATE_FRAMEWORKS</code> variable.
+
+=== Packaging ===
+
+Add to your package's control file:
+
+* <code>, com.rpetrich.rocketbootstrap (>= 1.0.2) | firmware (<< 7.0)</code> to the <code>Depends</code> field.
+
+== LightMessaging example ==
+
+See [[Dev:LightMessaging|LightMessaging]].
+
+== CPDistributedMessagingCenter Example ==
+
+Make sure you have the <tt>CPDistributedMessagingCenter</tt> interface declared.
+
+=== Server inside a SpringBoard tweak ===
+
+<syntaxhighlight lang="objc">
+@interface MYMessagingCenter : NSObject {
+	CPDistributedMessagingCenter * _messagingCenter;
+}
+@end
+
+@implementation MYMessagingCenter
+
++ (void)load {
+	[self sharedInstance];
+}
+
++ (instancetype)sharedInstance {
+	static dispatch_once_t once = 0;
+	__strong static id sharedInstance = nil;
+	dispatch_once(&once, ^{
+		sharedInstance = [self new];
+	});
+	return sharedInstance;
+}
+
+- (instancetype)init {
+	if ((self = [super init])) {
+		_messagingCenter = [CPDistributedMessagingCenter centerNamed:@"com.mycompany.myCenter"];
+		// apply rocketbootstrap regardless of iOS version (via rpetrich)
+		rocketbootstrap_distributedmessagingcenter_apply(_messagingCenter);
+
+		[_messagingCenter runServerOnCurrentThread];
+		[_messagingCenter registerForMessageName:@"myMessageName" target:self selector:@selector(handleMessageNamed:withUserInfo:)];
+	}
+
+	return self;
+}
+
+- (NSDictionary *)handleMessageNamed:(NSString *)name withUserInfo:(NSDictionary *)userInfo {
+	return [NSDictionary dictionaryWithObjectsAndKeys:@"key", @"object", nil];
+}
+
+@end
+</syntaxhighlight>
+
+=== Client from sandboxed app ===
+
+<syntaxhighlight lang="objc">
+static CPDistributedMessagingCenter *c = nil;
+
+%ctor {
+	c = [CPDistributedMessagingCenter centerNamed:@"com.mycompany.myCenter"];
+	rocketbootstrap_distributedmessagingcenter_apply(c);
+
+	// Send a message with no dictionary
+	[c sendMessageName:@"myMessageName" userInfo:nil];
+
+	// Send a message with a dictionary
+	NSDictionary * message = [NSDictionary dictionaryWithObjectsAndKeys: @"key", @"object", nil];
+	[c sendMessageName:@"myMessageName" userInfo:message];
+
+	// Send a message with no dictionary and receive a reply dictionary
+	NSDictionary * reply = [c sendMessageAndReceiveReplyName:@"myMessageName" userInfo:nil];
+
+	// Send a message with a dictionary and receive a reply dictionary
+	NSDictionary * replyWithMessage = [c sendMessageAndReceiveReplyName:@"myMessageName" userInfo:message];
+}
+</syntaxhighlight>
+
+== CFMessagePort Example ==
+
+(Pilfered from [http://nshipster.com/inter-process-communication/ the NSHipster article on IPC])
+
+=== Server ===
+
+<syntaxhighlight lang="objc">
+static CFDataRef Callback(CFMessagePortRef port,
+                          SInt32 messageID,
+                          CFDataRef data,
+                          void *info)
+{
+    // ...
+}
+
+%ctor {
+    static CFMessagePortRef localPort =
+        CFMessagePortCreateLocal(nil,
+                                 CFSTR("com.example.app.port.server"),
+                                 Callback,
+                                 nil,
+                                 nil);
+
+    CFRunLoopSourceRef runLoopSource =
+        CFMessagePortCreateRunLoopSource(nil, localPort, 0);
+
+    CFRunLoopAddSource(CFRunLoopGetCurrent(),
+                       runLoopSource,
+                       kCFRunLoopCommonModes);
+
+    rocketbootstrap_cfmessageportexposelocal(localPort);
+}
+</syntaxhighlight>
+
+=== Client ===
+
+<syntaxhighlight lang="objc">
+void doStuff() {
+    CFDataRef data;
+    SInt32 messageID = 0x1111; // Arbitrary
+    CFTimeInterval timeout = 10.0;
+
+    CFMessagePortRef remotePort =
+        rocketbootstrap_cfmessageportcreateremote(nil,
+                                  CFSTR("com.example.app.port.client"));
+
+    SInt32 status =
+        CFMessagePortSendRequest(remotePort,
+                                 messageID,
+                                 data,
+                                 timeout,
+                                 timeout,
+                                 NULL,
+                                 NULL);
+
+    if (status == kCFMessagePortSuccess) {
+        // ...
+    }
+}
+</syntaxhighlight>
+
+== Usage notes ==
+
+If you want to run a server inside a daemon, then you still need a simple SpringBoard tweak, that just has to call <code>rocketbootstrap_unlock</code> with the service name. Then you can run a server with the same name inside your daemon.
+
+You shouldn't be registering Mach services in sandboxed apps; RocketBootstrap allows exposing services ''to'' sandboxed apps, but can't allow exposing services ''from'' sandboxed apps without exposing a very large security flaw.
+
+Assuming there aren't any security problems, actually calling a service that's running inside of an app from SpringBoard (which is usually what people want to do) is problematic. Backgrounding apps causes them to enter a frozen "SIGSTOP" state, which means any calls to the service running inside of the app will block indefinitely.
+
+Even if that is suppressed, it could happen that the SpringBoard part attempts to call the service running in the app at the same time as the app is trying to call any of the usual SpringBoard services. When that happens, they deadlock. This might happen infrequently, but it's a really bad failure case in that the system just hangs. Real users will encounter it, if it's present.
+
+You can call from a background thread (not good, it could stay alive for a long time), or use timeouts (not good, now you have to tune it and you get UI hitches) or use asynchronous code (not bad, but it's more work than you may be willing to go through).
+
+== See also ==
+
+* [[Dev:IPC|IPC]]
+* [[Dev:libobjcipc|libobjcipc]]
+
+== References ==
+<references />
+
+== External links ==
+
+* [https://github.com/rpetrich/RocketBootstrap RocketBootstrap on GitHub]
+
+{{Navbox Library}}
+
+[[Category:Directories in /Library]]

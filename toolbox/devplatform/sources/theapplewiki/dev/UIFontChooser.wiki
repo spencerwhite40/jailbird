@@ -1,0 +1,43 @@
+Source: https://theapplewiki.com/wiki/Dev:UIFontChooser
+Revision: 161255 (2022-11-14T19:17:34Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+[[Image:UIFontChooser.png|right|thumb]]
+
+'''UIFontChooser''' is a view that can choose a font family. It is very primitive, and it is better to implement a custom UIPickerView instead.
+
+== Methods of UIFontChooser ==
+=== +sharedFontChooser ===
+{{Function signature|signature=+(UIFontChooser*)sharedFontChooser;|firmware=2.0 – 3.2}}
+
+Create a font chooser view. It will be initialized to have a frame equal to the main screen size.
+
+=== -selectedFamilyName ===
+{{Function signature|signature=-(NSString*)selectedFamilyName;|firmware=2.0 – 3.2}}
+
+Returns the selected font family name, or <tt>nil</tt> if none are selected.
+
+=== -selectedSize ===
+{{Function signature|signature=-(CGFloat)selectedSize;|firmware=2.0 – 3.2}}
+
+Returns the selected font size, or 0 if the size field is left empty.
+
+=== delegate ===
+{{Function signature|signature=@property(assign,nonatomic) id delegate;|firmware=2.0 – 3.2}}
+Give the font chooser a delegate to respond to. It must conform to the informal protocol:
+<syntaxhighlight lang="objc">
+@protocol UIFontChooserDelegate
+@optional
+-(void)showKeyboardForFontChooser:(UIFontChooser*)fontChooser;
+-(void)hideKeyboardForFontChooser:(UIFontChooser*)fontChooser;
+-(void)fontChooserDidChangeFamilyName:(UIFontChooser*)fontChooser;
+-(void)fontChooserDidChangeSize:(UIFontChooser*)fontChooser;
+@end
+</syntaxhighlight>
+
+Note: If you implement <tt>-showKeyboardForFontChooser:</tt>, you must implement <tt>-hideKeyboardForFontChooser:</tt> as well.
+
+== References ==
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIFontChooser.h
+
+{{occlass|library=UIKit.framework|navbox=on}}

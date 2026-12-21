@@ -1,0 +1,43 @@
+Source: https://theapplewiki.com/wiki/Dev:Spotlight
+Revision: 160826 (2022-10-30T22:39:48Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Many files in SBSearch*, SPUISearch*
+
+How to open:
+<pre>
+[[%c(SpringBoard) sharedApplication] _revealSpotlight];
+</pre>
+This will open Spotlight from anywhere. If you are inside an application, it will close that application and go to the homepage in order to open Spotlight. 
+<pre>[(AXSpringBoardServer *)[%c(AXSpringBoardServer) server] revealSpotlight];</pre>
+
+How to dismiss:
+<pre>
+[[%c(SBSearchGesture) sharedInstance] resetAnimated:YES];
+</pre>
+If you are interested in creating your own search results check out [[Dev:SearchLoader|SearchLoader]].
+
+=== Search Modes  ===
+{| class="wikitable"
+|-
+! Value
+! Meaning
+! Displays
+! SearchModel
+|-
+| 0
+| pull left
+| Siri Suggestions, Nearby, News
+| Full
+|-
+| 1
+| pull down 
+| Siri Suggestions
+| Partial
+|-
+| 2
+| searching
+| *
+| General/shared?
+|}
+Each search mode has a different <code>SPUISearchModel</code>. The <code>sharedInstance</code> of <code>SPUISearchViewController</code> <code>currentSearchModel:</code> points to the <code>sharedFullZWKInstance</code> (more research required).

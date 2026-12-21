@@ -13,6 +13,16 @@ Read it before starting any phase past Phase 1 — this file only carries what m
 - **Repo format is boring on purpose.** Standard APT `Packages`+`Release` layout, read identically by Cydia/Sileo/Zebra. The leverage is in what's in front of it (Hub, Desktop Command Center), not the repo format itself.
 - **Hosting:** Spencer's existing Hostinger/Render infrastructure, not GitHub Pages — this is a branded product, not a hobby repo page.
 
+## Building anything that runs on a device — mandatory, every phase
+
+Before writing, building or packaging any code, tweak, theme or Hub client that runs on a fleet device, look up that device + iOS in `/toolbox/devplatform` and follow it exactly:
+
+- `toolbox/devplatform/DEV_PLATFORM.md` — the checklist and every rule, each quoting the archived document it rests on.
+- `toolbox/devplatform/dev_profiles.json` (via `dev_platform_by_device.json`, or `toolbox/hosts/plan_for_device.py`, which includes it) — ARCHS, deployment target, Xcode window, Swift/C++ rules, available frameworks, package scheme (`iphoneos-arm` / `iphoneos-arm64` / `iphoneos-arm64e`), theme engines, and whether the device can reach the backend over HTTPS.
+- `toolbox/devplatform/sources/` — the literal documentation (Apple Xcode release notes 1–27, Apple framework availability, The Apple Wiki incl. the former iPhone Dev Wiki, Theos, ElleKit, roothide, libroot, palera1n, Dopamine, Swift ABI docs, Let's Encrypt). If a rule and its source disagree, the source wins; fix the rule.
+
+Non-negotiables that follow from it: the deployment target is the oldest iOS the binary must run on; devices below iOS 10 cannot validate Let's Encrypt, so the check-in endpoint (Phase 1) must offer them a transport they can use; Hub/client code for pre-iOS 7 devices is Objective-C only; never guess a device's package scheme — read it from the device. `python3 -I toolbox/devplatform/build_devplatform.py` fails if any cited text stops matching its source; run it after changing rules.
+
 ## `/toolbox` — archival, not phased
 
 `/toolbox` and `/manifest.json` hold small-to-medium (under ~60MB in practice,

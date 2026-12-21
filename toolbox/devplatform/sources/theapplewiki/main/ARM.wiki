@@ -1,0 +1,158 @@
+Source: https://theapplewiki.com/wiki/ARM
+Revision: 345106 (2026-09-01T14:14:55Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''ARM''' (previously Advanced RISC Machines and Acorn RISC Machine) is the [[wikipedia:ARM architecture family|architecture]] used by many consumer gadgets, in addition to the [[wikipedia:Arm (company)|company]] that creates and licenses ARM processor designs.
+
+ARM has its origins in the [[wikipedia:Acorn Archimedes|Acorn Archimedes]] 32-bit home computer, released in 1987, at a time when competing home computers made use of 8-bit processors. The Archimedes was a successor to Acorn's previous [[wikipedia:BBC Micro|BBC Micro]], itself already unique in using a faster [[wikipedia:MOS Technology 6502|MOS 6502]] CPU than competitors such as the [[wikipedia:Apple II|Apple II]].
+
+[[wikipedia:Arm Holdings|Arm Holdings]] (initially Advanced RISC Machines Ltd.) was founded in 1990 as a joint venture between [[wikipedia:Acorn Computers|Acorn Computers]], Apple, and [[wikipedia:VLSI Technology|VLSI Technology]], when the [[wikipedia:Apple Newton|Newton]] project was in need of a low-power CPU. After Newton was cancelled, Apple continued to make use of ARM processor designs in low-power products such as the [[iPod]]. ARM became viable for high-performance software needs following the release of the first [[iPhone]] and the demand for an [[App Store]] on the device, when it became clear that the hardware needed to be capable of a wider variety of functions. ARM architecture designs became split into profiles, indicating their intended use case: A-Profile ([[Application Processor|application]]), R-Profile ([[wikipedia:Real-time computing|real-time]]), and M-Profile ([[wikipedia:Microcontroller|microcontroller]]). The [[iPhone 3GS]] was the first iOS device to switch from the "classic" [[#ARMv6|ARMv6]] architecture to the new [[ARMv7]]-A architecture.
+
+== ARMv4 ==
+[[File:S5L8701.jpg|thumb|150px|[[S5L8701]], used in the [[iPod nano (2nd generation)]]]]
+
+The ARM name is sometimes used to refer to the '''armv4''' architecture. This is used by the Newton MessagePad 2000 and 2100, and earlier [[iPod]]s:
+
+* '''[[Application Processor|Main processors]]''': [[w:StrongARM|StrongARM SA-110]], [[PP5002]], [[PP5020]], [[PP5021C]], [[PP5022]], [[S5L8701]]
+
+The [[PortalPlayer]] and [[Samsung]] processors include [[w:ARM architecture family#Thumb|Thumb]] instructions, thereby making the instruction set ARMv4T.
+
+{{clear}}
+
+== ARMv5 ==
+[[File:S5L8702.jpg|thumb|150px|[[S5L8702]], used in the [[iPod nano (3rd generation)]] and [[IPod_classic]]]]
+
+The ARM name is sometimes used to refer to the '''armv5''' architecture. This is used by the earlier [[iPod]]s:
+
+* '''[[Application Processor|Main processors]]''': [[S5L8702]]
+
+The [[Samsung]] processors include [[w:ARM architecture family#Thumb|Thumb]] instructions, Enhanced DSP and Jazelle (Java bytecode acceleration), thereby making the instruction set ARMv5TEJ.
+
+{{clear}}
+
+== ARMv6 ==
+[[File:S5L8900.jpg|thumb|150px|[[S5L8900]], used in the earliest iOS devices]]
+
+The ARM name is sometimes used to refer to the '''armv6''' architecture.
+
+On the iPhone, and iPod touch, there are various processors in use, which all use this architecture:
+
+* '''[[Application Processor|Main processors]]''': [[S5L8900]], [[S5L8720]], [[S5L8730]] and [[S5L8723]]
+* '''[[Baseband Device|Baseband processors]]''': [[S-Gold 2|PMB8876]], [[X-Gold 608|PMB8878]], [[XMM 6180|XMM6180]], [[MDM6600]], [[MDM6610]], and [[MDM9x00]].
+
+{{clear}}
+
+== ARMv7 ==
+[[File:S5L8920.jpg|thumb|150px|[[S5L8920]], used in the iPhone 3GS]]
+
+The ARM name is sometimes used to refer to the '''armv7''' architecture.
+
+On the iPhone, iPad, iPod Touch, Apple Watch, and Apple TV, there are various processors in use, which all use this architecture:
+
+* '''[[Application Processor|Main processors]]''': [[S5L8920]], [[S5L8922]], [[A4]], [[A5]], [[A5X]], [[A7]], [[S1]], [[T8002|S1P/S2/T1]], and [[S3]].
+
+{{clear}}
+
+== Instruction set ==
+The following instruction sets are being used:
+
+{| class="wikitable"
+! Bitness
+! Instruction set
+! Processors
+|-
+! scope="row" rowspan="5" | 32-bit
+! scope="row" | [[w:ARM architecture family|ARMv3]]
+| {{flatlist|
+* [[w:List of ARM processors#Designed by ARM|ARM610]]
+* [[w:List of ARM processors#Designed by ARM|ARM710A]]
+}}
+|-
+! scope="row" | [[#ARMv4|ARMv4]]
+| {{flatlist|
+* [[w:StrongARM|StrongARM SA-110]]
+* [[PP5002]]
+* [[PP5020]]
+* [[PP5021C]]
+* [[PP5022]]
+* [[S5L8701]]
+}}
+|-
+! scope="row" | [[#ARMv5|ARMv5]]
+| {{flatlist|
+* [[S5L8702]]
+}}
+|-
+! scope="row" | [[#ARMv6|ARMv6]]
+| {{flatlist|
+* [[S5L8900]]
+* [[S5L8720]]
+* [[S5L8730]]
+* [[S5L8723]]
+}}
+|-
+! scope="row" | [[ARMv7]]
+| {{flatlist|
+* [[S5L8920]]
+* [[S5L8922]]
+* [[A4]]
+* [[A5]]
+* [[A5X]]
+* [[A6]] ([[ARMv7s]])
+* [[S5L8740]]
+* [[S5L8747]]
+* [[S1]] ([[ARMv7k]])
+}}
+|-
+! scope="row" rowspan="2" | 64-bit
+! scope="row" | [[ARMv8]]
+| {{flatlist|
+* [[A7]]
+* [[A8]]
+* [[A8X]]
+* [[A9]]
+* [[A9X]]
+* [[A10]]
+* [[A10X]]
+* [[T2]]
+* [[A11]]
+}}
+|-
+! scope="row" | [[ARMv8.2]] - [[ARMv8.3]]<br>(ARM64e)
+| {{flatlist|
+* [[A12]]
+* [[T8027|A12X/A12Z]]
+* [[A13]]
+* [[A14]]
+* [[M1]]
+* [[M1 Pro]]
+* [[M1 Max]]
+* [[M1 Ultra]]
+* [[A14]]
+* [[M2]]
+* [[M2 Pro]]
+* [[M2 Max]]
+* [[M2 Ultra]]
+* [[A16]]
+* [[M3]]
+* [[M3 Pro]]
+* [[M3 Max]]
+* [[M3 Ultra]]
+* [[A17 Pro]]
+* [[M4]]
+* [[M4 Pro]]
+* [[M4 Max]]
+* [[A18]]
+* [[A18 Pro]]
+* [[A19]]
+* [[A19 Pro]]
+}}
+|}
+
+== See also ==
+* [[ARM64]]
+
+== External links ==
+* [https://www.dropbox.com/s/aujiikwvjm4ieo1/iphone-ch4-arm.doc ARM Architecture and Assembly Language] {{webarchive|url=https://web.archive.org/web/20230312093826/https://www.dropbox.com/s/aujiikwvjm4ieo1/iphone-ch4-arm.doc |date=1678613906 }} ([https://twitter.com/0xcharlie/status/403879951473991680 written for ''The iOS Hacker's Handbook'' but not published in it]).
+
+{{stub|hardware}}

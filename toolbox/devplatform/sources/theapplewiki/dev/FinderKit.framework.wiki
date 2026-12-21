@@ -1,0 +1,11 @@
+Source: https://theapplewiki.com/wiki/Dev:FinderKit.framework
+Revision: 299869 (2025-08-07T04:37:05Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = Mac OS X 10.0
+}}
+FinderKit is a private framework developed by Apple exclusive to the macOS [[Finder]]. It is a framework with the functions of Finder built into it. The [[AirDrop]] app extension is also included in the <code>PlugIns</code> folder.
+
+{{stub|software}}

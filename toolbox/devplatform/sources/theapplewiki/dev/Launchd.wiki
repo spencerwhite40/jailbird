@@ -1,0 +1,33 @@
+Source: https://theapplewiki.com/wiki/Dev:Launchd
+Revision: 180415 (2023-08-01T02:56:05Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{lowercase}}
+'''launchd''' is a "system wide and per-user daemon/agent manager." It is a daemon that handles daemons<!-- daemon overlord -->. Use [https://developer.apple.com/library/mac/documentation/Darwin/Reference/Manpages/man1/launchctl.1.html#//apple_ref/doc/man/1/launchctl launchctl] {{webarchive|url=https://web.archive.org/web/20141112103630/https://developer.apple.com/library/mac/documentation/Darwin/Reference/ManPages/man1/launchctl.1.html#//apple_ref/doc/man/1/launchctl |date=1415788590 }} to interface it.
+
+== Configuration files ==
+
+launchd uses plist files to know how to interact with each installed daemon/agent. It is explained [https://developer.apple.com/library/mac/documentation/Darwin/Reference/Manpages/man5/launchd.plist.5.html here] {{webarchive|url=https://web.archive.org/web/20141016170552/https://developer.apple.com/library/mac/documentation/Darwin/Reference/Manpages/man5/launchd.plist.5.html |date=1413479152 }}.
+
+== Configuration file locations ==
+
+{| class="wikitable"
+|-
+! Location
+! Type
+|-
+| /Library/LaunchAgents
+| Administrator controlled Agents for a specific user
+|-
+| /Library/LaunchDaemons
+| System-wide daemons provided by the administrator.
+|-
+| /System/Library/LaunchDaemons
+| Default daemons provided by iOS.
+|}
+
+== External links ==
+
+* [https://developer.apple.com/library/mac/documentation/Darwin/Reference/Manpages/man8/launchd.8.html#//apple_ref/doc/man/8/launchd launchd] {{webarchive|url=https://web.archive.org/web/20140911080116/https://developer.apple.com/library/mac/documentation/Darwin/Reference/ManPages/man8/launchd.8.html#//apple_ref/doc/man/8/launchd |date=1410422476 }}
+
+[[Category:Daemons]]

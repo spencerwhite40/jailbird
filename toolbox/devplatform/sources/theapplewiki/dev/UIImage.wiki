@@ -1,0 +1,184 @@
+Source: https://theapplewiki.com/wiki/Dev:UIImage
+Revision: 278683 (2025-01-15T03:19:35Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIImage''' is an Objective-C class that represents a bitmap image. 
+
+== Undocumented methods ==
+=== Precomposed icon ===
+[[Image:AppIcon.png|right|framed|From left to right: The original image; <tt>_applicationIconImagePrecomposed:NO</tt>; <tt>_applicationIconImagePrecomposed:YES</tt>; <tt>_smallApplicationIconImagePrecomposed:NO</tt>; <tt>_smallApplicationIconImagePrecomposed:YES</tt>]]
+
+{{Function signature|signature=-(UIImage*)_applicationIconImageForFormat:(int)format precomposed:(BOOL)precomposed scale:(CGFloat)scale;|firmware=4.0 –}}
+{{Function signature|signature=-(UIImage*)_applicationIconImageForFormat:(int)format precomposed:(BOOL)precomposed;|firmware=3.2 –}}
+{{Function signature|signature=-(UIImage*)_applicationIconImagePrecomposed:(BOOL)precomposed;|firmware=2.0 – 4.0}}
+{{Function signature|signature=-(UIImage*)_smallApplicationIconImagePrecomposed:(BOOL)precomposed;|firmware=2.0 – 3.1}}
+
+These methods resize an image to the size of a particular style of iOS icon. Depending on the <tt>format</tt> provided, they may also clip out a rounded rectangle or add other effects. Pre-iOS 7, these methods drew shadows and applied a glossy overlay when <tt>precomposed == NO</tt>.
+
+{| class="wikitable"
+|-
+! rowspan="2" | Format
+! colspan="2" | Size 
+! colspan="3" | MobileIcons variant
+! rowspan="2" | Description
+|-
+! iPhone
+! iPad
+! iPhone
+! iPad 2x
+! iPad 1x 
+|-
+| 0
+| 29&times;29
+| 29&times;29
+| 4
+| 17
+| 4
+| 
+|-
+| 1
+| 29&times;29
+| 50&times;50
+| 2
+| 16
+| 3
+| the small icon that appears in Spotlight
+|-
+| 2
+| 59&times;62
+| 74&times;78
+| 0
+| 15
+| 1
+| the large icon that appears in home screen (default)
+|-
+| 3
+| 44&times;45
+| 74&times;78
+| 22
+| 23
+| 1
+| for use in GameCenter (?)
+|-
+| 4
+| 59&times;62
+| 74&times;78
+| 24
+| 25
+| 26
+| in gray scale
+|-
+| 5
+| 31&times;37
+| 64&times;64
+| 18
+| 19
+| 5
+| document-like picture filled with the specified image
+|-
+| 6
+| 31&times;37
+| 64&times;64
+| 20
+| 21
+| 7
+| document-like picture with a small icon
+|}
+
+The rendering of icon is actually done by [[Dev:MobileIcons.framework|MobileIcons]].
+
+If the input image is rectangular, the largest square portion in the top-left corner will be used.
+
+Example:<syntaxhighlight lang="objc">
+@interface UIImage (privateAPI)
+-(UIImage*)_applicationIconImagePrecomposed:(BOOL)precomposed;
+@end
+...
+UIImage *regularIcon = [UIImage imageNamed:@"regularIcon.png"];
+UIImage *renderedIcon = [regularIcon _applicationIconImageForFormat:2 precomposed:NO];
+NSData  *pngData = UIImagePNGRepresentation( renderedIcon );
+[pngData writeToFile:@"/tmp/roundedIcon.png" atomically:YES];
+</syntaxhighlight>
+
+=== _flatImageWithWhite:alpha: ===
+{{Function signature|signature=-(UIImage*)_flatImageWithWhite:(CGFloat)white alpha:(CGFloat)alpha;|firmware=2.0 –}}
+
+Create an image having the same size as the original image, but filled with the solid color as the parameters.
+
+=== _bezeledImageWithRed:green:blue:alpha: ===
+{{Function signature|signature=-(UIImage*) _bezeledImageWithRed:(CGFloat)red green:(CGFloat)green blue:(CGFloat)blue alpha:(CGFloat)alpha;|firmware=2.0 – 3.1}}
+
+Create a solid white image having the same size as the original image, and then stroke the top 1px edge by the specified color.
+
+=== _imageScaledToSize:interpolationQuality: & _imageScaledToProportion:interpolationQuality: ===
+{{Function signature|signature=-(UIImage*)_imageScaledToSize:(CGSize)newSize interpolationQuality:(CGInterpolationQuality)quality;|firmware=2.0 – 3.2}}
+{{Function signature|signature=-(UIImage*)_imageScaledToProportion:(CGFloat)scale interpolationQuality:(CGInterpolationQuality)quality;|firmware=2.0 –}}
+
+Rescale the image to the new size.
+
+=== _flatImageWithColor: ===
+{{Function signature|signature=-(UIImage *)_flatImageWithColor:(UIColor *)color;|firmware=7.0 –}}
+
+Replace the color of the UIImage with the given color.
+
+=== +kitImageNamed: ===
+{{Function signature|signature=+(UIImage*)kitImageNamed:(NSString*)name;|firmware=2.0 –}}
+
+Equivalent to <tt>_UIImageWithName(name)</tt>.
+
+=== +defaultDesktopImage ===
+{{Function signature|signature=+(UIImage*)defaultDesktopImage;|firmware=2.0 – 4.1}}
+
+Return the user's lock screen image.
+
+=== +setDesktopImageData: ===
+{{Function signature|signature=+(void)setDesktopImageData:(NSData*)jpegData;|firmware=2.0 – 3.2}}
+{{Function signature|signature=+(void)setDesktopImageData:(NSData*)data composedPortraitImageData:(NSData*)data2 composedLandscapeImageData:(NSData*)data3 forVariant:(int)variant;|firmware=4.0 – 4.1}}
+
+Replace the user's lock screen image by the given JPEG data.
+
+=== +_deviceSpecificImageNamed: (inBundle:) ===
+{{Function signature|signature=+(UIImage *)_deviceSpecificImageNamed:(NSString *)name;}}
+{{Function signature|signature=+(UIImage *)_deviceSpecificImageNamed:(NSString *)name inBundle:(NSBundle *)bundle;}}
+
+Like +imageNamed:(inBundle:) but with support for special longphone images (-568h)
+
+=== +_pu_PhotosUIImageNamed: ===
+{{Function signature|signature=+(UIImage *)_pu_PhotosUIImageNamed:(NSString *)name;|firmware=7.0 –}}
+
+Return the UIImage in PhotosUI.framework by the given image name.
+
+== Undocumented C functions ==
+=== _UIImageWithName ===
+{{Function signature|signature=UIImage* _UIImageWithName(NSString* name);|firmware=2.0 –}}
+
+Obtain a built-in image. The name are stored in <tt>UIKit.framework/*.artwork</tt>. There are various ways to extract this information<ref>iPhoneShop http://code.google.com/p/iphoneshop/ – may not work on 3.x</ref><ref>https://github.com/davepeck/iphone-tidbits {{webarchive|url=https://web.archive.org/web/20100420141143/http://github.com/davepeck/iphone-tidbits |date=1271772703 }}</ref>. A list of image names may also be helpful: [http://pastie.org/6508614 6.0] {{webarchive|url=https://web.archive.org/web/20161019021409/http://pastie.org/6508614 |date=1476843249 }}, [http://test.saurik.com/winterboard/UIImages.txt 2.0].
+
+=== UIImageDataWriteToSavedPhotosAlbum ===
+{{Function signature|signature=void UIImageDataWriteToSavedPhotosAlbum(NSData* imageData, id target, SEL selector, void* context);|firmware=3.1 –}}
+
+Write the image data to photos album. This is similar to [http://developer.apple.com/iPhone/library/documentation/UIKit/Reference/UIKitFunctionReference/Reference/reference.html#//apple_ref/doc/uid/TP40006894-CH3-SW29 UIImageWriteToSavedPhotosAlbum] {{webarchive|url=https://web.archive.org/web/20091114141000/http://developer.apple.com/iphone/library/DOCUMENTATION/UIKit/Reference/UIKitFunctionReference/Reference/reference.html#//apple_ref/doc/uid/TP40006894-CH3-SW29 |date=1258207800 }} function in the SDK, except that you can choose the image format (the extension will always be *.jpg, however).
+
+=== UIGetScreenImage ===
+{{function signature|signature=CGImageRef UIGetScreenImage();|firmware=2.0 –}}
+{{function signature|signature=CGImageRef UICreateScreenImage();|firmware=3.2 –}}
+"Print screen" and returns the image. Note that this is a CGImage, so you need to convert it to a UIImage with {{ObjcCall|UIImage|imageWithCGImage:|ClassMethod=1}}.
+
+Note that, although being a "Get" function, the returned image actually has retain count of +1, and the caller (you) are responsible to CGImageRelease it.
+
+This function can be used for SDK apps between 2009 December<ref>http://www.steveperks.co.uk/post/Apple-Allows-UIGetScreenImage-For-iPhone.aspx {{webarchive|url=https://web.archive.org/web/20100217060610/http://www.steveperks.co.uk/post/Apple-Allows-UIGetScreenImage-For-iPhone.aspx |date=1266386770 }}</ref> and 2010 July<ref>https://web.archive.org/web/20110910152841/http://www.tuaw.com/2010/07/21/devsugar-rip-uigetscreenimage/</ref>
+
+In firmware 3.2, <tt>UIGetScreenImage</tt> becomes an alias of the more appropriately-named <tt>UICreateScreenImage</tt>.
+
+In arm64 version of iOS 7, the UIGetScreenImage was removed.
+
+=== _UICreateScreenUIImage ===
+{{function signature|signature=UIImage* _UICreateScreenUIImage();|firmware=? –}}
+Returns an image containing the contents of the screen. While similar in function to <tt>UIGetScreenImage</tt>, it uses the much faster <tt>CARenderServerRenderDisplay</tt> to perform the capture.
+
+== References ==
+<references/>
+* Official documentation: http://developer.apple.com/iphone/library/documentation/uikit/reference/UIImage_Class/Reference/Reference.html
+* Extra header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIImage2.h
+
+{{occlass|library=UIKit.framework|navbox=on}}

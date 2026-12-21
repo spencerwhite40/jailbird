@@ -1,0 +1,90 @@
+Source: https://theapplewiki.com/wiki/Dev:Updating_extensions_for_iOS_13
+Revision: 218036 (2024-07-08T09:02:20Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Let's collect knowledge like we did with [[Dev:Updating extensions for iOS 12|iOS 12]],  [[Dev:Updating extensions for iOS 11|iOS 11]], [[Dev:Updating extensions for iOS 10|iOS 10]], [[Dev:Updating extensions for iOS 9|iOS 9]], [[Dev:Updating extensions for iOS 8|iOS 8]] and [[Dev:Updating extensions for iOS 7|iOS 7]] – paste in your notes and share what you've learned, and somebody else will organize it later. :) If you want to ask questions and share tips over chat with other developers, see [[Dev:How to use IRC|How to use IRC]] for how to connect to #theos and #iphonedev.
+
+== SBApplication -(FBScene*)mainScene removed ==
+
+<code>-[SBApplication mainScene]</code> was removed in iOS 13. It can be accessed from a SBApplication by replacing <code>[myApp mainScene]</code> with the following:
+
+<code>[[FBSceneManager sharedInstance] sceneWithIdentifier:[myApp _baseSceneIdentifier]]</code>
+
+<code>myApp</code> being the name of your SBApplication instance.
+
+== SBRootIconListView ==
+
+This class was removed entirely with iOS 13. Root Icon Lists are now instances of <code>SBIconListView</code>.
+
+== Home Screen Layout ==
+
+=== Classes ===
+
+==== SBIconListFlowLayout ==== 
+
+Layout handling in iOS 13 now uses <code>SBIconListFlowLayouts</code>. These are provided by an instance of <code>SBHDefaultIconListLayoutProvider</code>.
+
+This alone handles row/column count. It also contains a <code>SBIconListGridLayoutConfiguration</code>, which controls the spacing and location of icons.
+
+==== SBIconListGridLayoutConfiguration ====
+
+This class contains several properties that can be modified to alter the layout. 
+
+Selectors of interest include <code>portraitLayoutInsets</code> and <code>landscapeLayoutInsets</code>. These return an instance of <code>UIEdgeInsets</code> that can be used to manipulate layout.
+
+=== Modifying number of rows and columns ===
+
+It now depends on "where" you want to change the number of rows and columns. If you want to adjust the values for the icons in Home Screen (and Home Screen with Today widgets in iPad), you can conditionally apply that for the icon location <code>SBIconLocationRoot*</code>, like so:
+
+ %hook SBHDefaultIconListLayoutProvider
+ 
+ - (SBIconListGridLayout *)makeLayoutForIconLocation:(NSString *)iconLocation {
+ 	SBIconListGridLayout *layout = %orig;
+ 	if ([iconLocation hasPrefix:@"SBIconLocationRoot"]) {
+ 		SBIconListGridLayoutConfiguration *config = [layout valueForKey:@"_layoutConfiguration"];
+ 		config.numberOfLandscapeRows += 1;
+ 		config.numberOfLandscapeColumns += 2;
+ 		config.numberOfPortraitRows += 1;
+ 		config.numberOfPortraitColumns += 2;
+ 	}
+ 	return layout;
+ }
+ 
+ %end
+
+== Generating an apps icon image ==
+
+Previously an icon image could be generated from an icon object like so
+
+<syntaxhighlight lang="objc">
+SBIcon *icon = someIcon;
+UIImage *iconImage = [icon generateIconImage:2];
+</syntaxhighlight>
+
+In iOS 13 this method was changed to <code>-generateIconImageWithInfo:(struct SBIconImageInfo)info</code>
+
+<syntaxhighlight lang="objc">
+struct SBIconImageInfo {
+    CGSize size;
+    CGFloat scale;
+    CGFloat continuousCornerRadius;
+};
+</syntaxhighlight>
+
+<syntaxhighlight lang="objc">
+SBIconController *iconController = [NSClassFromString(@"SBIconController") sharedInstance];
+SBIcon *icon = [iconController.model expectedIconForDisplayIdentifier:@"com.apple.Music"];
+
+CGSize imageSize = CGSizeMake(60, 60);
+
+struct SBIconImageInfo imageInfo;
+imageInfo.size  = imageSize;
+imageInfo.scale = [UIScreen mainScreen].scale;
+imageInfo.continuousCornerRadius = 12;
+
+UIImage *iconImage = [icon generateIconImageWithInfo:imageInfo];
+</syntaxhighlight>
+
+{{Navbox Updating Extensions}}
+
+[[Category:IOS 13]]

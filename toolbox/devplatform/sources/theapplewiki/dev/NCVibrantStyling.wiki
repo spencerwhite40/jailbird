@@ -1,0 +1,44 @@
+Source: https://theapplewiki.com/wiki/Dev:NCVibrantStyling
+Revision: 161289 (2022-11-14T19:56:00Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''NCVibrantStyling''' is used to provide vibrancy parameters to be used for when applying a vibrancy effect to some part of the Noitfications UI. It mainly utilizes CAFilters, color, and alpha to achieve the desired effect. It has many subclasses for different styles of vibrancy.
+
+==Source Code==
+<syntaxhighlight lang="objc">
+@implementation NCVibrantStyling
+- (UIColor *)_burnColor {
+	return (UIColor *)[self valueForKey:@"_burnColor"];
+}
+- (UIColor *)_darkenColor {
+	return (UIColor *)[self valueForKey:@"_darkenColor"];
+}
+- (BOOL)_inputReversed {
+	return NO;
+}
+- (_UIVisualEffectLayerConfig *)_layerConfig {
+	_UIVisualEffectTintLayerConfig *layerConfig;
+	layerConfig = [_UIVisualEffectTintLayerConfig layerWithTintColor:[self color]
+														  filterType:[self blendMode]];
+	return layerConfig;
+}
+- (CGFloat)alpha {
+	return self.alpha;
+}
+- (NSString *)blendMode {
+	return (NSString *)[self valueForKey:@"_blendMode"];
+}
+- (UIColor *)color {
+	return (UIColor *)[self valueForKey:@"_color"];
+}
+- (CAFilter *)composedFilter {
+	return (CAFilter *)[self valueForKey:@"_composedFilter"];
+}
+- (long long)style {
+	return 0;
+}
+@end
+</syntaxhighlight>
+
+
+{{occlass|library=UserNotificationsUIKit.framework|navbox=1}}

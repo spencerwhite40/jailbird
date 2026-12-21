@@ -1,0 +1,147 @@
+Source: https://theapplewiki.com/wiki/Dev:Twitter.framework
+Revision: 216099 (2024-06-09T11:41:29Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = ?.0
+}}
+
+'''Twitter.framework''' is (or rather, was) a framework for apps to use as an interface for twitter (ex posting tweets). However iOS 6.0 deprecated this framework, telling people to move to Social.framework. It still technically exists in iOS but the majority of its code is gone.
+
+On iOS 15.2, here is every "surviving" method from it. Technically this means that this framework is 100% documented for iOS 15.2, but obviously it's purpose is for older iOS when it had more functionality than this back then, there's not really much of it left now...
+
+== Methods ==
+{| class="wikitable"
+|-
+! Class
+! Method
+! Function
+|-
+| <tt>TWRequest</tt>
+| -initWithURL:parameters:requestMethod:
+| Calls [super init]. Does not do anything with passed in args.
+|-
+| <tt>TWRequest</tt>
+| -dealloc
+| Calls [super dealloc].
+|-
+| <tt>TWRequest</tt>
+| -dealloc
+| Calls [super dealloc].
+|-
+| <tt>TWRequest</tt>
+| -requestMethod
+| Returns 0x1.
+|-
+| <tt>TWRequest</tt>
+| -URL
+| Returns 0.
+|-
+| <tt>TWRequest</tt>
+| -account
+| Returns 0.
+|-
+| <tt>TWRequest</tt>
+| -setAccount
+| Just returns. Doesn't set anything, literally just a <tt>ret</tt>.
+|-
+| <tt>TWRequest</tt>
+| -addMultiPartData:withName:type:
+| Just returns. Doesn't set anything, literally just a <tt>ret</tt>.
+|-
+| <tt>TWRequest</tt>
+| -signedURLRequest
+| Returns 0.
+|-
+| <tt>TWRequest</tt>
+| -signedURLRequest
+| Returns 0.
+|-
+| <tt>TWRequest</tt>
+| -performRequestWithHandler:
+| Just returns. Doesn't set anything, literally just a <tt>ret</tt>.
+|-
+| <tt>TWTweetComposeViewController</tt>
+| +canSendTweet
+| Class method, finally something that actually runs code. Anyways this just returns <tt>[SLComposeViewController isAvailableForServiceType:SLServiceTypeTwitter];</tt>.
+|-
+| <tt>TWTweetComposeViewController</tt>
+| -init
+| This just returns <tt>SLComposeViewController composeViewControllerForServiceType:SLServiceTypeTwitter]</tt>.
+|-
+| <tt>TWTweetComposeViewController</tt>
+| -setInitialText
+| Returns 0. Just like every setter here, this doesn't set anything.
+|-
+| <tt>TWTweetComposeViewController</tt>
+| -addImage:
+| Returns 0.
+|-
+| <tt>TWTweetComposeViewController</tt>
+| -addURL:
+| Returns 0.
+|-
+| <tt>TWTweetComposeViewController</tt>
+| -removeAllImages
+| Returns 0.
+|-
+| <tt>TWTweetComposeViewController</tt>
+| -removeAllURLs
+| Returns 0.
+|-
+| <tt>TWTweetComposeViewController</tt>
+| -setCompletionHandler:
+| Does nothing.
+|-
+| <tt>TWTweetComposeViewController</tt>
+| -setLongitude:latitude:name:
+| Does nothing.
+|-
+| <tt>TWTweetComposeViewController</tt>
+| -addURLWithProxyPreviewImage:
+| Does nothing.
+|-
+| <tt>TWTweetComposeViewController</tt>
+| -addDownSampledImageDataByProxyWithPreviewImage:
+| Does nothing.
+|-
+| <tt>NSString</tt>
+| -TWTwitterCharacterCountWithShortenedURLLength:
+| The only method that isn't either just a wrapper for Social.framework or has no code in the current version of iOS. Decompilation below.
+|}
+
+== TWTwitterCharacterCountWithShortenedURLLength: ==
+
+<syntaxhighlight lang="objc">
+-(int)TWTwitterCharacterCountWithShortenedURLLength:(int)urlLen {
+ /* may be slightly inaccurate */
+ NSError *err;
+ NSDataDetector *dataDetector = [[NSDataDetector alloc]initWithTypes:NSTextCheckingTypeLink error:&err];
+ NSMutableString *ourString = [self mutableCopy];
+ NSUInteger thisMethodGetsTheLengthButIDontThinkItEverEvenUsesItLol = [ourString length];
+ NSArray *matches = [dataDetector matchesInString:ourString options:nil range:nil];
+ long long matchesCount = [matches count];
+ unsigned long httpsCount = 0;
+ unsigned long httpCount = 0;
+ if (matchesCount > 0) {
+  for (NSTextCheckingResult *match in matches) {
+   if ([match resultType] == NSTextCheckingTypeLink) {
+    if ([[[match URL]scheme]compare:@"https" options:NSCaseInsensitiveSearch] == NSOrderedSame) {
+     httpsCount += 1;
+     [[[match range] replaceCharactersInRange:@"https" withString:@""];
+    } else if ([[[match URL]scheme]compare:@"http" options:NSCaseInsensitiveSearch] == NSOrderedSame) {
+     httpCount += 1;
+     [[match range] replaceCharactersInRange:@"http" withString:@""];
+    }
+   }
+  }
+ }
+ return [[ourString precomposedStringWithCanonicalMapping]length] + httpCount * urlLen + (urlLen + 1) * httpsCount;
+}
+</syntaxhighlight>
+
+== Using this framework ==
+
+Don't. At least, not for modern iOS. If it isn't clear already, use Social.framework instead, there is only a single method here that isn't a wrapper for Social.framework or does nothing. (And if you do need that method, honestly just use my decompilation of it, the method is small enough to where I believe you should be fine legally.)
+{{Navbox Frameworks}}

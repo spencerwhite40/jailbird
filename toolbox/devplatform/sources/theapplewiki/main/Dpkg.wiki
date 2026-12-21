@@ -1,0 +1,29 @@
+Source: https://theapplewiki.com/wiki/Dpkg
+Revision: 291217 (2025-04-04T07:37:17Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{lowercase}}
+The '''Debian Packager''' (abbreviated to '''dpkg'''), and its '''deb''' file format, were originally created by the [[wikipedia:Debian|Debian]] [[wikipedia:Linux distribution|Linux distribution]] project in 1994 for distribution and installation of software on the Debian Linux platform.
+
+Files in the deb format contain files to be installed to the system, in addition to metadata about the package, which may include "maintenance scripts" that are executed in various installation stages. Critically, the deb format enables packages to indicate relationships to other packages they depend on or conflict with.
+
+dpkg and the deb format are used by derivatives of Debian such as [[wikipedia:Ubuntu|Ubuntu]] and [[wikipedia:Linux Mint|Linux Mint]], and have been repurposed for many other platforms due to its portability. Such examples include [[iOS]] by [[Telesphoreo]] and its successors, [[macOS]] by [[Fink]] and [[Procursus]], and [[Android]] by [[wikipedia:Termux|Termux]].
+
+dpkg is not intended to be used directly. Instead, users are expected to use [[APT|apt]], [[wikipedia:Aptitude (software)|aptitude]], or graphical package manager software such as [[Cydia Installer|Cydia]], [[Sileo]], or [[Zebra]].
+
+== See Also ==
+* [[APT]]
+* [[Dev:Packaging]]
+
+== External Links ==
+{{wikipedia|dpkg}}
+
+* [[wikipedia:deb (file format)|deb (file format)]] on Wikipedia
+* [https://www.debian.org/doc/manuals/debian-faq/pkg-basics.en.html Debian Manual: Basics of the Debian package management system]
+* Man pages:
+** [https://manpages.debian.org/unstable/dpkg.1 dpkg(1)]
+** [https://manpages.debian.org/unstable/dpkg-deb.1 dpkg-deb(1)]
+** [https://manpages.debian.org/unstable/dpkg-query.1 dpkg-query(1)]
+** [https://manpages.debian.org/unstable/deb.5 deb(5)]
+** [https://manpages.debian.org/unstable/deb-control.5 deb-control(5)]
+* [https://www.youtube.com/watch?v=lFzPrzY2KFM Anatomy of a Debian package], presented at [[wikipedia:linux.conf.au|linux.conf.au]] 2006

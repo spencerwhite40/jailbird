@@ -1,0 +1,84 @@
+Source: https://theapplewiki.com/wiki/Dev:Repository_Management
+Revision: 180484 (2023-08-05T05:27:26Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Here are instructions and advice for setting up and managing a Cydia repository. For context, Cydia uses an adapted version of Debian APT ([https://en.wikipedia.org/wiki/Advanced_Packaging_Tool Advanced Packaging Tool]) to manage packages.
+
+== saurik's explanation ==
+
+The authoritative guide to setting up a Cydia APT repository is '''[http://www.saurik.com/id/7 saurik's post on the subject]'''.
+
+=== Share API ===
+
+Public since July 3rd 2015 in saurik's [https://twitter.com/saurik/status/617138072342282240 tweet], it is possible to link to a repository or package from a url that Cydia can pick up.
+
+To link to a repository, make an anchor on your site to
+
+    cydia://url/https://cydia.saurik.com/api/share#?source=http://apt.saurik.com/beta/itsamystery/
+
+To link to a package, make an anchor on your site to
+
+    cydia://url/https://cydia.saurik.com/api/share#?source=http://apt.saurik.com/beta/itsamystery/&package=com.saurik.mystery
+
+Replacing ''http://apt.saurik.com/beta/itsamystery/'' and ''com.saurik.mystery'' to the target repository and package.
+
+If the repository is not on the list Cydia will ask to add it. It will then take you to the package list (if linked to a repository) or to the specified package (if linked to a package).
+
+== Other explanations ==
+
+Patrick Muff wrote [http://patrickmuff.ch/blog/2013/02/15/create-your-own-cydia-repository-on-ubuntu/ "Create your own Cydia Repository on Ubuntu in a few minutes"] {{webarchive|url=https://web.archive.org/web/20140516012930/http://patrickmuff.ch/blog/2013/02/15/create-your-own-cydia-repository-on-ubuntu/ |date=1400203770 }}
+
+WinneonSword made a [https://github.com/WinneonSword/tutorial-repository Tutorial Repository on Github].
+
+== Quick and dirty summary ==
+
+First thing is, you'll need a web host. It could be anything, like [https://pages.github.com/ GitHub pages] (which is what most people do these days).
+
+=== Repository structure ===
+
+The basic idea is that you have two files in your server, <tt>Packages</tt> and <tt>Release</tt>. <tt>Packages</tt> must be bzipped and named <tt>Packages.bz2</tt>, and optionally <tt>Release</tt> may be also. <tt>Packages</tt> contains all of the information related to the different packages on your server (and where to download them, more on that later) and <tt>Release</tt> contains all of the information related to your server (like the name, description, etc).
+
+If you want to see examples of <tt>Packages</tt> and <tt>Release</tt> files, you can see the cached files from your installed repos at <tt>/var/lib/apt/lists</tt> (note they can be quite large).
+
+=== .deb files ===
+
+The <tt>Packages</tt> file mentioned earlier points to .deb files in your server that you can download. These are made with [http://man.he.net/man1/dpkg-deb dpkg-deb]. Read more in the '''[[Dev:Packaging|Packaging]]''' page.
+
+== Custom icon ==
+
+Put the file <tt>CydiaIcon.png</tt> at the root of your repository. It is displayed at 32x32, and it would be best for the file to be at Retina resolution (64x64 for @2x and 96x96 for @3x).
+
+== Private repositories ==
+
+
+<b>NOTE:</b> Static webhosts (like Github Pages) won't work for private repos. You'll need a server that has some way to let you process requests server-side, e.g. PHP, node.js, Go, Django, etc.
+
+=== Payment Provider API ===
+
+All current package managers (with the exception of Cydia) support Payment Provider API, which can be used for purposes other than payment/checkout systems.
+
+* [https://developer.getsileo.app/payment-providers Payment Provider API specification]
+
+=== Password Protection ===
+
+You can use a username and password system through Cydia's depiction system, where the user enters their username and password in the depiction page, and then is authorized to download the package.
+
+==== Password Protection Examples ====
+
+* [https://github.com/goeo-/errrr/ PHP]
+
+=== UDID Protection ===
+
+You can also restrict access based on UDID. Cydia sends the user's UDID via the <tt>X-Unique-ID</tt> HTTP header, so your server could check that against a database in order to ensure that the user has rightful access.
+
+==== Pitfalls of UDID Protection ====
+
+UDID-protected repos are not very secure. UDID's can be easily faked since there is nothing to say whether it's legitimate or spoofed since it's sent as an HTTP header (<code>X-Unique-ID</code>), and these are sent with ''every'' Cydia support email. There have been public UDID leaks that pirate repositories are known to brute-force packages with. An unfortunate number of repositories, and Cydia Store, use it despite its misuse being bad enough that it was [http://www.theverge.com/2013/3/21/4133288/apple-to-finally-stop-accepting-apps-that-use-outdated-udid-device-identifier-may-1st banned from the App Store] in 2012. You should not consider protection by UDID completely secure; while it works and is simple to implement, it's like a fingerprint: if it's compromised by bad guys, it's hard to change it.
+
+==== UDID Protection Examples ====
+
+* [https://github.com/Aehmlo/udid-enabled-cydia-repo Node.js].
+
+== See also ==
+
+* About <code>target=_blank</code> links in repositories: https://mathiasbynens.github.io/rel-noopener/ and https://css-tricks.com/use-target_blank/

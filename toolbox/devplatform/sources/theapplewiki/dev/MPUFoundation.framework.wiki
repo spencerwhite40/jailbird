@@ -1,0 +1,13 @@
+Source: https://theapplewiki.com/wiki/Dev:MPUFoundation.framework
+Revision: 127562 (2022-10-14T16:56:05Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+ | vis = Private
+ | since = 8.0
+ | classID = MPU
+ }}
+'''MPUFoundation''' is a private framework that was introduced in iOS 8 to handle the UI aspect of Audio and Video controls/interfaces
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

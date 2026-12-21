@@ -1,0 +1,40 @@
+Source: https://theapplewiki.com/wiki/Dev:CKMadridService
+Revision: 161279 (2022-11-14T19:39:20Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CKMadridService''' is Apple's codename for the service used to send iMessages. It is available only in iOS 5 (see [[Dev:ChatKit.framework|ChatKit.framework]]).
+
+==Creating and sending an iMessage with CKMadridService==
+
+<syntaxhighlight lang="objc">
+//Compose a message
+CKMessageStandaloneComposition *composition = [CKMessageStandaloneComposition newCompositionForText:@"Test Message"];
+
+//Get a reference to the shared conversation list
+CKConversationList *conversationList = [CKConversationList sharedConversationList];
+
+//Get a reference to the shared Madrid Service
+CKMadridService *madridService = [CKMadridService sharedMadridService];
+
+NSString *messageRecipient = @"+1234567890"; // This is the phone number or email of the message recipient
+
+//Make a Conversation
+CKSubConversation *conversation = [conversationList conversationForGroupID:messageRecipient create:YES service:madridService];
+
+//Create a message
+CKMadridMessage *message = [madridService newMessageWithComposition:composition forConversation:conversation];
+
+[madridService sendMessage:message];
+
+[message release];
+[composition release];
+
+</syntaxhighlight>
+
+*Note that you are responsible for releasing the message and the composition, but not the conversation. 
+
+== External links ==
+
+Header: https://github.com/masbog/PrivateFrameworkHeader-iOS-iPhone-5.-/blob/master/ChatKit.framework/CKMadridService.h
+
+{{occlass|library=ChatKit.framework|navbox=2}}

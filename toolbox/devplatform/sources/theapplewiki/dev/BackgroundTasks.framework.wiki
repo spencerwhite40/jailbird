@@ -1,0 +1,14 @@
+Source: https://theapplewiki.com/wiki/Dev:BackgroundTasks.framework
+Revision: 125878 (2022-10-14T16:38:00Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 13.0
+| classID = BG
+}}
+
+
+*  [https://developer.apple.com/documentation/backgroundtasks Official Documentation]
+
+{{Navbox Frameworks}}

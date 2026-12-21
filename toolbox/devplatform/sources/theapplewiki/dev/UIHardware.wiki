@@ -1,0 +1,20 @@
+Source: https://theapplewiki.com/wiki/Dev:UIHardware
+Revision: 278740 (2025-01-15T03:44:43Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIHardware''' is an undocumented Class for setting and and getting some basic properties of the device. It only contains class methods.
+
+== Methods ==
+Only methods which have been investigated are in this list. For a complete listing examine the header.
+
+{{function signature
+|signature=+(int)ringerState;
+|firmware=2.0 —
+}}
+The method {{ObjcCall|UIHardware|ringerState|ClassMethod=1}} can be used to obtain the current ringer state. It returns 1 if the ringer is on, 0 for off. Make sure you call this method from a background thread or the app might freeze (tested in SpringBoard). On the iPad the orientation-lock/mute switch is the ringer
+
+== References ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIHardware.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

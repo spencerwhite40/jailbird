@@ -1,0 +1,20 @@
+Source: https://theapplewiki.com/wiki/Dev:UIViewController
+Revision: 278712 (2025-01-15T03:40:40Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIViewController''' is a root class of all ''controllers'' that managers a [[Dev:UIView|UIView]]. 
+
+== attentionClassDumpUser:... ==
+{{function signature
+|signature=-(void)attentionClassDumpUser:(id)arg1 yesItsUsAgain:(id)arg2 althoughSwizzlingAndOverridingPrivateMethodsIsFun:(id)arg3 itWasntMuchFunWhenYourAppStoppedWorking:(id)arg4 pleaseRefrainFromDoingSoInTheFutureOkayThanksBye:(id)arg5;
+|firmware=3.0 –
+}}
+
+UIViewController is the host of the famous method <tt>-[UIViewController(UIViewControllerClassDumpWarning) attentionClassDumpUser:...]</tt>. This method was added in 3.0 as an attempt to "scare off" developers using undocumented methods. The method itself is a no-op.
+
+== References ==
+* rdar://7044974: UIViewController private method doesn't behave as undocumented: http://www.openradar.appspot.com/7044974
+* Official reference: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIViewController_Class UIViewController]
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIViewController2.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

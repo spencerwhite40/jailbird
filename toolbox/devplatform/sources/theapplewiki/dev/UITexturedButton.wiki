@@ -1,0 +1,23 @@
+Source: https://theapplewiki.com/wiki/Dev:UITexturedButton
+Revision: 161246 (2022-11-14T19:13:52Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+[[Image:UITexturedButton.png|right|framed|UITexturedButton, in the normal and highlighted states.]]
+
+'''UITexturedButton''' is a subclass of [[Dev:UIButton|UIButton]] which is a button with textured look. Since UITexturedButton is a UIButton, it can be used like a normal UIButton. 
+
+The UITexturedButton has a <tt>buttonType</tt> of 110.
+
+Example code:
+<syntaxhighlight lang="objc">
+UITexturedButton* textureButton = [[UITexturedButton alloc] initWithFrame:CGRectMake(20, 20, 150, 50)];
+[textureButton setTitle:@"Textured Button" forState:UIControlStateNormal];	
+[myView addSubview:textureButton];
+[textureButton release];
+</syntaxhighlight>
+
+== Reference ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UITexturedButton.h
+
+{{occlass|library=UIKit.framework|navbox=on}}

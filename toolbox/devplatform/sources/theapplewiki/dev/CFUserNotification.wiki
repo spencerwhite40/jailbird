@@ -1,0 +1,146 @@
+Source: https://theapplewiki.com/wiki/Dev:CFUserNotification
+Revision: 278651 (2025-01-15T03:19:24Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+[[Image:Screenshot_2009.11.22_17.04.45.png|thumb|right|CFUserNotification in action.]]
+Although not part of the iPhone SDK, [[Dev:CFUserNotification|CFUserNotification]] does exist on the iPhoneOS. These notifications are shown on [[Dev:SpringBoard.app|SpringBoard]] like standard alert views.
+
+CFUserNotifications are sent to SpringBoard via the <tt>com.apple.SBUserNotification</tt> service, and a [[Dev:SBUserNotificationAlert|SBUserNotificationAlert]] will be shown. Because IPC is involved, you should use [[Dev:UIAlertView|UIAlertView]] instead.<br clear="right"/>
+
+== Dialog description keys ==
+
+Unlike its Mac OS X counterpart, the iPhoneOS's user notification recognizes a different set of dialog description keys:
+
+{| class="wikitable"
+|-
+! Key 
+! String value 
+! Comment
+|-
+| kCFUserNotificationAlertHeaderKey
+| AlertHeader
+| Documented.
+|-
+| kCFUserNotificationAlertMessageKey
+| AlertMessage
+| Documented.
+|-
+| kCFUserNotificationAlertTopMostKey
+| AlertTopMost
+|
+|-
+| kCFUserNotificationAlternateButtonTitleKey
+| AlternateButtonTitle
+| Documented.
+|-
+| kCFUserNotificationDefaultButtonTitleKey
+| DefaultButtonTitle
+| Documented.
+|-
+| kCFUserNotificationKeyboardTypesKey
+| KeyboardTypes
+|
+|-
+| kCFUserNotificationLocalizationPathKey
+| LocalizationPath
+| Documented.
+|-
+| kCFUserNotificationOtherButtonTitleKey
+| OtherButtonTitle
+| Documented.
+|-
+| kCFUserNotificationSoundPathKey
+| SoundPath
+| Documented.
+|-
+| kCFUserNotificationTextFieldTitlesKey
+| TextFieldTitles
+| Documented.
+|-
+| kCFUserNotificationTextFieldValuesKey
+| TextFieldValues
+| Documented.
+|-
+| kCFUserNotificationTimeoutKey
+| Timeout
+| Specify directly in the constructor instead.
+|-
+| kCFUserNotificationTokenKey
+| Token
+|
+|-
+| SBUserNotificationAlertMessageDelimiterKey
+| SBUserNotificationAlertMessageDelimiterKey
+|
+|-
+| SBUserNotificationAllowMenuButtonDismissal
+| SBUserNotificationAllowMenuButtonDismissal
+|
+|-
+| SBUserNotificationHideButtonsInAwayView
+| SBUserNotificationHideButtonsInAwayView
+|
+|-
+| SBUserNotificationDefaultButtonTag
+| SBUserNotificationDefaultButtonTag
+|
+|-
+| SBUserNotificationDismissOnLock
+| DismissOnLock
+|
+|-
+| SBUserNotificationDontDismissOnUnlock
+| SBUserNotificationDontDismissOnUnlock
+|
+|-
+| SBUserNotificationGroupsTextFields
+| SBUserNotificationGroupsTextFields
+|
+|-
+| SBUserNotificationOneButtonPerLine
+| SBUserNotificationOneButtonPerLine
+|
+|-
+| SBUserNotificationSoundAVControllerAttributesDictionaryKey
+| SBUserNotificationSoundAVControllerAttributesDictionaryKey
+|
+|-
+| SBUserNotificationSoundAVItemAttributesDictionaryKey
+| SBUserNotificationSoundAVItemAttributesDictionaryKey
+|
+|-
+| SBUserNotificationSoundRepeatDurationKey
+| SBUserNotificationSoundRepeatDurationKey
+|
+|-
+| SBUserNotificationTextAutocapitalizationType
+| SBUserNotificationTextAutocapitalizationType
+|
+|-
+| SBUserNotificationTextAutocorrectionType
+| SBUserNotificationTextAutocorrectionType
+|
+|-
+| SBUserNotificationTextFieldButtonDisplayTitle
+| SBUserNotificationTextFieldButtonDisplayTitle
+| 
+|-
+| SBUserNotificationTextFieldButtonDisplayDefaultButtonTitle
+| SBUserNotificationTextFieldButtonDisplayDefaultButtonTitle
+|
+|-
+| SBUserNotificationTextFieldButtonDisplayDefaultButtonURL
+| SBUserNotificationTextFieldButtonDisplayDefaultButtonURL
+|
+|-
+| SBUserNotificationTextFieldButtonImagePath
+| SBUserNotificationTextFieldButtonImagePath
+|
+|}
+
+== External links ==
+
+* Official documentation: http://developer.apple.com/mac/library/documentation/CoreFoundation/Reference/CFUserNotificationRef/Reference/reference.html {{webarchive|url=https://web.archive.org/web/20091129060727/http://developer.apple.com/mac/library/documentation/CoreFoundation/Reference/CFUserNotificationRef/Reference/reference.html |date=1259474847 }}
+* Source code: http://www.opensource.apple.com/source/CF/CF-550/CFUserNotification.c {{Webarchive|url=https://web.archive.org/web/20120605113459/http://opensource.apple.com/source/CF/CF-550/CFUserNotification.c |date=2012-06-05 }}
+
+{{occlass|library=CoreFoundation.framework|navbox=1}}

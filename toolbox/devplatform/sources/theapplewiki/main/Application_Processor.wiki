@@ -1,0 +1,2465 @@
+Source: https://theapplewiki.com/wiki/Application_Processor
+Revision: 351305 (2026-11-09T12:37:10Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Apple has made use of numerous unique processors, predominantly [[ARM]]-based, in their products.
+
+'''Apple silicon''' is a brand name for Apple's in-house [[ARM]]-based [[wikipedia:System on a chip|system-on-a-chip]] (SoC) designs. A typical SoC in an Apple product will include general-purpose application processors, including the [[wikipedia:Central processing unit|CPU]] and [[wikipedia:Graphics processing unit|GPU]], unified [[wikipedia:Random-access memory|random access memory]] shared between the two, and various purpose-specific coprocessors, such as the [[Secure Enclave Processor]]. The SoC bears a unique identifier, named the [[ECID|Exclusive Chip ID]] (ECID), and a "burned", read-only [[bootrom]], the first code executed when the device turns on.
+
+== History ==
+Apple's use of [[ARM]] technology begins shortly after the inception of ARM itself, when [[wikipedia:Acorn Computers|Acorn Computers]], Apple, and [[wikipedia:VLSI Technology|VLSI Technology]] formed the [[wikipedia:Arm (company)|ARM Ltd.]] joint venture on {{date|1990|11|27}}. Apple's motive to invest in ARM was to enable them to develop a processor that could power the [[wikipedia:Apple Newton|Newton]], Apple's first low-power portable device. Apple cancelled the Newton project after Steve Jobs's 1997 return to the company. ARM Ltd. continued operations, and Apple investigated other use cases for ARM-based product designs. This led to the inception of the [[iPad]] as a successor to Newton, the [[iPhone]] as a spin-off of the iPad concept, and the [[iPod]], which Apple recognised as simpler than either concept to bring to market.
+
+On {{date|2001|10|23}}, Apple announced the [[iPod]], a portable music player device making use of [[wikipedia:PortalPlayer|PortalPlayer]] ARM SoCs. The iPod is credited as being a key part of Apple's return to profitability, selling 100 million units in six years.
+
+On {{date|2006|09|12}}, Apple announced the [[iPod nano|iPod nano (2nd generation)]], their first device to make use of the [[Samsung|Samsung Electronics]] S5L87xx series of ARM processors.
+
+On {{date|2007|01|09}}, Apple announced the [[iPhone]], making use of the closely-related Samsung S5L89xx series ARM processors.
+
+On {{date|2008|04|23}}, recognising the demand for the first iPhone to do more than any SoC on the market was capable of, Apple acquired Santa Clara-based semiconductor design company [[wikipedia:P.A. Semi|P.A. Semi]] for $278 million.<ref>https://www.forbes.com/2008/04/23/apple-buys-pasemi-tech-ebiz-cz_eb_0422apple.html</ref> P.A. Semi already had history working with the ARM platform, having developed the early [[wikipedia:StrongARM|DEC StrongARM]] processor used by the Newton MessagePad 2000 series, among other [[wikipedia:Reduced instruction set computer|RISC]] designs.
+
+On {{date|2010|04|27}}, Apple confirmed the acquisition of Austin-based semiconductor design company [[wikipedia:Intrinsity|Intrinsity]] for an estimated $121 million.<ref>https://www.nytimes.com/2010/04/28/technology/28apple.html</ref> Intrinsity created products to simplify semiconductor logic design, particularly in ARM core designs, reducing transistor count and power consumption.
+
+On {{date|2012|09|10}}, Apple announced the [[iPhone 5]]. While still manufactured by Samsung, the [[A6|CPU core]] is the first to be designed by Apple's in-house team.
+
+On {{date|2014|09|09}}, Apple announced the [[iPhone 6]]. Its [[A8]] SoC was the first to be manufactured by [[wikipedia:TSMC|TSMC]].
+
+On {{date|2017|09|12}}, Apple announced the [[iPhone X]] and [[iPhone 8]]. Its [[A11|A11 Bionic]] SoC was the first to use an in-house designed GPU, rather than a licensed [[wikipedia:Imagination Technologies|Imagination Technologies]] [[wikipedia:PowerVR|PowerVR]] design. The A11 series additionally introduced the [[Apple Neural Engine]], an [[wikipedia:AI accelerator|AI accelerator]] coprocessor.
+
+On {{date|2020|06|22}}, Apple announced plans to transition its Mac product line from [[wikipedia:Intel|Intel]] processors to its in-house designed Apple M-series processors.
+
+== List of ARM SoCs ==
+=== Newton ===
+The Newton project saw Apple's earliest use of ARM processors. These are just the processor alone, not a system-on-a-chip.
+
+{| class="wikitable plainlist"
+!
+!
+!
+! [[File:StrongARM SA-110S.png|x100px]]
+|-
+!
+! [[wikipedia:List of ARM processors#Designed by ARM|ARM610]]
+! [[wikipedia:List of ARM processors#Designed by ARM|ARM710A]]
+! [[wikipedia:StrongARM|StrongARM]] SA-110
+|-
+! scope="row" | Architecture
+| colspan="2" | ARMv3
+| ARMv4
+|-
+! scope="row" | Clock speed
+| 20&nbsp;MHz
+| 25&nbsp;MHz
+| 162&nbsp;MHz
+|-
+! scope="row" | Used in
+|
+* Newton MessagePad 100, 110, 120, 130
+|
+* Newton eMate 300
+|
+* Newton MessagePad 2000, 2100
+|}
+
+=== Early iPod ===
+PortalPlayer SoCs were used in early iPods. This list additionally includes the SigmaTel [[STMP3550]], an unrelated SoC used in the same timeframe for the first-generation [[iPod shuffle]].
+
+{| class="wikitable plainlist"
+!
+! [[PP5002]]
+! [[PP5020]]
+! [[PP5021C]]
+! [[PP5022]]
+! [[STMP3550]]
+|-
+! scope="row" | Architecture
+| colspan="4" | [[ARM|ARMv4T]]
+| [[wikipedia:Motorola 56000|DSP56000]]
+|-
+! scope="row" | Clock speed
+| 90&nbsp;MHz
+| 80&nbsp;MHz
+| 90&nbsp;MHz
+| 80&nbsp;MHz
+| 75&nbsp;MHz
+|-
+! scope="row" | Core design
+| colspan="4" | ARM7TDMI ×&nbsp;2
+| DSP56004-based
+|-
+! scope="row" | Used in
+|
+* [[List of iPod classics|iPod]] (1st, 2nd, 3rd generation)
+|
+* [[iPod (4th generation)]]
+* [[iPod Photo]]
+* [[iPod mini]]
+|
+* [[iPod nano]]
+* [[iPod with video (5th generation)]]
+|
+* [[iPod mini (2nd generation)]]
+|
+* [[iPod shuffle]]
+|}
+
+=== Samsung ===
+==== Samsung S5L87xx ====
+In 2007, Apple switched the iPod product line from the PortalPlayer PP50xx series to S5L87xx SoCs, designed in cooperation with Samsung. The [[iPod touch (2nd generation)]] also makes use of the [[S5L8720]] SoC.
+
+{| class="wikitable plainlist"
+!
+! [[File:S5L8701.jpg|x100px]]
+! [[File:S5L8702.jpg|x100px]]
+! [[File:S5L8720.jpg|x100px]]
+! [[File:S5L8730.jpg|x100px]]
+! [[File:S5L8723.jpg|x100px]]
+!
+! [[File:339S0196.jpg|x100px]]
+|-
+!
+! [[S5L8701]]
+! [[S5L8702]]
+! [[S5L8720]]
+! [[S5L8730]]
+! [[S5L8723]]
+! [[S5L8740]]
+! [[S5L8747]]
+|-
+! scope="row" | Architecture
+| colspan="2" | [[ARM|ARMv4T]]
+| colspan="3" | [[ARMv6]]
+| colspan="2" | [[ARMv7]]
+|-
+! scope="row" | Process
+| ?
+| ?
+| 65&nbsp;nm
+| ?
+| ?
+| ?
+| ?
+|-
+! scope="row" | Clock speed
+| ?
+| ?
+| 533&nbsp;MHz
+| ?
+| ?
+| 288&nbsp;MHz
+| 400&nbsp;MHz
+|-
+! scope="row" | Core design
+| ARM940T
+| ARM926EJ-S
+| colspan="3" | ARM1176JZF-S
+| colspan="2" | Cortex-A5
+|-
+! scope="row" | Used in
+|
+* [[iPod nano (2nd generation)]]
+|
+* [[iPod nano (3rd generation)]]
+* [[iPod classic (6th generation)]]
+|
+* [[iPod touch (2nd generation)]]
+* [[iPod nano (4th generation)]]
+|
+* [[iPod nano (5th generation)]]
+|
+* [[iPod nano (6th generation)]]
+|
+* [[iPod nano (7th generation)]]
+|
+* [[Haywire]]
+|}
+
+==== Samsung S5L84xx ====
+Along with the switch to Samsung SoCs in full-display iPods, the [[List of iPod shuffles|iPod shuffle]] line switched to a lower-end line of Samsung SoCs. The line is optimized for the limitations of the iPod shuffle, using a [[W:Package on a package|package-on-package]] (PoP) configuration with DRAM and NAND flash stacked on top of the CPU core. Not much is known about the specifications of these processors.
+{| class="wikitable plainlist"
+|-
+!
+! [[S5L8441]]
+! [[S5L8442]]
+! [[S5L8443]]
+|-
+! scope="row" | Architecture
+| ?
+| ?
+| [[ARMv7]]
+|-
+! scope="row" | Process
+| ?
+| ?
+| ?
+|-
+! scope="row" | Clock speed
+| ?
+| ?
+| ?
+|-
+! scope="row" | Core design
+| ?
+| ?
+| Cortex-A5
+|-
+! scope="row" | Used in
+|
+* [[iPod shuffle (2nd generation)]]
+|
+* [[iPod shuffle (3rd generation)]]
+|
+* [[iPod shuffle (4th generation)]]
+|}
+
+==== Samsung S5L89xx ====
+The Samsung S5L89xx series was designed and manufactured by Samsung for use by Apple. While Apple began branding the chips as "A"-series starting with A4, they continued to use generic ARM cores until A6, when the Apple-designed Swift [[ARMv7]] core was used.
+
+{| class="wikitable plainlist"
+!
+! [[File:S5L8900.jpg|x100px]]
+! [[File:S5L8920.jpg|x100px]]
+! [[File:S5L8922.jpg|x100px]]
+! [[File:Apple A4 Chip.jpg|x100px]]
+! [[File:Apple A5 Chip.jpg|x100px]]
+! [[File:Apple-A5-APL2498.jpg|x100px]]
+! [[File:Apple-A5-APL7498.jpg|x100px]]
+! [[File:Apple A5X Chip.jpg|x100px]]
+! [[File:Apple A6 Chip.jpg|x100px]]
+! [[File:Apple A6X chip.jpg|x100px]]
+! [[File:Apple A7 chip.jpg|x100px]]
+! [[File:Apple A7 S5L8965 chip.jpg|x100px]]
+|-
+!
+! [[S5L8900]]
+! [[S5L8920]]
+! [[S5L8922]]
+! [[A4|S5L8930]] (A4)
+! [[A5#S5L8940|S5L8940]] (A5)
+! [[A5#S5L8942|S5L8942]] (A5)
+! [[A5#S5L8947|S5L8947]] (A5)
+! [[A5X|S5L8945]] (A5X)
+! [[A6|S5L8950]] (A6)
+! [[A6X|S5L8955]] (A6X)
+! [[A7#S5L8960|S5L8960]] (A7)
+! [[A7#S5L8965|S5L8965]] (A7)
+|-
+! scope="row" | Architecture
+| colspan="1" | [[ARMv6]]
+| colspan="7" | [[ARMv7|ARMv7-A]]
+| colspan="2" | [[ARMv7|ARMv7-A]] "Swift"
+| colspan="2" | [[ARM64|ARMv8.0-A]]
+|-
+! scope="row" | Process
+| 90&nbsp;nm
+| 65&nbsp;nm
+| colspan="3" | 45&nbsp;nm
+| colspan="2" | 32&nbsp;nm
+| 45&nbsp;nm
+| colspan="2" | 32&nbsp;nm
+| colspan="2" | 28&nbsp;nm
+|-
+! scope="row" | Core design
+| ARM1176JZF-S
+| colspan="3" | Cortex-A8
+| colspan="2" | Cortex-A9 ×&nbsp;2
+| Cortex-A9
+| Cortex-A9 ×&nbsp;2
+| colspan="2" | Swift ×&nbsp;2
+| colspan="2" | Cyclone ×&nbsp;2
+|-
+! scope="row" | Clock speed
+| 412&nbsp;MHz<ref group="note">Underclocked from 666.6&nbsp;MHz.</ref>
+| colspan="2" | 600&nbsp;MHz<ref group="note">Underclocked from 833&nbsp;MHz.</ref>
+| 1.0&nbsp;GHz<ref group="note">Underclocked to 800&nbsp;MHz in [[iPhone 4]] and [[iPod touch (4th generation)]]. Runs at full clock speed otherwise.</ref>
+| colspan="4" | 1.0&nbsp;GHz
+| 1.3&nbsp;GHz
+| 1.4&nbsp;GHz
+| 1.3&nbsp;GHz
+| 1.4&nbsp;GHz
+|-
+! scope="row" | GPU design
+| PowerVR MBX Lite
+| colspan="3" | PowerVR SGX535
+| colspan="3" | PowerVR SGX543 ×&nbsp;2
+| PowerVR SGX543 ×&nbsp;4
+| PowerVR SGX543 ×&nbsp;3
+| PowerVR SGX554 ×&nbsp;4
+| colspan="2" | PowerVR G6430 ×&nbsp;4
+|-
+! scope="row" | GPU clock speed
+| 103&nbsp;MHz
+| colspan="7" | 200&nbsp;MHz
+| 266&nbsp;MHz
+| 300&nbsp;MHz
+| colspan="2" | 450&nbsp;MHz
+|-
+! scope="row" | Used in
+|
+* [[iPhone]]
+* [[iPod touch]]
+* [[iPhone 3G]]
+|
+* [[iPhone 3GS]]
+|
+* [[iPod touch (3rd generation)]]
+|
+* [[iPad]]
+* [[iPhone 4]]
+* [[iPod touch (4th generation)]]
+* [[Apple TV (2nd generation)]]
+|
+* [[iPad 2]] (iPad2,1, iPad2,2, iPad2,3)
+* [[iPhone 4S]]
+|
+* [[iPad 2]] (iPad2,4)
+* [[iPod touch (5th generation)]]
+* [[iPad mini]]
+* [[Apple TV (3rd generation)]] (AppleTV3,1)
+|
+* [[Apple TV (3rd generation)]] (AppleTV3,2)
+|
+* [[iPad (3rd generation)]]
+|
+* [[iPhone 5]]
+* [[iPhone 5c]]
+|
+* [[iPad (4th generation)]]
+|
+* [[iPhone 5s]]
+* [[iPad mini 2]]
+* [[iPad mini 3]]
+|
+* [[iPad Air]]
+|}
+
+=== A-Series Chips ===
+Starting with A8, Apple began switching from Samsung to TSMC as their chip fabrication partner. A9 was dual-sourced from both Samsung and TSMC. Apple has continued to work closely with TSMC to take advantage of their latest [[wikipedia:Semiconductor device fabrication#Feature size|process node]] improvements.
+
+Starting with A10 Fusion, Apple introduced the [[wikipedia:ARM big.LITTLE|big.LITTLE]] architecture, referring to the big cores as "Performance" (P) and little cores as "Efficiency" (E). Performance cores provide the maximum processing power of the device, while efficiency cores optimise for lower power operation. The operating system dynamically manages scheduling tasks on either kind of core as it sees fit to complete an operation, balancing performance against battery life. Enabling "Low Power Mode" on the device disables work from being scheduled on performance cores. Notably, A10 Fusion has a limitation that only the performance or efficiency cores can be active at a time - not both. This was resolved in A11 Bionic, which can activate both kinds of cores simultaneously. A10 Fusion additionally can only execute 32-bit code on performance cores, while A11 Bionic lacks support for executing 32-bit code, as this compatibility was removed in iOS 11.
+
+Starting with A11 Bionic, Apple introduced the [[Apple Neural Engine]], a set of coprocessor cores that optimise the machine learning tasks increasingly being taken advantage of by operating system features. Apple additionally introduced their own GPU core designs for the first time, replacing the PowerVR designs used to this point.
+
+==== A8 - A11 ====
+{| class="wikitable plainlist"
+!
+! [[File:Apple A8 system-on-a-chip.jpg|x100px]]
+! [[File:Apple A8X system-on-a-chip.jpg|x100px]]
+! [[File:Apple A9 APL0898.jpg|x100px]]
+! [[File:Apple A9 APL1022.jpg|x100px]]
+! [[File:Apple A9X.jpg|x100px]]
+! [[File:Apple A10 Fusion APL1W24.jpg|x100px]]
+! [[File:Apple A10X Fusion.jpg|x100px]]
+! [[File:Apple A11.jpg|x100px]]
+|-
+!
+! [[A8|T7000]] (A8)
+! [[A8X|T7001]] (A8X)
+! [[A9#S8000|S8000]] (A9 Samsung)
+! [[A9#S8003|S8003]] (A9 TSMC)
+! [[A9X|S8001]] (A9X)
+! [[A10|T8010]] (A10 Fusion)
+! [[A10X|T8011]] (A10X Fusion)
+! [[A11|T8015]] (A11 Bionic)
+|-
+! scope="row" | Architecture
+| colspan="5" | [[ARM64|ARMv8.0-A]]
+| colspan="2" | [[ARM64|ARMv8.1-A]]
+| [[ARM64|ARMv8.2-A]]
+|-
+! scope="row" | Process
+| colspan="2" | 20&nbsp;nm
+| 14&nbsp;nm
+| colspan="3" | 16&nbsp;nm
+| colspan="2" | 10&nbsp;nm
+|-
+! scope="row" | Big core design
+| Typhoon ×&nbsp;2
+| Typhoon ×&nbsp;3
+| colspan="3" | Twister ×&nbsp;2
+| Hurricane ×&nbsp;2
+| Hurricane ×&nbsp;3
+| Monsoon ×&nbsp;2
+|-
+! scope="row" | Big core speed
+| colspan="2" | 1.5&nbsp;GHz
+| colspan="2" | 1.85&nbsp;GHz
+| 2.26&nbsp;GHz
+| 2.34&nbsp;GHz
+| 2.38&nbsp;GHz
+| 2.39&nbsp;GHz
+|-
+! scope="row" | Little core design
+| colspan="5" {{n/a}}
+| Zephyr ×&nbsp;2
+| Zephyr ×&nbsp;3
+| Mistral ×&nbsp;4
+|-
+! scope="row" | Little core speed
+| colspan="5" {{n/a}}
+| 1.09&nbsp;GHz
+| 1.30&nbsp;GHz
+| 1.19&nbsp;GHz
+|-
+! scope="row" | GPU design
+| PowerVR GX6450 ×&nbsp;4
+| PowerVR GX6850 ×&nbsp;8
+| colspan="2" | PowerVR GT7600 ×&nbsp;6
+| PowerVR GT7850 ×&nbsp;12
+| PowerVR GT7600 Plus ×&nbsp;6
+| PowerVR GT7600 Plus ×&nbsp;12
+| Apple G10P ×&nbsp;3
+|-
+! scope="row" | GPU clock speed
+| 533&nbsp;MHz
+| 450&nbsp;MHz
+| colspan="3" | 650&nbsp;MHz
+| 900&nbsp;MHz
+| 1.00&nbsp;GHz
+| 1.06&nbsp;GHz
+|-
+! scope="row" | Neural Engine cores
+| colspan="7" {{n/a}}
+| 2
+|-
+! scope="row" | Memory<ref name="ddr" group="note" />
+| colspan="2" | LPDDR3-1600
+| colspan="5" | LPDDR4-3200
+| LPDDR4X-4266
+|-
+! scope="row" | Used in
+|
+* [[Apple TV HD]]
+* [[HomePod]]
+* [[iPad mini 4]]
+* [[iPhone 6]], [[iPhone 6 Plus|Plus]]
+* [[iPod touch (6th generation)]]
+|
+* [[iPad Air 2]]
+|
+* [[iPad (5th generation)]] (J71sAP, J72sAP)
+* [[iPhone 6s]] (N71AP), [[iPhone 6s Plus|Plus]] (N66AP)
+* [[iPhone SE (1st generation)]] (N69uAP)
+|
+* [[iPad (5th generation)]] (J71tAP, J72tAP)
+* [[iPhone 6s]] (N71mAP), [[iPhone 6s Plus|Plus]] (N66mAP)
+* [[iPhone SE (1st generation)]] (N69AP)
+|
+* [[iPad Pro (12.9-inch)]], [[iPad Pro (9.7-inch)|(9.7-inch)]]
+|
+* [[iPad (6th generation)]], [[iPad (7th generation)|(7th generation)]]
+* [[iPhone 7]], [[iPhone 7 Plus|Plus]]
+* [[iPod touch (7th generation)]]
+|
+* [[Apple TV 4K]]
+* [[iPad Pro (12.9-inch) (2nd generation)]], [[iPad Pro (10.5-inch)|(10.5-inch)]]
+|
+* [[iPhone 8]], [[iPhone 8 Plus|Plus]]
+* [[iPhone X]]
+|}
+
+==== A12 - A20 Pro ====
+{| class="wikitable plainlist"
+!
+! [[File:Apple A12.jpg|x100px]]
+! [[File:Apple A12X.jpg|x100px]]
+! [[File:Apple A12Z.jpg|x100px]]
+! [[File:Apple A13 Bionic.jpg|x100px]]
+! [[File:Apple A14.jpg|x100px]]
+! [[File:Apple A15.jpg|x100px]]
+! [[File:Apple A16.jpg|x100px]]
+! [[File:Remake of Apple A17 Pro.jpg|x100px]]
+! [[File:Apple A18.jpg|x100px]]
+! [[File:Apple A18 Pro.jpg|x100px]]
+! [[File:Apple A19.png|x100px]]
+! [[File:A19-Pro.webp|x100px]]
+!
+|-
+!
+! [[A12|T8020]] (A12 Bionic)
+! [[T8027]] (A12X Bionic)
+! [[T8027]] (A12Z Bionic)
+! [[A13|T8030]] (A13 Bionic)
+! [[A14|T8101]] (A14 Bionic)
+! [[A15|T8110]] (A15 Bionic)
+! [[A16|T8120]] (A16 Bionic)
+! [[A17 Pro|T8130]] (A17 Pro)
+! [[A18|T8140a]] (A18)
+! [[A18 Pro|T8140]] (A18 Pro)
+! [[A19]] (A19)
+! [[A19 Pro|T8150]] (A19 Pro)
+! [[A20 Pro|T8160]] (A20 Pro)
+|-
+! scope="row" | Architecture
+| colspan="3" | [[ARM64|ARMv8.3-A]]
+| [[ARM64|ARMv8.4-A]]
+| colspan="2" | [[ARM64|ARMv8.5-A]]
+| colspan="2" | [[ARM64|ARMv8.6-A]]
+| colspan="4" | [[ARM64|ARMv9.2-A]]
+| ?
+|-
+! scope="row" | Process
+| colspan="3" | 7&nbsp;nm (TSMC N7)
+| 7&nbsp;nm (TSMC N7P)
+| 5&nbsp;nm (TSMC N5)
+| 5&nbsp;nm (TSMC N5P)
+| 5&nbsp;nm (TSMC N4P)
+| 3&nbsp;nm (TSMC N3B)
+| colspan="2" | 3&nbsp;nm (TSMC N3E)
+| colspan="2" | 3&nbsp;nm (TSMC N3P)
+| 2&nbsp;nm (TSMC N2)
+|-
+! scope="row" | Big core design
+| Vortex ×&nbsp;2
+| colspan="2" | Vortex ×&nbsp;4
+| Lightning ×&nbsp;2
+| Firestorm ×&nbsp;2
+| Avalanche ×&nbsp;2
+| colspan="7" | Everest ×&nbsp;2
+|-
+! scope="row" | Big core speed
+| colspan="3" | 2.49&nbsp;GHz
+| 2.65&nbsp;GHz
+| 3.00&nbsp;GHz
+| 3.24&nbsp;GHz
+| 3.46&nbsp;GHz
+| 3.78&nbsp;GHz
+| colspan="2" | 4.044&nbsp;GHz
+| colspan="2" | 4.26&nbsp;GHz
+| ?
+|-
+! scope="row" | Little core design
+| colspan="3" | Tempest ×&nbsp;4
+| Thunder ×&nbsp;4
+| Icestorm ×&nbsp;4
+| Blizzard ×&nbsp;3 or 4
+| colspan="7" | Sawtooth ×&nbsp;4
+|-
+! scope="row" | Little core speed
+| colspan="3" | 1.59&nbsp;GHz
+| 1.72&nbsp;GHz
+| 1.82&nbsp;GHz
+| colspan="2" | 2.02&nbsp;GHz
+| 2.11&nbsp;GHz
+| colspan="2" | 2.424&nbsp;GHz
+| colspan="2" | 2.60&nbsp;GHz
+| ?
+|-
+! scope="row" | GPU design
+| Apple G11P ×&nbsp;4
+| Apple G11G ×&nbsp;7
+| Apple G11G ×&nbsp;8
+| Apple G12P ×&nbsp;4
+| Apple G13P ×&nbsp;4
+| Apple G14P ×&nbsp;5
+| Apple G15P ×&nbsp;4 or 5
+| Apple G16P ×&nbsp;6
+| Apple G17P ×&nbsp;4 or 5
+| Apple G17P ×&nbsp;6
+| Apple G18P ×&nbsp;4 or 5
+| Apple G18P ×&nbsp;5 or 6
+| Apple G19P ×&nbsp;7
+|-
+! scope="row" | GPU clock speed
+| colspan="3" | 1.12&nbsp;GHz
+| 1.23&nbsp;GHz
+| 1.27&nbsp;GHz
+| 1.33&nbsp;GHz
+| colspan="2" | 1.39&nbsp;GHz
+| colspan="2" | 1.47&nbsp;GHz
+| colspan="2" | 1.62&nbsp;GHz
+| ?
+|-
+! scope="row" | Neural Engine cores
+| colspan="4" | 8
+| colspan="8" | 16
+| 16×&nbsp;1 or 2
+|-
+! scope="row" | Memory<ref name="ddr" group="note" />
+| colspan="6" | LPDDR4X-4266
+| colspan="2" | LPDDR5-6400
+| colspan="2" | LPDDR5X-7500
+| LPDDR5X-8533
+| LPDDR5X-8533<br />LPDDR5X-9600
+| ?
+|-
+! scope="row" | Used in
+|
+* [[Apple TV 4K (2nd generation)]]
+* [[iPad (8th generation)]]
+* [[iPad Air (3rd generation)]]
+* [[iPad mini (5th generation)]]
+* [[iPhone XS]], [[iPhone XS Max|Max]]
+* [[iPhone XR]]
+|
+* [[iPad Pro (11-inch)]], [[iPad Pro (12.9-inch) (3rd generation)|(12.9-inch) (3rd generation)]]
+|
+* [[Developer Transition Kit (2020)]]
+* [[iPad Pro (11-inch) (2nd generation)]], [[iPad Pro (12.9-inch) (4th generation)|(11-inch) (2nd generation)]]
+|
+* [[iPad (9th generation)]]
+* [[iPhone 11]], [[iPhone 11 Pro|Pro]], [[iPhone 11 Pro Max|Pro Max]]
+* [[iPhone SE (2nd generation)]]
+* [[Studio Display]]
+|
+* [[iPad Air (4th generation)]]
+* [[iPhone 12]], [[iPhone 12 mini|mini]], [[iPhone 12 Pro|Pro]], [[iPhone 12 Pro Max|Pro Max]]
+* [[iPad (10th generation)]]
+|
+* [[Apple TV 4K (3rd generation)]]
+* [[iPad mini (6th generation)]]
+* [[iPhone 13]], [[iPhone 13 mini|mini]], [[iPhone 13 Pro|Pro]], [[iPhone 13 Pro Max|Pro Max]]
+* [[iPhone SE (3rd generation)]]
+* [[iPhone 14]], [[iPhone 14 Plus|Plus]]
+|
+* [[iPad (A16)]],
+* [[iPhone 14 Pro]], [[iPhone 14 Pro Max|Pro Max]]
+* [[iPhone 15]], [[iPhone 15 Plus|Plus]]
+|
+* [[iPhone 15 Pro]], [[iPhone 15 Pro Max|Pro Max]], [[iPad mini (A17 Pro)]]
+|
+* [[iPhone 16]], [[iPhone 16 Plus|Plus]], [[iPhone 16e|16e]], [[Apple HomeView]]
+|
+* [[iPhone 16 Pro]], [[iPhone 16 Pro Max|Pro Max]], [[MacBook Neo]]
+|
+* [[iPhone 17]], [[iPhone 17e|17e]], [[Studio Display (2026)]], [[Apple TV 4K (4th generation)]]
+|
+* [[iPhone Air]], [[iPhone 17 Pro|17 Pro]], [[iPhone 17 Pro Max|Pro Max]], [[Studio Display XDR]]
+|
+* [[iPhone 18 Pro]], [[iPhone 18 Pro Max|Pro Max]], [[iPhone Duo|Duo]], [[iPad mini (A20 Pro)]]
+|}
+
+=== M-Series Chips ===
+Macs and iPad Pros with Apple silicon use a chip from the M-series. Major chip designs (which tend to receive a marketing name) are made available in various configurations, which are listed together below. These configurations are presumably the result of [[wikipedia:Product binning|binning]] chips based on the yield of working cores.
+
+==== M1 Series ====
+{| class="wikitable plainlist"
+!
+! [[File:Apple M1.jpg|x100px]]
+! [[File:Apple M1 Pro.png|x100px]]
+! [[File:Apple M1 Max.png|x100px]]
+! [[File:Apple M1 Ultra.png|x100px]]
+|-
+!
+! [[M1|T8103]] (M1)
+! [[M1 Pro|T6000]] (M1 Pro)
+! [[M1 Max|T6001]] (M1 Max)
+! [[M1 Ultra|T6002]] (M1 Ultra)
+|-
+! scope="row" | Architecture
+| colspan="4" | [[ARM64|ARMv8.5-A]]
+|-
+! scope="row" | Process
+| colspan="4" | TSMC N5
+|-
+! scope="row" | Big core design
+| Firestorm ×&nbsp;4
+| colspan="2" | Firestorm ×&nbsp;6 or 8
+| Firestorm ×&nbsp;16
+|-
+! scope="row" | Big core speed
+| 3.204&nbsp;GHz
+| colspan="3" | 2.228&nbsp;GHz
+|-
+! scope="row" | Little core design
+| Icestorm ×&nbsp;4
+| colspan="2" | Icestorm ×&nbsp;2
+| Icestorm ×&nbsp;4
+|-
+! scope="row" | Little core speed
+| colspan="4" | 2.064&nbsp;GHz
+|-
+! scope="row" | GPU design
+| Apple G13G ×&nbsp;7 or 8
+| Apple G13X ×&nbsp;14 or 16
+| Apple G13X ×&nbsp;24 or 32
+| Apple G13X ×&nbsp;48 or 64
+|-
+! scope="row" | GPU clock speed
+| 1.27&nbsp;GHz
+| colspan="3" | 1.29&nbsp;GHz
+|-
+! scope="row" | Neural Engine cores
+| colspan="3" | 16
+| 32
+|-
+! scope="row" | Memory<ref name="ddr" group="note" />
+| LPDDR4X-4266 (2133&nbsp;MHz)
+| colspan="3" | LPDDR4X-6400 (3200&nbsp;MHz)
+|-
+! scope="row" | Used in
+|
+* [[MacBook Air (M1, 2020)]]
+* [[MacBook Pro (13-inch, M1, 2020)]]
+* [[Mac mini (M1, 2020)]]
+* [[iMac (24-inch, M1, 2021)]]
+* [[iPad Pro (11-inch) (3rd generation)]]
+* [[iPad Pro (12.9-inch) (5th generation)]]
+* [[iPad Air (5th generation)]]
+|
+* [[MacBook Pro (14-inch, 2021)]] (MacBookPro18,3)
+* [[MacBook Pro (16-inch, 2021)]] (MacBookPro18,1)
+|
+* [[MacBook Pro (14-inch, 2021)]] (MacBookPro18,4)
+* [[MacBook Pro (16-inch, 2021)]] (MacBookPro18,2)
+* [[Mac Studio (2022)]] (Mac13,1)
+|
+* [[Mac Studio (2022)]] (Mac13,2)
+|}
+
+==== M2 Series ====
+{| class="wikitable plainlist"
+!
+! [[File:Apple M2.jpg|x100px]]
+! [[File:Apple M1 Pro.png|x100px]]
+! [[File:Apple M1 Max.png|x100px]]
+! [[File:Apple M1 Ultra.png|x100px]]
+|-
+!
+! [[M2|T8112]] (M2)
+! [[M2 Pro|T6020]] (M2 Pro)
+! [[M2 Max|T6021]] (M2 Max)
+! [[M2 Ultra|T6022]] (M2 Ultra)
+|-
+! scope="row" | Architecture
+| colspan="4" | [[ARM64|ARMv8.5-A]]
+|-
+! scope="row" | Process
+| colspan="4" | TSMC N5P
+|-
+! scope="row" | Big core design
+| Avalanche ×&nbsp;4
+| Avalanche ×&nbsp;6 or 8
+| Avalanche ×&nbsp;8
+| Avalanche ×&nbsp;16
+|-
+! scope="row" | Big core speed
+| colspan="2" | 3.504&nbsp;GHz
+| colspan="2" | 3.667&nbsp;GHz
+|-
+! scope="row" | Little core design
+| colspan="3" | Blizzard ×&nbsp;4
+| Blizzard ×&nbsp;8
+|-
+! scope="row" | Little core speed
+| colspan="4" | 2.424&nbsp;GHz
+|-
+! scope="row" | GPU design
+| Apple G14G ×&nbsp;8 or 10
+| Apple G14X ×&nbsp;16 or 19
+| Apple G14X ×&nbsp;30 or 38
+| Apple G14X ×&nbsp;60 or 76
+|-
+! scope="row" | GPU clock speed
+| colspan="4" | 1.39&nbsp;GHz
+|-
+! scope="row" | Neural Engine cores
+| colspan="3" | 16
+| 32
+|-
+! scope="row" | Memory<ref name="ddr" group="note" />
+| colspan="4" | LPDDR5-6400
+|-
+! scope="row" | Used in
+|
+* [[MacBook Air (M2, 2022)]]
+* [[MacBook Pro (13-inch, M2, 2022)]]
+* [[iPad Pro (11-inch) (4th generation)]]
+* [[iPad Pro (12.9-inch) (6th generation)]]
+* [[Mac mini (2023)]] (Mac14,3)
+* [[MacBook Air (15-inch, M2, 2023)]]
+* [[Apple Vision Pro]]
+* [[iPad Air 11-inch (M2)]]
+* [[iPad Air 13-inch (M2)]]
+|
+* [[Mac mini (2023)]] (Mac14,12)
+* [[MacBook Pro (14-inch, 2023)]] (Mac14,9)
+* [[MacBook Pro (16-inch, 2023)]] (Mac14,10)
+|
+* [[MacBook Pro (14-inch, 2023)]] (Mac14,5)
+* [[MacBook Pro (16-inch, 2023)]] (Mac14,6)
+* [[Mac Studio (2023)]] (Mac14,13)
+|
+* [[Mac Studio (2023)]] (Mac14,14)
+* [[Mac Pro (2023)]]
+|}
+
+==== M3 Series ====
+{| class="wikitable plainlist"
+!
+! [[M3|T8122]] (M3)
+! [[M3 Pro|T6030]] (M3 Pro)
+! [[M3 Max|T6031]] (M3 Max 16-core CPU)
+! [[M3 Max|T6034]] (M3 Max 14-core CPU)
+! [[M3 Ultra|T6032]] (M3 Ultra)
+|-
+! scope="row" | Architecture
+| colspan="5" | [[ARM64|ARMv8.5-A]]
+|-
+! scope="row" | Process
+| colspan="5" | TSMC N3B
+|-
+! scope="row" | Big core design
+| ? ×&nbsp;4
+| ? ×&nbsp;5 or 6
+| ? ×&nbsp;12
+| ? ×&nbsp;10
+| ? x&nbsp;20 or 24
+|-
+! scope="row" | Big core speed
+| colspan="5" | 3.23&nbsp;GHz
+|-
+! scope="row" | Little core design
+| ? ×&nbsp;4
+| ? ×&nbsp;6
+| colspan="2" | ? ×&nbsp;4
+| ? x&nbsp;8
+|-
+! scope="row" | Little core speed
+| colspan="5" | 2.064&nbsp;GHz
+|-
+! scope="row" | GPU design
+| Apple G15G ×&nbsp;8, 9, or 10
+| Apple G15X ×&nbsp;14 or 18
+| Apple G15X ×&nbsp;40
+| Apple G15X ×&nbsp;30
+| Apple G15X ×&nbsp;60 or 80
+|-
+! scope="row" | GPU clock speed
+| colspan="5" | ?&nbsp;GHz
+|-
+! scope="row" | Neural Engine cores
+| colspan="4" | 16
+| 32
+|-
+! scope="row" | Memory<ref name="ddr" group="note" />
+| colspan="5" | LPDDR5-6400
+|-
+! scope="row" | Used in
+|
+* [[iPad Air 11-inch (M3)]]
+* [[iPad Air 13-inch (M3)]]
+* [[MacBook Pro (14-inch, Nov 2023)]] (Mac15,3)
+* [[iMac (24-inch, 2023)]]
+* [[MacBook Air (13-inch, M3, 2024)]]
+* [[MacBook Air (15-inch, M3, 2024)]]
+|
+* [[MacBook Pro (14-inch, Nov 2023)]] (Mac15,6)
+* [[MacBook Pro (16-inch, Nov 2023)]] (Mac15,7)
+|
+* [[MacBook Pro (14-inch, Nov 2023)]] (Mac15,8)
+* [[MacBook Pro (16-inch, Nov 2023)]] (Mac15,9)
+|
+* [[MacBook Pro (14-inch, Nov 2023)]] (Mac15,10)
+* [[MacBook Pro (16-inch, Nov 2023)]] (Mac15,11)
+|
+* [[Mac Studio (2025)]] (Mac15,14)
+|}
+
+==== M4 Series ====
+{| class="wikitable plainlist"
+!
+! [[M4|T8132]] (M4)
+! [[M4 Pro|T6040]] (M4 Pro)
+! [[M4 Max|T6041]] (M4 Max)
+|-
+! scope="row" | Architecture
+| colspan="4" | [[ARM64|ARMv8.5-A]]
+|-
+! scope="row" | Process
+| colspan="4" | TSMC N3E
+|-
+! scope="row" | Big core design
+| ? ×&nbsp;4, 5 or 6
+| ? ×&nbsp;8 or 10
+| ? ×&nbsp;10 or 12
+|-
+! scope="row" | Big core speed
+| colspan="4" | ?&nbsp;GHz
+|-
+! scope="row" | Little core design
+| colspan="4" | ? ×&nbsp;4
+|-
+! scope="row" | Little core speed
+| colspan="4" | ?&nbsp;GHz
+|-
+! scope="row" | GPU design
+| Apple G16G ×&nbsp;8, 9, or 10
+| Apple G16X ×&nbsp;16 or 20
+| Apple G16X ×&nbsp;32 or 40
+|-
+! scope="row" | GPU clock speed
+| colspan="4" | ?&nbsp;GHz
+|-
+! scope="row" | Neural Engine cores
+| colspan="4" | 16
+|-
+! scope="row" | Memory<ref name="ddr" group="note" />
+| colspan="4" | LPDDR5X
+|-
+! scope="row" | Used in
+|
+* [[iPad Pro 11-inch (M4)]]
+* [[iPad Pro 13-inch (M4)]]
+* [[iPad Air 11-inch (M4)]]
+* [[iPad Air 13-inch (M4)]]
+* [[iMac (24-inch, 2024)]]
+* [[Mac mini (2024)]] (Mac16,10)
+* [[MacBook Pro (14-inch, Nov 2024)]] (Mac16,1)
+* [[MacBook Air (13-inch, M4, 2025)]]
+* [[MacBook Air (15-inch, M4, 2025)]]
+|
+* [[Mac mini (2024)]] (Mac16,11)
+* [[MacBook Pro (14-inch, Nov 2024)]] (Mac16,8)
+* [[MacBook Pro (16-inch, Nov 2024)]] (Mac16,7)
+|
+* [[MacBook Pro (14-inch, Nov 2024)]] (Mac16,6)
+* [[MacBook Pro (16-inch, Nov 2024)]] (Mac16,5)
+* [[Mac Studio (2025)]] (Mac16,9)
+|}
+
+==== M5 Series ====
+{| class="wikitable plainlist"
+!
+! [[M5|T8142]] (M5)
+! [[M5 Pro|T6050]] (M5 Pro)
+! [[M5 Max|T6050]] (M5 Max)
+! [[M5 Ultra|T6050]] (M5 Ultra)
+|-
+! scope="row" | Architecture
+| colspan="4" | [[ARM64|ARMv9.2]]
+|-
+! scope="row" | Process
+| colspan="4" | TSMC N3P
+|-
+! scope="row" | Big core design
+| ? ×&nbsp;4
+| ? ×&nbsp;5 or 6
+| ? ×&nbsp;6
+| ? ×&nbsp;10 or 12
+|-
+! scope="row" | Big core speed
+| 4.42&nbsp;GHz
+| colspan="3" | ?&nbsp;GHz
+|-
+! scope="row" | Middle core design
+| rowspan="2" {{n/a}}
+| ? ×&nbsp;10 or 12
+| ? ×&nbsp;12
+| ? ×&nbsp;20 or 24
+|-
+! scope="row" | Middle core speed
+| colspan="3" | ?&nbsp;GHz
+|-
+! scope="row" | Little core design
+| ? ×&nbsp;6
+| colspan="3" rowspan="2" {{n/a}}
+|-
+! scope="row" | Little core speed
+| ?&nbsp;GHz
+|-
+! scope="row" | GPU design
+| Apple G17G ×&nbsp; 10
+| Apple G17X ×&nbsp; 16 or 20
+| Apple G17X ×&nbsp; 32 or 40
+| Apple G17X ×&nbsp; 64 or 80
+|-
+! scope="row" | GPU clock speed
+| colspan="4" | ?&nbsp;GHz
+|-
+! scope="row" | Neural Engine cores
+| colspan="4" | 16
+|-
+! scope="row" | Memory<ref name="ddr" group="note" />
+| colspan="4" | LPDDR5X
+|-
+! scope="row" | Used in
+|
+* [[Apple Vision Pro (M5)]]
+* [[iPad Pro 11-inch (M5)]]
+* [[iPad Pro 13-inch (M5)]]
+* [[MacBook Air (13-inch, M5)]]
+* [[MacBook Air (15-inch, M5)]]
+* [[MacBook Pro (14-inch, M5)]]
+|
+* [[MacBook Pro (14-inch, M5 Pro or M5 Max)]] (Mac17,9)
+* [[MacBook Pro (16-inch, M5 Pro or M5 Max)]] (Mac17,8)
+* [[MacBook Pro (14-inch PROLED XDR Display)]] (Mac17,13)
+* [[MacBook Pro (16-inch PROLED XDR Display)]] (Mac17,12)
+* [[Mac mini (M6 or M5 Pro)]] (Mac17,16)
+|
+* [[MacBook Pro (14-inch, M5 Pro or M5 Max)]] (Mac17,7)
+* [[MacBook Pro (16-inch, M5 Pro or M5 Max)]] (Mac17,6)
+* [[MacBook Pro (14-inch PROLED XDR Display)]] (Mac17,11)
+* [[MacBook Pro (16-inch PROLED XDR Display)]] (Mac17,10)
+* [[Mac Studio (M5 Max or M5 Ultra)]] (Mac17,14)
+|
+* [[Mac Studio (M5 Max or M5 Ultra)]] (Mac17,15)
+|}
+
+==== M6 Series ====
+{| class="wikitable plainlist"
+!
+! [[M6|T8152]] (M6)
+|-
+! scope="row" | Architecture
+| arm64e.x1
+|-
+! scope="row" | Process
+| TSMC N2
+|-
+! scope="row" | Big core design
+| ? ×&nbsp;2
+|-
+! scope="row" | Big core speed
+| ?&nbsp;GHz
+|-
+! scope="row" | Middle core design
+| ? ×&nbsp;3 or 4
+|-
+! scope="row" | Middle core speed
+| ?&nbsp;GHz
+|-
+! scope="row" | Little core design
+| ? ×&nbsp;5 or 6
+|-
+! scope="row" | Little core speed
+| ?&nbsp;GHz
+|-
+! scope="row" | GPU design
+| Apple G18G ×&nbsp; 10 or 12
+|-
+! scope="row" | GPU clock speed
+| ?&nbsp;GHz
+|-
+! scope="row" | Neural Engine cores
+| 32
+|-
+! scope="row" | Memory<ref name="ddr" group="note" />
+| LPDDR5X(?)
+|-
+! scope="row" | Used in
+|
+* [[Mac mini (M6 or M5 Pro)]] (Mac18,5)
+* [[MacBook Pro (14-inch, M6)]]
+* [[iMac (24-inch, M6)]]
+|}
+
+=== S and T-Series Chips ===
+[[File:Apple S2 in watch.jpg|thumb|150px|Size comparison of the S2 SiP in relation to the Apple Watch Series 2]]
+Apple introduced the S series to provide an highly integrated, low-power [[wikipedia:System in a package|system-in-a-package]] (SiP) for the [[Apple Watch]]. These chips have also found use in the [[iBridge]] (Mac coprocessor) and [[HomePod]] series. The T-series was merged to become integrated in the M-series SoCs.
+
+{{clear}}
+
+{| class="wikitable plainlist"
+!
+! [[File:Apple S1 module.png|x100px]]
+! [[File:Apple S1P module.png|x100px]]
+! [[File:Apple S2 module.png|x100px]]
+! [[File:Apple T1 APL1023.jpg|x100px]]
+! [[File:Apple S3 module.png|x100px]]
+! [[File:Apple T2 APL1027.jpg|x100px]]
+! [[File:Apple S4 module.png|x100px]]
+! [[File:Apple S5 module.png|x100px]]
+! [[File:Apple S6 module.png|x100px]]
+! [[File:Apple S7 module.png|x100px]]
+! [[File:Apple S8 module.png|x100px]]
+! [[File:Apple S9 module.png|x100px]]
+! [[File:Apple S10 module.jpg|x100px]]
+!
+|-
+!
+| [[S1|S7002]] (S1)
+| colspan="3" | [[T8002]] (S1P, S2, T1)
+| [[S3|T8004]] (S3)
+| [[T2|T8012]] (T2)
+| colspan="2" | [[T8006]] (S4, S5)
+| colspan="3" | [[T8301]] (S6, S7, S8)
+| colspan="2" | [[T8310]] (S9, S10)
+| [[T8320]] (S11)
+|-
+! scope="row" | Architecture
+| colspan="5" | [[ARMv7k]]
+| colspan="8" | [[ARM64|ARMv8-A]] (arm64_32)
+| ?
+|-
+! scope="row" | Process
+| 28&nbsp;nm
+| colspan="4" | ?
+| 16&nbsp;nm
+| colspan="2" | 7&nbsp;nm (TSMC N7)
+| colspan="3" | 7&nbsp;nm (TSMC N7P)
+| colspan="2" | 5&nbsp;nm? (TSMC N5P)?
+| 2nm (TSMC N2)
+|-
+! scope="row" | Core design
+| Cortex-A7
+| colspan="4" | Cortex-A7 ×&nbsp;2
+| Hurricane ×&nbsp;2<br>Zephyr ×&nbsp;2<br>Cortex-A7
+| colspan="2" | Tempest ×&nbsp;2
+| colspan="3" | Thunder ×&nbsp;2
+| colspan="2" | Blizzard? ×&nbsp;2
+| ?
+|-
+! scope="row" | Clock speed
+| colspan="3" | 520&nbsp;MHz
+| ?
+| ?
+| ?
+| colspan="2" | 1.59&nbsp;GHz
+| colspan="3" | 1.8&nbsp;GHz
+| colspan="2" | ?
+| ?
+|-
+! scope="row" | GPU design
+| PowerVR Series5
+| colspan="3" | PowerVR Series6
+| ?
+| ? ×&nbsp;3
+| colspan="2" | Apple G11M
+| colspan="3" | Apple G12M?
+| colspan="2" | Apple G15M
+| Apple G18M
+|-
+! scope="row" | Memory<ref name="ddr" group="note" />
+| colspan="4" | LPDDR3
+| colspan="2" | LPDDR4
+| colspan="7" | LPDDR4X?
+| ?
+|-
+! scope="row" | Used in
+|
+* [[Apple Watch (1st generation)]]
+|
+* [[Apple Watch Series 1]]
+|
+* [[Apple Watch Series 2]]
+|
+* [[X619AP|iBridge T1]]
+|
+* [[Apple Watch Series 3]]
+|
+* [[T2|iBridge T2]]
+|
+* [[Apple Watch Series 4]]
+|
+* [[Apple Watch Series 5]], [[Apple Watch SE (1st generation)|SE (1st generation)]]
+* [[HomePod mini]]
+|
+* [[Apple Watch Series 6]]
+|
+* [[Apple Watch Series 7]]
+* [[HomePod (2nd generation)]]
+|
+* [[Apple Watch SE (2nd generation)]], [[Apple Watch Series 8|Series 8]], [[Apple Watch Ultra|Ultra (1st generation)]]
+|
+* [[Apple Watch Series 9]], [[Apple Watch Ultra 2|Ultra 2]]
+|
+* [[Apple Watch Series 10]], [[Apple Watch SE 3|SE 3]], [[Apple Watch Series 11|Series 11]], [[Apple Watch Ultra 3|Ultra 3]], [[HomePod mini 2]]
+|
+* [[Apple Watch Series 12|Series 12]], [[Apple Watch Ultra 4|Ultra 4]]
+|}
+
+=== W and H-Series ===
+The W-series, later renamed to H-series, features in Apple's wireless headphone products. W-series chips following the W1 are integrated as part of the [[#S-Series|S-series]] SiPs.
+
+{| class="wikitable plainlist"
+!
+! [[File:Apple W1 343S00130.jpg|x100px]]
+! [[File:Apple-W2-338S00348.jpg|x100px]]
+! [[File:Apple W3 338S00464.jpg|x100px]]
+! [[File:Apple H1 343S00289.png|x100px]]
+! [[File:Apple H1 343S00404.png|x100px]]
+! [[File:Apple H2 module.jpg|x100px]]
+|-
+!
+! [[W1]]
+! [[W2]]
+! [[W3]]
+! colspan="2" | [[H1|T2002]] (H1)
+! [[H2|T2016]] (H2)
+|-
+! scope="row" | Bluetooth
+| colspan="2" | 4.2
+| 5.0, later 5.3
+| colspan="2" | 5.0
+| 5.3
+|-
+! scope="row" | Used in
+|
+* [[AirPods (1st generation)]]
+|
+* [[Apple Watch Series 3]]
+|
+* [[List of Apple Watches#Apple Watch Series 4|Apple Watch Series 4 and newer]] (including all SE and Ultra models)
+|
+* [[AirPods Pro (1st generation)]]
+* [[AirPods (2nd generation)]]
+* [[AirPods (3rd generation)]]
+|
+* [[AirPods Max]]
+|
+* [[AirPods Pro (2nd generation)]]
+* [[AirPods 4]]
+* [[AirPods Pro 3]]
+* [[AirPods Max 2]]
+* [[AirPods 5]]
+|}
+
+=== Assorted coprocessors ===
+From time to time, purpose-built embedded silicon has been produced for Apple.
+
+Motion coprocessors in the M-series were briefly part of this family. With the [[A9]], the coprocessor became integrated in the main system-on-a-chip.
+
+The U-series coprocessors provide [[wikipedia:Ultra-wideband|ultra-wideband]] functionality.
+
+{| class="wikitable plainlist"
+!
+! [[File:NXP LPC18A1.jpg|x100px]]
+! [[File:NXP LPC18B1.jpg|x100px]]
+! [[File:Apple U1.jpg|x100px]]
+!
+|-
+!
+! [[M7|LPC18A1]] (M7)
+! [[M8|LPC18B1]] (M8)
+! [[U1|T2006]] (U1)
+! [[T2024|Second-generation Ultra Wideband]]
+|-
+! scope="row" | Purpose
+| colspan="2" | Motion coprocessor
+| colspan="2" | Ultra-wideband controller
+|-
+! scope="row" | Architecture
+| colspan="2" | [[ARMv7|ARMv7-M]]
+| [[ARMv7|ARMv7E-M]]
+| ?
+|-
+! scope="row" | Process
+| colspan="2" | ?
+| 16&nbsp;nm
+| ?
+|-
+! scope="row" | Core design
+| colspan="2" | Cortex-M3
+| Cortex-M4
+| ?
+|-
+! scope="row" | Used in
+|
+* [[iPhone 5s]]
+* [[iPad Air]]
+* [[iPad mini 2]], [[iPad mini 3|3]]
+|
+* [[iPhone 6]], [[iPhone 6 Plus|Plus]]
+* [[iPod touch (6th generation)]]
+* [[iPad mini 4]]
+|
+* [[List of iPhones#iPhone 11|iPhone 11, 12, 13, 14]] series (excluding SE's)
+* [[List of Apple Watches#Apple Watch Series 6|Apple Watch Series 6, 7, 8]] series (including SE and Ultra)
+* [[HomePod mini]]
+* [[HomePod (2nd generation)]]
+* [[AirTag]]
+* [[AirPods Pro (2nd generation)]] (case)
+|
+* [[List of iPhones#iPhone 15|iPhone 15, 16, 17]] series (including iPhone Air but excluding 16e and 17e)
+* [[List of Apple Watches#Apple Watch Series 9|Apple Watch Series 9, 10, 11]] series (including Ultra 2, 3)
+* [[AirTag (2nd generation)]]
+|}
+
+=== Other ===
+* '''[[T8028]]''': This unreleased SoC is referenced in XNU source code<ref>[https://github.com/apple-oss-distributions/xnu/blob/xnu-7195.141.2/pexpert/pexpert/arm64/board_config.h#L164 pexpert/pexpert/arm64/board_config.h in xnu-7195.141.2 at line 164]</ref>, and is based on [[A12]].
+
+== List of PowerPC CPUs ==
+=== PowerPC 600 Series ===
+{| class="wikitable plainlist"
+! colspan="2" | Model
+! Process
+! Clock speed
+! Used in
+|-
+! scope="row" | [[File:IBM PowerPC601 PPC601FD-080-2 top.jpg|x100px]]
+! scope="row" | PPC601
+| 650&nbsp;nm
+| 60 - 120&nbsp;MHz
+|
+* Performa 611xCD (60 MHz)
+* Power Macintosh 6100 (60, 66 MHz)
+* Power Macintosh 7100 (66, 80 MHz)
+* Power Macintosh 7200 (75, 90, 120 MHz)
+* Power Macintosh 7500 (100 MHz)
+* Power Macintosh 8100 (80, 100, 110 MHz)
+* Power Macintosh 8115 (110 MHz)
+* Power Macintosh 8200 (100, 120 MHz)
+|-
+! scope="row" rowspan="2" | [[File:XPC603PRX200LC 01.jpg|x100px]]
+! scope="row" | PPC603
+| 500&nbsp;nm
+| 75&nbsp;MHz
+|
+* Macintosh Performa 52xxCD
+* Macintosh Performa 62xxCD
+* Power Macintosh 5200
+* Power Macintosh 6200
+|-
+! scope="row" | PPC603e
+| 350&nbsp;nm
+| 100 - 300&nbsp;MHz
+|
+* Performa 5260 (120 MHz)
+* Performa 5260CD, 5270CD (100 MHz)
+* Performa 5280 (120 MHz)
+* Performa 5300CD (DE) (100 MHz)
+* Performa 5320CD (120 MHz)
+* Performa 5400 (160, 180 MHz)
+* Performa 5400CD, 5410CD, 5420CD (120 MHz)
+* Performa 5430 (160 MHz)
+* Performa 5440 (180 MHz)
+* Performa 6260CD, 6290CD, 6300CD, 6310CD (100 MHz)
+* Performa 6320CD (120 MHz)
+* Performa 6360 (160 MHz)
+* Performa 6400 (180 MHz)
+* Performa 6410 (180 MHz)
+* Performa 6400 (VEE) (200 MHz)
+* Performa 6420 (200 MHz)
+* Power Macintosh 4400 (160, 200 MHz)
+* Power Macintosh 5260 (100, 120 MHz)
+* Power Macintosh 5300 LC (100 MHz)
+* Power Macintosh 5400 (120, 180, 200 MHz)
+* Power Macintosh 5500 (225, 250, 275 MHz)
+* Power Macintosh 6300 (120 MHz)
+* Power Macintosh 6400 (200 MHz)
+* Power Macintosh 6500 (225, 250, 273, 300 MHz)
+* Power Macintosh 7220 (PC) (200 MHz)
+* PowerBook 1400c/1400cs (117, 133, 166 MHz)
+* PowerBook 2400c (180, 240 MHz)
+* PowerBook 3400c (180, 200, 240 MHz)
+* PowerBook 5300/5300c (100 MHz)
+* PowerBook 5300cs (100 MHz)
+* PowerBook 5300ce (117 MHz)
+* PowerBook Duo 2300c (100 MHz)
+* Twentieth Anniversary Macintosh (250 MHz)
+|-
+! scope="row" rowspan="2" | [[File:IBM PPC604e 200.jpg|x100px]]
+! scope="row" | PPC604
+| 250&nbsp;nm
+| 120 - 150&nbsp;MHz
+|
+* Power Macintosh 7600 (120, 132 MHz)
+* Power Macintosh 8500 (120, 132, 150 MHz)
+* Power Macintosh 8515 (120 MHz)
+* Power Macintosh 9500 (120, 132, 150 MHz)
+* Power Macintosh 9515 (132 MHz)
+|-
+! scope="row" | PPC604e
+| 350&nbsp;nm
+| 166 - 350&nbsp;MHz
+|
+* Power Macintosh 7300 (166, 180, 200 MHz)
+* Power Macintosh 7600 (200 MHz)
+* Power Macintosh 8500 (180 MHz)
+* Power Macintosh 8600 (200, 250, 300 MHz)
+* Power Macintosh 9500 (180 MHz ×&nbsp;2, 200 MHz)
+* Power Macintosh 9600 (200 MHz, 200 MHz ×&nbsp;2, 233 MHz, 300 MHz, 350 MHz)
+|}
+
+=== PowerPC G3 (PowerPC 750 Series) {{anchor|PowerPC G3}} ===
+{| class="wikitable plainlist"
+! colspan="2" | Model
+! Process
+! Clock speed
+! Used in
+|-
+! scope="row" | [[File:MPC750.jpg|x100px]]
+! scope="row" | MPC750
+| rowspan="2" | 250&nbsp;nm
+| 233 - 500&nbsp;MHz
+|
+* iBook G3 (300, 366 MHz)
+* iMac G3 "Columbus" (Bondi Blue) (233 MHz)
+* iMac G3 (Fruit Colors) (266, 333 MHz)
+* iMac G3 "Kihei" (Blueberry) (350 MHz)
+* iMac G3 (Indigo) (350 MHz)
+* iMac G3 DV (400 MHz)
+* iMac G3 DV+ (450 MHz)
+* iMac G3 DV SE (500 MHz)
+* PowerBook G3 "Kanga" (250 MHz)
+* PowerBook G3 "Wallstreet" (250, 292 MHz)
+* PowerBook G3 "PDQ" (233, 266, 300 MHz)
+* PowerBook G3 "Lombard" (333, 400 MHz)
+* PowerBook G3 "Pismo" (400, 500 MHz)
+* Power Macintosh G3 (233, 266, 300, 333, 350, 400, 450 MHz)
+|-
+! scope="row" | [[File:MPC740.jpg|x100px]]
+! scope="row" | MPC740
+| 233&nbsp;MHz
+|
+* PowerBook G3 "Wallstreet" (233 MHz)
+|-
+! scope="row" | [[File:PPC750CXe.jpg|x100px]]
+! scope="row" | PPC750cx
+| 180&nbsp;nm
+| 366 - 700&nbsp;MHz
+|
+* iBook G3 Clamshell (366, 466 MHz)
+* iBook G3 Polycarbonate (500, 600 MHz)
+* iMac G3 (Flower) (500 MHz)
+* iMac G3 SE (Early 2001) (600 MHz)
+* iMac G3 (Summer 2001) (500, 600 MHz)
+* iMac G3 SE (Summer 2001) (700 MHz)
+|-
+! scope="row" | [[File:PPC750FX.jpg|x100px]]
+! scope="row" | PPC750fx
+| 130&nbsp;nm
+| 600 - 900&nbsp;MHz
+|
+* iBook G3 (Late 2002) (600, 700, 800 MHz)
+* iBook G3 (Early 2003) (800, 900 MHz)
+|}
+
+=== PowerPC G4 (PowerPC 7400 Series) {{anchor|PowerPC G4}} ===
+{| class="wikitable plainlist"
+! colspan="2" | Model
+! Process
+! Clock speed
+! Used in
+|-
+! [[File:MPC7400.jpg|x100px]]
+! MPC7400
+| 200&nbsp;nm
+| 350 - 500&nbsp;MHz
+|
+|-
+! [[File:MPC7410-Freescale.jpg|x100px]]
+! MPC7410
+| rowspan="7" | 180&nbsp;nm
+| 400 - 533&nbsp;MHz
+|
+|-
+! rowspan="2" | [[File:MPC7440.jpg|x100px]]
+! MPC7440
+| 550 - 667&nbsp;MHz
+|
+|-
+! MPC7441
+| 700 - 800&nbsp;MHz
+|
+|-
+! [[File:MPC7445.jpg|x100px]]
+! MPC7445
+| 800&nbsp;MHz - 1.25&nbsp;GHz
+|
+|-
+! rowspan="2" | [[File:MPC7450.jpg|x100px]]
+! MPC7450
+| 733 - 800&nbsp;MHz
+|
+|-
+! MPC7451
+| 667 - 800&nbsp;MHz
+|
+|-
+! [[File:MPC7455.jpg|x100px]]
+! MPC7455
+| 800&nbsp;MHz - 1.42&nbsp;GHz
+|
+|-
+! [[File:MPC7457.jpg|x100px]]
+! MPC7457
+| rowspan="3" | 130&nbsp;nm
+| 800&nbsp;MHz - 1.0&nbsp;GHz
+|
+|-
+! rowspan="2" | [[File:MPC7447A.jpg|x100px]]
+! MPC7447
+| 1.0 - 1.33&nbsp;GHz
+|
+|-
+! MPC7447a
+| 1.0 - 1.67&nbsp;GHz
+|
+|}
+
+=== PowerPC G5 (PowerPC 970 Series) {{anchor|PowerPC G5}} ===
+{| class="wikitable plainlist"
+! colspan="2" | Model
+! Process
+! Clock speed
+! Used in
+|-
+! [[File:PowerPC-970.jpg|x100px]]
+! 970
+| 130&nbsp;nm
+| 1.6 - 2.0&nbsp;GHz
+|
+* iMac G5 17" (1.6, 1.8 GHz)
+* iMac G5 20" (1.8 GHz)
+* iMac G5 17" (ambient light sensor) (1.8, 2.0 GHz)
+* iMac G5 20" (ambient light sensor) (2.0 GHz)
+|-
+! [[File:PowerPC-970FX.jpg|x100px]]
+! 970FX
+| rowspan="2" | 90&nbsp;nm
+| 1.8 - 2.7&nbsp;GHz
+|
+* iMac G5 17" (iSight) (1.9 GHz)
+* iMac G5 20" (iSight) (2.1 GHz)
+* Power Macintosh G5 PCI (1.8 GHz, 1.8 GHz ×&nbsp;2, 2.0 GHz ×&nbsp;2)
+* Power Macintosh G5 PCI-X (2.0 GHz ×&nbsp;2, 2.3 GHz ×&nbsp;2, 2.5 GHz ×&nbsp;2, 2.7 GHz ×&nbsp;2)
+* Xserve G5 PCI-X (2.0 GHz, 2.0 GHz ×&nbsp;2, 2.3 GHz ×&nbsp;2)
+|-
+! [[File:PowerPC-970MP.jpg|x100px]]
+! 970MP
+| 1.6 - 2.5&nbsp;GHz
+|
+* Power Macintosh G5 PCI (1.6 GHz)
+* Power Macintosh G5 PCI-X (1.8 GHz, 1.8 GHz ×&nbsp;2, 2.0 GHz ×&nbsp;2)
+* Power Macintosh G5 Dual-Core (2.0, 2.3 GHz, 2.5 GHz ×&nbsp;2)
+|}
+
+== List of Intel Processors ==
+Intel Macs frequently were available with several Intel processor configurations. Where a Mac has multiple processor options, they are listed together. The processors are listed from the one(s) included in base configurations, to the highest "build-to-order" configuration. Not all processor specifications completely match those listed on their Intel ARK page, as manufacturers are able to make minor tweaks to the configuration of a CPU.
+
+In some cases, Intel produced custom processor models for Apple's exclusive use. Where possible, the table below links such CPUs to CPU-World, a crowdsourced database of processor specifications.<ref>https://github.com/acidanthera/OpenCorePkg/tree/2f14b6d30e47cf4b79ee3bf9cf4bb9c6130a8eb6/AppleModels/DataBase</ref>
+
+{| class="wikitable sortable plainlist"
+! colspan="2" | Series
+! Microarchitecture
+! Codename
+! Device
+! CPU Models
+|-
+! scope="row" | [[File:Intel Pentium 4 HT (2005).png|100px]]
+! scope="row" | [[wikipedia:Pentium 4|Pentium&nbsp;4]]
+| [[wikipedia:NetBurst|NetBurst]]
+| [[wikipedia:Pentium 4#Prescott|Prescott]]
+|
+* [[Developer Transition Kit (2005)]]
+|
+* [https://web.archive.org/web/20240814225756/https://ark.intel.com/content/www/us/en/ark/products/27484/intel-pentium-4-processor-660-supporting-ht-technology-2m-cache-3-60-ghz-800-mhz-fsb.html Intel Pentium 4 660] @ 3.60 GHz, single-core with hyperthreading
+|-
+! scope="row" | [[File:Pentium M.jpg|100px|link=wikipedia:Pentium M]]
+! scope="row" | [[wikipedia:Pentium M|Pentium&nbsp;M]]
+| [[wikipedia:P6 (microarchitecture)|P6]]<ref group="note" name="intel-p6">P6-based processors do not support Intel 64. As such, they can only run 32-bit [[macOS]] and apps.</ref>
+| [[wikipedia:Pentium M#Dothan|Dothan]]
+|
+* [[Apple TV (1st generation)]]
+|
+* [https://www.cpu-world.com/sspec/SL/SL9YN.html Intel Pentium M "Crofton"] {{webarchive|url=https://web.archive.org/web/20101102175658/http://www.cpu-world.com/sspec/SL/SL9YN.html |date=1288720618 }} @ 1.00 GHz, single-core<ref group="note" name="intel-custom" />
+|-
+! scope="row" rowspan="6" | [[File:Intel Core Solo.png|124x124px]]
+
+[[File:Intel Core Duo.png|124x124px]]
+! scope="row" rowspan="6" | [[wikipedia:Intel Core|Core]]
+| rowspan="6" | [[wikipedia:P6 (microarchitecture)#P6 Variant Enhanced Pentium M|P6&nbsp;Enhanced]]<ref group="note" name="intel-p6" />
+| rowspan="6" | [[wikipedia:Yonah (microprocessor)|Yonah]]<ref group="note">Yonah CPUs can appear with the identifier string "Genuine Intel(R) CPU 1X00 @ X.XX GHz", where the first "X" is the second digit in the actual CPU model.</ref>
+|
+* [[iMac (20-inch, Early 2006)]]
+* [[iMac (17-inch, Early 2006)]]
+|
+* [https://web.archive.org/web/20241115102912/https://ark.intel.com/content/www/us/en/ark/products/27235/intel-core-duo-processor-t2400-2m-cache-1-83-ghz-667-mhz-fsb.html Intel Core Duo T2400] @ 1.83 GHz, dual-core
+* [https://web.archive.org/web/20241110045012/https://ark.intel.com/content/www/us/en/ark/products/27236/intel-core-duo-processor-t2500-2m-cache-2-00-ghz-667-mhz-fsb.html Intel Core Duo T2500] @ 2.00 GHz, dual-core
+|-
+|
+* [[iMac (17-inch, Mid 2006)]]
+|
+* [https://web.archive.org/web/20241115102912/https://ark.intel.com/content/www/us/en/ark/products/27235/intel-core-duo-processor-t2400-2m-cache-1-83-ghz-667-mhz-fsb.html Intel Core Duo T2400] @ 1.83 GHz, dual-core
+|-
+|
+* MacBook (13-inch)
+|
+* [https://web.archive.org/web/20241115102912/https://ark.intel.com/content/www/us/en/ark/products/27235/intel-core-duo-processor-t2400-2m-cache-1-83-ghz-667-mhz-fsb.html Intel Core Duo T2400] @ 1.83 GHz, dual-core
+* [https://web.archive.org/web/20241110045012/https://ark.intel.com/content/www/us/en/ark/products/27236/intel-core-duo-processor-t2500-2m-cache-2-00-ghz-667-mhz-fsb.html Intel Core Duo T2500] @ 2.00 GHz, dual-core
+|-
+|
+* MacBook Pro (original)
+* MacBook Pro (15-inch, Glossy)
+|
+* [https://web.archive.org/web/20241014020845/https://ark.intel.com/content/www/us/en/ark/products/27229/intel-core-duo-processor-l2400-2m-cache-1-66-ghz-667-mhz-fsb.html Intel Core Duo L2400] @ 1.66 GHz, dual-core
+* [https://web.archive.org/web/20241115102912/https://ark.intel.com/content/www/us/en/ark/products/27235/intel-core-duo-processor-t2400-2m-cache-1-83-ghz-667-mhz-fsb.html Intel Core Duo T2400] @ 1.83 GHz, dual-core
+* [https://web.archive.org/web/20241110045012/https://ark.intel.com/content/www/us/en/ark/products/27236/intel-core-duo-processor-t2500-2m-cache-2-00-ghz-667-mhz-fsb.html Intel Core Duo T2500] @ 2.00 GHz, dual-core
+* [https://web.archive.org/web/20241107094029/https://ark.intel.com/content/www/us/en/ark/products/27237/intel-core-duo-processor-t2600-2m-cache-2-16-ghz-667-mhz-fsb.html Intel Core Duo T2600] @ 2.16 GHz, dual-core
+|-
+|
+* MacBook Pro (17-inch)
+|
+* [https://web.archive.org/web/20241107094029/https://ark.intel.com/content/www/us/en/ark/products/27237/intel-core-duo-processor-t2600-2m-cache-2-16-ghz-667-mhz-fsb.html Intel Core Duo T2600] @ 2.16 GHz, dual-core
+|-
+|
+* [[Mac mini (Early 2006)]]
+* [[Mac mini (Late 2006)]]
+|
+* [https://web.archive.org/web/20241105100152/https://ark.intel.com/content/www/us/en/ark/products/27242/intel-core-solo-processor-t1300-2m-cache-1-66-ghz-667-mhz-fsb.html Intel Core Solo T1200] @ 1.50 GHz, single-core
+* [https://web.archive.org/web/20240617234630/https://ark.intel.com/content/www/us/en/ark/products/27233/intel-core-duo-processor-t2300-2m-cache-1-66-ghz-667-mhz-fsb.html Intel Core Duo T2300] @ 1.66 GHz, dual-core
+* [https://web.archive.org/web/20241115102912/https://ark.intel.com/content/www/us/en/ark/products/27235/intel-core-duo-processor-t2400-2m-cache-1-83-ghz-667-mhz-fsb.html Intel Core Duo T2400] @ 1.83 GHz, dual-core
+|-
+! scope="row" rowspan="11" | [[File:Intel Core 2 Duo (2007).svg|100px]]
+
+[[File:Intel Core 2 Extreme.png|100px]]
+! scope="row" rowspan="11" | [[wikipedia:Core 2|Core&nbsp;2]]
+| rowspan="32" | [[wikipedia:Intel Core|Core]]
+| rowspan="11" | [[wikipedia:Merom (microprocessor)|Merom]]
+|
+* [[iMac (17-inch, Late 2006)]]
+* [[iMac (20-inch, Late 2006)]]
+|
+* [https://web.archive.org/web/20230602094811/https://ark.intel.com/content/www/us/en/ark/products/27255/intel-core2-duo-processor-t7200-4m-cache-2-00-ghz-667-mhz-fsb.html Intel Core 2 Duo T7200] @ 2.00 GHz, dual-core
+* [https://web.archive.org/web/20230504193636/https://ark.intel.com/content/www/us/en/ark/products/27256/intel-core2-duo-processor-t7400-4m-cache-2-16-ghz-667-mhz-fsb.html Intel Core 2 Duo T7400] @ 2.16 GHz, dual-core
+* [https://web.archive.org/web/20230503160601/https://ark.intel.com/content/www/us/en/ark/products/27257/intel-core2-duo-processor-t7600-4m-cache-2-33-ghz-667-mhz-fsb.html Intel Core 2 Duo T7600] @ 2.33 GHz, dual-core
+|-
+|
+* iMac (17-inch, Late 2006 CD)
+|
+* [https://web.archive.org/web/20230505013728/https://ark.intel.com/content/www/us/en/ark/products/27254/intel-core2-duo-processor-t5600-2m-cache-1-83-ghz-667-mhz-fsb.html Intel Core 2 Duo T5600] @ 1.83 GHz, dual-core
+|-
+|
+* [[iMac (24-inch, Late 2006)]]
+|
+* [https://web.archive.org/web/20230504193636/https://ark.intel.com/content/www/us/en/ark/products/27256/intel-core2-duo-processor-t7400-4m-cache-2-16-ghz-667-mhz-fsb.html Intel Core 2 Duo T7400] @ 2.16 GHz, dual-core
+* [https://web.archive.org/web/20230503160601/https://ark.intel.com/content/www/us/en/ark/products/27257/intel-core2-duo-processor-t7600-4m-cache-2-33-ghz-667-mhz-fsb.html Intel Core 2 Duo T7600] @ 2.33 GHz, dual-core
+|-
+|
+* [[iMac (20-inch, Mid 2007)]]
+* [[iMac (24-inch, Mid 2007)]]
+|
+* [https://web.archive.org/web/20230531215218/https://ark.intel.com/content/www/us/en/ark/products/29760/intel-core2-duo-processor-t7300-4m-cache-2-00-ghz-800-mhz-fsb.html Intel Core 2 Duo T7300] @ 2.00 GHz, dual-core
+* [https://web.archive.org/web/20230505013755/https://ark.intel.com/content/www/us/en/ark/products/29762/intel-core2-duo-processor-t7700-4m-cache-2-40-ghz-800-mhz-fsb.html Intel Core 2 Duo T7700] @ 2.40 GHz, dual-core
+* [https://web.archive.org/web/20241126200019/https://ark.intel.com/content/www/us/en/ark/products/31730/intel-core2-extreme-processor-x7900-4m-cache-2-80-ghz-800-mhz-fsb.html Intel Core 2 Extreme X7900] @ 2.80 GHz, dual-core
+|-
+|
+* MacBook (13-inch, Late 2006)
+* MacBook (13-inch, Mid 2007)
+|
+* [https://web.archive.org/web/20230505013728/https://ark.intel.com/content/www/us/en/ark/products/27254/intel-core2-duo-processor-t5600-2m-cache-1-83-ghz-667-mhz-fsb.html Intel Core 2 Duo T5600] @ 1.83 GHz, dual-core
+* [https://web.archive.org/web/20230602094811/https://ark.intel.com/content/www/us/en/ark/products/27255/intel-core2-duo-processor-t7200-4m-cache-2-00-ghz-667-mhz-fsb.html Intel Core 2 Duo T7200] @ 2.00 GHz, dual-core
+* [https://web.archive.org/web/20230504193636/https://ark.intel.com/content/www/us/en/ark/products/27256/intel-core2-duo-processor-t7400-4m-cache-2-16-ghz-667-mhz-fsb.html Intel Core 2 Duo T7400] @ 2.16 GHz, dual-core
+|-
+|
+* MacBook (13-inch, Late 2007)
+|
+* [https://web.archive.org/web/20230506210617/https://ark.intel.com/content/www/us/en/ark/products/29761/intel-core2-duo-processor-t7500-4m-cache-2-20-ghz-800-mhz-fsb.html Intel Core 2 Duo T7500] @ 2.20 GHz, dual-core
+* [https://web.archive.org/web/20230531215218/https://ark.intel.com/content/www/us/en/ark/products/29760/intel-core2-duo-processor-t7300-4m-cache-2-00-ghz-800-mhz-fsb.html Intel Core 2 Duo T7300] @ 2.00 GHz, dual-core
+|-
+|
+* [[MacBook Air]]
+|
+* Intel Core 2 Duo P7500 @ 1.60 GHz, dual-core<ref group="note" name="intel-custom" />
+* Intel Core 2 Duo P7700 @ 3.06 GHz, dual-core<ref group="note" name="intel-custom" />
+|-
+|
+* MacBook Pro (17-inch, Core 2 Duo)
+|
+* [https://web.archive.org/web/20230503160601/https://ark.intel.com/content/www/us/en/ark/products/27257/intel-core2-duo-processor-t7600-4m-cache-2-33-ghz-667-mhz-fsb.html Intel Core 2 Duo T7600] @ 2.33 GHz, dual-core
+|-
+|
+* MacBook Pro (15-inch, Core 2 Duo)
+|
+* [https://web.archive.org/web/20230504193636/https://ark.intel.com/content/www/us/en/ark/products/27256/intel-core2-duo-processor-t7400-4m-cache-2-16-ghz-667-mhz-fsb.html Intel Core 2 Duo T7400] @ 2.16 GHz, dual-core
+* [https://web.archive.org/web/20230503160601/https://ark.intel.com/content/www/us/en/ark/products/27257/intel-core2-duo-processor-t7600-4m-cache-2-33-ghz-667-mhz-fsb.html Intel Core 2 Duo T7600] @ 2.33 GHz, dual-core
+|-
+|
+* MacBook Pro (15-inch, 2.2 GHz)
+* MacBook Pro (17-inch, 2.4 GHz)
+|
+* [https://web.archive.org/web/20230505013755/https://ark.intel.com/content/www/us/en/ark/products/29762/intel-core2-duo-processor-t7700-4m-cache-2-40-ghz-800-mhz-fsb.html Intel Core 2 Duo T7700] @ 2.40 GHz, dual-core
+* [https://web.archive.org/web/20230507104112/https://ark.intel.com/content/www/us/en/ark/products/31729/intel-core2-duo-processor-t7800-4m-cache-2-60-ghz-800-mhz-fsb.html Intel Core 2 Duo T7800] @ 2.60 GHz, dual-core
+* [https://web.archive.org/web/20230506210617/https://ark.intel.com/content/www/us/en/ark/products/29761/intel-core2-duo-processor-t7500-4m-cache-2-20-ghz-800-mhz-fsb.html Intel Core 2 Duo T7500] @ 2.20 GHz, dual-core
+|-
+|
+* [[Mac mini (Mid 2007)]]
+|
+* [https://web.archive.org/web/20230505013728/https://ark.intel.com/content/www/us/en/ark/products/27254/intel-core2-duo-processor-t5600-2m-cache-1-83-ghz-667-mhz-fsb.html Intel Core 2 Duo T5600] @ 1.83 GHz, dual-core
+* [https://web.archive.org/web/20230602094811/https://ark.intel.com/content/www/us/en/ark/products/27255/intel-core2-duo-processor-t7200-4m-cache-2-00-ghz-667-mhz-fsb.html Intel Core 2 Duo T7200] @ 2.00 GHz, dual-core
+|-
+! scope="row" rowspan="2" | [[File:Intel Xeon (2005).png|100px]]
+! scope="row" rowspan="2" | [[wikipedia:Xeon|Xeon]]
+| [[wikipedia:Woodcrest (microprocessor)|Woodcrest]]
+|
+* [[Mac Pro]]
+* Xserve (Late 2006)
+|
+* [https://web.archive.org/web/20240921124605/https://ark.intel.com/content/www/us/en/ark/products/27216/intel-xeon-processor-5130-4m-cache-2-00-ghz-1333-mhz-fsb.html Intel Xeon 5130] @ 2.00 GHz, dual-core ×&nbsp;2
+* [https://web.archive.org/web/20240715032524/https://ark.intel.com/content/www/us/en/ark/products/27218/intel-xeon-processor-5150-4m-cache-2-66-ghz-1333-mhz-fsb.html Intel Xeon 5150] @ 2.66 GHz, dual-core ×&nbsp;2
+* [https://web.archive.org/web/20240722125027/https://ark.intel.com/content/www/us/en/ark/products/27219/intel-xeon-processor-5160-4m-cache-3-00-ghz-1333-mhz-fsb.html Intel Xeon 5160] @ 3.00 GHz, dual-core ×&nbsp;2
+|-
+| [[wikipedia:Clovertown (microprocessor)|Clovertown]]
+|
+* [[Mac Pro]]
+|
+* [https://web.archive.org/web/20240722115548/https://ark.intel.com/content/www/us/en/ark/products/30702/intel-xeon-processor-x5365-8m-cache-3-00-ghz-1333-mhz-fsb.html Intel Xeon X5365] @ 3.00 GHz, quad-core ×&nbsp;2
+|-
+! scope="row" rowspan="17" | [[File:Intel Core 2 Duo (2007).svg|100px]]
+
+[[File:Intel Core 2 Duo (2009).svg|100px]]
+! scope="row" rowspan="17" | Core 2
+| [[wikipedia:Wolfdale (microprocessor)|Wolfdale]]
+|
+* [[iMac (20-inch, Early 2008)]]
+* [[iMac (24-inch, Early 2008)]]
+* [[iMac (20-inch, Early 2009)]]
+* [[iMac (24-inch, Early 2009)]]
+* [[iMac (20-inch, Mid 2009)]]
+|
+* [https://www.cpu-world.com/CPUs/Core_2/Intel-Core%202%20Duo%20Mobile%20E8435%20FF80576GH0836M%20-%20AW80576GH0836M%20-%20AW80576GH0836ML.html Intel Core 2 Duo E8435] {{webarchive|url=https://web.archive.org/web/20161228170252/http://www.cpu-world.com/CPUs/Core_2/Intel-Core%202%20Duo%20Mobile%20E8435%20FF80576GH0836M%20-%20AW80576GH0836M%20-%20AW80576GH0836ML.html |date=1482944572 }} @ 3.06 GHz, dual-core<ref group="note" name="intel-custom" />
+* [https://www.cpu-world.com/CPUs/Core_2/Intel-Core%202%20Duo%20Mobile%20E8135%20FF80576GH0676M%20-%20AW80576GH0676M%20-%20AW80576GH0676ML.html Intel Core 2 Duo E8135] {{webarchive|url=https://web.archive.org/web/20161228204919/http://www.cpu-world.com/CPUs/Core_2/Intel-Core%202%20Duo%20Mobile%20E8135%20FF80576GH0676M%20-%20AW80576GH0676M%20-%20AW80576GH0676ML.html |date=1482958159 }} @ 2.66 GHz, dual-core<ref group="note" name="intel-custom" />
+|-
+| rowspan="16" | [[wikipedia:Penryn (microprocessor)|Penryn]]
+|
+* [[iMac (20-inch, Early 2008)]]
+* [[iMac (24-inch, Early 2008)]]
+* [[iMac (20-inch, Early 2009)]]
+* [[iMac (24-inch, Early 2009)]]
+* [[iMac (20-inch, Mid 2009)]]
+|
+* [https://www.cpu-world.com/CPUs/Core_2/Intel-Core%202%20Duo%20Mobile%20E8335%20FF80576GH0776M%20-%20AW80576GH0776M%20-%20AW80576GH0776ML.html Intel Core 2 Duo E8335] {{webarchive|url=https://web.archive.org/web/20161228151305/http://www.cpu-world.com/CPUs/Core_2/Intel-Core%202%20Duo%20Mobile%20E8335%20FF80576GH0776M%20-%20AW80576GH0776M%20-%20AW80576GH0776ML.html |date=1482937985 }} @ 2.66 GHz, dual-core<ref group="note" name="intel-custom" />
+* [https://www.cpu-world.com/CPUs/Core_2/Intel-Core%202%20Duo%20Mobile%20E8235%20FF80576GH0726M%20-%20AW80576GH0726MA%20-%20AW80576GH0726ML.html Intel Core 2 Duo E8235] {{webarchive|url=https://web.archive.org/web/20220720030107/https://www.cpu-world.com/CPUs/Core_2/Intel-Core%202%20Duo%20Mobile%20E8235%20FF80576GH0726M%20-%20AW80576GH0726MA%20-%20AW80576GH0726ML.html |date=1658286067 }} @ 2.80 GHz, dual-core<ref group="note" name="intel-custom" />
+|-
+|
+* [[iMac (20-inch, Early 2009)]]
+* [[iMac (24-inch, Early 2009)]]
+* [[iMac (20-inch, Mid 2009)]]
+|
+* [https://web.archive.org/web/20241126030537/https://ark.intel.com/content/www/us/en/ark/products/36750/intel-core2-duo-processor-p7350-3m-cache-2-00-ghz-1066-mhz-fsb.html Intel Core 2 Duo P7350] @ 2.00 GHz, dual-core
+* [https://web.archive.org/web/20230606005847/https://ark.intel.com/content/www/us/en/ark/products/42014/intel-core2-duo-processor-p7550-3m-cache-2-26-ghz-1066-mhz-fsb.html Intel Core 2 Duo P7550] @ 2.26 GHz, dual-core
+|-
+|
+* MacBook (13-inch, Early 2008)
+* MacBook (13-inch, Late 2008)
+|
+* [https://web.archive.org/web/20241126181026/https://ark.intel.com/content/www/us/en/ark/products/33099/intel-core2-duo-processor-t8300-3m-cache-2-40-ghz-800-mhz-fsb.html Intel Core 2 Duo T8300] @ 2.40 GHz, dual-core
+* [https://web.archive.org/web/20240401070046/https://ark.intel.com/content/www/us/en/ark/products/33916/intel-core2-duo-processor-t8100-3m-cache-2-10-ghz-800-mhz-fsb.html Intel Core 2 Duo T8100] @ 2.10 GHz, dual-core
+|-
+|
+* MacBook (13-inch, Aluminum, Late 2008)
+|
+* [https://web.archive.org/web/20240920014730/https://ark.intel.com/content/www/us/en/ark/products/35568/intel-core2-duo-processor-p8600-3m-cache-2-40-ghz-1066-mhz-fsb.html Intel Core 2 Duo P8600] @ 2.40 GHz, dual-core
+* [https://web.archive.org/web/20241126030537/https://ark.intel.com/content/www/us/en/ark/products/36750/intel-core2-duo-processor-p7350-3m-cache-2-00-ghz-1066-mhz-fsb.html Intel Core 2 Duo P7350] @ 2.00 GHz, dual-core
+|-
+|
+* MacBook (13-inch, Early 2009)
+* MacBook (13-inch, Mid 2009)
+|
+* [https://web.archive.org/web/20230603121756/https://ark.intel.com/content/www/us/en/ark/products/36734/intel-core2-duo-processor-p7450-3m-cache-2-13-ghz-1066-mhz-fsb.html Intel Core 2 Duo P7450] @ 2.13 GHz, dual-core
+* [https://web.archive.org/web/20241126030537/https://ark.intel.com/content/www/us/en/ark/products/36750/intel-core2-duo-processor-p7350-3m-cache-2-00-ghz-1066-mhz-fsb.html Intel Core 2 Duo P7350] @ 2.00 GHz, dual-core
+|-
+|
+* MacBook (13-inch, Late 2009)
+|
+* [https://web.archive.org/web/20230606005847/https://ark.intel.com/content/www/us/en/ark/products/42014/intel-core2-duo-processor-p7550-3m-cache-2-26-ghz-1066-mhz-fsb.html Intel Core 2 Duo P7550] @ 2.26 GHz, dual-core
+|-
+|
+* MacBook (13-inch, Mid 2010)
+|
+* [https://web.archive.org/web/20240920014730/https://ark.intel.com/content/www/us/en/ark/products/35568/intel-core2-duo-processor-p8600-3m-cache-2-40-ghz-1066-mhz-fsb.html Intel Core 2 Duo P8600] @ 2.40 GHz, dual-core
+|-
+|
+* MacBook Air (Late 2008)
+* MacBook Air (Mid 2009)
+|
+* [https://web.archive.org/web/20241126182130/https://ark.intel.com/content/www/us/en/ark/products/37262/intel-core2-duo-processor-sl9600-6m-cache-2-13-ghz-1066-mhz-fsb.html Intel Core 2 Duo SL9600] @ 2.13 GHz, dual-core
+* [https://web.archive.org/web/20230505013726/https://ark.intel.com/content/www/us/en/ark/products/36686/intel-core2-duo-processor-sl9300-6m-cache-1-60-ghz-1066-mhz-fsb.html Intel Core 2 Duo SL9300] @ 1.60 GHz, dual-core
+* [https://web.archive.org/web/20230505015258/https://ark.intel.com/content/www/us/en/ark/products/36689/intel-core2-duo-processor-sl9400-6m-cache-1-86-ghz-1066-mhz-fsb.html Intel Core 2 Duo SL9400] @ 1.86 GHz, dual-core
+|-
+|
+* MacBook Air (11-inch, Late 2010)
+|
+* [https://web.archive.org/web/20230606002318/https://ark.intel.com/content/www/us/en/ark/products/36697/intel-core2-duo-processor-su9400-3m-cache-1-40-ghz-800-mhz-fsb.html Intel Core 2 Duo SU9400] @ 1.40 GHz, dual-core
+* [https://web.archive.org/web/20230505015259/https://ark.intel.com/content/www/us/en/ark/products/37264/intel-core2-duo-processor-su9600-3m-cache-1-60-ghz-800-mhz-fsb.html Intel Core 2 Duo SU9600] @ 1.60 GHz, dual-core
+|-
+|
+* MacBook Pro (15-inch, Early 2008)
+* MacBook Pro (17-inch, Early 2008)
+* MacBook Pro (17-inch, Late 2008)
+|
+* [https://web.archive.org/web/20241126181026/https://ark.intel.com/content/www/us/en/ark/products/33099/intel-core2-duo-processor-t8300-3m-cache-2-40-ghz-800-mhz-fsb.html Intel Core 2 Duo T8300] @ 2.40 GHz, dual-core
+* [https://web.archive.org/web/20241126224110/https://ark.intel.com/content/www/us/en/ark/products/33918/intel-core2-duo-processor-t9500-6m-cache-2-60-ghz-800-mhz-fsb.html Intel Core 2 Duo T9500] @ 2.60 GHz, dual-core
+* [https://web.archive.org/web/20230505015104/https://ark.intel.com/content/www/us/en/ark/products/33917/intel-core2-duo-processor-t9300-6m-cache-2-50-ghz-800-mhz-fsb.html Intel Core 2 Duo T9300] @ 2.50 GHz, dual-core
+|-
+|
+* MacBook Pro (17-inch, Early 2009)
+* MacBook Pro (17-inch, Mid 2009)
+|
+* [https://web.archive.org/web/20241127054109/https://ark.intel.com/content/www/us/en/ark/products/35563/intel-core2-duo-processor-t9600-6m-cache-2-80-ghz-1066-mhz-fsb.html Intel Core 2 Duo T9600] @ 2.80 GHz, dual-core
+* [https://web.archive.org/web/20241127030054/https://ark.intel.com/content/www/us/en/ark/products/37130/intel-core2-duo-processor-t9550-6m-cache-2-66-ghz-1066-mhz-fsb.html Intel Core 2 Duo T9550] @ 2.66 GHz, dual-core
+* [https://web.archive.org/web/20230504192546/https://ark.intel.com/content/www/us/en/ark/products/37005/intel-core2-duo-processor-t9800-6m-cache-2-93-ghz-1066-mhz-fsb.html Intel Core 2 Duo T9800] @ 2.93 GHz, dual-core
+* [https://web.archive.org/web/20241126202028/https://ark.intel.com/content/www/us/en/ark/products/39312/intel-core2-duo-processor-t9900-6m-cache-3-06-ghz-1066-mhz-fsb.html Intel Core 2 Duo T9900] @ 3.06 GHz, dual-core
+|-
+|
+* MacBook Pro (15-inch, Mid 2009)
+|
+* [https://web.archive.org/web/20230504073622/https://ark.intel.com/content/www/us/en/ark/products/40380/intel-core2-duo-processor-p8800-3m-cache-2-66-ghz-1066-mhz-fsb.html Intel Core 2 Duo P8800] @ 2.66 GHz, dual-core
+* [https://web.archive.org/web/20241127054109/https://ark.intel.com/content/www/us/en/ark/products/35563/intel-core2-duo-processor-t9600-6m-cache-2-80-ghz-1066-mhz-fsb.html Intel Core 2 Duo T9600] @ 2.80 GHz, dual-core
+* [https://web.archive.org/web/20241126202028/https://ark.intel.com/content/www/us/en/ark/products/39312/intel-core2-duo-processor-t9900-6m-cache-3-06-ghz-1066-mhz-fsb.html Intel Core 2 Duo T9900] @ 3.06 GHz, dual-core
+|-
+|
+* MacBook Pro (15-inch, 2.53 GHz, Mid 2009)
+|
+* [https://web.archive.org/web/20230809032815/https://ark.intel.com/content/www/us/en/ark/products/37006/intel-core2-duo-processor-p8700-3m-cache-2-53-ghz-1066-mhz-fsb.html Intel Core 2 Duo P8700] @ 2.53 GHz, dual-core
+|-
+|
+* MacBook Pro (13-inch, Mid 2009)
+|
+* [https://web.archive.org/web/20230606005847/https://ark.intel.com/content/www/us/en/ark/products/42014/intel-core2-duo-processor-p7550-3m-cache-2-26-ghz-1066-mhz-fsb.html Intel Core 2 Duo P7550] @ 2.26 GHz, dual-core
+* [https://web.archive.org/web/20230809032815/https://ark.intel.com/content/www/us/en/ark/products/37006/intel-core2-duo-processor-p8700-3m-cache-2-53-ghz-1066-mhz-fsb.html Intel Core 2 Duo P8700] @ 2.53 GHz, dual-core
+* [https://web.archive.org/web/20241123061526/https://ark.intel.com/content/www/us/en/ark/products/35569/intel-core2-duo-processor-p8400-3m-cache-2-26-ghz-1066-mhz-fsb.html Intel Core 2 Duo P8400] @ 2.26 GHz, dual-core
+|-
+|
+* [[Mac mini (Early 2009)]]
+* [[Mac mini (Late 2009)]]
+* Mac mini (Mac OS X Server, Late 2009)
+|
+* [https://web.archive.org/web/20241126030537/https://ark.intel.com/content/www/us/en/ark/products/36750/intel-core2-duo-processor-p7350-3m-cache-2-00-ghz-1066-mhz-fsb.html Intel Core 2 Duo P7350] @ 2.00 GHz, dual-core
+* [https://web.archive.org/web/20230809032815/https://ark.intel.com/content/www/us/en/ark/products/37006/intel-core2-duo-processor-p8700-3m-cache-2-53-ghz-1066-mhz-fsb.html Intel Core 2 Duo P8700] @ 2.53 GHz, dual-core
+* [https://web.archive.org/web/20230606005847/https://ark.intel.com/content/www/us/en/ark/products/42014/intel-core2-duo-processor-p7550-3m-cache-2-26-ghz-1066-mhz-fsb.html Intel Core 2 Duo P7550] @ 2.26 GHz, dual-core
+* [https://web.archive.org/web/20241123061526/https://ark.intel.com/content/www/us/en/ark/products/35569/intel-core2-duo-processor-p8400-3m-cache-2-26-ghz-1066-mhz-fsb.html Intel Core 2 Duo P8400] @ 2.26 GHz, dual-core
+* [https://web.archive.org/web/20230504073622/https://ark.intel.com/content/www/us/en/ark/products/40380/intel-core2-duo-processor-p8800-3m-cache-2-66-ghz-1066-mhz-fsb.html Intel Core 2 Duo P8800] @ 2.66 GHz, dual-core
+|-
+|
+* MacBook Pro (13-inch, Mid 2010)
+* [[Mac mini (Mid 2010)]]
+* Mac mini Server (Mid 2010)
+|
+* [https://web.archive.org/web/20240920014730/https://ark.intel.com/content/www/us/en/ark/products/35568/intel-core2-duo-processor-p8600-3m-cache-2-40-ghz-1066-mhz-fsb.html Intel Core 2 Duo P8600] @ 2.40 GHz, dual-core
+* [https://web.archive.org/web/20230504073622/https://ark.intel.com/content/www/us/en/ark/products/40380/intel-core2-duo-processor-p8800-3m-cache-2-66-ghz-1066-mhz-fsb.html Intel Core 2 Duo P8800] @ 2.66 GHz, dual-core
+|-
+! scope="row" rowspan="2" | [[File:Intel Xeon (2005).png|100px]]
+! scope="row" rowspan="2" | Core&nbsp;2&nbsp;Xeon
+| rowspan="2" | [[wikipedia:Harpertown (microprocessor)|Harpertown]]
+|
+* Mac Pro (Early 2008)
+|
+* [https://web.archive.org/web/20240921210727/https://ark.intel.com/content/www/us/en/ark/products/33084/intel-xeon-processor-e5462-12m-cache-2-80-ghz-1600-mhz-fsb.html Intel Xeon E5462] @ 2.80 GHz, quad-core ×&nbsp;2
+* [https://web.archive.org/web/20241107235156/https://ark.intel.com/content/www/us/en/ark/products/33085/intel-xeon-processor-e5472-12m-cache-3-00-ghz-1600-mhz-fsb.html Intel Xeon E5472] @ 3.00 GHz, quad-core ×&nbsp;2
+* [https://web.archive.org/web/20240922153634/https://ark.intel.com/content/www/us/en/ark/products/33088/intel-xeon-processor-x5482-12m-cache-3-20-ghz-1600-mhz-fsb.html Intel Xeon X5482] @ 3.20 GHz, quad-core ×&nbsp;2
+|-
+|
+* Xserve (Early 2008)
+|
+* [https://web.archive.org/web/20240921210727/https://ark.intel.com/content/www/us/en/ark/products/33084/intel-xeon-processor-e5462-12m-cache-2-80-ghz-1600-mhz-fsb.html Intel Xeon E5462] @ 2.80 GHz, quad-core ×&nbsp;2
+* [https://web.archive.org/web/20241107235156/https://ark.intel.com/content/www/us/en/ark/products/33085/intel-xeon-processor-e5472-12m-cache-3-00-ghz-1600-mhz-fsb.html Intel Xeon E5472] @ 3.00 GHz, quad-core ×&nbsp;2
+|-
+! scope="row" rowspan="6" | [[File:Intel Core i5 (2009).png|100px]]
+
+[[File:Intel Core i7 (2009).png|100px]]
+! scope="row" rowspan="6" | Core&nbsp;i
+| rowspan="2" | [[wikipedia:Nehalem (microarchitecture)|Nehalem]]
+| rowspan="2" | [[wikipedia:Lynnfield (microprocessor)|Lynnfield]]
+|
+* [[iMac (27-inch, Late 2009)]]
+|
+* [https://web.archive.org/web/20230726103928/https://ark.intel.com/content/www/us/en/ark/products/42915/intel-core-i5750-processor-8m-cache-2-66-ghz.html Intel Core i5-750] @ 2.66 GHz, quad-core
+* [https://web.archive.org/web/20230603002828/https://ark.intel.com/content/www/us/en/ark/products/41316/intel-core-i7860-processor-8m-cache-2-80-ghz.html Intel Core i7-860] @ 2.80 GHz, quad-core with hyperthreading
+|-
+|
+* [[iMac (27-inch, Mid 2010)]]
+|
+* [https://web.archive.org/web/20230728222734/https://ark.intel.com/content/www/us/en/ark/products/48496/intel-core-i5760-processor-8m-cache-2-80-ghz.html Intel Core i5-760] @ 2.80 GHz, quad-core
+* [https://web.archive.org/web/20240109133209/https://ark.intel.com/content/www/us/en/ark/products/41315/intel-core-i7870-processor-8m-cache-2-93-ghz.html Intel Core i7-870] @ 2.93 GHz, quad-core with hyperthreading
+|-
+| rowspan="6" | [[wikipedia:Westmere (microarchitecture)|Westmere]]
+| rowspan="2" | [[wikipedia:Clarkdale (microprocessor)|Clarkdale]]
+|
+* [[iMac (21.5-inch, Mid 2010)]]
+|
+* [https://web.archive.org/web/20230618151036/https://ark.intel.com/content/www/us/en/ark/products/46473/intel-core-i3540-processor-4m-cache-3-06-ghz.html Intel Core i3-540] @ 3.06 GHz, dual-core with hyperthreading
+* [https://web.archive.org/web/20231001165024/https://ark.intel.com/content/www/us/en/ark/products/48505/intel-core-i3550-processor-4m-cache-3-20-ghz.html Intel Core i3-550] @ 3.20 GHz, dual-core with hyperthreading
+* [https://web.archive.org/web/20230530234845/https://ark.intel.com/content/www/us/en/ark/products/48504/intel-core-i5680-processor-4m-cache-3-60-ghz.html Intel Core i5-680] @ 3.60 GHz, dual-core with hyperthreading
+|-
+|
+* [[iMac (27-inch, Mid 2010)]]
+|
+* [https://web.archive.org/web/20231001165024/https://ark.intel.com/content/www/us/en/ark/products/48505/intel-core-i3550-processor-4m-cache-3-20-ghz.html Intel Core i3-550] @ 3.20 GHz, dual-core with hyperthreading
+* [https://web.archive.org/web/20230530234845/https://ark.intel.com/content/www/us/en/ark/products/48504/intel-core-i5680-processor-4m-cache-3-60-ghz.html Intel Core i5-680] @ 3.60 GHz, dual-core with hyperthreading
+|-
+| rowspan="2" | [[wikipedia:Arrandale (microprocessor)|Arrandale]]
+|
+* MacBook Pro (17-inch, Mid 2010)
+|
+* [https://web.archive.org/web/20241126185808/https://ark.intel.com/content/www/us/en/ark/products/43544/intel-core-i5540m-processor-3m-cache-2-53-ghz.html Intel Core i5-540M] @ 2.53 GHz, dual-core with hyperthreading
+* [https://web.archive.org/web/20241123080016/https://ark.intel.com/content/www/us/en/ark/products/43560/intel-core-i7620m-processor-4m-cache-2-66-ghz.html Intel Core i7-620M] @ 2.66 GHz, dual-core with hyperthreading
+* [https://web.archive.org/web/20241123044949/https://ark.intel.com/content/www/us/en/ark/products/49666/intel-core-i7640m-processor-4m-cache-2-80-ghz.html Intel Core i7-640M] @ 2.80 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (15-inch, Mid 2010)
+|
+* [https://web.archive.org/web/20241127001534/https://ark.intel.com/content/www/us/en/ark/products/47341/intel-core-i5520m-processor-3m-cache-2-40-ghz.html Intel Core i5-520M] @ 2.40 GHz, dual-core with hyperthreading
+* [https://web.archive.org/web/20241126185808/https://ark.intel.com/content/www/us/en/ark/products/43544/intel-core-i5540m-processor-3m-cache-2-53-ghz.html Intel Core i5-540M] @ 2.53 GHz, dual-core with hyperthreading
+* [https://web.archive.org/web/20241123080016/https://ark.intel.com/content/www/us/en/ark/products/43560/intel-core-i7620m-processor-4m-cache-2-66-ghz.html Intel Core i7-620M] @ 2.66 GHz, dual-core with hyperthreading
+* [https://web.archive.org/web/20241123044949/https://ark.intel.com/content/www/us/en/ark/products/49666/intel-core-i7640m-processor-4m-cache-2-80-ghz.html Intel Core i7-640M] @ 2.80 GHz, dual-core with hyperthreading
+|-
+! scope="row" rowspan="2" | [[File:Intel Xeon (2009).png|100px]]
+! scope="row" rowspan="2" | Xeon
+| [[wikipedia:Bloomfield (microprocessor)|Bloomfield]]
+|
+* Mac Pro (Mid 2010)
+* Mac Pro Server (Mid 2010)
+* Mac Pro (Mid 2012)
+* Mac Pro Server (Mid 2012)
+|
+* [https://web.archive.org/web/20230603023554/https://ark.intel.com/content/www/us/en/ark/products/41313/intel-xeon-processor-w3530-8m-cache-2-80-ghz-4-80-gts-intel-qpi.html Intel Xeon W3530] @ 2.80 GHz, quad-core with hyperthreading
+* [https://web.archive.org/web/20230722101400/https://ark.intel.com/content/www/us/en/ark/products/39721/intel-xeon-processor-w3565-8m-cache-3-20-ghz-4-80-gts-intel-qpi.html Intel Xeon W3565] @ 3.20 GHz, quad-core with hyperthreading
+|-
+| Westmere EP
+|
+* Mac Pro (Mid 2010)
+* Mac Pro Server (Mid 2010)
+* Mac Pro (Mid 2012)
+* Mac Pro Server (Mid 2012)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/47917/intel-xeon-processor-w3680-12m-cache-3-33-ghz-6-40-gts-intel-qpi.html Intel Xeon W3680] @ 3.33 GHz, 6-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/47925/intel-xeon-processor-e5620-12m-cache-2-40-ghz-5-86-gts-intel-qpi.html Intel Xeon E5620] @ 2.40 GHz, quad-core with hyperthreading ×&nbsp;2
+* [https://ark.intel.com/content/www/us/en/ark/products/48768/intel-xeon-processor-e5645-12m-cache-2-40-ghz-5-86-gts-intel-qpi.html Intel Xeon E5645] @ 2.40 GHz, 6-core with hyperthreading ×&nbsp;2
+* [https://ark.intel.com/content/www/us/en/ark/products/47922/intel-xeon-processor-x5650-12m-cache-2-66-ghz-6-40-gts-intel-qpi.html Intel Xeon X5650] @ 2.66 GHz, 6-core with hyperthreading ×&nbsp;2
+* [https://ark.intel.com/content/www/us/en/ark/products/47920/intel-xeon-processor-x5670-12m-cache-2-93-ghz-6-40-gts-intel-qpi.html Intel Xeon X5670] @ 2.93 GHz, 6-core with hyperthreading ×&nbsp;2
+* [https://ark.intel.com/content/www/us/en/ark/products/52577/intel-xeon-processor-x5675-12m-cache-3-06-ghz-6-40-gts-intel-qpi.html Intel Xeon X5675] @ 3.06 GHz, 6-core with hyperthreading ×&nbsp;2
+|-
+! scope="row" rowspan="22" | [[File:Intel Core i3 2nd gen.png|100px]]
+
+[[File:Intel Core i5 2nd gen.png|100px]]
+
+[[File:Intel Core i7 2nd gen.png|100px]]
+! scope="row" rowspan="22" | Core&nbsp;i
+| colspan="2" rowspan="7" | [[wikipedia:Sandy Bridge (microarchitecture)|Sandy Bridge]]
+|
+* [[iMac (21.5-inch, Mid 2011)]]
+* [[iMac (21.5-inch, Late 2011)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/52208/intel-core-i52400s-processor-6m-cache-up-to-3-30-ghz.html Intel Core i5-2400S] @ 2.50 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/53422/intel-core-i32100-processor-3m-cache-3-10-ghz.html Intel Core i3-2100] @ 3.10 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/52211/intel-core-i52500s-processor-6m-cache-up-to-3-70-ghz.html Intel Core i5-2500S] @ 2.70 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/52215/intel-core-i72600s-processor-8m-cache-up-to-3-80-ghz.html Intel Core i7-2600S] @ 2.80 GHz, quad-core with hyperthreading
+|-
+|
+* [[iMac (27-inch, Mid 2011)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/52213/intel-core-i72600-processor-8m-cache-up-to-3-80-ghz.html Intel Core i7-2600] @ 3.40 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/52207/intel-core-i52400-processor-6m-cache-up-to-3-40-ghz.html Intel Core i5-2400] @ 3.10 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/52211/intel-core-i52500s-processor-6m-cache-up-to-3-70-ghz.html Intel Core i5-2500S] @ 2.70 GHz, quad-core
+|-
+|
+* MacBook Air (11-inch, Mid 2011)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/56858/intel-core-i52467m-processor-3m-cache-up-to-2-30-ghz.html Intel Core i5-2467M] @ 1.60 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/54617/intel-core-i72677m-processor-4m-cache-up-to-2-90-ghz.html Intel Core i7-2677M] @ 1.80 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Air (13-inch, Mid 2011)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/54620/intel-core-i52557m-processor-3m-cache-up-to-2-70-ghz.html Intel Core i5-2557M] @ 1.70 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/56858/intel-core-i52467m-processor-3m-cache-up-to-2-30-ghz.html Intel Core i5-2467M] @ 1.60 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/54617/intel-core-i72677m-processor-4m-cache-up-to-2-90-ghz.html Intel Core i7-2677M] @ 1.80 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (13-inch, Early 2011)
+* MacBook Pro (13-inch, Late 2011)
+|
+* [https://www.cpu-world.com/CPUs/Core_i5/Intel-Core%20i5%20Mobile%20i5-2415M.html Intel Core i5-2415M] {{webarchive|url=https://web.archive.org/web/20170925004513/http://www.cpu-world.com/CPUs/Core_i5/Intel-Core%20i5%20Mobile%20i5-2415M.html |date=1506300313 }} @ 2.30 GHz, dual-core with hyperthreading<ref group="note" name="intel-custom" />
+* [https://ark.intel.com/content/www/us/en/ark/products/60636/intel-core-i52435m-processor-3m-cache-up-to-3-00-ghz.html Intel Core i5-2435M] @ 2.40 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/53464/intel-core-i72640m-processor-4m-cache-up-to-3-50-ghz.html Intel Core i7-2640M] @ 2.80 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/52231/intel-core-i72620m-processor-4m-cache-up-to-3-40-ghz.html Intel Core i7-2620M] @ 2.70 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (15-inch, Early 2011)
+* MacBook Pro (15-inch, Late 2011)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/53470/intel-core-i72675qm-processor-6m-cache-up-to-3-10-ghz.html Intel Core i7-2675QM] @ 2.20 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/52227/intel-core-i72820qm-processor-8m-cache-up-to-3-40-ghz.html Intel Core i7-2820QM] @ 2.30 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/53474/intel-core-i72760qm-processor-6m-cache-up-to-3-50-ghz.html Intel Core i7-2760QM] @ 2.40 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/50067/intel-core-i72720qm-processor-6m-cache-up-to-3-30-ghz.html Intel Core i7-2720QM] @ 2.20 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/53476/intel-core-i72860qm-processor-8m-cache-up-to-3-60-ghz.html Intel Core i7-2860QM] @ 2.50 GHz, quad-core with hyperthreading
+|-
+|
+* MacBook Pro (17-inch, Early 2011)
+* MacBook Pro (17-inch, Late 2011)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/52227/intel-core-i72820qm-processor-8m-cache-up-to-3-40-ghz.html Intel Core i7-2820QM] @ 2.30 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/50067/intel-core-i72720qm-processor-6m-cache-up-to-3-30-ghz.html Intel Core i7-2720QM] @ 2.20 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/53474/intel-core-i72760qm-processor-6m-cache-up-to-3-50-ghz.html Intel Core i7-2760QM] @ 2.40 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/53476/intel-core-i72860qm-processor-8m-cache-up-to-3-60-ghz.html Intel Core i7-2860QM] @ 2.50 GHz, quad-core with hyperthreading
+|-
+| colspan="2" | [[wikipedia:Ivy Bridge (microarchitecture)|Ivy Bridge]]
+|
+* MacBook Pro (15-inch, Mid 2012)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/64900/intel-core-i73615qm-processor-6m-cache-up-to-3-30-ghz.html Intel Core i7-3615QM] @ 2.30 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/64891/intel-core-i73720qm-processor-6m-cache-up-to-3-60-ghz.html Intel Core i7-3720QM] @ 2.60 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/64889/intel-core-i73820qm-processor-8m-cache-up-to-3-70-ghz.html Intel Core i7-3820QM] @ 2.70 GHz, quad-core with hyperthreading
+|-
+| colspan="2" rowspan="3" | Sandy Bridge
+|
+* MacBook Pro (15-inch, Mid 2012)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/52227/intel-core-i72820qm-processor-8m-cache-up-to-3-40-ghz.html Intel Core i7-2820QM] @ 2.30 GHz, quad-core with hyperthreading
+|-
+|
+* [[Mac mini (Mid 2011)]]
+|
+* [https://www.cpu-world.com/CPUs/Core_i5/Intel-Core%20i5%20Mobile%20i5-2415M.html Intel Core i5-2415M] {{webarchive|url=https://web.archive.org/web/20170925004513/http://www.cpu-world.com/CPUs/Core_i5/Intel-Core%20i5%20Mobile%20i5-2415M.html |date=1506300313 }} @ 2.30 GHz, dual-core with hyperthreading<ref group="note" name="intel-custom" />
+* [https://ark.intel.com/content/www/us/en/ark/products/52229/intel-core-i52520m-processor-3m-cache-up-to-3-20-ghz.html Intel Core i5-2520M] @ 2.50 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/52231/intel-core-i72620m-processor-4m-cache-up-to-3-40-ghz.html Intel Core i5-2620M] @ 2.70 GHz, dual-core with hyperthreading
+|-
+|
+* Mac mini Server (Mid 2011)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/53463/intel-core-i72635qm-processor-6m-cache-up-to-2-90-ghz.html Intel Core i7-2635QM] @ 2.00 GHz, quad-core with hyperthreading
+|-
+| colspan="2" rowspan="8" | Ivy Bridge
+|
+* [[iMac (21.5-inch, Late 2012)]]
+* [[iMac (21.5-inch, Early 2013)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/65524/intel-core-i73770s-processor-8m-cache-up-to-3-90-ghz.html Intel Core i7-3770S] @ 3.10 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/68315/intel-core-i53470s-processor-6m-cache-up-to-3-60-ghz.html Intel Core i5-3470S] @ 2.90 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/65510/intel-core-i53330s-processor-6m-cache-up-to-3-20-ghz.html Intel Core i5-3330S] @ 2.70 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/65692/intel-core-i33225-processor-3m-cache-3-30-ghz.html Intel Core i3-3225] @ 3.30 GHz, dual-core with hyperthreading
+|-
+|
+* [[iMac (27-inch, Late 2012)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/68315/intel-core-i53470s-processor-6m-cache-up-to-3-60-ghz.html Intel Core i5-3470S] @ 2.90 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/65515/intel-core-i53475s-processor-6m-cache-up-to-3-60-ghz.html Intel Core i5-3475S] @ 2.90 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/68316/intel-core-i53470-processor-6m-cache-up-to-3-60-ghz.html Intel Core i5-3470] @ 3.20 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/65719/intel-core-i73770-processor-8m-cache-up-to-3-90-ghz.html Intel Core i7-3770] @ 3.40 GHz, dual-core with hyperthreading
+|-
+|
+* [[iMac (21.5-inch, Early 2013)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/68315/intel-core-i53470s-processor-6m-cache-up-to-3-60-ghz.html Intel Core i5-3470S] @ 2.90 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/65692/intel-core-i33225-processor-3m-cache-3-30-ghz.html Intel Core i3-3225] @ 3.30 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Air (11-inch, Mid 2012)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/65707/intel-core-i53317u-processor-3m-cache-up-to-2-60-ghz.html Intel Core i5-3317U] @ 1.70 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/64898/intel-core-i73667u-processor-4m-cache-up-to-3-20-ghz.html Intel Core i7-3667U] @ 2.00 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Air (13-inch, Mid 2012)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/65707/intel-core-i53317u-processor-3m-cache-up-to-2-60-ghz.html Intel Core i5-3317U] @ 1.70GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/64903/intel-core-i53427u-processor-3m-cache-up-to-2-80-ghz.html Intel Core i5-3427U] @ 1.80GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/64898/intel-core-i73667u-processor-4m-cache-up-to-3-20-ghz.html Intel Core i7-3667U] @ 2.00GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (Retina, 15-inch, Mid 2012)
+* MacBook Pro (Retina, 15-inch, Early 2013)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/64900/intel-core-i73615qm-processor-6m-cache-up-to-3-30-ghz.html Intel Core i7-3615QM] @ 2.30 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/64891/intel-core-i73720qm-processor-6m-cache-up-to-3-60-ghz.html Intel Core i7-3720QM] @ 2.60 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/64889/intel-core-i73820qm-processor-8m-cache-up-to-3-70-ghz.html Intel Core i7-3820QM] @ 2.70 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/71460/intel-core-i73635qm-processor-6m-cache-up-to-3-40-ghz.html Intel Core i7-3635QM] @ 2.40 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/70847/intel-core-i73740qm-processor-6m-cache-up-to-3-70-ghz.html Intel Core i7-3740QM] @ 2.70 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/70846/intel-core-i73840qm-processor-8m-cache-up-to-3-80-ghz.html Intel Core i7-3840QM] @ 2.80 GHz, quad-core with hyperthreading
+|-
+|
+* MacBook Pro (Retina, 13-inch, Late 2012)
+* MacBook Pro (Retina, 13-inch, Early 2013)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/65708/intel-core-i53210m-processor-3m-cache-up-to-3-10-ghz-bga.html Intel Core i5-3210M] @ 2.50 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/64893/intel-core-i73520m-processor-4m-cache-up-to-3-60-ghz.html Intel Core i7-3520M] @ 2.90 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/72056/intel-core-i53230m-processor-3m-cache-up-to-3-20-ghz-bga.html Intel Core i5-3230M] @ 2.60 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/71255/intel-core-i73540m-processor-4m-cache-up-to-3-70-ghz.html Intel Core i7-3540M] @ 3.00 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (15-inch, Mid 2012)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/64900/intel-core-i73615qm-processor-6m-cache-up-to-3-30-ghz.html Intel Core i7-3615QM] @ 2.30 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/64891/intel-core-i73720qm-processor-6m-cache-up-to-3-60-ghz.html Intel Core i7-3720QM] @ 2.60 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/64889/intel-core-i73820qm-processor-8m-cache-up-to-3-70-ghz.html Intel Core i7-3820QM] @ 2.70 GHz, quad-core with hyperthreading
+|-
+| colspan="2" | Sandy Bridge
+|
+* MacBook Pro (15-inch, Mid 2012)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/52227/intel-core-i72820qm-processor-8m-cache-up-to-3-40-ghz.html Intel Core i7-2820QM] @ 2.30 GHz, quad-core with hyperthreading
+|-
+| rowspan="3" | Ivy Bridge
+| rowspan="2" | Ivy Bridge
+|
+* [[Mac mini (Late 2012)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/65708/intel-core-i53210m-processor-3m-cache-up-to-3-10-ghz-bga.html Intel Core i5-3210M] @ 2.50 GHz, dual-core with hyperthreading
+|-
+|
+* Mac mini Server (Late 2012)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/64900/intel-core-i73615qm-processor-6m-cache-up-to-3-30-ghz.html Intel Core i7-3615QM] @ 2.30 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/64891/intel-core-i73720qm-processor-6m-cache-up-to-3-60-ghz.html Intel Core i7-3720QM] @ 2.60 GHz, quad-core with hyperthreading
+|-
+! scope="row" | [[File:Intel Xeon (2013).png|100px]]
+! scope="row" | Xeon
+| Ivy Bridge-EP
+|
+* Mac Pro (Late 2013)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/75779/intel-xeon-processor-e51620-v2-10m-cache-3-70-ghz.html Intel Xeon E5-1620 v2] @ 3.70 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/75780/intel-xeon-processor-e51650-v2-12m-cache-3-50-ghz.html Intel Xeon E5-1650 v2] @ 3.50 GHz, 6-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/77912/intel-xeon-processor-e51680-v2-25m-cache-3-00-ghz.html Intel Xeon E5-1680 v2] @ 3.00 GHz, 8-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/75283/intel-xeon-processor-e52697-v2-30m-cache-2-70-ghz.html Intel Xeon E5-2697 v2] @ 2.70 GHz, 12-core with hyperthreading
+|-
+! scope="row" rowspan="14" | [[File:Intel Core i5 4th gen.png|100px]]
+
+[[File:Intel Core i7 4th gen.png|100px]]
+
+[[File:Intel Core M 5th gen.svg|100px]]
+! scope="row" rowspan="14" | Core&nbsp;i and M
+| rowspan="8" | [[wikipedia:Haswell (microarchitecture)|Haswell]]
+| rowspan="4" | Haswell
+|
+* [[iMac (27-inch, Late 2013)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/77656/intel-core-i74771-processor-8m-cache-up-to-3-90-ghz.html Intel Core i7-4771] @ 3.50 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/75047/intel-core-i54670-processor-6m-cache-up-to-3-80-ghz.html Intel Core i5-4670] @ 3.40 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/75043/intel-core-i54570-processor-6m-cache-up-to-3-60-ghz.html Intel Core i5-4570] @ 3.20 GHz, quad-core
+|-
+|
+* [[iMac (21.5-inch, Late 2013)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/75044/intel-core-i54570s-processor-6m-cache-up-to-3-60-ghz.html Intel Core i5-4570S] @ 2.90 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/75124/intel-core-i74770s-processor-8m-cache-up-to-3-90-ghz.html Intel Core i7-4770S] @ 3.10 GHz, quad-core with hyperthreading
+|-
+|
+* [[iMac (21.5-inch, Mid 2014)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/75030/intel-core-i54260u-processor-3m-cache-up-to-2-70-ghz.html Intel Core i5-4260U] @ 1.40 GHz, dual-core with hyperthreading
+|-
+|
+* [[iMac (Retina 5K, 27-inch, Late 2014)]]
+* [[iMac (Retina 5K, 27-inch, Mid 2015)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/80810/intel-core-i54690-processor-6m-cache-up-to-3-90-ghz.html Intel Core i5-4690] @ 3.50 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/80815/intel-core-i54590-processor-6m-cache-up-to-3-70-ghz.html Intel Core i5-4590] @ 3.50 GHz, quad-core
+|-
+| [[wikipedia:Devil's Canyon (CPU)|Devil's Canyon]]
+|
+* [[iMac (Retina 5K, 27-inch, Late 2014)]]
+* [[iMac (Retina 5K, 27-inch, Mid 2015)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/80807/intel-core-i74790k-processor-8m-cache-up-to-4-40-ghz.html Intel Core i7-4790K] @ 4.00 GHz, quad-core with hyperthreading
+|-
+| rowspan="3" | Haswell
+|
+* MacBook Air (11-inch, Mid 2013)
+* MacBook Air (13-inch, Mid 2013)
+* MacBook Air (11-inch, Early 2014)
+* MacBook Air (13-inch, Early 2014)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/75028/intel-core-i54250u-processor-3m-cache-up-to-2-60-ghz.html Intel Core i5-4250U] @ 1.30 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/75030/intel-core-i54260u-processor-3m-cache-up-to-2-70-ghz.html Intel Core i5-4260U] @ 1.40 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/75114/intel-core-i74650u-processor-4m-cache-up-to-3-30-ghz.html Intel Core i7-4650U] @ 1.70 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (Retina, 13-inch, Late 2013)
+* MacBook Pro (Retina, 13-inch, Mid 2014)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/75990/intel-core-i54258u-processor-3m-cache-up-to-2-90-ghz.html Intel Core i5-4258U] @ 2.40 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/75991/intel-core-i54288u-processor-3m-cache-up-to-3-10-ghz.html Intel Core i5-4288U] @ 2.60 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/83507/intel-core-i54308u-processor-3m-cache-up-to-3-30-ghz.html Intel Core i5-4308U] @ 2.80 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/83508/intel-core-i54278u-processor-3m-cache-up-to-3-10-ghz.html Intel Core i5-4278U] @ 2.60 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/83506/intel-core-i74578u-processor-4m-cache-up-to-3-50-ghz.html Intel Core i7-4578U] @ 3.00 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/75992/intel-core-i74558u-processor-4m-cache-up-to-3-30-ghz.html Intel Core i7-4558U] @ 2.80 GHz, dual-core with hyperthreading
+|-
+|
+* [[Mac mini (Late 2014)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/75030/intel-core-i54260u-processor-3m-cache-up-to-2-70-ghz.html Intel Core i5-4260U] @ 1.40 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/83508/intel-core-i54278u-processor-3m-cache-up-to-3-10-ghz.html Intel Core i5-4278U] @ 2.60 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/83507/intel-core-i54308u-processor-3m-cache-up-to-3-30-ghz.html Intel Core i5-4308U] @ 2.80 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/83506/intel-core-i74578u-processor-4m-cache-up-to-3-50-ghz.html Intel Core i7-4578U] @ 3.00 GHz, dual-core with hyperthreading
+|-
+| colspan="2" rowspan="5" | [[wikipedia:Broadwell (microarchitecture)|Broadwell]]
+|
+* [[iMac (21.5-inch, Late 2015)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/84984/intel-core-i55250u-processor-3m-cache-up-to-2-70-ghz.html Intel Core i5-5250U] @ 1.60 GHz, dual-core with hyperthreading
+|-
+|
+* [[iMac (Retina 4K, 21.5-inch, Late 2015)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/87715/intel-core-i55675r-processor-4m-cache-up-to-3-60-ghz.html Intel Core i5-5675R] @ 3.10 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/87714/intel-core-i55575r-processor-4m-cache-up-to-3-30-ghz.html Intel Core i5-5575R] @ 2.80 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/87718/intel-core-i75775r-processor-6m-cache-up-to-3-80-ghz.html Intel Core i7-5775R] @ 3.30 GHz, quad-core with hyperthreading
+|-
+|
+* MacBook (Retina, 12-inch, Early 2015)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/84669/intel-core-m5y51-processor-4m-cache-up-to-2-60-ghz.html Intel Core M 5Y51] @ 1.10 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/84666/intel-core-m5y31-processor-4m-cache-up-to-2-40-ghz.html Intel Core M 5Y31] @ 900 MHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/84672/intel-core-m5y71-processor-4m-cache-up-to-2-90-ghz.html Intel Core M 5Y71] @ 1.20 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Air (11-inch, Early 2015)
+* MacBook Air (13-inch, Early 2015)
+* MacBook Air (13-inch, 2017)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/84984/intel-core-i55250u-processor-3m-cache-up-to-2-70-ghz.html Intel Core i5-5250U] @ 1.60 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/84995/intel-core-i75650u-processor-4m-cache-up-to-3-20-ghz.html Intel Core i7-5650U] @ 2.20 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (Retina, 13-inch, Early 2015)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/84985/intel-core-i55257u-processor-3m-cache-up-to-3-10-ghz.html Intel Core i5-5257U] @ 2.70 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/84988/intel-core-i55287u-processor-3m-cache-up-to-3-30-ghz.html Intel Core i5-5287U] @ 2.90 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/84993/intel-core-i75557u-processor-4m-cache-up-to-3-40-ghz.html Intel Core i7-5557U] @ 3.10 GHz, dual-core with hyperthreading
+|-
+| rowspan="23" | [[wikipedia:Skylake (microarchitecture)|Skylake]]
+| Skylake
+|
+* [[iMac (Retina 5K, 27-inch, Late 2015)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/88184/intel-core-i56500-processor-6m-cache-up-to-3-60-ghz.html Intel Core i5-6500] @ 3.20 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/88188/intel-core-i56600-processor-6m-cache-up-to-3-90-ghz.html Intel Core i5-6600] @ 3.30 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/88195/intel-core-i76700k-processor-8m-cache-up-to-4-20-ghz.html Intel Core i7-6700K] @ 4.00 GHz, quad-core with hyperthreading
+|-
+! scope="row" | [[File:Intel Xeon 6th gen.png|100px]]
+! scope="row" | Xeon
+| Skylake W
+|
+* [[iMac Pro (2017)]]
+|
+* [https://www.cpu-world.com/CPUs/Xeon_W/Intel-Xeon%20W%20W-2140B.html Intel Xeon W-2140B]{{Dead link|date=October 2023 |bot=InternetArchiveBot |fix-attempted=yes }} @ 3.20 GHz, 8-core with hyperthreading<ref group="note" name="intel-custom" />
+* [https://www.cpu-world.com/CPUs/Xeon_W/Intel-Xeon%20W%20W-2150B.html Intel Xeon W-2150B]{{Dead link|date=October 2023 |bot=InternetArchiveBot |fix-attempted=yes }} @ 3.00 GHz, 10-core with hyperthreading<ref group="note" name="intel-custom" />
+* [https://www.cpu-world.com/CPUs/Xeon_W/Intel-Xeon%20W%20W-2170B.html Intel Xeon W-2170B]{{Dead link|date=October 2023 |bot=InternetArchiveBot |fix-attempted=yes }} @ 2.50 GHz, 14-core with hyperthreading<ref group="note" name="intel-custom" />
+* [https://www.cpu-world.com/CPUs/Xeon_W/Intel-Xeon%20W%20W-2191B.html Intel Xeon W-2191B]{{Dead link|date=October 2023 |bot=InternetArchiveBot |fix-attempted=yes }} @ 2.30 GHz, 18-core with hyperthreading<ref group="note" name="intel-custom" />
+|-
+! scope="row" rowspan="4" | [[File:Intel Core i3 6th gen.png|100px]]
+
+[[File:Intel Core i5 6th gen.png|100px]]
+
+[[File:Intel Core i7 6th gen.png|100px]]
+
+[[File:Intel Core m3 6th gen.png|100px]]
+
+[[File:Intel Core m5 6th gen.png|100px]]
+
+[[File:Intel Core m7 6th gen.png|100px]]
+! scope="row" rowspan="4" | Core i
+| rowspan="4" | Skylake
+|
+* MacBook (Retina, 12-inch, Early 2016)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/88198/intel-core-m36y30-processor-4m-cache-up-to-2-20-ghz.html Intel Core m3-6Y30] @ 1.10 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/88202/intel-core-m56y54-processor-4m-cache-up-to-2-70-ghz.html Intel Core m5-6Y54] @ 1.20 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/88199/intel-core-m76y75-processor-4m-cache-up-to-3-10-ghz.html Intel Core m7-6Y75] @ 1.10 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (13-inch, 2016, Two Thunderbolt 3 ports)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/91156/intel-core-i56360u-processor-4m-cache-up-to-3-10-ghz.html Intel Core i5-6360U] @ 2.00 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/91169/intel-core-i76660u-processor-4m-cache-up-to-3-40-ghz.html Intel Core i7-6660U] @ 2.40 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (13-inch, 2016, Four Thunderbolt 3 Ports)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/91167/intel-core-i76567u-processor-4m-cache-up-to-3-60-ghz.html Intel Core i7-6567U] @ 3.30 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/91166/intel-core-i56267u-processor-4m-cache-up-to-3-30-ghz.html Intel Core i5-6267U] @ 2.90 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/91164/intel-core-i56287u-processor-4m-cache-up-to-3-50-ghz.html Intel Core i5-6287U] @ 3.10 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (15-inch, 2016)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/88967/intel-core-i76700hq-processor-6m-cache-up-to-3-50-ghz.html Intel Core i7-6700HQ] @ 2.60 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/88970/intel-core-i76820hq-processor-8m-cache-up-to-3-60-ghz.html Intel Core i7-6820HQ] @ 2.70 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/88972/intel-core-i76920hq-processor-8m-cache-up-to-3-80-ghz.html Intel Core i7-6920HQ] @ 2.90 GHz, quad-core with hyperthreading
+|-
+! scope="row" rowspan="7" | [[File:Intel Core i5 7th gen.png|100px]]
+
+[[File:Intel Core i7 7th gen.png|100px]]
+! scope="row" rowspan="7" | Core i
+| rowspan="7" | [[wikipedia:Kaby Lake (microarchitecture)|Kaby Lake]]
+|
+* [[iMac (21.5-inch, 2017)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/97535/intel-core-i57360u-processor-4m-cache-up-to-3-60-ghz.html Intel Core i5-7360U] @ 2.30 GHz, dual-core with hyperthreading
+|-
+|
+* [[iMac (Retina 4K, 21.5-inch, 2017)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/97147/intel-core-i57400-processor-6m-cache-up-to-3-50-ghz.html Intel Core i5-7400] @ 3.00 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/97123/intel-core-i57500-processor-6m-cache-up-to-3-80-ghz.html Intel Core i5-7500] @ 3.40 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/97128/intel-core-i77700-processor-8m-cache-up-to-4-20-ghz.html Intel Core i7-7700] @ 3.60 GHz, quad-core with hyperthreading
+|-
+|
+* [[iMac (Retina 5K, 27-inch, 2017)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/97144/intel-core-i57600k-processor-6m-cache-up-to-4-20-ghz.html Intel Core i5-7600K] @ 3.80 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/97150/intel-core-i57600-processor-6m-cache-up-to-4-10-ghz.html Intel Core i5-7600] @ 3.50 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/95451/intel-core-i77500u-processor-4m-cache-up-to-3-50-ghz.html Intel Core i5-7500] @ 3.40 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/97129/intel-core-i77700k-processor-8m-cache-up-to-4-50-ghz.html Intel Core i7-7700K] @ 4.20 GHz, quad-core with hyperthreading
+|-
+|
+* MacBook (Retina, 12-inch, 2017)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/97538/intel-core-m37y32-processor-4m-cache-up-to-3-00-ghz.html Intel Core m3-7Y32] @ 1.10 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/95452/intel-core-i57y54-processor-4m-cache-up-to-3-20-ghz.html Intel Core i5-7Y54] @ 1.20 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/95441/intel-core-i77y75-processor-4m-cache-up-to-3-60-ghz.html Intel Core i7-7Y75] @ 1.30 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (13-inch, 2017, Two Thunderbolt 3 ports)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/97535/intel-core-i57360u-processor-4m-cache-up-to-3-60-ghz.html Intel Core i5-7360U] @ 2.30 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/97537/intel-core-i77660u-processor-4m-cache-up-to-4-00-ghz.html Intel Core i7-7660U] @ 2.50 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (13-inch, 2017, Four Thunderbolt 3 Ports)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/97528/intel-core-i57267u-processor-4m-cache-up-to-3-50-ghz.html Intel Core i5-7267U] @ 3.10 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/97531/intel-core-i57287u-processor-4m-cache-up-to-3-70-ghz.html Intel Core i5-7287U] @ 3.30 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/97541/intel-core-i77567u-processor-4m-cache-up-to-4-00-ghz.html Intel Core i7-7567U] @ 3.50 GHz, dual-core with hyperthreading
+|-
+|
+* MacBook Pro (15-inch, 2017)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/97185/intel-core-i77700hq-processor-6m-cache-up-to-3-80-ghz.html Intel Core i7-7700HQ] @ 2.80 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/97496/intel-core-i77820hq-processor-8m-cache-up-to-3-90-ghz.html Intel Core i7-7820HQ] @ 2.90 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/97462/intel-core-i77920hq-processor-8m-cache-up-to-4-10-ghz.html Intel Core i7-7920HQ] @ 3.10 GHz, quad-core with hyperthreading
+|-
+! scope="row" rowspan="10" | [[File:Intel Core i3 8th gen.png|100px]]
+
+[[File:Intel Core i5 8th gen.png|100px]]
+
+[[File:Intel Core i7 8th gen.png|100px]]
+
+[[File:Intel Core i5 9th gen.png|100px]]
+
+[[File:Intel Core i7 9th gen.png|100px]]
+
+[[File:Intel Core i9 9th gen.png|100px]]
+! scope="row" rowspan="10" | Core i
+| [[wikipedia:Amber Lake (microprocessor)|Amber Lake]]
+|
+* MacBook Air (Late 2018)
+* MacBook Air (2019)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/189912/intel-core-i58210y-processor-4m-cache-up-to-3-60-ghz.html Intel Core i5-8210Y] @ 1.6 GHz, dual-core with hyperthreading
+|-
+| rowspan="9" | [[wikipedia:Coffee Lake (microarchitecture)|Coffee Lake]]
+|
+* [[iMac (Retina 5K, 27-inch, 2019)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/186605/intel-core-i99900k-processor-16m-cache-up-to-5-00-ghz.html Intel Core i9-9900K] @ 3.60 GHz, 8-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/134896/intel-core-i59600k-processor-9m-cache-up-to-4-60-ghz.html Intel Core i5-9600K] @ 3.70 GHz, 6-core
+* [https://ark.intel.com/content/www/us/en/ark/products/129937/intel-core-i58600-processor-9m-cache-up-to-4-30-ghz.html Intel Core i5-8600] @ 3.10 GHz, 6-core
+* [https://ark.intel.com/content/www/us/en/ark/products/129939/intel-core-i58500-processor-9m-cache-up-to-4-10-ghz.html Intel Core i5-8500] @ 3.00 GHz, 6-core
+|-
+|
+* [[iMac (Retina 4K, 21.5-inch, 2019)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/129939/intel-core-i58500-processor-9m-cache-up-to-4-10-ghz.html Intel Core i5-8500] @ 3.00 GHz, 6-core
+* [https://ark.intel.com/content/www/us/en/ark/products/189980/intel-core-i38100b-processor-4m-cache-3-60-ghz.html Intel Core i3-8100B] @ 3.60 GHz, quad-core
+* [https://ark.intel.com/content/www/us/en/ark/products/134892/intel-core-i58500b-processor-9m-cache-up-to-4-10-ghz.html Intel Core i5-8500B] @ 3.00 GHz, 6-core
+* [https://ark.intel.com/content/www/us/en/ark/products/134905/intel-core-i78700b-processor-12m-cache-up-to-4-60-ghz.html Intel Core i7-8700B] @ 3.20 GHz, 6-core with hyperthreading
+|-
+|
+* MacBook Pro (15-inch, 2018)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/134906/intel-core-i78750h-processor-9m-cache-up-to-4-10-ghz.html Intel Core i7-8750H] @ 2.20 GHz, 6-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/134899/intel-core-i78850h-processor-9m-cache-up-to-4-30-ghz.html Intel Core i7-8850H] @ 2.60 GHz, 6-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/134903/intel-core-i98950hk-processor-12m-cache-up-to-4-80-ghz.html Intel Core i9-8950HK] @ 2.90 GHz, 6-core with hyperthreading
+|-
+|
+* MacBook Pro (13-inch, 2018, Four Thunderbolt 3 Ports)
+* MacBook Pro (13-inch, 2019, Four Thunderbolt 3 ports)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/137979/intel-core-i78559u-processor-8m-cache-up-to-4-50-ghz.html Intel Core i7-8559U] @ 2.70 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/135935/intel-core-i58259u-processor-6m-cache-up-to-3-80-ghz.html Intel Core i5-8259U] @ 2.30 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/191050/intel-core-i78569u-processor-8m-cache-up-to-4-70-ghz.html Intel Core i7-8569U] @ 2.80 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/191070/intel-core-i58279u-processor-6m-cache-up-to-4-10-ghz.html Intel Core i5-8279U] @ 2.40 GHz, quad-core with hyperthreading
+|-
+|
+* MacBook Pro (15-inch, 2019)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/191045/intel-core-i79750h-processor-12m-cache-up-to-4-50-ghz.html Intel Core i7-9750H] @ 2.60 GHz, 6-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/192987/intel-core-i99880h-processor-16m-cache-up-to-4-80-ghz.html Intel Core i9-9880H] @ 2.30 GHz, 8-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/192990/intel-core-i99980hk-processor-16m-cache-up-to-5-00-ghz.html Intel Core i9-9980HK] @ 2.40 GHz, 8-core with hyperthreading
+|-
+|
+* MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/191067/intel-core-i58257u-processor-6m-cache-up-to-3-90-ghz.html Intel Core i5-8257U] @ 1.40 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/192996/intel-core-i78557u-processor-8m-cache-up-to-4-50-ghz.html Intel Core i7-8557U] @ 1.70 GHz, quad-core with hyperthreading
+|-
+|
+* MacBook Pro (16-inch, 2019)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/191045/intel-core-i79750h-processor-12m-cache-up-to-4-50-ghz.html Intel Core i7-9750H] @ 2.60 GHz, 6-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/192987/intel-core-i99880h-processor-16m-cache-up-to-4-80-ghz.html Intel Core i9-9880H] @ 2.30 GHz, 8-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/192990/intel-core-i99980hk-processor-16m-cache-up-to-5-00-ghz.html Intel Core i9-9980HK] @ 2.40 GHz, 8-core with hyperthreading
+|-
+|
+* MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/191067/intel-core-i58257u-processor-6m-cache-up-to-3-90-ghz.html Intel Core i5-8257U] @ 1.40 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/192996/intel-core-i78557u-processor-8m-cache-up-to-4-50-ghz.html Intel Core i7-8557U] @ 1.70 GHz, quad-core with hyperthreading
+|-
+|
+* [[Mac mini (2018)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/134905/intel-core-i78700b-processor-12m-cache-up-to-4-60-ghz.html Intel Core i7-8700B] @ 3.20 GHz, 6-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/134892/intel-core-i58500b-processor-9m-cache-up-to-4-10-ghz.html Intel Core i5-8500B] @ 3.00 GHz, 6-core
+* [https://ark.intel.com/content/www/us/en/ark/products/189980/intel-core-i38100b-processor-4m-cache-3-60-ghz.html Intel Core i3-8100B] @ 3.60 GHz, quad-core
+|-
+! scope="row" | [[File:Intel Xeon 6th gen.png|100px]]
+! scope="row" | Xeon
+| colspan="2" | [[wikipedia:Cascade Lake (microarchitecture)|Cascade Lake]]
+|
+* Mac Pro (2019)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/193739/intel-xeon-w3223-processor-16-5m-cache-3-50-ghz.html Intel Xeon W-3223] @ 3.50 GHz, 8-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/193749/intel-xeon-w3235-processor-19-25m-cache-3-30-ghz.html Intel Xeon W-3235] @ 3.30 GHz, 12-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/193753/intel-xeon-w3245-processor-22m-cache-3-20-ghz.html Intel Xeon W-3245] @ 3.20 GHz, 16-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/193750/intel-xeon-w3265m-processor-33m-cache-2-70-ghz.html Intel Xeon W-3265M] @ 2.70 GHz, 24-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/193754/intel-xeon-w3275m-processor-38-5m-cache-2-50-ghz.html Intel Xeon W-3275M] @ 2.50 GHz, 28-core with hyperthreading
+|-
+! scope="row" rowspan="3" | [[File:Intel Core i3 10th gen.png|100px]]
+
+[[File:Intel Core i5 10th gen.png|100px]]
+
+[[File:Intel Core i7 10th gen.png|100px]]
+
+[[File:Intel Core i9 10th gen.png|100px]]
+! scope="row" rowspan="3" | Core i
+| rowspan="2" | [[wikipedia:Sunny Cove (microarchitecture)|Sunny Cove]]
+| [[wikipedia:Ice Lake (microarchitecture)|Ice Lake]] Y
+|
+* MacBook Air (Retina, 13-inch, 2020)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/196586/intel-core-i31000ng4-processor-4m-cache-up-to-3-20-ghz.html Intel Core i3-1000NG4] @ 1.10 GHz, dual-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/196589/intel-core-i51030ng7-processor-6m-cache-up-to-3-50-ghz.html Intel Core i5-1030NG7] @ 1.10 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/196596/intel-core-i71060ng7-processor-8m-cache-up-to-3-80-ghz.html Intel Core i7-1060NG7] @ 1.20 GHz, quad-core with hyperthreading
+|-
+| Ice Lake U
+|
+* MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports)
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/196594/intel-core-i51038ng7-processor-6m-cache-up-to-3-80-ghz.html Intel Core i5-1038NG7] @ 2.00 GHz, quad-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/196593/intel-core-i71068ng7-processor-8m-cache-up-to-4-10-ghz.html Intel Core i7-1068NG7] @ 2.30 GHz, quad-core with hyperthreading
+|-
+| Skylake
+| [[wikipedia:Comet Lake (microarchitecture)|Comet Lake]]
+|
+* [[iMac (Retina 5K, 27-inch, 2020)]]
+|
+* [https://ark.intel.com/content/www/us/en/ark/products/199277/intel-core-i510500-processor-12m-cache-up-to-4-50-ghz.html Intel Core i5-10500] @ 3.10 GHz, 6-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/199273/intel-core-i510600-processor-12m-cache-up-to-4-80-ghz.html Intel Core i5-10600] @ 3.30 GHz, 6-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/199335/intel-core-i710700k-processor-16m-cache-up-to-5-10-ghz.html Intel Core i7-10700K] @ 3.80 GHz, 8-core with hyperthreading
+* [https://ark.intel.com/content/www/us/en/ark/products/204448/intel-core-i910910-processor-20m-cache-up-to-5-00-ghz.html Intel Core i9-10910] @ 3.60 GHz, 10-core with hyperthreading
+|}
+
+== See Also ==
+* [[Bootrom]]
+* [[AES Keys]]
+** [[GID Key]]
+** [[UID-key]]
+
+== References ==
+<references />
+
+== Notes ==
+<references group="note">
+<ref name="ddr" group="note">[[wikipedia:DDR SDRAM|Double data rate]] (DDR) memory speeds are measured in [[wikipedia:Transfers per second|megatransfers per second]] (MT/s). To determine the clock speed in MHz, halve the number indicated. For instance, LPDDR4X-4266 is 2133&nbsp;MHz.</ref>
+<ref name="intel-custom" group="note">This processor is a custom model designed by Intel for Apple. The linked Intel ARK entry (if any) is for the processor it is based on.</ref>
+</references>
+
+The Apple Wiki would like to thank [[wikipedia:User:Henriok|Henriok]], who produced the majority of Apple and Motorola/Freescale SoC renders used in this article, releasing them into the public domain.
+
+{{Navbox Apple Silicon}}

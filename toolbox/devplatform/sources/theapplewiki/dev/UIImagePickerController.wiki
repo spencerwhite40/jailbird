@@ -1,0 +1,21 @@
+Source: https://theapplewiki.com/wiki/Dev:UIImagePickerController
+Revision: 180431 (2023-08-01T03:02:58Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIImagePickerController''' is a view controller responsible for allowing the developer to access the user's photo library, camera roll, saved photos, and the camera itself. It helps detect if a camera is present and if the camera supports video capture or still capture only.  Additionally, the controller allows basic cropping features before sending an image out of the controller.  Its primary use is to get photos and insert them into a [[Dev:UIImageView|UIImageView]].
+
+== Image storage ==
+Images are picked by the user and stored to a [[Dev:NSDictionary|NSDictionary]] object, where the developer can retrieve it.  If allowEditing: is enabled, then the developer can pick which image to take from the [[Dev:NSDictionary|NSDictionary]].
+
+== Presentation of the controller ==
+On an iPhone or iPod touch, the UIImagePickerController should be set up to present from a modal view controller, and its delegate should be itself.  You need to present the material on a modal view controller, so that <tt>[picker presentModalViewControllerAnimated:YES];</tt> can present it.
+
+On an iPad, the UIImagePickerController MUST be presented in a [[Dev:UIPopoverController|UIPopoverController]].  The best way to do this is by using <tt>[[UIPopoverController alloc] initWithContentViewController: imagePicker]</tt> where UIImagePickerController is defined as imagePicker.
+
+== Dismissing ==
+Do not forget to include the didCancel method, and make sure you tell it to dismiss the controller after finishing or picking an image.
+
+== References ==
+<references />
+* Official documentation: [https://developer.apple.com/documentation/uikit/uiimagepickercontroller UIImagePickerController]
+* [http://headers.krit.me/?class=UIImagePickerController Headers]{{Dead link|date=August 2023 |bot=InternetArchiveBot |fix-attempted=yes }}

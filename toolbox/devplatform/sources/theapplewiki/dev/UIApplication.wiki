@@ -1,0 +1,71 @@
+Source: https://theapplewiki.com/wiki/Dev:UIApplication
+Revision: 169939 (2023-01-16T22:04:00Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIApplication''' is a singleton object that represents the application.
+
+== UIApp ==
+{{function signature
+|signature=extern UIApplication* UIApp;
+|firmware=2.0 –
+}}
+The method {{ObjcCall|UIApplication|sharedInstance|ClassMethod=1}} is equivalent to using external symbol <tt>UIApp</tt>. The latter is often used in debugging environments such as [[Dev:Cycript|Cycript]] for convenience.
+
+== Event recording ==
+{{Main|Dev:UIApplication/Event recording}}
+
+UIApplication provides the <tt>-_addRecorder:</tt> and related methods to record user's events (as [[Dev:GSEvent|GSEvent]]s). Event playback is also supported, so it can be used as a macro system.
+
+== Suspension settings ==
+{{function signature
+|signature=-(BOOL)applicationSuspend:(GSEventRef)event settings:(NSMutableDictionary*)settings;
+|firmware=2.0 –
+}}
+This method will be called before the app gets suspended. By default UIApplication doesn't contain this method. You have to implement this if needed. You can change the settings here, to generate the initial state of next resumption. This technique is used in many built-in apps. The recognized keys are:
+
+{| class="wikitable"
+|-
+! Key
+! Value type
+! Usage
+|-
+| UISuspendedStatusBarModeKey
+| Integer
+| The initial status bar mode.
+|-
+| UISuspendedStatusBarOrientationKey
+| Integer
+| The initial status bar orientation.
+|-
+| kUISuspendedReturnToLastAppKey
+| Boolean
+| ?
+|-
+| UISuspendedRoleID
+| String
+| ? (kUISuspendedReturnToLastAppKey must be true for this to have any effects)
+|-
+| UISuspendedDefaultPNGKey
+| String
+| The file name of the default PNG image to use. For example, if you want to use <tt>Default-Landscape.png</tt> when the app starts, set this key to <tt>@"Default-Landscape"</tt>.
+|-
+|} 
+These values are written sent to SpringBoard with the <tt>GSSendApplicationSuspendedEvent</tt> function.
+
+If this method returns NO, the app will just be backgrounded. You must set the UIApplicationExitsOnSuspend key to YES in the application's Info.plist file on 4.0 and later for the app to be truly backgrounded. Otherwise, the default multitasking system will shut down networking activities and timers, among other things.
+
+== Launching an application ==
+
+To programmatically launch [[Dev:MobileSafari|MobileSafari]]:
+
+<syntaxhighlight lang=objc>
+[[UIApplication sharedApplication] launchApplicationWithIdentifier:@"com.apple.mobilesafari" suspended:NO];
+</syntaxhighlight>
+
+This is equivalent to using <tt>SBSLaunchApplicationWithIdentifier</tt>.
+
+== References ==
+* Official reference: http://developer.apple.com/IPhone/library/documentation/UIKit/Reference/UIApplication_Class/Reference/Reference.html
+* Extra header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIApplication2.h
+
+{{occlass|library=UIKit.framework|navbox=on}}

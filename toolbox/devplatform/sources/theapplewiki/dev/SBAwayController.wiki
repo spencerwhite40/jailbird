@@ -1,0 +1,37 @@
+Source: https://theapplewiki.com/wiki/Dev:SBAwayController
+Revision: 161213 (2022-11-14T19:03:45Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBAwayController''' is the controller representing the lockscreen. It hosts an [[Dev:SBAwayView|SBAwayView]]. It is replaced by [[Dev:SBLockScreenViewController|SBLockScreenViewController]] in iOS 7.
+
+== Examples ==
+=== Accessing SBAwayController's SBAwayView ===
+<syntaxhighlight lang="logos">
+[[%c(SBAwayController) sharedAwayController] awayView];
+</syntaxhighlight>
+=== More Examples ===
+
+{| class="wikitable"
+|-
+! Project
+! Author
+! Last Update
+|-
+| [https://github.com/nickfrey/AnyLockApp AnyLockApp]
+| Nick Frey
+| 2011
+|-
+| [https://github.com/iHeli0s/LSAlwaysShowMediaControls LSAlwaysShowMediaControls]
+| iHeli0s
+| 2012
+|}
+
+Finding more examples: https://github.com/search?q=extension%3Axm+SBAwayController&type=Code&ref=searchresults
+
+== References ==
+
+* Header iOS 6: https://github.com/caughtinflux/iOS-6-SpringBoard-Headers/blob/master/SBAwayController.h
+* Header iOS 5: https://github.com/MarcoSero/SpringBoard-iOS-5.0/blob/master/SBAwayController.h
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/SpringBoard/SBAwayController.h
+
+{{occlass|library=SpringBoard.app|navbox=1}}

@@ -1,0 +1,14 @@
+Source: https://theapplewiki.com/wiki/Dev:TelephonyUI.framework
+Revision: 128741 (2022-10-14T17:29:39Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 1.0
+| classID = TP
+}}
+
+'''TelephonyUI''' is a private framework which, among other things, includes the Unlock, Power Down, and Answer sliders.
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

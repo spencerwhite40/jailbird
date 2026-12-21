@@ -1,0 +1,29 @@
+Source: https://theapplewiki.com/wiki/Dev:SBIconViewMap
+Revision: 160802 (2022-10-29T19:46:55Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{occlass|library=SpringBoard.app}}
+'''SBIconViewMap''' is a class that handles the recycling of [[Dev:SBIconView|SBIconView]]s. If icons need to be displayed in two different locations at the same time (e.g homescreen & app switcher), two different instances of SBIconViewMap need to be created.
+
+== Accessing the icon maps ==
+
+The homescreen's map can be accessed using the following method:
+
+{{function signature
+|signature=+ (SBIconViewMap *)homescreenMap;
+|firmware=5.0 — 9.2
+}}
+
+Similarly, the switcher's map can be accessed using the following method:
+
+{{function signature
+|signature=+ (SBIconViewMap *)switcherMap;
+|firmware=6.0 — 6.1
+}}
+
+== Reference ==
+
+<references/>
+* Headers: https://github.com/caughtinflux/include/blob/master/SpringBoard/SBIconViewMap.h
+
+{{occlass|library=SpringBoard.app|navbox=1}}

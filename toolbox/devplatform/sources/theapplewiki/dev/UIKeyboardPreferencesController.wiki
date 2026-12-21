@@ -1,0 +1,503 @@
+Source: https://theapplewiki.com/wiki/Dev:UIKeyboardPreferencesController
+Revision: 129019 (2022-10-14T17:30:35Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIKeyboardPreferencesController''' is an undocumented Class for setting and and getting various common and private keyboard properties. The property keys type is integer, representing the index for each string key in a constant array existing in the UIKit or TextInput binary. Tables below show each property key name, sorted by index, and domain handling the key.
+
+== Methods ==
+{{function signature
+|signature=+ (UIKeyboardPreferencesController *)sharedPreferencesController;
+|firmware=5.0 —
+}}
+A singleton for this class.
+
+{{function signature
+|signature=- (id)valueForKey:(NSInteger)key;
+|firmware=5.0 —
+}}
+{{ObjcCall|UIKeyboardPreferencesController|valueForKey:}} returns value from property key.
+
+{{function signature
+|signature=- (BOOL)boolForKey:(NSInteger)key;
+|firmware=5.0 —
+}}
+{{ObjcCall|UIKeyboardPreferencesController|boolForKey:}} returns boolean value from property key.
+
+{{function signature
+|signature=- (void)setValue:(id)value forKey:(NSInteger)key;
+|firmware=5.0 —
+}}
+{{ObjcCall|UIKeyboardPreferencesController|setValue:forKey:}} is used for setting value for property key.
+
+== Property Key List ==
+{| class="wikitable"
+! colspan="5" style="font-weight: bold;" | Index
+! rowspan="2" style="font-weight: bold;" | Key name
+! rowspan="2" style="font-weight: bold;" | Domain
+|-
+| style="font-weight: bold;" | iOS 6
+| style="font-weight: bold;" | iOS 7
+| style="font-weight: bold;" | iOS 8
+| style="font-weight: bold;" | iOS 9
+| style="font-weight: bold;" | iOS 10
+|-
+| colspan="5" | 0
+| AppleKeyboards
+| rowspan="5" | .GlobalPreferences
+|-
+| colspan="5" | 1
+| AppleKeyboardsExpanded
+|-
+| colspan="5" | 2
+| AppleKeyboardsIncludeIntl
+|-
+| colspan="5" | 3
+| AppleLocale
+|-
+| colspan="5" | 4
+| AppleLanguages
+|-
+| colspan="5" | 5
+| KeyboardSpoofSoftBank
+| rowspan="22" | com.apple.Preferences
+|-
+| colspan="5" | 6
+| KeyboardEmojiEverywhere
+|-
+| colspan="5" | 7
+| KeyboardAutocorrection
+|-
+| colspan="5" | 8
+| KeyboardAutocapitalization
+|-
+| colspan="5" | 9
+| KeyboardCheckSpelling
+|-
+| colspan="5" | 10
+| KeyboardPeriodShortcut
+|-
+| colspan="5" | 11
+| KeyboardCapsLock
+|-
+| colspan="5" | 12
+| KeyboardLastUsed
+|-
+| colspan="5" | 13
+| KeyboardsCurrentAndNext
+|-
+| colspan="5" | 14
+| KeyboardLastUsedForLanguage
+|-
+| -
+| colspan="4" | 15
+| KeyboardLayoutLastUsedForKeyboard
+|-
+| 15
+| colspan="4" | 16
+| KeyboardLastChosen
+|-
+| 16
+| colspan="4" | 17
+| KeyboardDisplayType
+|-
+| 17
+| colspan="4" | 18
+| KeyboardHardwareKeyboardsSeen
+|-
+| -
+| colspan="4" | 19
+| HardwareKeyboardLastSeen
+|-
+| -
+| colspan="4" | 20
+| SoftwareKeyboardShownByTouch
+|-
+| 18
+| colspan="4" | 21
+| AutomaticMinimizationEnabled
+|-
+| 20
+| colspan="4" | 22
+| UIKeyboardPersistentVerticalOffset
+|-
+| 21
+| colspan="4" | 23
+| UIKeyboardPersistentHorizontalOffset
+|-
+| 22
+| colspan="4" | 24
+| UIKeyboardPersistentSplitProgress
+|-
+| 23
+| colspan="4" | 25
+| UIKeyboardPersistentSplitLock
+|-
+| 24
+| colspan="4" | 26
+| UIKeyboardDidShowInternationalInfoAlert
+|-
+| 25
+| colspan="4" | 27
+| EmojiDefaultsKey
+| com.apple.EmojiPreferences
+|-
+| 26
+| colspan="4" | 28
+| DictationTargetZone
+| rowspan="15" | com.apple.Preferences
+|-
+| 27
+| colspan="4" | 29
+| DictationVerticalOffset
+|-
+| 28
+| colspan="4" | 30
+| DictationHorizontalOffset
+|-
+| 29
+| colspan="4" | 31
+| KeyboardCellularNetworkAccess
+|-
+| 30
+| colspan="4" | 32
+| RivenKeyboard
+|-
+| colspan="2" | -
+| colspan="3" | 33
+| KeyboardPredictionHelpMessageCount
+|-
+| colspan="2" | -
+| colspan="3" | 34
+| KeyboardShowPredictionBar
+|-
+| colspan="2" | -
+| colspan="3" | 35
+| KeyboardPrediction
+|-
+| colspan="2" | -
+| colspan="3" | 36
+| KeyboardBias
+|-
+| colspan="3" | -
+| colspan="2" | 37
+| KeyboardAllowPaddle
+|-
+| colspan="4" | -
+| 38
+| KeyboardIsFloating
+|-
+| colspan="4" | -
+| 39
+| HWKeyboardAutocorrection
+|-
+| colspan="4" | -
+| 40
+| HWKeyboardAutocapitalization
+|-
+| colspan="4" | -
+| 41
+| HWKeyboardPeriodShortcut
+|-
+| colspan="4" | -
+| 42
+| HWKeyboardCapsLockRomanSwitch
+|-
+| 31
+| 34
+| 37
+| 38
+| 43
+| DictationKeyAlwaysEnabled
+| rowspan="37" | com.apple.keyboard
+|-
+| 19
+| 33
+| 38
+| 39
+| 44
+| KeyboardPerformanceLogging
+|-
+| 32
+| 35
+| 39
+| 40
+| 45
+| DictationLogging
+|-
+| 33
+| 36
+| 40
+| 41
+| 46
+| TypologyEnabled
+|-
+| 34
+| 37
+| 41
+| 42
+| 47
+| CostlyCapture
+|-
+| 35
+| 38
+| 42
+| 43
+| 48
+| KeyboardDisableSpaceCorrections
+|-
+| 36
+| 39
+| 43
+| 44
+| 49
+| KeyboardForceSpaceCorrections
+|-
+| 37
+| 40
+| colspan="3" | -
+| KeyboardAutocorrectionLists
+|-
+| 38
+| colspan="4" | -
+| KeyboardExtendedAutocorrectionLearningDisabled
+|-
+| 39
+| 41
+| 44
+| 45
+| 50
+| KeyboardRetrocorrectionDisabled
+|-
+| colspan="2" | -
+| 45
+| 46
+| 51
+| KeyboardWordNgramModel
+|-
+| colspan="2" | -
+| 46
+| 47
+| 52
+| KeyboardWordNgramModelAdaptation
+|-
+| colspan="2" | -
+| 47
+| 48
+| 53
+| KeyboardPredictiveness
+|-
+| colspan="2" | -
+| 48
+| 49
+| 54
+| KeyboardMaxWordsPerPrediction
+|-
+| colspan="2" | -
+| 49
+| 50
+| 55
+| KeyboardCompletionsShouldSharePrefix
+|-
+| 40
+| 42
+| 50
+| 51
+| 56
+| KeyboardUserDictionarySyncing
+|-
+| 41
+| 43
+| 51
+| 52
+| 57
+| KeyboardUserDictionarySyncingWithPropertyList
+|-
+| 42
+| 44
+| 52
+| 53
+| 58
+| KeyboardAssetDownloading
+|-
+| 43
+| 45
+| 53
+| 54
+| 59
+| KeyboardAssetDownloadInFive
+|-
+| 44
+| 46
+| 54
+| 55
+| 60
+| KeyboardSettingsFromSwitcher
+|-
+| 45
+| 47
+| 55
+| 56
+| 61
+| KeyboardSwipeToTab
+|-
+| 46
+| 48
+| 56
+| 57
+| 62
+| RivenLayoutSize
+|-
+| 47
+| 49
+| 57
+| 58
+| 63
+| KeyboardRecordingEnabled
+|-
+| 48
+| 50
+| 58
+| 59
+| 64
+| UserKeyboardOverlays
+|-
+| 49
+| 51
+| 59
+| 60
+| 65
+| ShowExtraLayouts
+|-
+| 50
+| colspan="4" | -
+| UITextMagnifierMethod
+|-
+| 51
+| 52
+| 60
+| 61
+| 66
+| UsePublicEmojiCodePoints
+|-
+| 52
+| 53
+| 61
+| 62
+| 67
+| KeyboardCachingDisabled
+|-
+| 53
+| 54
+| colspan="3" | -
+| ChineseCompletionUsesNgram
+|-
+| 54
+| 55
+| 62
+| 63
+| 68
+| ChinesePinyinAutocorrectionEnabled
+|-
+| -
+| 56
+| 63
+| 64
+| 69
+| HandwritingCaptureEnabled
+|-
+| -
+| 57
+| 64
+| 65
+| 70
+| HandwritingMultipleCharacterRecognitionEnabled
+|-
+| -
+| 58
+| 65
+| 66
+| 71
+| NonLegacyKeyboardEnabled
+|-
+| -
+| 59
+| 66
+| 67
+| 72
+| KeyboardGlobeKeyExperiments
+|-
+| -
+| 60
+| 67
+| 68
+| -
+| KeyboardInProcessInputManagers
+|-
+| colspan="4" | -
+| 73
+| KeyboardMobileAssetExperiments
+|-
+| colspan="2" | -
+| 68
+| 69
+| 74
+| HardwareKeyboardAutocorrectionEnabled
+|-
+| colspan="4" | -
+| 75
+| KeyboardFloatingEnabled
+| rowspan="5" | ?
+|-
+| colspan="4" | -
+| 76
+| KeyboardMultilingualEnabled
+|-
+| colspan="4" | -
+| 77
+| TypoTrackerButton
+|-
+| colspan="4" | -
+| 78
+| ProactiveQuickTypeSettings
+|-
+| colspan="4" | -
+| 79
+| ShowEmojisByDefault
+|-
+| 55
+| 61
+| 69
+| 70
+| 80
+| FuzzyPinyin
+| rowspan="4" | com.apple.InputModePreferences
+|-
+| 56
+| 62
+| 70
+| 71
+| 81
+| SuchengCangjie
+|-
+| 57
+| 63
+| 71
+| 72
+| 82
+| FuzzyPinyinPairs
+|-
+| 58
+| 64
+| 72
+| 73
+| 83
+| SpaceConfirmation
+|-
+| colspan="2" | -
+| 73
+| colspan="2" | -
+| PredictiveUISettings
+| com.apple.Preferences
+|}
+
+{{occlass|library=UIKit.framework|navbox=1}}

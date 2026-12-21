@@ -1,0 +1,14 @@
+Source: https://theapplewiki.com/wiki/Dev:CFNetwork.framework
+Revision: 125998 (2022-10-14T16:38:09Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 2.0
+| classID = CF
+}}
+
+
+*  [https://developer.apple.com/documentation/cfnetwork Official Documentation]
+
+{{Navbox Frameworks}}

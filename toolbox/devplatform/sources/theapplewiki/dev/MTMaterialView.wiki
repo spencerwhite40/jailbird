@@ -1,0 +1,184 @@
+Source: https://theapplewiki.com/wiki/Dev:MTMaterialView
+Revision: 290445 (2025-04-01T13:58:34Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''MTMaterialView''' is a subclass of [[Dev:UIView|UIView]] within Apple's private [[Dev:MaterialKit.framework|MaterialKit.framework]]. It provides standardized, system-consistent blur, vibrancy, and texture visual effects throughout the iOS interface.
+
+==Creating an instance==
+The simplest way to create an instance of this class is using the following method:
+<syntaxhighlight lang="objc">
++(id)materialViewWithRecipe:(NSInteger)recipe configuration:(NSInteger)configuration;
+</syntaxhighlight>
+
+Example:
+<syntaxhighlight lang="objc">
+MTMaterialView *materialView = [objc_getClass("MTMaterialView") materialViewWithRecipe:1 configuration:1];
+materialView.frame = CGRectMake(0, 0, 200, 200);
+[self.view addSubview:materialView];
+</syntaxhighlight>
+
+==Recipe Values & Descriptions==
+
+The visual appearance of an <code>MTMaterialView</code> is determined by the <code>recipe</code> parameter:
+
+{| class="wikitable"
+! Recipe Value
+! Recipe Name
+! Description
+|-
+| 0
+| MTMaterialRecipeNone
+| No blur or special effect applied.
+|-
+| 1
+| MTMaterialRecipeNotifications
+| Blur effect used for Notification Center notifications.
+|-
+| 2
+| MTMaterialRecipeWidgetHosts
+| Blur effect behind widget hosting areas (such as Home Screen widgets).
+|-
+| 3
+| MTMaterialRecipeWidgets
+| Blur effect for the background of widgets themselves.
+|-
+| 4
+| MTMaterialRecipeControlCenterModules
+| Standard blur effect for Control Center modules.
+|-
+| 6
+| MTMaterialRecipePreviewBackground
+| Blur effect for preview backgrounds, e.g., Peek/Pop previews.
+|-
+| 7
+| MTMaterialRecipeNotificationsDark
+| Darker variant blur specifically for notifications in dark UI modes.
+|-
+| 8
+| MTMaterialRecipeControlCenterModulesSheer
+| Lighter, semi-transparent blur for Control Center modules.
+|-
+| 9
+| MTMaterialRecipeSiriPlatter
+| Siri response UI blur background.
+|-
+| 10
+| MTMaterialRecipeSiriPlatterSheer
+| Lighter variant of Siri response blur.
+|-
+| 11
+| MTMaterialRecipeSiriDialogue
+| Siri full-screen dialogue blur effect.
+|-
+| 12
+| MTMaterialRecipeSpotlightPlatter
+| Blur behind Spotlight search UI.
+|-
+| 13
+| MTMaterialRecipeSpotlightPlatterSheer
+| Lighter variant blur behind Spotlight search.
+|-
+| 14
+| MTMaterialRecipeSpotlightBackground
+| Spotlight search result background blur.
+|-
+| 15
+| MTMaterialRecipeCarPlayNotifications
+| Blur used in CarPlay notification backgrounds.
+|-
+| 16
+| MTMaterialRecipeSiriBackground
+| Background blur for Siri interaction.
+|-
+| 17
+| MTMaterialRecipeSleepPlatter
+| Sleep/Wake notifications blur.
+|-
+| 18
+| MTMaterialRecipeSleepPlatterSheer
+| Lighter variant for Sleep notifications.
+|-
+| 19
+| MTMaterialRecipeDock
+| Background blur for Home Screen Dock.
+|-
+| 20
+| MTMaterialRecipeControlCenterBackground
+| Background blur for Control Center overlay.
+|-
+| 21
+| MTMaterialRecipeControlCenterBackgroundSheer
+| Lighter variant of Control Center background.
+|-
+| 22
+| MTMaterialRecipeSessions
+| Blur for media/session player backgrounds (like Now Playing).
+|-
+| 23
+| MTMaterialRecipeActivityAmbientCompact
+| Compact ambient blur for Activity UI elements.
+|-
+| 50
+| MTMaterialRecipeSystemChromeBackground
+| Standard blur for system chrome (navigation bars, tab bars).
+|-
+| 51
+| MTMaterialRecipeSystemVibrantBackgroundUltraThin
+| Ultra-thin vibrancy blur for subtle backgrounds.
+|-
+| 52
+| MTMaterialRecipeSystemVibrantBackgroundThin
+| Thin vibrancy blur.
+|-
+| 53
+| MTMaterialRecipeSystemVibrantBackgroundRegular
+| Regular vibrancy blur used across system components.
+|-
+| 54
+| MTMaterialRecipeSystemVibrantBackgroundThick
+| Thick vibrancy blur for more pronounced effect.
+|-
+| 101
+| MTMaterialRecipeNotificationsDark
+| Darker variant blur specifically for notifications in dark UI modes.
+|}
+
+==Important Properties & Helpers==
+
+===Weighting===
+The <code>weighting</code> property defines the intensity of the applied blur or vibrancy effect:
+
+<syntaxhighlight lang="objc">
+@property (nonatomic) CGFloat weighting; // Range: 0.0 (no blur) - 1.0 (full blur)
+</syntaxhighlight>
+
+===Example Usage of Weighting===
+<syntaxhighlight lang="objc">
+materialView.weighting = 0.5; // 50% intensity blur
+</syntaxhighlight>
+
+----
+
+==Configuration Parameter==
+Appears to alter internal styling variants and specific render modes within each recipe context. For standard usage, setting <code>configuration</code> to <code>1</code> usually provides consistent results.
+
+==Common System Usage==
+<code>MTMaterialView</code> is widely used by iOS itself to implement visual elements like:
+
+* Control Center backgrounds
+* Home Screen folders
+* Widgets
+* Notifications
+* Siri interface
+* Spotlight search results
+
+==Other info==
+
+* Internally, <code>MTMaterialView</code> uses a combination of system-level <code>CAFilter</code>s applied directly to the view's underlying <code>CALayer</code> to produce the blur, vibrancy, and blending effects. 
+* Adjusting properties such as <code>blurEnabled</code>, <code>zoomEnabled</code>, and <code>captureOnly</code> significantly affects the visual output. 
+* Changing accessibility settings (like reducing motion or transparency) triggers automatic updates to the view's appearance, handled internally by methods like <code>_setupOrInvalidateAlphaTransformer</code>.
+
+==External Links==
+* [https://headers.cynder.me/index.php?sdk=ios/16.0&fw=/PrivateFrameworks/MaterialKit.framework&file=Headers%2FMTMaterialView.h FMTMaterialView.h] {{webarchive|url=https://web.archive.org/web/20230313095931/https://headers.cynder.me/index.php?sdk=ios%2F16.0&fw=%2FPrivateFrameworks%2FMaterialKit.framework&file=Headers%2FMTMaterialView.h |date=1678701571 }}
+
+{{occlass|library=MaterialKit.framework|navbox=on}}

@@ -1,0 +1,12 @@
+Source: https://theapplewiki.com/wiki/Dev:SBMainSwitcherViewController
+Revision: 161221 (2022-11-14T19:05:23Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBMainSwitcherViewController''' is a [[Dev:UIViewController|UIViewController]] responsible for displaying the app switcher on iOS 9+.
+
+== Getting list of apps ==
+
+<syntaxhighlight lang="objc">
+SBMainSwitcherViewController *switcher = [%c(SBMainSwitcherViewController) sharedInstance];
+NSArray *recentApps = switcher.recentAppLayouts; // Objects are of type SBAppLayout
+</syntaxhighlight>

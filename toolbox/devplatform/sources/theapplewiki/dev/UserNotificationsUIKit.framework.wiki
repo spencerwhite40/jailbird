@@ -1,0 +1,24 @@
+Source: https://theapplewiki.com/wiki/Dev:UserNotificationsUIKit.framework
+Revision: 129175 (2022-10-14T17:31:15Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+ | vis = Private
+ | since = 10.0
+ | classID = NC
+ | bundle = com.apple.UserNotificationsUIKit
+ }}
+'''UserNotificationsUIKit''' is a private framework that was introduced in iOS 10 to handle the new style notifications
+
+==Classes==
+
+
+==Functions==
+
+{{function signature
+|signature=UIView * NCApplyVibrantStyling(NCVibrantStyling *style, UIView *view, long double unknown, void(^AdditionalCodeToExecute)(void));
+|firmware=10.0 – ''latest''
+}}
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

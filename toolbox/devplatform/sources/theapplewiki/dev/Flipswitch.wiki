@@ -1,0 +1,476 @@
+Source: https://theapplewiki.com/wiki/Dev:Flipswitch
+Revision: 189310 (2023-11-07T04:14:24Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox Package
+|developer=[[User:Rpetrich|Ryan Petrich]], [[User:J W97|Jack Willis]]
+|version=1.0.15
+|package=com.a3tweaks.flipswitch
+}}
+
+'''libflipswitch''' is a library used to implement a centralized toggle system. Flipswitch switches (or toggles) can be used as extensions of existing tweaks to provide an interface to enable/disable them.
+
+== How to use this library ==
+
+Headers are available from [https://github.com/a3tweaks/Flipswitch/tree/master/public Flipswitch's GitHub project] and the library can be found at <code>/usr/lib/libflipswitch.dylib</code> on a device where Flipswitch is installed. If using Theos, place the headers in <code>$THEOS/include/Flipswitch</code>, the library in <code>$THEOS/lib/</code>.
+
+=== Include directive ===
+
+<syntaxhighlight lang="objc">
+#import <Flipswitch/Flipswitch.h>
+</syntaxhighlight>
+
+=== Makefile ===
+
+Add to your Makefile:
+
+* <code>flipswitch</code> to the <code>XXX_LIBRARIES</code> variable.
+
+=== Packaging ===
+
+Add to your package's control file:
+
+* <code>, com.a3tweaks.flipswitch</code> to the <code>Depends</code> field.
+
+== How to make a new switch ==
+
+To make a switch there are two methods, with or without code. It is recommended to add a glyph so your switch has a visual representation.
+
+=== Preferred method ===
+
+Save [https://github.com/a3tweaks/Flipswitch/raw/master/NIC%20Template/iphone_flipswitch_switch.nic.tar this NIC template] to the <code>$THEOS/templates/iphone</code> directory and call <code>$THEOS/bin/nic.pl</code> to get a premade switch. Once built, it will be installed to <code>/Library/Switches/</code>.
+
+There will be 2 methods already written in <code>Switch.x</code>. Here's a sample of a basic switch implementation template:
+
+<syntaxhighlight lang="objc">
+// Return the current state of the switch.
+- (FSSwitchState)stateForSwitchIdentifier:(NSString *)switchIdentifier {
+        return (getSwitchState())?FSSwitchStateOn:FSSwitchStateOff;
+}
+
+// Set a new state for the switch.
+- (void)applyState:(FSSwitchState)newState forSwitchIdentifier:(NSString *)switchIdentifier {
+	switch (newState) {
+	case FSSwitchStateIndeterminate:
+		break;
+	case FSSwitchStateOn:
+		// Enable your tweak
+		break;
+	case FSSwitchStateOff:
+		// Disable your tweak
+		break;
+	}
+	return;
+}
+
+// Provide a proper title instead of its bundle ID:
+- (NSString *)titleForSwitchIdentifier:(NSString *)switchIdentifier {
+	return @"my switch";
+}
+
+// Do something different when holding the switch
+- (void)applyAlternateActionForSwitchIdentifier:(NSString *)switchIdentifier {
+	// ...
+	return;
+}
+
+</syntaxhighlight>
+
+If <code>- (void)applyAlternateActionForSwitchIdentifier:(NSString *)switchIdentifier;</code> is not implemented, Flipswitch will try to open a URL specified in the "alternate-action-url" key inside the <code>Resources/Info.plist</code> file
+
+You will find the protocol with the list of methods to implement in <code>FSSwitchDataSource.h</code> located in your switch folder.
+
+''Note: all of the default implementations of the FSSwitchDataSource methods read data out of the bundle specified by bundleForSwitchIdentifier: (which defaults to the bundle that implements [self class]). You can either override the methods to return your own custom images or image paths or return a bundle and let all of the standard methods do their thing (this includes reading the title from CFBundleDisplayName, detecting if the switch is supported on the device using required-capabilities, and automatically installing an alternate/hold action by reading from alternate-action-url).''
+
+=== Plist method ===
+
+This only requires an <code>Info.plist</code> added in your switch folder. This plist file should contain the basic keys for describing a bundle plus the following keys:
+
+{| class="wikitable"
+|-
+! key
+! type
+! description
+|-
+| NSPrincipalClass
+| string
+| Class name to be used for the switch.
+|-
+| defaults
+| string
+| User defaults associated with this switch.
+|-
+| key
+| string
+| Key to be modified on the switch's defaults.
+|-
+| default
+| string
+| Default value of the switch.
+|-
+| negate
+| array
+| Save the opposite value.
+|-
+| PostNotification
+| string
+| Darwin notification string to be posted when a change happens.
+|-
+| alternate-action-url
+| string
+| URL to be opened when holding the switch.
+|-
+| lazy-load
+| BOOL
+| The bundle for the switch will only be loaded when querying the state or invoking the switch.
+|}
+
+''Uses FSLazySwitch as NSPrincipalClass when <tt>lazy-load</tt> set to true. The bundle will not be loaded when querying the title or the list of switches.''
+
+Set <code>NSPrincipalClass</code> to <code>FSPreferenceSwitchDataSource</code> for your switch to get the preference switch implementation.
+
+See [https://github.com/a3tweaks/Flipswitch/blob/master/Switches%2FAirplaneMode%2FResources%2FInfo.plist AirplaneMode]{{Dead link|date=August 2023 |bot=InternetArchiveBot |fix-attempted=yes }} and other switches for reference.
+
+=== Glyphs ===
+
+Glyphs are the visual part of the switch that should represent your switch's state. You should create black vector images with transparent background and save them as PDFs in your <code>Resources</code> folder, where an <code>Info.plist</code> file resides. Name them as follows:
+
+{| class="wikitable"
+|-
+! Name
+! Description
+|-
+| glyph.pdf
+| Will be used when no glyph exists for the current state
+|-
+| glyph-on.pdf
+| Used on iOS &lt; 7 for FSSwitchStateOn state
+|-
+| glyph-off.pdf
+| Used on iOS &lt; 7 for FSSwitchStateOff state
+|-
+| glyph-indeterminate.pdf
+| Used on iOS &lt; 7 for FSSwitchStateIndeterminatestate
+|-
+| glyph-modern.pdf
+| Will be used when no glyph exists for the current state on iOS &ge; 7
+|-
+| glyph-modern-on.pdf
+| Used on iOS &ge; 7 for FSSwitchStateOn state
+|-
+| glyph-modern-off.pdf
+| Used on iOS &ge; 7 for FSSwitchStateOff state
+|-
+| glyph-modern-indeterminate.pdf
+| Used on iOS &ge; 7 for FSSwitchStateIndeterminatestate
+|}
+
+For common switches, you should make at least two icons, one for <code>on</code> state and one for <code>off</code> state. For button-like switches, <tt>glyph.pdf</tt> should suffice.
+
+== How to provide preferences ==
+
+{{main|Dev:PreferenceLoader}}
+
+=== Simple Approach ===
+
+Add the following dictionary to your PreferenceLoader plist to make use of the Flipswitch preference bundle:
+
+<syntaxhighlight lang="c">
+<dict>
+	<key>cell</key>
+	<string>PSLinkCell</string>
+	<key>label</key>
+	<string>Active Switches</string>
+	<key>isController</key>
+	<true/>
+	<key>bundle</key>
+	<string>FlipswitchSettings</string>
+</dict>
+</syntaxhighlight>
+
+Extra keys for optimal usage:
+
+{| class="wikitable"
+|-
+! key
+! type
+! description
+|-
+| flipswitchTemplateBundle
+| string
+| Absolute path to a flipswitch template bundle.
+|-
+| flipswitchSettingsFile
+| string
+| Absolute file path to a settings file.
+|-
+| flipswitchPostNotification
+| string
+| Darwin notification string to be posted when a change happens.
+|-
+| flipswitchEnabledKey
+| string
+| Key for array of enabled switches.
+|-
+| flipswitchDisabledKey
+| string
+| Key for array of disabled switches.
+|-
+| flipswitchDefaultEnabled
+| array
+| Array of switch identifiers that are in the enabled section by default.
+|-
+| flipswitchDefaultDisabled
+| array
+| Array of switch identifiers that are in the disabled section by default.
+|-
+| flipswitchSettingsMode
+| string
+| Set to "enabling" for checkable cells or "reordering" for draggable cells between enabled and disabled sections.
+|-
+| flipswitchNewAreDisabled
+| BOOL
+| Switches not present previously in the settings file are added to the disabled switches array, if false, they are added to the enabled switches array.
+|}
+
+== How to make a template bundle ==
+
+These bundles contain information about how a switch glyph (the image that the user sees for a given switch) is rendered when it is used in a button returned by the appropriate method of the FlipSwitch panel. Bundles contain an <code>Info.plist</code> file and optionally image files. Here is an example of an <code>Info.plist</code>, taken from [https://github.com/rpetrich/SwitchIcons/blob/master/layout/Library/Application%20Support/SwitchIcons/IconTemplate.bundle/Info.plist SwitchIcons]:
+
+<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.rpetrich.switchicon.icon-template</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>1.0</string>
+	<key>DTPlatformName</key>
+	<string>iphoneos</string>
+	<key>MinimumOSVersion</key>
+	<string>2.0</string>
+	<key>width</key>
+	<integer>59</integer>
+	<key>height</key>
+	<integer>60</integer>
+	<key>layers</key>
+	<array>
+		<...>
+	</array>
+</dict>
+</plist>
+</syntaxhighlight>
+
+Keys not specified in the following table can use the same values as the example given.
+
+{| class="wikitable"
+|-
+! key
+! colspan="2" | type
+! meaning
+|-
+| CFBundleIdentifier
+| colspan="2" | string
+| Template bundle identifier.
+|-
+| width
+| colspan="2" | integer
+| Width of the icon.
+|-
+| height
+| colspan="2" | integer
+| Height of the icon.
+|-
+| layers
+| array
+| ... of dictionaries
+| Change visuals of switch glyph.
+|}
+
+<code>layers</code> array can contain dictionaries with the following keys:
+
+{| class="wikitable"
+|-
+! key
+! type
+! meaning
+! range of values
+! default value
+! depends
+|-
+| type
+| string
+| Layer type.
+| "image", "glyph"
+| -
+| -
+|-
+| opacity
+| float
+| Alpha value for current layer.
+| 0.0 to 1.0
+| 1.0
+| -
+|-
+| x
+| float
+| X value for offset position.
+| -
+| 0.0
+| -
+|-
+| y
+| float
+| Y value for offset position.
+| -
+| 0.0
+| -
+|-
+| fileName
+| string
+| Image filename without extension.
+| -
+| -
+| -
+|-
+| blur
+| float
+| Blur value for current layer.
+| 0.0 to 1.0
+| 0.0
+| ''type'' = "glyph"
+|-
+| size
+| float
+| Glyph size.
+| -
+| 0
+| ''type'' = "glyph"
+|-
+| state
+| string
+| Switch state filter.
+| "on", "off", "indeterminate"
+| -
+| ''type'' = "glyph"
+|-
+| cutout
+| BOOL
+| Cutout mask flag.
+| -
+| NO
+| ''type'' = "glyph"
+|-
+| cutoutX
+| float
+| X offset for cutout mask.
+| -
+| 0.0
+| ''type'' = "glyph" && ''cutout'' = YES
+|-
+| cutoutY
+| float
+| Y offset for cutout mask.
+| -
+| 0.0
+| ''type'' = "glyph" && ''cutout'' = YES
+|-
+| cutoutBlur
+| float
+| Blur for cutout mask.
+| 0.0 to 1.0
+| 0.0
+| ''type'' = "glyph" && ''cutout'' = YES
+|-
+| color
+| string
+| Hex color for current layer.
+| "#000000" to "#FFFFFF"
+| "#000000"
+| ''type'' = "glyph" && ''filename'' = nil
+|-
+| blendMode
+| string
+| Blend mode for compositing layers.
+| ''CGBlendMode''
+| kCGBlendModeNormal
+| ''type'' = "image"
+|}
+
+<code>layers</code> are applied to the button one over the other.
+
+If <code>type</code> is "image", the current layer will draw the image found in <code>filename</code>. Best use of this layer could be as a background.
+
+If <code>type</code> is "glyph", the current layer will use the switch glyph as a mask. When <code>state</code> is present, the <code>layer</code> will select the glyph for said state. If <code>cutout</code> is true, the layer will be composed of only the glyph's borders.
+
+It is possible to use a <code>layer</code> for each state by creating new <code>layers</code> arrays named <code>layers-on</code>, <code>layers-off</code> or <code>layers-indeterminate</code>.
+
+The hex string in <code>color</code> is formatted #''RRGGBB''.
+
+For more information on existing blend modes and their effects, see [https://developer.apple.com/library/ios/documentation/GraphicsImaging/Reference/CGContext/index.html#//apple_ref/c/tdef/CGBlendMode Apple's documentation] {{webarchive|url=https://web.archive.org/web/20140821050220/https://developer.apple.com/Library/ios/documentation/GraphicsImaging/Reference/CGContext/index.html#//apple_ref/c/tdef/CGBlendMode |date=1408597340 }}.
+
+== How to show switches ==
+
+The following code can be used to retrieve the full list of switches that '''FlipSwitch''' knows about:
+
+<syntaxhighlight lang="objc">
+NSBundle *templateBundle = [NSBundle bundleWithPath:@"/path/to/bundle.bundle"];
+FSSwitchPanel *fsp = [FSSwitchPanel sharedPanel];
+for (NSString *identifier in fsp.switchIdentifiers) {
+	UIButton *button = [fsp buttonForSwitchIdentifier:identifier usingTemplate:templateBundle];
+	// ... now you have a button with the style described by the template bundle that you can add to any view
+}
+</syntaxhighlight>
+
+To show the list of switches that the user set in the settings of your tweak, from your defaults plist in <code>/var/mobile/Library/Preferences</code> via creating an NSDictionary, using NSUserDefaults or CFPreferences... family functions, get the object for the key name set for <code>flipswitchEnabledKey</code> and use the code above replacing <code>fsp.switchIdentifiers</code> with the array you just got.
+
+== How to flip switches ==
+
+To flip switches programmatically, you can use the shared instance of FSSwitchPanel.
+
+<syntaxhighlight lang="objc">
+	NSString *switchIdentifier = @"com.a3tweaks.switch.flashlight";
+	FSSwitchPanel *fsp = [FSSwitchPanel sharedPanel];
+
+	// Returns the current state of a particular switch
+	FSSwitchState state = [fsp stateForSwitchIdentifier:switchIdentifier];
+
+	// Updates the state of a particular switch. If the switch accepts the change it will send a state change
+	[fsp setState:FSSwitchStateOn forSwitchIdentifier:switchIdentifier];
+
+	// Applies the default action of a particular switch
+	[fsp applyActionForSwitchIdentifier:switchIdentifier];
+
+	// Queries whether a switch supports an alternate action. This is often triggered by a hold gesture
+	BOOL b = [fsp hasAlternateActionForSwitchIdentifier:switchIdentifier];
+
+	if (b) {
+		// Apply the alternate action of a particular switch
+		[fsp applyAlternateActionForSwitchIdentifier:switchIdentifier];
+	}
+</syntaxhighlight>
+
+== Usage examples ==
+
+* [https://github.com/rpetrich/SwitchIcons On-SpringBoard example usage, SwitchIcons]
+* [https://github.com/r-plus/SleipnizerFlipswitch Sample code of Toggle for tweak, SleipnizerFlipswitch]
+* [https://github.com/uroboro/FlipNC NC widget using templates, showing switches and PreferenceLoader plist, FlipNC]
+
+== External links == 
+
+* [https://github.com/a3tweaks/Flipswitch Flipswitch source code]
+
+{{Navbox Library}}
+
+[[Category:Directories in /Library]]

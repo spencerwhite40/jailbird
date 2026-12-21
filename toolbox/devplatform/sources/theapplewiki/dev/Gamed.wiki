@@ -1,0 +1,6 @@
+Source: https://theapplewiki.com/wiki/Dev:Gamed
+Revision: 160660 (2022-10-28T18:00:44Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{lowercase}}
+Gamed is a system daemon that seems to monitor/interface with GameKit/GameCenter.

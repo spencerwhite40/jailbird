@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/Dev:OnBoardingKit.framework
+Revision: 223124 (2024-09-03T23:31:31Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 12.0
+| classID = OB
+}}
+'''OnBoardingKit''' is a framework that handles the "Apple and Privacy", "Welcome To", and "What's New In..." interfaces seen in most Apple apps since iOS 12. It is loaded into all apps, but Apple does not officially allow private framework usage in the App Store. Apps that include this framework are not allowed on the App Store.
+
+Load it into your project by adding <tt>OnBoardingKit</tt> to the <tt>(project name)_PRIVATE_FRAMEWORKS</tt> section of your makefile.
+
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

@@ -1,0 +1,13 @@
+Source: https://theapplewiki.com/wiki/Dev:SBFolderView
+Revision: 128351 (2022-10-14T17:27:58Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Root class used in SBFolders (SBRootFolder, SBRootFolderWithDock, SBFloatyFolder, et al.)
+
+<syntaxhighlight lang="objc" line='line'>
+void -[SBFolderView layoutIconLists:(id)lists animationType:(int)type forceRelayout:(BOOL)force]
+</syntaxhighlight>
+
+This method iterates through SBIconListViews within the SBFolderView and calls `layoutIconsIfNeeded:animationType:options:` on each instance. 
+
+If `forceRelayout` is True, then `setIconsNeedLayout` will be called on the list beforehand, forcing it to re-layout regardless of the existing state.

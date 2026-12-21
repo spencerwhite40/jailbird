@@ -1,0 +1,19 @@
+Source: https://theapplewiki.com/wiki/Dev:ASAssetQuery
+Revision: 161154 (2022-11-14T18:36:06Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+ASAssetQuery is used to list a set of assets on your iDevice. Assets are generally stored in <code>/var/mobile/Library/Assets/</code>
+
+Here is how we list all the dictionary assets on the iDevice
+
+<syntaxhighlight lang="logos">
+ASAssetQuery * aq = [[%c(ASAssetQuery) alloc] initWithAssetType:@"com.apple.MobileAsset.DictionaryServices.dictionary2"];
+NSError *err = nil;
+[aq runQueryAndReturnError:&err];
+HBLogDebug(@"err = %@", err);
+NSArray *results = [aq results];
+HBLogDebug(@"results = %@", results)
+</syntaxhighlight>
+Note: for a dictionary you can also use <code>DCSDictionaryAssetQuery</code>
+
+See also [[Dev:ASAsset|ASAsset]].

@@ -1,0 +1,15 @@
+Source: https://theapplewiki.com/wiki/Dev:AdServices.framework
+Revision: 180278 (2023-07-27T18:44:08Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 14.3
+| classID = AA
+}}
+
+Quoting Apple, "Attribute app-download campaigns that originate from the App Store, Apple News, or Stocks on iOS devices."
+
+*  [https://developer.apple.com/ad_services/ Official Documentation]{{Dead link|date=July 2023 |bot=InternetArchiveBot |fix-attempted=yes }}
+
+{{Navbox Frameworks}}

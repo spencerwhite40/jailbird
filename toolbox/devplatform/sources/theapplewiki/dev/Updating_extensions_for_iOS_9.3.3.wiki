@@ -1,0 +1,20 @@
+Source: https://theapplewiki.com/wiki/Dev:Updating_extensions_for_iOS_9.3.3
+Revision: 218042 (2024-07-08T09:05:24Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Let's collect knowledge like we did with [[:Category:Updating extensions|previous guides]] - paste in your notes and share what you've learned, and somebody else will organize it later. :) If you want to ask questions and share tips over chat with other developers, see [[Dev:How to use IRC|How to use IRC]] for how to connect to #theos and #iphonedev.
+
+Unlike previous instances of "Updating extensions for iOS X", this specific version has several internal changes as well as a different public jailbreak method which demands a separate page for it.
+
+== What has changed in iOS 9.3.3? (Classes, frameworks, etc.) ==
+
+* SBUIController's <code>-finishLaunching</code> ceased to exist. Consider using notifications to perform initializations of your tweaks if you were hooking this method. (<code>com.apple.accessibility.system.app.server.ready</code>, <code>com.apple.frontboard.systemappservices.serverNotifyToken</code>, <code>SBSpringBoardDidLaunchNotification</code>, <code>com.apple.springboard.finishedstartup</code>, <code>com.apple.sharing.SpringBoard.started</code>, <code>com.apple.springboard.homescreenunlocked</code> are some of the notifications to register for.)
+* SpringBoard's <code>-_relaunchSpringBoardNow</code> ceased to exist. Use <code>[[FBSystemService sharedInstance] exitAndRelaunch:YES]</code> (AFAIK there is no difference between <code>YES</code> and <code>NO</code> at the end).
+* To reboot, use <code>[[FBSystemService sharedInstance] shutdownAndReboot:YES]</code> and to shutdown, use <code>[[FBSystemService sharedInstance] shutdownAndReboot:NO]</code>
+* SBOrientationLockManager's <code>-isLocked</code> ceased to exist. There is now <code>-isUserLocked</code> (without lock override check) and <code>-isEffectivelyLocked</code> (with lock override check).
+* SBScreenShotter has been replaced with SBScreenshotManager. An instance of SBScreenshotManager is available through SpringBoard's <code>screenshotManager</code> property. To take a screenshot, use SBScreenshotManager's <code>saveScreenshotsWithCompletion:</code> method
+* SBWallpaperController now applies styles based on the current bundleIdentifier, rather than globally. For example:  <code>[wallpaperController setHomescreenStyle:1 priority:5 withAnimationFactory:nil];</code> becomes <code>[wallpaperController setHomescreenStyle:1 forBundleIdentifier:@"com.apple.SpringBoard" withPriority:5 animationFactory:nil];</code>
+
+{{Navbox Updating Extensions}}
+
+[[Category:IOS 9]]

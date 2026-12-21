@@ -1,0 +1,150 @@
+Source: https://theapplewiki.com/wiki/Dev:Libstatusbar
+Revision: 189307 (2023-11-07T04:13:57Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox Package
+|developer=phoenix3200
+|version=0.9.8-1
+|package=libstatusbar
+}}
+
+'''libstatusbar''' is a library supporting status bar modifications.
+
+The readme explaining iOS 7.x support is viewable [https://github.com/phoenix3200/libstatusbar on the project page on Github].
+
+== How to use within a tweak ==
+First download the [https://github.com/phoenix3200/libstatusbar/blob/master/LSStatusBarItem.h LSStatusBarItem.h] header file. To compile on modern toolchains, the first line must be edited to instead be the following:
+
+<syntaxhighlight lang="objc">
+typedef NS_ENUM(NSInteger, StatusBarAlignment)
+</syntaxhighlight>
+
+Create a constructor function in your tweak. You need to first ensure libstatusbar is loaded, otherwise the following code most likely won’t work (depending on whether your tweak is loaded after libstatusbar by Substrate, and whether another tweak loaded before yours has already done this).
+
+<syntaxhighlight lang="objc">
+dlopen("/Library/MobileSubstrate/DynamicLibraries/libstatusbar.dylib", RTLD_LAZY);
+</syntaxhighlight>
+
+Use of dlopen() will require you to also <code>#include <dlfcn.h></code>.
+
+After this, you can proceed to create a status bar item. Here is an example:
+
+<syntaxhighlight lang="logos">
+statusBarItem = [[%c(LSStatusBarItem) alloc] initWithIdentifier:@"com.malcolmhall.InsomniaPro" alignment:StatusBarAlignmentRight];
+statusBarItem.imageName = @"InsomniaPro";
+</syntaxhighlight>
+
+The imageName defines what image to look for. See below for naming conventions.
+
+The item will be visible by default. You can control this by setting the <code>visible</code> property:
+
+<syntaxhighlight lang="objc">
+statusBarItem.visible = NO;
+</syntaxhighlight>
+
+The last thing you need to do is add a dependency on libstatusbar in your package’s control file. Obviously none of this will work if it’s not installed. That might look something like:
+
+<syntaxhighlight lang="text">
+Depends: mobilesubstrate, libstatusbar
+</syntaxhighlight>
+
+It’s also worth noting that the libstatusbar API is usable from pretty much any process that has permission to do inter-process communication. This includes apps, daemons, and command line tools.
+
+== Icons ==
+
+{| class="wikitable"
+! iOS Version
+! Image Name
+! Status Bar Color
+! Glyph Color
+! Height (Points)
+! Location
+! Notes
+|-
+| rowspan="2" | 2.0 – 3.2
+| Default_''Name''.png
+| Silver
+| Colored
+| rowspan="8" | 20
+| rowspan="2" | [[Dev:SpringBoard.app|SpringBoard.app]]
+| rowspan="2" | Supported by libstatusbar on newer iOS versions for backwards compatibility. Retina is not supported, even on iOS 4 and newer.
+|-
+| FSO_''Name''.png
+| Black
+| Gray
+|-
+| 4.0 – 5.1
+| Silver_''Name''.png
+| Silver
+| Colored
+| rowspan="10" | [[Dev:UIKit.framework|UIKit.framework]]
+| Silver status bar was removed in iOS 6.
+|-
+| 4.0 – 6.1
+| Black_''Name''.png
+| Black
+| Gray
+|
+|-
+| 5.0 – 5.1
+| ColorOnGrayShadow_''Name''.png
+| Silver
+| Colored
+| Silver status bar was removed in iOS 6.
+|-
+| rowspan="2" | 5.0 – 6.1
+| WhiteOnBlackEtch_''Name''.png
+| Black
+| Gray
+|
+|-
+| WhiteOnBlackShadow_''Name''.png
+| Linen
+| White
+| Used in the notification center.
+|-
+| rowspan="5" | 7.0 –
+| Black_''Name''.png
+| rowspan="5" | None
+| rowspan="2" | Varies
+| rowspan="2" | The original glyph should be black. The status bar tints it accordingly.
+|-
+| LockScreen_''Name''.png
+| 24
+|-
+| Black_''Name''_Color.png
+| rowspan="3" | Colored
+| rowspan="2" | 20
+| rowspan="3" | Custom style supported by libstatusbar. It disables the glyph tinting and allows you to use color. Be aware that this may clash with colors in the background (e.g., album art in Music).
+|-
+| White_''Name''_Color.png
+|-
+| LockScreen_''Name''_Color.png
+| 24
+|}
+
+Images can be as wide (or thin) as desired. In all status bar styles listed above, there is usually some margin above and below the glyph. The dimensions you should use really depend on what looks best for the glyph. Take a look at the built in status bar icons, and possibly some from other tweaks, in your favorite image editor to see how they have been designed.
+
+Some example sizes from the built-in icons are:
+
+{| class="wikitable"
+! iOS Version
+! Image Name
+! Size (Points)
+|-
+| rowspan="4" | 7.0
+| Black_Airplane~iphone.png
+| 12×20
+|-
+| LockScreen_Airplane~iphone.png
+| 14×24
+|-
+| Black_Alarm~iphone.png
+| 9×20
+|-
+| LockScreen_Alarm~iphone.png
+| 11×24
+|}
+
+== Video Tutorials ==
+To see a full tutorial on how to use this library in your tweak, check out [https://www.youtube.com/watch?v=sH60TbYkyYs this video] by Sassoty

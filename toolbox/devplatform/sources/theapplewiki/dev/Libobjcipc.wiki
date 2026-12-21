@@ -1,0 +1,105 @@
+Source: https://theapplewiki.com/wiki/Dev:Libobjcipc
+Revision: 189308 (2023-11-07T04:14:04Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{lowercase}}
+{{Infobox Package
+|developer=[[User:A1anyip|Alan Yip]]
+|version=1.0.1
+|package=cc.tweak.libobjcipc
+}}
+
+'''libobjcipc''' is a developer library that provides an inter-process communication (between app and SpringBoard) solution for jailbroken iOS. It handles the socket connections between SpringBoard and app processes, the automatic set up of process assertions and the auto disconnection after timeout or the process terminates.
+
+You only need to call the static methods in the main class <code>OBJCIPC</code>. Messages and replies can be sent synchronously (blocking) or asynchronously.
+
+== How to use this library ==
+
+Headers are available from [https://github.com/a1anyip/libobjcipc libobjcipc GitHub project] and the library can be found at <code>/usr/lib/libobjcipc.dylib</code> on a device where libobjcipc is installed. If using Theos, place the headers in <code>$THEOS/include/objcipc</code>, the library in <code>$THEOS/lib/</code>.
+
+=== Include directive ===
+
+<syntaxhighlight lang="objc">
+#import <libobjcipc/libobjcipc.h>
+</syntaxhighlight>
+
+=== Makefile ===
+
+Add to your Makefile:
+
+* <code>objcipc</code> to the <code>XXX_LIBRARIES</code> variable.
+
+=== Packaging ===
+
+Add to your package's control file:
+
+* <code>, cc.tweak.libobjcipc</code> to the <code>Depends</code> field.
+
+== Basic Usage ==
+
+The basic usage of the library is to have an extra MobileSubstrate extension which hooks into a specific app to set up an incoming message handler. Another instance in SpringBoard process sends a message to that app and wait for its reply, and vice versa. Messages can be sent from either end.
+
+The library ensures that the receiver is able to receive new messages so it will make the app process stay in background until timeout occurs. Some potential problems, for instance the app is not opened yet or crashes, are appropriately handled by the library itself. In such cases, the messages are sent once the app process is opened or the sender gets an instant empty reply if there is any problem in the receiver (e.g. the app crashes).
+
+If you encounter any crashes in the receiver end, check whether the incoming message handler (block) in the receiver end causes any crashes.
+
+=== Send message ===
+
+<syntaxhighlight lang="c">
+// Asynchronous message sent from SpringBoard to app (MobileTimer in this case)
+[OBJCIPC sendMessageToAppWithIdentifier:@"com.apple.mobiletimer" messageName:@"Custom.Message.Name" dictionary:@{ @"key": @"value" } replyHandler:^(NSDictionary *response) {
+	NSLog(@"Received reply from MobileTimer: %@", response);
+}];
+
+// Asynchronous message sent from app to SpringBoard
+[OBJCIPC sendMessageToSpringBoardWithMessageName:@"Custom.Message.Name" dictionary:@{ @"key": @"value" } replyHandler:^(NSDictionary *response) {
+	NSLog(@"Received reply from SpringBoard: %@", response);
+}];
+
+// Synchronous message sent from app to SpringBoard
+NSDictionary *reply = [OBJCIPC sendMessageToSpringBoardWithMessageName:@"Custom.Message.Name" dictionary:@{ @"key": @"value" }];
+</syntaxhighlight>
+
+=== Handle incoming messages ===
+
+<syntaxhighlight lang="c">
+// Handle messages sent from any app in SpringBoard
+[OBJCIPC registerIncomingMessageFromAppHandlerForMessageName:@"Custom.Message.Name"  handler:^NSDictionary *(NSDictionary *message) {
+	// return something as reply
+	return nil;
+}];
+
+// Handle messages sent from the specific app in SpringBoard
+[OBJCIPC registerIncomingMessageHandlerForAppWithIdentifier:@"com.apple.mobiletimer" andMessageName:@"Custom.Message.Name" handler:^NSDictionary *(NSDictionary *message) {
+	// return something as reply
+	return nil;
+}];
+
+// Handle messages sent from SpringBoard in app
+[OBJCIPC registerIncomingMessageFromSpringBoardHandlerForMessageName:@"Custom.Message.Name" handler:^NSDictionary *(NSDictionary *message) {
+	// return something as reply
+	return nil;
+}];
+</syntaxhighlight>
+
+== Example Projects ==
+
+{| class="wikitable"
+|-
+! Project
+! Author
+|-
+| [https://github.com/a1anyip/Google-Authenticator-for-ProWidgets/tree/master/AuthenticatorSubstrate Subproject in Google Authenticator for ProWidgets]
+| [https://github.com/a1anyip Alan Yip]
+|-
+| [https://github.com/PoomSmart/KBMoreMem KBMoreMem]
+| [https://github.com/PoomSmart PoomSmart]
+|}
+
+== External links ==
+
+* [https://github.com/a1anyip/libobjcipc libobjcipc on GitHub]
+
+{{Navbox Library}}
+
+[[Category:Directories in /Library]]

@@ -1,0 +1,43 @@
+Source: https://theapplewiki.com/wiki/Dev:SpringBoardServices.framework/MIG_subsystem
+Revision: 160822 (2022-10-30T22:36:22Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+This page lists all known [[Dev:MIG subsystem|MIG subsystem]]s of [[{{#titleparts:{{PAGENAME}}|1}}]] in version 3.1. 
+
+== Accelerometer ==
+=== General characteristics ===
+{| class="wikitable"
+|-
+! Bootstrap service name
+| (none)
+|-
+! Subsystem server symbol
+| <tt>__SBXXSBAccelerometer_subsystem</tt>
+|-
+! Server prefix
+| _SBXX
+|-
+! Client prefix
+| ?
+|-
+! Routine IDs
+| 980,665
+|-
+! Routines count
+| 1
+|-
+! Client interface
+| [[Dev:SpringBoard.app|SpringBoard.app]]
+|}
+
+=== Routines ===
+{| class="wikitable"
+|-
+! ID
+! Routine & Arguments
+! High-level server receiver
+! High-level client call
+{{MIGSubsysRow|980,665|DeliverAccelerometerEvent|mach_port_t ''server'', double ''timeStamp'', float ''x'', float ''y'', float ''z'', unsigned ''eventType''|{{ObjcCall|SBSAccelerometerDelegate|accelerometer:didAccelerateWithTimeStamp:x:y:z:eventType:|isProtocol=1}}|{{ObjcCall|SBAccelerometerInterface|accelerometerDataReceived:x:y:z:type:}}}}
+|}
+
+{{Navbox Classes|{{#titleparts:{{PAGENAME}}|1}}}}

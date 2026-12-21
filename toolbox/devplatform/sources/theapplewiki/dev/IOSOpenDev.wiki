@@ -1,0 +1,45 @@
+Source: https://theapplewiki.com/wiki/Dev:IOSOpenDev
+Revision: 221247 (2024-08-10T12:07:01Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+<small>'''Languages: English &bull; [[Dev:iOSOpenDev/fr|français]]'''</small>
+{{lowercase}}{{Infobox software
+ | name                   = iOSOpenDev
+ | title                  = iOSOpenDev
+ | screenshot             = File:iOSOpenDevXcodeTemplates.jpg
+ | caption                = Templates installed by iOSOpenDev in [[Xcode]] 4
+ | developer              = [http://github.com/kokoabim kokoabim]
+ | released               = {{Start date and age|2012|02|04|df=yes}}
+ | discontinued           = yes
+ | latest release version = 1.6-2
+ | latest release date    = {{Start date and age|2013|07|25|df=yes}}
+ | repo                   = {{URL|https://github.com/kokoabim/iOSOpenDev}}
+ | programming language   = {{plainlist|
+* [[wikipedia:Bash (Unix shell)|Shell (bash)]]
+* [[wikipedia:Objective-C|Objective-C]]
+}}
+ | operating system       = [[macOS]]
+ | genre                  = [[wikipedia:Package management system|Package management system]]
+ | license                = {{SPDX|GPL-2.0-or-later}}
+ | website                = {{URL|https://iosopendev.com/}}
+}}
+
+'''iOSOpenDev''' is an open-source project that prepares [[Xcode]] and the iOS SDK for developing software distributed outside of the [[App Store]]. It provides Xcode templates for building common jailbreak-type projects and the various tools needed for such development.
+
+The purpose of iOSOpenDev is to provide developers a way to use Xcode and its native build engine to develop tweaks and other jailbreak-type projects.
+
+iOSOpenDev requires Mac OS X 10.6 (Snow Leopard) or later, and Xcode 4.0 or later. As the project has not received an update since 2013, it is unlikely to run without modifications with current macOS and Xcode releases. [https://github.com/Matchstic/iOSOpenDev A fork] exists that may work.
+
+== Installation ==
+iOSOpenDev can be downloaded from [https://iosopendev.com/download/ iosopendev.com].
+
+Documentation can be found on the [https://github.com/kokoabim/iOSOpenDev/wiki/_pages GitHub wiki]. Particularly of interest is the [https://github.com/kokoabim/iOSOpenDev/wiki/Troubleshoot Troubleshoot] page. Consult this first if you are having issues using iOSOpenDev.
+
+== External Links ==
+* [https://iosopendev.com/ iosopendev.com]
+* [https://github.com/kokoabim/iOSOpenDev GitHub repository]
+* [https://github.com/kokoabim/iOSOpenDev/wiki/_pages GitHub wiki]
+
+{{Navbox Software}}
+
+[[Category:macOS Software]]

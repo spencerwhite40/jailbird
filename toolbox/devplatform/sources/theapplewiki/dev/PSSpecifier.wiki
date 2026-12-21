@@ -1,0 +1,28 @@
+Source: https://theapplewiki.com/wiki/Dev:PSSpecifier
+Revision: 278669 (2025-01-15T03:19:30Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''PSSpecifier''' represents a user-facing setting or actionable item in the [[Dev:Preferences.framework|Preferences]] framework. Specifiers are typically loaded from dictionary representations, but can be created at runtime with {{ObjcCall|PSSpecifier|preferenceSpecifierNamed:target:set:get:detail:cell:edit:|ClassMethod=1}}; they are often used in conjunction with a [[PSListController]], which contains logic for rendering them into a table.
+
+Preference specifiers have properties as documented at [[Dev:Preferences specifier plist|Preferences specifier plist]]. Each specifier is given a type and may contain a default value (used for display purposes only), a preferences domain, a preferences key, and selectors to invoke for various actions.
+
+== Additions ==
+
+=== PSEditTextViewCell ===
+
+==== Custom Height ====
+
+On your PSListController subclass, to change the size of the cell override
+
+<syntaxhighlight lang="objc">
+- (CGFloat)preferencesTable:(UIPreferencesTable *)table heightForRow:(NSInteger)row inGroup:(NSInteger)group withProposedHeight:(CGFloat)proposedHeight;
+</syntaxhighlight>
+
+Call setUserInfo on the specifier to set the inner text view height:
+
+<syntaxhighlight lang="objc">
+[specifier setUserInfo:[NSDictionary dictionaryWithObject:[NSNumber numberWithInt:180] forKey:@"height"]];
+</syntaxhighlight>
+
+{{occlass|library=Preferences.framework|navbox=1}}
+[[Category:Preferences]]

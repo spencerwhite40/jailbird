@@ -1,0 +1,24 @@
+Source: https://theapplewiki.com/wiki/Dev:UITextField
+Revision: 278713 (2025-01-15T03:40:42Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UITextField''' is a single-line edit control. 
+
+== As a progress bar ==
+{{function signature
+|signature=-(void)setProgress:(float)progress;
+|firmware=2.0 —
+}}
+The method {{ObjcCall|UITextField|setProgress:}} can be used to add a partial light blue background to the text field as a progress indication, just like MobileSafari. The progress value must be between 0.0 and 1.0.
+
+== Text changed ==
+{{function signature
+|signature=-(char)keyboardInputChanged:(id)arg;
+}}
+The method {{ObjcCall|UITextField| keyboardInputChanged:}} can be hooked to detect text changes (after the changes have been made), this includes changes not made by the keyboard (cut and paste)
+
+== References ==
+* Official reference: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITextField_Class UITextField].
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UITextField2.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

@@ -1,0 +1,24 @@
+Source: https://theapplewiki.com/wiki/Dev:AppleJPEG.framework
+Revision: 125791 (2022-10-14T16:37:56Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 2.0
+| classID = JPEG
+}}
+'''AppleJPEG''' is a private framework providing function to decode and transform JPEG data. Usually {{ObjcCall|UIImage|imageWithData:|ClassMethod=1}} is sufficient.
+
+== Functions ==
+
+{{function signature
+|signature=CGImageRef JPEGCreateCGImageRefFromCFData(CFDataRef jpegData, CFDictionaryRef options);
+|firmware=2.0 –
+}}
+
+{{function signature
+|signature=CGImageRef JPEGCreateCGImageRefFromCFDataGeneric(CFDataRef jpegData, CFDictionaryRef options, Boolean isYUVS);
+|firmware=3.0 –
+}}
+
+{{Navbox Frameworks}}

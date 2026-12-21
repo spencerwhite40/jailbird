@@ -1,0 +1,13 @@
+Source: https://theapplewiki.com/wiki/Installer
+Revision: 174783 (2023-03-20T00:23:42Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+The name '''Installer''' has been used for many different projects.
+
+* [[Installer.app]], the original package manager for early [[iOS|iPhone OS]], by [[Nullriver]], and later [[RiPDev]] and Infini-Dev (now [[AppTapp]])
+* [[Installer 5]], an [[APT]] package manager for more recent iOS, by AppTapp
+* [[RiPDev#InstallerApp|InstallerApp]], a desktop tool to manage an attached iOS device, similar to [[iTunes]], by RiPDev
+* [[AppTapp Installer]], an early iPhone jailbreak tool
+* [[wikipedia:Installer (macOS)|macOS Installer.app]], the [[macOS]] built-in app that installs .pkg files
+
+{{disambig}}

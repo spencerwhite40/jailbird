@@ -1,0 +1,26 @@
+Source: https://theapplewiki.com/wiki/Dev:PSListController
+Revision: 161184 (2022-11-14T18:48:26Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''PSListController''' is a class that represents a list of preferences in a table. It supports loading [[Dev:PSSpecifier|specifiers]] from a property list (specified at runtime).
+
+== Subclassing ==
+
+This is a simple PSListController subclass that does not offer localization. The only message strictly required is -specifiers.
+
+<syntaxhighlight lang="objc">
+@interface MyListController : PSListController
+@end
+@implementation MyListController
+- (id)specifiers {
+    if(_specifiers == nil) {
+        // Loads specifiers from Name.plist from the bundle we're a part of.
+        _specifiers = [[self loadSpecifiersFromPlistName:@"Name" target:self] retain];
+    }
+    return _specifiers;
+}
+@end
+</syntaxhighlight>
+
+{{occlass|library=Preferences.framework|navbox=1}}
+[[Category:Preferences]]

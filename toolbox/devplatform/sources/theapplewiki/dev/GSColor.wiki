@@ -1,0 +1,25 @@
+Source: https://theapplewiki.com/wiki/Dev:GSColor
+Revision: 161204 (2022-11-14T19:00:16Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{occlass|library=GraphicsServices.framework}}
+
+'''GSColor''' is a group of C functions that extends [[Dev:CGColor|CGColor]] of [[Dev:CoreGraphics.framework|CoreGraphics]]. It provides these tasks:
+* Obtaining the RGBA components of a color.
+* Caching common colors.
+* Blending two colors together.
+
+== Example code ==
+
+<syntaxhighlight lang="c">
+CGColor brownColor = GSColorForSystemColor(kGSBrownColor);
+CGColor myBlueColor = GSColorCreateColorWithDeviceRGBA(0.2, 0.3, 0.9, 1);
+CGColor blendedColor = GSColorCreateBlendedColorWithFraction(brownColor, myBlueColor, 0.25);  // 75% brown + 25% myBlue.
+CGFloat blendedRedComponent = GSColorGetRedComponent(blendedColor);
+
+CGColorRelease(myBlueColor);
+CGColorRelease(blendedColor);
+</syntaxhighlight>
+
+== Header ==
+* http://github.com/kennytm/iphone-private-frameworks/blob/master/GraphicsServices/GSColor.h

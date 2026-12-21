@@ -1,0 +1,336 @@
+Source: https://theapplewiki.com/wiki/Dev:Preferences
+Revision: 180290 (2023-07-27T19:08:34Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+:''This article is about reading and writing preferences. For the Preferences user interface framework, see [[Dev:Preferences.framework|Preferences.framework]].''
+
+Tweaks typically have preferences that can be set by the user from the Settings app. The [[Dev:Preferences.framework|Preferences framework]] uses the [https://developer.apple.com/library/ios/documentation/CoreFoundation/Reference/CFPreferencesUtils/ CFPreferences] {{webarchive|url=https://web.archive.org/web/20151202072413/https://developer.apple.com/library/ios/documentation/CoreFoundation/Reference/CFPreferencesUtils/ |date=1449041053 }} family of functions to read and write preferences. Before OS X 10.8 and iOS 8, these functions would directly read and write a plist with the name of the application identifier in <code>~/Library/Preferences</code>. (Note that when an app is sandboxed in a container, the home directory is the path to the container, not the user's home directory.) Nowadays, preferences are managed by a daemon called cfprefsd.
+
+The Foundation class [https://developer.apple.com/library/ios/documentation/Cocoa/Reference/Foundation/Classes/NSUserDefaults_Class/ NSUserDefaults] provides a subset of features over the CFPreferences functions. It appears to be intended more as a simple-to-use class that handles calling CFPreferences functions for you, as opposed to being feature-by-feature compatible with CFPreferences.
+
+CFPreferences functions can take and return CFStringRefs and [https://developer.apple.com/library/ios/documentation/CoreFoundation/Reference/CFPropertyListRef/ CFPropertyListRefs] {{webarchive|url=https://web.archive.org/web/20110305124327/http://developer.apple.com/library/ios/documentation/CoreFoundation/Reference/CFPropertyListRef/ |date=1299329007 }}. As such, you can [https://developer.apple.com/library/ios/documentation/CoreFoundation/Conceptual/CFDesignConcepts/Articles/tollFreeBridgedTypes.html toll-free bridge] these from or to their matching Foundation classes.
+
+== cfprefsd ==
+
+'''cfprefsd''' is the daemon that handles reading and writing preference values. It also caches values in memory so that they can be returned faster. Its goal is to avoid disk reads/writes as much as is possible. This has caused some confusion among tweak developers who have for the most part simply been reading their preference plist directly from the disk, which isn't written to until cfprefsd decides to flush its in-memory cache, or it's sent a SIGTERM (<code>killall cfprefsd</code>). It was introduced to OS X with 10.8, and to iOS with 8.0.
+
+Due to cfprefsd not working as desired in processes that live in an app container and having no documentation other than a vague [https://developer.apple.com/library/mac/documentation/Darwin/Reference/ManPages/man8/cfprefsd.8.html man page] {{webarchive|url=https://web.archive.org/web/20150923100451/https://developer.apple.com/library/mac/documentation/Darwin/Reference/ManPages/man8/cfprefsd.8.html |date=1443002691 }}, various developers have created different solutions to read and write preference values. These are outlined at [[Dev:PreferenceBundles#Loading Preferences|PreferenceBundles &sect; Loading Preferences]].
+
+The signal SIGUSR1 can be sent to cfprefsd to make it write a file to <code>/tmp</code>. It provides data about each preference domain read or written to using CFPreferences APIs since the daemon started, in the following form:
+
+<syntaxhighlight lang="bash">
+$ killall -USR1 cfprefsd
+$ head -24 '/tmp/cfprefsddump(166:460692319.078117).txt'
+
+*****************************************************
+Domain: fud
+User: root
+Container: (null)
+Path: /Library/Managed Preferences/root/fud.plist
+plist data:(null)
+shmem index:2017
+dirty:0
+byHost:1
+mode:600
+isMultiProcess:1
+
+*****************************************************
+Domain: com.apple.WebKit.Networking
+User: mobile
+Container: (null)
+Path: /var/mobile/Library/Preferences/com.apple.WebKit.Networking.plist
+plist data:(null)
+shmem index:1145
+dirty:0
+byHost:0
+mode:600
+isMultiProcess:1
+</syntaxhighlight>
+
+== Examples ==
+
+''To do: read [http://oleb.net/blog/2014/02/nsuserdefaults-handling-default-values/ this] carefully and move all information regarding preferences to a more appropriate place. Bring the following contents:''
+
+* [[Dev:PreferenceBundles#Loading Preferences]]
+* [[Dev:Updating extensions for iOS 8#Preference saving]]
+
+=== Tweak part ===
+
+As opposed to using NSDictionaries and <code>[NSHomeDirectory() stringByAppendingFormat:@"/Library/Preferences/%s.plist", "com.your.tweak"]</code>, the following implementation uses NSUserDefaults, which works properly for unsandboxed processes, so read the previous links to handle preferences on sandboxed processes until an implementation is added here.
+
+{{Collapse|1=<syntaxhighlight lang="objc">
+#import <Foundation/NSUserDefaults+Private.h>
+
+static NSString *nsDomainString = @"com.your.tweak";
+static NSString *nsNotificationString = @"com.your.tweak/preferences.changed";
+static BOOL enabled;
+
+static void notificationCallback(CFNotificationCenterRef center, void *observer, CFStringRef name, const void *object, CFDictionaryRef userInfo) {
+	NSNumber *n = (NSNumber *)[[NSUserDefaults standardUserDefaults] objectForKey:@"enabled" inDomain:nsDomainString];
+	enabled = (n) ? [n boolValue] : YES;
+}
+
+%ctor {
+	// Set variables on start up
+	notificationCallback(NULL, NULL, NULL, NULL, NULL);
+
+	// Register for 'PostNotification' notifications
+	CFNotificationCenterAddObserver(CFNotificationCenterGetDarwinNotifyCenter(),
+		NULL,
+		notificationCallback,
+		(CFStringRef)nsNotificationString,
+		NULL,
+		CFNotificationSuspensionBehaviorCoalesce);
+
+	// Add any personal initializations
+}
+
+/*
+ * From here onward, write your tweak.
+ * To make your tweak actually do stuff when enabled:
+	if (!enabled) {
+		// Do the original algorithm by calling:
+		// %orig();
+	} else {
+		...
+		// Optionally, do the original algorithm
+	}
+ */
+
+</syntaxhighlight>|2=Tweak.xm}}
+
+=== Preference plist ===
+
+{{main|Dev:PreferenceLoader}}
+
+Choose any of the following styles, see [[Dev:preferences specifier plist|preferences specifier plist]] for all available specifier types and how to use them.
+
+==== Reduced style ====
+
+Provides a switch on the root section of the preferences (like Airplane Mode). Recommended for configuration-less tweaks.
+
+Saved in your tweak's folder as <code>layout/Library/PreferenceLoader/Preferences/com.your.tweak/entry.plist</code>
+
+{|
+|+ style="text-align:left;"| entry.plist
+|- valign="top"
+|
+{{Collapse|1=<syntaxhighlight lang="javascript">{
+	entry = {
+		cell = PSSwitchCell;
+		defaults = "com.your.tweak";
+		label = "Your Tweak";
+		key = enabled;
+		default = 1;
+		icon = "/Applications/Preferences.app/icon-table@2x.png";
+		PostNotification = "com.your.tweak/preferences.changed";
+	};
+}
+</syntaxhighlight>|2=NeXTSTEP style}}
+||
+{{Collapse|1=<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>entry</key>
+	<dict>
+		<key>cell</key>
+		<string>PSSwitchCell</string>
+		<key>defaults</key>
+		<string>com.your.tweak</string>
+		<key>label</key>
+		<string>Your Tweak</string>
+		<key>key</key>
+		<string>enabled</string>
+		<key>default</key>
+		<true/>
+		<key>icon</key>
+		<string>/Applications/Preferences.app/icon-table@2x.png</string>
+		<key>PostNotification</key>
+		<string>com.your.tweak/preferences.changed</string>
+	</dict>
+</dict>
+</plist>
+</syntaxhighlight>|2=XML style}}
+|}
+
+==== Extended Style ====
+
+Provides a pane where other cells can appear (like Wi-Fi). Recommended for configuration-friendly tweaks.
+
+Saved in your tweak's folder as <code>layout/Library/PreferenceLoader/Preferences/com.your.tweak/entry.plist</code>
+
+{|
+|+ style="text-align:left;"| entry.plist
+|- valign="top"
+|
+{{Collapse|1=<syntaxhighlight lang="javascript">{
+	title = "Your Tweak";
+	entry = {
+		cell = PSLinkCell;
+		label = "Your Tweak";
+		icon = "/Applications/Preferences.app/icon-table@2x.png";
+	};
+	items = (
+		{
+			cell = PSSwitchCell;
+			defaults = "com.your.tweak";
+			label = Enabled;
+			key = enabled;
+			default = 1;
+			PostNotification = "com.your.tweak/preferences.changed";
+		}
+		// add more cells (dictionaries) here 
+ 	);
+}
+</syntaxhighlight>|2=NeXTSTEP style}}
+||
+{{Collapse|1=<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>title</key>
+	<string>Your Tweak</string>
+	<key>entry</key>
+	<dict>
+		<key>cell</key>
+		<string>PSLinkCell</string>
+		<key>label</key>
+		<string>Your Tweak</string>
+		<key>icon</key>
+		<string>/Applications/Preferences.app/icon-table@2x.png</string>
+	</dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>defaults</key>
+			<string>com.your.tweak</string>
+			<key>label</key>
+			<string>Enabled</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>default</key>
+			<true/>
+			<key>PostNotification</key>
+			<string>com.your.tweak/preferences.changed</string>
+		</dict>
+		<!-- add more cells (dictionaries) here -->
+	</array>
+</dict>
+</plist>
+</syntaxhighlight>|2=XML style}}
+|}
+
+==== Inside PreferenceBundles ====
+
+{{main|Dev:PreferenceBundles}}
+
+Provides a static list of cells. Recommended for Preference Bundles of tweaks.
+
+Saved in your tweak's Preference Bundle subproject folder as <code>Resources/com.your.tweak.plist</code>
+
+{|
+|+ style="text-align:left;"| com.your.tweak.plist
+|- valign="top"
+|
+{{Collapse|1=<syntaxhighlight lang="javascript">{
+	items = (
+		{
+			cell = PSSwitchCell;
+			defaults = "com.your.tweak";
+			label = Enabled;
+			key = enabled;
+			default = 1;
+			PostNotification = "com.your.tweak/preferences.changed";
+		}
+		// add more cells (dictionaries) here
+	);
+}
+</syntaxhighlight>|2=NeXTSTEP style}}
+||
+{{Collapse|1=<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>defaults</key>
+			<string>com.your.tweak</string>
+			<key>label</key>
+			<string>Enabled</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>default</key>
+			<true/>
+			<key>PostNotification</key>
+			<string>com.your.tweak/preferences.changed</string>
+		</dict>
+		<!-- add more cells (dictionaries) here -->
+	</array>
+</dict>
+</plist>
+</syntaxhighlight>|2=XML style}}
+|}
+
+=== Flipswitches ===
+
+{{main|Dev:Flipswitch}}
+
+After using the Flipswitch NIC template, modify accordingly
+
+{{Collapse|1=<syntaxhighlight lang="objc">
+#import "FSSwitchDataSource.h"
+#import "FSSwitchPanel.h"
+
+@interface NSUserDefaults (Tweak_Category)
+- (id)objectForKey:(NSString *)key inDomain:(NSString *)domain;
+- (void)setObject:(id)value forKey:(NSString *)key inDomain:(NSString *)domain;
+@end
+
+static NSString *nsDomainString = @"com.your.tweak";
+static NSString *nsNotificationString = @"com.your.tweak/preferences.changed";
+
+@interface YourTweakFlipswitchSwitch : NSObject <FSSwitchDataSource>
+@end
+
+@implementation YourTweakFlipswitchSwitch
+
+- (NSString *)titleForSwitchIdentifier:(NSString *)switchIdentifier {
+	return @"Your Tweak";
+}
+
+- (FSSwitchState)stateForSwitchIdentifier:(NSString *)switchIdentifier {
+	NSNumber *n = (NSNumber *)[[NSUserDefaults standardUserDefaults] objectForKey:@"enabled" inDomain:nsDomainString];
+	BOOL enabled = (n)? [n boolValue]:YES;
+	return (enabled) ? FSSwitchStateOn : FSSwitchStateOff;
+}
+
+- (void)applyState:(FSSwitchState)newState forSwitchIdentifier:(NSString *)switchIdentifier {
+	switch (newState) {
+	case FSSwitchStateIndeterminate:
+	break;
+	case FSSwitchStateOn:
+		[[NSUserDefaults standardUserDefaults] setObject:[NSNumber numberWithBool:YES] forKey:@"enabled" inDomain:nsDomainString];
+		CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), (CFStringRef)nsNotificationString, NULL, NULL, YES);
+	break;
+	case FSSwitchStateOff:
+		[[NSUserDefaults standardUserDefaults] setObject:[NSNumber numberWithBool:NO] forKey:@"enabled" inDomain:nsDomainString];
+		CFNotificationCenterPostNotification(CFNotificationCenterGetDarwinNotifyCenter(), (CFStringRef)nsNotificationString, NULL, NULL, YES);
+	break;
+	}
+	return;
+}
+
+@end
+
+</syntaxhighlight>|2=Switch.x}}
+
+[[Category:Preferences]]

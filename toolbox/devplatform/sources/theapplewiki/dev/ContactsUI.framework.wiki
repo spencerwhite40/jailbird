@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/Dev:ContactsUI.framework
+Revision: 164245 (2022-12-21T05:23:38Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 9.0
+| classID = CN
+}}
+
+Graphical utilities for [[Dev:Contacts.framework|Contacts.framework]]
+
+
+*  [https://developer.apple.com/documentation/contactsui Official Documentation]
+
+{{Navbox Frameworks}}

@@ -1,0 +1,19 @@
+Source: https://theapplewiki.com/wiki/Dev:SBUIChevronView
+Revision: 128483 (2022-10-14T17:28:12Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+SBUIChevronView is the grabber in Notification Center on iOS 10.
+
+Available states:
+
+-1 = Upwards
+
+0  = Straight
+
+1   = Downwards
+
+Change the behaviour by hooking 
+<syntaxhighlight lang="objective-c">- (void)setState:(long long)state</syntaxhighlight>
+
+== External links ==
+[http://developer.limneos.net/?ios=10.2&framework=SpringBoardUI.framework&header=SBUIChevronView.h Header]

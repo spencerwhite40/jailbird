@@ -1,0 +1,75 @@
+Source: https://theapplewiki.com/wiki/Icy
+Revision: 350867 (2026-11-02T15:11:05Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox software
+ | name                   = Icy
+ | logo                   = [[File:IcyIcon.png|150px]]
+ | screenshot             = Icy_Main_Page.png
+ | caption                = A screenshot of the Icy 1.4.1 running on the [[iPod touch (3rd generation)]] on [[iOS]] 4.1.
+ | author                 = Icy 1: [[RiPDev]] (Slava Karpenko, Cyril Murzin)
+ | developer              = {{plainlist|
+* Icy 1.4 - 1.5: [[AppTapp|Infini-Dev]]
+* Icy 2: [[WeAmDev]]
+}}
+ | discontinued           = yes
+ | repo                   = {{plainlist|
+* RiPDev: {{URL|https://github.com/ripdev/Icy}}
+* WeAmDev: {{URL|https://github.com/guillermo-moran/Icy}}
+}}
+ | programming language   = [[wikipedia:Objective-C|Objective-C]]
+ | operating system       = [[iOS]]
+ | replaced_by            = [[Installer 5]]
+ | genre                  = [[wikipedia:Package management system|Package management system]]
+ | license                = Originally [[wikipedia:Proprietary software|proprietary]]; later released under {{SPDX|MIT}}
+ | website                = {{plainlist|
+* {{URL|http://infini-dev.org/}}
+* {{URL|https://apptapp.me/}}
+}}
+}}
+
+'''Icy''' was an [[APT]] package manager originally developed by [[RiPDev]] for [[iPhone OS]] 2.0 - 3.1.3. It was intended as a faster, more lightweight alternative to [[Cydia Installer|Cydia]].
+
+It was unsuccessful due to a non-standard implementation of APT, requiring extra work for repository owners to fully support it.{{explain}} These issues were criticised by [[saurik]] after its release.{{citation needed}}
+
+On {{date|2009|10|24}}, RiPDev was closed, and development of Icy ceased. Source code was released on the same day.
+
+The project was continued by two teams: [[WeAmDev]], and [[Infini-Dev]].
+
+WeAmDev released version 2.0.1 with support for iOS 4 (including multitasking support), and later, 2.1.{{when}} The final version released by WeAmDev is 2.3 beta, supporting iOS 7.
+
+In {{date|2010|11}}, the package manager project Euphoria was forked from the original RiPDev Icy source code by [[User:sosumeh|sosumeh]]. In {{date|2011|02}}, the project was folded into the WeAmDev team.
+
+The project was also continued by [[AppTapp|Infini-Dev]].{{when}} It was ultimately discontinued in early 2014, replacing it with [[Installer X]] for iOS 5 and 6, and [[Installer 5]] for modern versions.<ref>https://www.reddit.com/r/LegacyJailbreak/comments/5mjenb/discussion_legacy_ios_jailbreak_community/</ref>
+
+== Screenshots ==
+{{gallery
+ | title = Screenshots of Icy 1.4.1
+ | File:Icy_Sources_Page.png | Sources page
+ | File:Icy_Installed_Page.png | Installed page
+ | File:Icy_About_Page.png | About page
+ | File:Icy_Depiction_Page.png | Depiction of [[AFC2|Apple File Conduit "2"]]
+}}
+
+== External Links ==
+{{wikipedia|Icy (application)}}
+
+* RiPDev:
+** [https://github.com/ripdev/Icy Source code]
+* WeAmDev:
+** [https://gmoran.me/repo/ gmoran.me/repo] repository
+** [https://github.com/guillermo-moran/Icy Source code]
+* [https://web.archive.org/web/20211025232720/https://infini-dev.org/downloads/RiPDevPackages/ Archived download link]
+
+== References ==
+{{reflist}}
+
+{{stub|software}}
+
+{{Navbox Software}}
+
+[[Category:iOS Software]]
+[[Category:Software]]
+[[Category:Jailbreaking]]
+[[Category:Package Manager]]
+[[Category:Cydia Packages]]

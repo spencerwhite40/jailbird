@@ -1,0 +1,28 @@
+Source: https://theapplewiki.com/wiki/Dev:UIBezierPath
+Revision: 161260 (2022-11-14T19:18:28Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''DeUIBezierPath''' is a convenient object for creating rounded-rectangular shapes.
+
+Starting from 3.2, this class becomes public, but the interface is dramatically changed to match that of [http://developer.apple.com/mac/library/documentation/Cocoa/Reference/ApplicationKit/Classes/NSBezierPath_Class/Reference/Reference.html NSBezierPath].
+
+[[Image:UIBezierPath_Examples.png|center|framed|How the different paths look like]]
+
+== Example ==
+<syntaxhighlight lang="objc">
+-(void)drawRect:(CGRect)rect {
+  UIBezierPath* roundedRect = [UIBezierPath roundedRectBezierPath:CGRectInset(rect, 5, 5)
+                                               withRoundedCorners:UIBezierPathRoundedTopLeftCorner|
+                                                                  UIBezierPathRoundedTopRightCorner|
+                                                                  UIBezierPathRoundedBottomLeftCorner|
+                                                                  UIBezierPathRoundedBottomRightCorner
+                                                 withCornerRadius:5];
+  [[UIColor blackColor] setFill];
+  [roundedRect fill];
+}
+</syntaxhighlight>
+
+== Reference ==
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIBezierPath.h
+
+{{occlass|library=UIKit.framework|navbox=on}}

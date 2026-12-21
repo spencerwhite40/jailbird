@@ -1,0 +1,20 @@
+Source: https://theapplewiki.com/wiki/Dev:SBBrightnessController
+Revision: 161214 (2022-11-14T19:03:55Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBBrightnessController''' is a singleton class that is used to manipulate the brightness level of the screen. You can access the singleton instance with the nonstandard method as follows:
+<syntaxhighlight lang="objc">
++ (id)sharedBrightnessController
+</syntaxhighlight>
+
+== Brightness Level Manipulation ==
+The following method can be used to manipulate the brightness level, where allowed values are in the range from 0.0 to 1.0. An optional HUD can also be displayed.
+<syntaxhighlight lang="objc">
+-(void)_setBrightnessLevel:(float)level showHUD:(BOOL)hud;
+</syntaxhighlight>
+
+== References ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/SpringBoard/SBBrightnessController.h
+
+{{occlass|library=SpringBoard.app|navbox=1}}

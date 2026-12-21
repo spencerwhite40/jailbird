@@ -1,0 +1,15 @@
+Source: https://theapplewiki.com/wiki/Dev:Accounts.framework
+Revision: 180277 (2023-07-27T18:43:58Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 5.0
+| classID = AC
+}}
+
+Quoting Apple, "Help users access and manage their external accounts from within your app, without requiring them to enter login credentials."
+
+*  [https://developer.apple.com/accounts/ Official Documentation]{{Dead link|date=July 2023 |bot=InternetArchiveBot |fix-attempted=yes }}
+
+{{Navbox Frameworks}}

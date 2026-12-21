@@ -1,0 +1,18 @@
+Source: https://theapplewiki.com/wiki/Dev:IOSurface.framework
+Revision: 127084 (2022-10-14T16:49:02Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 3.0
+| classID = IOSurface
+}}
+'''IOSurface''' is private CoreFoundation frameworks for managing pixel buffers, or in official words, "sharing graphics surfaces between applications"<ref>http://developer.apple.com/mac/library/documentation/MacOSX/Conceptual/OSX_Technology_Overview/SystemFrameworks/SystemFrameworks.html</ref>. It is also a public framework in Mac OS X 10.6 (Snow Leopard). 
+
+In 2.x the same function is provided by the '''CoreSurface''' framework. On 3.x CoreSurface is deprecated, and its functions are now wrappers of the corresponding IOSurface functions.
+
+== References ==
+<references/>
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

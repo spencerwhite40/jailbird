@@ -1,0 +1,38 @@
+Source: https://theapplewiki.com/wiki/Dev:SystemConfiguration.framework
+Revision: 291827 (2025-04-09T22:33:00Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 1.0
+| classID = SC
+| docs = [https://developer.apple.com/documentation/systemconfiguration?language=objc  System Configuration]
+}}
+'''SystemConfiguration''' is a public framework to manage network configuration.
+It was introduced in Mac OS X 10.1,
+and ''some'' of its functionality is available on iOS since version 2.0.
+
+It's written in C with no Objective-C dependencies. It uses [[CoreFoundation]]-style types.
+
+The framework interacts with the <code>configd</code> daemon via the <code>com.apple.SystemConfiguration.configd</code> mach port.
+It seems to deal directly with mach messages, without using XPC or even MIG
+(although it uses XPC to interact with ''other'' daemons).
+Newer versions{{which}} also use a <code>SCHelper</code> service.
+
+Most if not all of the API available on iOS is now deprecated.
+In particular, <code>SCNetworkReachability</code> is formally deprecated since iOS 17.4 / macOS 14.4,
+because doing pre-flight checks of network reachability is a bad idea;
+apps should just try the network connection and see if it works.
+
+== Environment variables ==
+The SystemConfiguration framework reads the following environment variables,
+though their purpose is unknown:
+* <code>SCD_SERVER</code>
+* <code>USE_DEFAULT_COMPUTERNAME_WITHOUT_MODEL</code>
+* <code>__OSINSTALL_ENVIRONMENT</code>
+* <code>PPPDebug</code>
+* <code>DNS_SERVER</code>
+* <code>ENABLE_SCHELPER_BACKTRACES</code>
+* <code>SCHELPER_SERVER</code>
+
+{{Navbox Frameworks}}

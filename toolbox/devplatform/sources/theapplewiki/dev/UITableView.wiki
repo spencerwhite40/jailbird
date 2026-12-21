@@ -1,0 +1,43 @@
+Source: https://theapplewiki.com/wiki/Dev:UITableView
+Revision: 278718 (2025-01-15T03:40:50Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UITableView''' is a view that has a table structure. Almost all iPhoneOS applications are built using table views as the main view.
+
+== Multiple-row selection ==
+[[Image:MultipleRowSelection.png|right|thumb|How multiple row selection looks like.]]
+{{function signature
+|signature=-(NSArray*)indexPathsForSelectedRows;
+|firmware=3.0 –
+}}
+The UITableView supports multiple-row selection natively, but not exposed to public.
+
+There are several steps to enable multiple-row selection. For the cells which the multiple-row selection is desired, make the delegate returns "3" as the editing style for them:
+<syntaxhighlight lang="objc">
+-(UITableViewCellEditingStyle)tableView:(UITableView*)tableView editingStyleForRowAtIndexPath:(NSIndexPath*)indexPath {
+  ...
+  return 3;
+}
+</syntaxhighlight>
+
+When a cell is selected or deselected, the corresponding {{ObjcCall|UITableViewDelegate|didSelectRowAtIndexPath:|isProtocol=1}} and {{ObjcCall|UITableViewDelegate|didDeselectRowAtIndexPath:|isProtocol=1}} methods will be called respectively. You have to distinguish whether it is a multiple-row selection or normal selection yourself. To obtain all rows the user have selected, use the {{ObjcCall|UITableView|indexPathsForSelectedRows}} method.
+
+There exist SDK-compatible way to get the similar effect. See http://cocoawithlove.com/2009/01/multiple-row-selection-and-editing-in.html.
+
+=== Modifying the red checkmark ===
+{{function signature
+|signature=@property(nonatomic,retain) UIColor* multiselectCheckmarkColor;
+|firmware=3.0 –
+}}
+The checkmark color in the multiple-row selection by default is red. If you don't like this color, you can change the <tt>multiselectCheckmarkColor</tt> property. However, the color must be applied to the whole table, not individual cells. 
+
+== See also ==
+* [[Dev:UITableViewDataSource|UITableViewDataSource]] protocol.
+* [[Dev:UITableViewDelegate|UITableViewDelegate]] protocol.
+* [[Dev:UITableViewCell|UITableViewCell]].
+
+== References ==
+* Official reference: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UITableView_Class UITableView]
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UITableView2.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

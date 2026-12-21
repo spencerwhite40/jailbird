@@ -1,0 +1,31 @@
+Source: https://theapplewiki.com/wiki/Dev:UISystemGestureManager
+Revision: 216108 (2024-06-09T11:53:44Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+
+The _UISystemGestureManager, introduced in iOS 13, handles gestures across the system. It can be used to add and remove custom gestures from SpringBoard.
+
+
+Header: https://headers.cynder.me/index.php?sdk=ios/15.4&fw=PrivateFrameworks/UIKitCore.framework&file=Headers/_UISystemGestureManager.h {{webarchive|url=https://web.archive.org/web/20221130012242/https://headers.cynder.me/index.php?sdk=ios%2F15.4&fw=PrivateFrameworks%2FUIKitCore.framework&file=Headers%2F_UISystemGestureManager.h |date=1669771362 }}
+
+== Adding a Gesture Recognizer across all of SpringBoard ==
+
+
+<syntaxhighlight lang="objc">
+self.pinchGestureRecognizer = [[UIPinchGestureRecognizer alloc] initWithTarget:self action:@selector(handlePinchGesture:)];
+
+FBSDisplayIdentity *displayIdentity = [[[UIScreen mainScreen] displayConfiguration] identity];
+[[_UISystemGestureManager sharedInstance] addGestureRecognizer:self.pinchGestureRecognizer toDisplayWithIdentity:displayIdentity];
+</syntaxhighlight>
+
+== Removing a Gesture Recognizer from the system ==
+
+<syntaxhighlight lang="objc">
+
+FBSDisplayIdentity *displayIdentity = [[[UIScreen mainScreen] displayConfiguration] identity];
+[[_UISystemGestureManager sharedInstance] removeGestureRecognizer:self.pinchGestureRecognizer toDisplayWithIdentity:displayIdentity];
+</syntaxhighlight>
+
+{{DISPLAYTITLE:Dev:_UISystemGestureManager}}
+
+{{occlass|library=UIKit.framework|navbox=1}}

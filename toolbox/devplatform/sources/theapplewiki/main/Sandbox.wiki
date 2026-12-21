@@ -1,0 +1,18 @@
+Source: https://theapplewiki.com/wiki/Sandbox
+Revision: 179633 (2023-07-16T22:26:08Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Apple's software based [[Wikipedia:Mandatory access control|mandatory access control]] that was introduced in [[iOS]] 2.0. It is a higher level layer on top of the XNU implementation of the TrustedBSD MAC framework.
+
+== Problems ==
+*In addition to the new set of frameworks in 2.0, applications had to be tweaked to use the new sandbox. 
+*For applications to run, they need to have a folder called [[_Codesign]] with a file inside called [[CodeResources]] 
+*If a [[userland]] exploit was discovered in an [[App Store]] app, the [[CodeResources]] would become invalid when a file was injected.
+*The checks are not as hard on built in applications in the [[firmware]] [http://pastebin.com/6C55pTxf] (only version.plist is checked to prevent a [[soft upgrade]] )
+
+== Exploits ==
+The dependency on the [[CodeResources]] file makes it vulnerable to the [[Incomplete Codesign Exploit]]
+
+== See Also ==
+* [[Dev:Seatbelt]]
+* [https://developer.apple.com/app-sandboxing/ Apple's articles about App Sandboxing for developers]

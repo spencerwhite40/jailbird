@@ -1,0 +1,38 @@
+Source: https://theapplewiki.com/wiki/Dev:MediaRemote.framework
+Revision: 161156 (2022-11-14T18:37:03Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 5.0
+| classID = MR
+}}
+'''MediaRemote''' is a framework that is used to communicate with the media server, '''mediaserverd'''. It can be utilized to query the server for now playing information, play or pause the current song, skip 15 seconds, etc.
+
+== Sending a command ==
+MediaRemote uses commands to control various things.
+
+You can send a command to the server by doing:
+
+<syntaxhighlight lang=C>
+MRMediaRemoteSendCommand(kMRTogglePlayPause, 0);
+</syntaxhighlight>
+
+For a complete list of commands, see the header file at the bottom of this page.
+
+== Getting now playing information ==
+
+You may use the ''MRMediaRemoteGetNowPlayingInfo'' function to get information about the playing media.
+See the header file for a list of keys to use with the dictionary.
+
+<syntaxhighlight lang=C>
+MRMediaRemoteGetNowPlayingInfo(dispatch_get_main_queue(), ^(CFDictionaryRef information) {
+        NSLog(@"We got the information: %@", information);
+});
+
+</syntaxhighlight>
+
+== References ==
+* Header: https://github.com/Cykey/ios-reversed-headers/blob/master/MediaRemote/MediaRemote.h
+
+{{Navbox Frameworks}}

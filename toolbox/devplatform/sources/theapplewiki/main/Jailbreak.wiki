@@ -1,0 +1,244 @@
+Source: https://theapplewiki.com/wiki/Jailbreak
+Revision: 356786 (2026-12-19T22:10:54Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{float toc|right}}
+
+The term "'''jailbreak'''" is the process by which some form of arbitrary code execution (usually by spawning of an SSH shell) is obtained by exploiting the kernel (and other protections, such as AMFI, PAC, PPL, KPP, and KTRR - but these do not apply to every software version) of iOS, iPadOS, watchOS, tvOS, audioOS, or bridgeOS. It used to be done by patching [[Filesystem:/private/etc/fstab|/private/etc/fstab]] to mount the System partition as 'read-write'. This is entirely different from an [[unlock]]. Jailbreaking is the first action that must be taken before things like unofficial [[activation]] (hacktivation), and unofficial [[unlock]]ing can be applied.
+
+Older jailbreaks also included modifying the [[AFC]] service (used by [[iTunes]] to access the filesystem) to give full filesystem access from root. This was later updated to create a new service ([[AFC]]2) that allows access to the full filesystem.
+
+Modern jailbreaks modifies kernel variable memory instead of outright patching the kernel, due to restrictions posed by KPP and KTRR, with the exception of [[checkm8]]-based jailbreaks.
+
+'''Note''': The legality of jailbreaking your device varies with each country/region. [[wikipedia:iOS jailbreaking#Legality|Wikipedia has a summary of legality for some countries]].
+
+== Types of Jailbreaks ==
+
+* '''Tethered''': The device must be booted using a computer every time, otherwise it won't boot at all. This type of jailbreak is uncommon. This is because, starting with the iPod touch 2 (new BR) and iPhone 3GS, Apple has signature checks for its bootchain, which includes [[LLB]], [[iBoot]], and the [[Kernel]], meaning a custom bootchain cannot be loaded unless an exploit is used to patch these checks. Example of tethered jailbreaks are [[4039]], [[blackra1n]], and orangesn0w.
+* '''Semi-tethered''': The device must be jailbroken using a computer every time it's rebooted, otherwise it will boot in unjailbroken state. Examples of semi-tethered jailbreaks are [[opensn0w]], [[geeksn0w]], [[checkra1n]], or [[palera1n]]. They are similar to tethered jailbreaks in how they jailbreak iOS, but they don't modify iOS' default bootchain - instead sending their own custom one.
+* '''Untethered''': Untethered jailbreaks were originally how almost every jailbreak was - run the jailbreak once, and then you're jailbroken for life. They could be installed via Safari with [[JailbreakMe]], or with a computer, using [[redsn0w]], [[Absinthe]], or [[Pangu]]. However, these types of jailbreaks started to die out in iOS 9.
+* '''Semi-untethered''': Starting with iOS 9, it was no longer easy to make a fully untethered jailbreak, so devs instead created semi-untethered jailbreaks. These jailbreaks are run using an app which jailbreaks the device, but after a reboot, the app will need to be run again - otherwise the device will be unjailbroken. Examples of these are [[Home Depot]], [[Meridian]], [[unc0ver]], [[Chimera]], [[Taurine]], or [[Dopamine]].<br>Due to Apple limitations, the app must be resigned every week (or every year with a paid developer account). Tools like ReProvision Reborn were created to automate this process. Additionally, with iOS versions compatible with [[TrollStore]], it is possible to permanently sign the jailbreak app so it will never expire.
+
+== Jailbreak Tools ==
+
+=== Latest firmware and Jailbreak status ===
+==== iOS/iPadOS ====
+{| class="wikitable"
+|-
+! Devices
+! Latest firmware
+! Last Jailbreakable Firmware
+! Tool
+|-
+| [[iPad (A16)]], [[iPad Air 11-inch (M2)]], [[iPad Air 13-inch (M2)]], [[iPad Air 11-inch (M3)]], [[iPad Air 13-inch (M3)]], [[iPad Air 11-inch (M4)]], [[iPad Air 13-inch (M4)]], [[iPad mini (A17 Pro)]], [[iPad mini (A20 Pro)]], [[iPad Pro 11-inch (M4)]], [[iPad Pro 13-inch (M4)]], [[iPad Pro 11-inch (M5)]], [[iPad Pro 13-inch (M5)]], [[iPhone 16]], [[iPhone 16 Plus]], [[iPhone 16 Pro]], [[iPhone 16 Pro Max]], [[iPhone 16e]], [[iPhone Air]], [[iPhone 17]], [[iPhone 17 Pro]], [[iPhone 17 Pro Max]], [[iPhone 17e]], [[iPhone 18 Pro]], [[iPhone 18 Pro Max]], [[iPhone Duo]]
+| rowspan="3" | 27.3
+| {{n/a}}
+| {{no|No Jailbreak tool}}
+|-
+| [[iPad (10th generation)]], [[iPad Air (4th generation)]], [[iPad Air (5th generation)]], [[iPad mini (6th generation)]], [[iPad Pro (11-inch) (3rd generation)]], [[iPad Pro (12.9-inch) (5th generation)]], [[iPad Pro (11-inch) (4th generation)]], [[iPad Pro (12.9-inch) (6th generation)]], [[iPhone 12 mini]], [[iPhone 12]], [[iPhone 12 Pro]], [[iPhone 12 Pro Max]], [[iPhone 13 mini]], [[iPhone 13]], [[iPhone 13 Pro]], [[iPhone 13 Pro Max]], [[iPhone SE (3rd generation)]], [[iPhone 14]], [[iPhone 14 Plus]], [[iPhone 14 Pro]], [[iPhone 14 Pro Max]], [[iPhone 15]], [[iPhone 15 Plus]], [[iPhone 15 Pro]], [[iPhone 15 Pro Max]]
+| 17.3.1
+| rowspan="4" | [[Dopamine]]
+|-
+| [[iPad (9th generation)]], [[iPad Pro (11-inch) (2nd generation)]], [[iPad Pro (12.9-inch) (4th generation)]], [[iPhone 11]], [[iPhone 11 Pro]], [[iPhone 11 Pro Max]], [[iPhone SE (2nd generation)]]
+| rowspan="2" | 26.0.1
+|-
+| [[iPad (8th generation)]], [[iPad Air (3rd generation)]], [[iPad mini (5th generation)]], [[iPad Pro (11-inch)]], [[iPad Pro (12.9-inch) (3rd generation)]]
+| 26.7.4
+|-
+| [[iPhone XR]], [[iPhone XS]], [[iPhone XS Max]]
+| 18.7.12
+| 18.7.1
+|-
+| [[iPad (7th generation)]]
+| colspan="2" | 18.7.12
+| rowspan="1" | [[palera1n]]
+|-
+| [[iPad (6th generation)]], [[iPad Pro (12.9-inch) (2nd generation)]], [[iPad Pro (10.5-inch)]]
+| colspan="2" | 17.7.11
+| rowspan="3" | [[Dopamine]] or [[palera1n]]
+|-
+| [[iPad (5th generation)]], [[iPad Pro (12.9-inch)]], [[iPad Pro (9.7-inch)]], [[iPhone 8]], [[iPhone 8 Plus]], [[iPhone X]]
+| colspan="2" | 16.7.16
+|-
+| [[iPad Air 2]], [[iPad mini 4]], [[iPhone SE (1st generation)]], [[iPhone 6s]], [[iPhone 6s Plus]], [[iPhone 7]], [[iPhone 7 Plus]], [[iPod touch (7th generation)]]
+| colspan="2" | 15.8.8
+|-
+| [[iPad Air]], [[iPad mini 2]], [[iPad mini 3]], [[iPhone 5s]], [[iPhone 6]], [[iPhone 6 Plus]], [[iPod touch (6th generation)]]
+| colspan="2" | 12.5.8
+| [[Amethyst]], [[Chimera]], [[checkra1n]], or [[unc0ver]]
+|-
+| [[iPad (4th generation)]], [[iPhone 5]], [[iPhone 5c]]
+| colspan="2" | 10.3.3 or 10.3.4
+| [[h3lix]] or [[socket]]
+|-
+| [[iPad 2]], [[iPad (3rd generation)]], [[iPad mini]], [[iPhone 4S]], [[iPod touch (5th generation)]]
+| colspan="2" | 9.3.5 or 9.3.6
+| [[Phœnix]], [[p0laris]], [[kok3shi9]], [[EverPwnage]], [[openpwnage]], [[Carbon]] or [[Blizzard]]
+|-
+| [[iPhone 4]]
+| colspan="2" | 7.1.2
+| [[Lyncis]] or [[Pangu]]
+|-
+| [[iPhone 3GS]], [[iPod touch (4th generation)]]
+| colspan="2" | 6.1.6
+| [[Aquila]] or [[p0sixspwn]]
+|-
+| [[iPad (1st generation)]], [[iPod touch (3rd generation)]]
+| colspan="2" | 5.1.1
+| [[Aquila]], [[redsn0w]] or [[Absinthe]]
+|-
+| [[iPhone 3G]], [[iPod touch (2nd generation)]]
+| colspan="2" | 4.2.1
+| rowspan="1" | [[redsn0w]]
+|-
+| [[iPhone (1st generation)]], [[iPod touch (1st generation)]]
+| colspan="2" | 3.1.3
+| rowspan="1" | [[Star]] or [[redsn0w]]
+|}
+
+==== tvOS ====
+{| class="wikitable"
+|-
+! Devices
+! Latest firmware
+! Last Jailbreakable Firmware
+! Tool
+|-
+| [[Apple TV 4K (2nd generation)]], [[Apple TV 4K (3rd generation)]], [[Apple TV 4K (4th generation)]]
+| 27.3
+| {{n/a}}
+| {{no|No Jailbreak tool}}
+|-
+| [[Apple TV HD]], [[Apple TV 4K]]
+| colspan="2" | 26.6.1
+| [[palera1n]]
+|-
+| [[Apple TV (3rd generation)]]
+| colspan="2" | 7.9 (iOS 8.4.4)
+| [[Blackb0x]]
+|-
+| [[Apple TV (2nd generation)]]
+| colspan="2" | 6.2.1 (iOS 7.1.2)
+| [[Seas0nPass]] or [[Blackb0x]]
+|-
+| [[Apple TV (1st generation)]]
+| colspan="2" | 3.0.2
+| [[Patchstick]]
+|}
+
+==== audioOS/HomePod Software ====
+{| class="wikitable"
+|-
+! Devices
+! Latest firmware
+! Last Jailbreakable Firmware
+! Tool
+|-
+| [[HomePod mini]], [[HomePod (2nd generation)]], [[HomePod mini 2]]
+| rowspan="2" | 27.3
+| {{n/a}}
+| {{no|No Jailbreak tool}}
+|-
+| [[HomePod]]
+| 14.7
+| [[checkra1n]]
+|}
+
+==== watchOS ====
+{| class="wikitable"
+|-
+! Devices
+! Latest firmware
+! Last Jailbreakable Firmware
+! Tool
+|-
+| [[Apple Watch Series 9]], [[Apple Watch Ultra 2]], [[Apple Watch Series 10]], [[Apple Watch SE 3]], [[Apple Watch Series 11]], [[Apple Watch Ultra 3]], [[Apple Watch Series 12]], [[Apple Watch Ultra 4]]
+| 27.3
+| rowspan="3" {{n/a}}
+| rowspan="3" {{no|No Jailbreak tool}}
+|-
+| [[Apple Watch Series 6]], [[Apple Watch Series 7]], [[Apple Watch SE (2nd generation)]], [[Apple Watch Series 8]], [[Apple Watch Ultra]]
+| 26.6.1
+|-
+| [[Apple Watch Series 4]], [[Apple Watch Series 5]], [[Apple Watch SE]]
+| 10.6.2
+|-
+| [[Apple Watch Series 3]]
+| 8.8.2
+| 4.1
+| [[JelbrekTime]]
+|-
+| [[Apple Watch Series 1]], [[Apple Watch Series 2]]
+| 6.3.1
+| rowspan="2" | 3.2.3
+| rowspan="2" | [[Overcl0ck]]
+|-
+| [[Apple Watch (1st generation)]]
+| 4.3.2
+|}
+
+For other devices, firmware versions and jailbreak tools, see the versions list below.
+
+===Versions===
+Untethered or semi-untethered jailbreaks are shown with a green 'yes'. Tethered or semi-tethered jailbreaks will be stated in a yellow box. [[Beta Firmware]]s are not listed.
+
+* [[Jailbreak/1.x|1.x]]
+* [[Jailbreak/2.x|2.x]]
+* [[Jailbreak/3.x|3.x]]
+* [[Jailbreak/4.x|4.x]]
+* [[Jailbreak/5.x|5.x]]
+* [[Jailbreak/6.x|6.x]]
+* [[Jailbreak/7.x|7.x]]
+* [[Jailbreak/8.x|8.x]]
+* [[Jailbreak/9.x|9.x]]
+* [[Jailbreak/10.x|10.x]]
+* [[Jailbreak/11.x|11.x]]
+* [[Jailbreak/12.x|12.x]]
+* [[Jailbreak/13.x|13.x]]
+* [[Jailbreak/14.x|14.x]]
+* [[Jailbreak/15.x|15.x]]
+* [[Jailbreak/16.x|16.x]]
+* [[Jailbreak/17.x|17.x]]
+* [[Jailbreak/18.x|18.x]]
+* [[Jailbreak/26.x|26.x]]
+* [[Jailbreak/27.x|27.x]]
+
+==== '''Bootstrap''' ====
+This type of utility is a method that can be used to run some basic app tweaks, with features as a whole being very limited since the kernel is not read/write (not patched).
+
+The only requirements for this type of utility are a CoreTrust bug and a method to install anything with said CoreTrust bug (such as [[TrollStore]]).
+
+The main things that are not supported in this type of utility are:
+
+1. Full Tweak Injection support (tweaks like AppSync Unified, Springboard tweaks, and tweaks that modify daemons - which generally requires kernel r/w and other bypasses - will not work - that's why tweak injection libraries such as ElleKit are not functional)
+
+2. Using external terminals (many terminals use kernel r/w methods to run sessions, so only a limited number of terminals - mostly provided by bootstrap tools - are supported)
+
+3. Executing custom LaunchDaemons (Every daemon/service execution was done via launchd binary provided by Apple and signed by Apple - that binary only allows platform binaries to run with those privileges - if the target binary is not platform binary signed by Apple, it will deny execution - CoreTrust bugs cannot exploit this since the kernel will check and verify executions done by launchd binary. That also means that patching this binary directly without patching the kernel first will result in a kernel panic)
+
+The benefits of bootstraps are:
+
+1. The device is closer to a stock environment, and compatibility with apps shouldn't be any worse than just having [[TrollStore]].
+
+2. For the most part, kernel panics should not happen.
+
+==== Semi jailbreak ====
+Due to restrictions posed by KPP, KTRR, PPL, SPTM, TXM and PAC, having kernel r/w alone '''cannot''' achieve a jailbreak on arm64e devices. However, with a CoreTrust bypass, it's possible to implement most baseline functionality of a jailbreak. 
+
+The following that's not possible with a standard bootstrap is possible:
+
+1. Significantly improved tweak injection support - by using kernel r/w to overwrite /sbin/launchd, it is possible to remove various checks in launchd to allow most custom binaries to be executed.
+
+2. Using LaunchDaemons (also by removing restrictions in launchd).
+
+3. Tweaking applications without needing to reregister them as a system app. (with xpcproxy hook to spawn an alternative executable)
+
+==See Also==
+* [[Failbreak]]
+* [[Jailbreak Exploits]]
+* [[Kernel Exploits]]
+* [[Kernel Patches]]
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaking]]

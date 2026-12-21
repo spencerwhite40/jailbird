@@ -1,0 +1,11 @@
+Source: https://theapplewiki.com/wiki/Dev:VoiceServices
+Revision: 160883 (2022-10-30T23:27:45Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''VoiceServices''' is a directory containing the [[Dev:VoiceServicesPlugIns|VoiceServicesPlugIns]] folder as of iOS 6. Little is known what is stored there in other iOS versions.
+
+== iOS 6 ==
+The [[Dev:voiced|voiced]] daemon references this path but it does not seem to load the plugins in the PlugIns subdirectory.
+
+{{Navbox Library}}
+[[Category:Directories in /System/Library]]

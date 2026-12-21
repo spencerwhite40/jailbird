@@ -1,0 +1,15 @@
+Source: https://theapplewiki.com/wiki/Dev:UIPeripheralHostView
+Revision: 285290 (2025-02-11T05:51:38Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIPeripheralHostView''' contains the iOS keyboard. It is [https://stackoverflow.com/a/22840275 made up of] the background (<code>UIKBInputBackdropView</code>) and the foreground (<code>UIKeyboardAutomatic</code>).
+
+{{scalable image|[[File:Keyboard.png|500px]]}}
+
+The keyboard button squares and the text are actually separate images.  Each are contained in a <code>UIKBSplitImageView</code> which has a <code>UIImage</code>. These are rendered and cached. 
+
+The more dynamic keys (shift, delete, space, 123, world icon, return, etc) are <code>UIKBKeyViews</code>.
+
+The best way to get the <code>UIPeripheralHostView</code> is via <code>[%c(UIPeripheralHost) activeInstance]</code>'s _hostView ivar.
+
+{{occlass|library=UIKit.framework|navbox=on}}

@@ -1,0 +1,29 @@
+Source: https://theapplewiki.com/wiki/Dev:ApplicationScripting.framework
+Revision: 161152 (2022-11-14T18:34:34Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 3.0
+| classID = AS
+}}
+'''ApplicationScripting''' is a ''simulator-only'' interface framework to allow users to use scripts (e.g. Javascript) to control the applications. 
+
+The ApplictionScripting framework can be located in the conventional location <tt>/System/Library/PrivateFrameworks/</tt>, or mounted to the folder <tt> /var/debug_mount/System/Library/PrivateFrameworks/</tt> which the device can supposedly use as well.
+
+This framework is not used anywhere in the SDK. It should be used only for Apple's internal testing.
+
+== API ==
+'''ApplicationScripting''' can support a self-hosted scripting server/client. The server only needs to call <tt>ASInitialize()</tt> on start, and <tt>ASDestroy()</tt> on exit.
+
+The client can request script to be evaluated on the server by the <tt>ASSendScriptingEventWithClassAndArguments</tt>, e.g.
+<syntaxhighlight lang="objc">
+// print the UI hierarchy.
+NSLog(@"%@", ASSendScriptingEventWithClassAndArguments(@"ASUIHierarchy", [NSArray array], NO));
+</syntaxhighlight>
+
+== GSEvents ==
+Scripts can also be run with the <tt>kGSEventProcessScript</tt> event. This event will be sent to the target application's {{ObjcCall|UIApplication|_processScriptEvent:}} method, then call the <tt>ASProcessScriptEvent</tt> function, and finally report the result to the ApplicationScripting server.
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

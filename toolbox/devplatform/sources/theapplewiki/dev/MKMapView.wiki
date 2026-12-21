@@ -1,0 +1,9 @@
+Source: https://theapplewiki.com/wiki/Dev:MKMapView
+Revision: 180419 (2023-08-01T02:59:40Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+MKMapView is a UIView with a map interface similar to the Apple Maps UI.
+
+== References ==
+* Official reference: [https://developer.apple.com/documentation/mapkit/mkmapview MKMapView]
+* [http://headers.krit.me/?class=MKMapView Header]{{Dead link|date=August 2023 |bot=InternetArchiveBot |fix-attempted=yes }}

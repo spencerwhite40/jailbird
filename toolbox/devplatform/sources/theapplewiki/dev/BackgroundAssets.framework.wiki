@@ -1,0 +1,14 @@
+Source: https://theapplewiki.com/wiki/Dev:BackgroundAssets.framework
+Revision: 125876 (2022-10-14T16:38:00Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 16.0
+| classID = BA
+}}
+
+
+*  [https://developer.apple.com/documentation/backgroundassets Official Documentation]
+
+{{Navbox Frameworks}}

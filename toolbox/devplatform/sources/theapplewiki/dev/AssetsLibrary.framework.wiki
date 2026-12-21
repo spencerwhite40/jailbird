@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/Dev:AssetsLibrary.framework
+Revision: 292146 (2025-04-14T21:30:48Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 4.0
+| until = 9.0
+| classID = AL
+}}
+
+Deprecated as of iOS 9.
+
+*  [https://developer.apple.com/documentation/assetslibrary Official Documentation]
+
+{{Navbox Frameworks}}

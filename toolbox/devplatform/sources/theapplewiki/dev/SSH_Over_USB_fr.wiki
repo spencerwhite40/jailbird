@@ -1,0 +1,29 @@
+Source: https://theapplewiki.com/wiki/Dev:SSH_Over_USB/fr
+Revision: 160791 (2022-10-29T19:42:37Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+<small>'''Languages: [[Dev:SSH Over USB|English]] &bull; français &bull; [[Dev:SSH Over USB/th|ไทย]]'''</small>
+
+== SSH via USB en utilisant usbmuxd ==
+
+Testé sur OS X et Windows.
+
+Vous aurez besoin d'avoir installé python sur votre machine au préalable.
+
+* Allez sur  [http://marcansoft.com/blog/iphonelinux/usbmuxd/ usbmuxd] pour la source du paquet et décompresser le.
+* Allez dans votre dossier python-client
+* chmod +x tcprelay.py
+* Run ./tcprelay.py -t 22:2222
+Maintenant vous allez vous logger sur votre device via ssh root@localhost -p 2222
+
+L'option -t indique que tcprelay doit fonctionner et permet plus d'une connexion ssh sur le même port.
+
+Voir ./tcprelay.py --help pour plus d'options.
+
+== SSH via USB en utilisant iFunBox GUI (Windows uniquement) ==
+
+Cette fonction n'existe seulement que dans le  '''Windows build''' d'iFunBox.
+
+* Obtenez la dernière version de  Windows build d'[http://dl.i-funbox.com/ iFunBox] et installez la.
+* Cliquez sur "Quick Toolbox," puis "USB Tunnel."
+* Affecter des ports comme bon vous semble.

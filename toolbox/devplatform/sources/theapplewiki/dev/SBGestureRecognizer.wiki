@@ -1,0 +1,49 @@
+Source: https://theapplewiki.com/wiki/Dev:SBGestureRecognizer
+Revision: 180310 (2023-07-27T21:33:31Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBGestureRecognizer''' is a skeleton class used by [[Dev:SpringBoard|SpringBoard]] to recognize system-wide gestures. These gestures include multitasking gestures (iPad only) and the gesture to open Notification Center. SBGestureRecognizer in similar in many respects to [[Dev:UIGestureRecognizer|UIGestureRecognizer]], however, it is not a part of UIKit. Touch input is processed by [[Dev:backboardd|backboardd]], which must decide whether or not to forward the touch input to the current app, or to forward them to SpringBoard for processing by SBGestureRecognizer.<ref>https://ghostbin.com/paste/sgde8</ref>
+
+SBGestureRecognizer does not contain any initializers, and must be subclassed. As of iOS 6, there are only four subclasses of SBGestureRecognizer by default. These include:
+
+* '''SBFluidSlideGestureRecognizer''' -> '''SBPanGestureRecognizer'''
+
+* '''SBOffscreenSwipeGestureRecognizer'''
+
+* '''SBScaleGestureRecognizer'''
+
+== Types ==
+There are various types of SBGestureRecognizer. It can be retrieved from -[SBGestureRecognizer types] and used to filter your desired gesture recognizer when intercepting its touch events without knowing which class initializes it. Here is a list of all possible types on iOS 7.
+
+{| class="wikitable"
+|-
+! Bit mask
+! Type Description
+|-
+| 1 << 0
+| Suspend App
+|-
+| 1 << 1
+| Switcher
+|-
+| 1 << 2
+| Switch App
+|-
+| 1 << 3
+| Show Notifications
+|-
+| 1 << 4
+| Hide Notifications
+|-
+| 1 << 5
+| Dismiss Banner
+|-
+| 1 << 6
+| Show Control Center
+|}
+
+== References ==
+<references/>
+Notes: https://gist.github.com/kylehowells/9aeb36ea211f65c823d7
+
+{{occlass|library=SpringBoard.app|navbox=1}}

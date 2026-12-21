@@ -1,0 +1,13 @@
+Source: https://theapplewiki.com/wiki/Dev:Secure_Element
+Revision: 160814 (2022-10-30T22:29:11Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+The Secure Element is part of the NFC chip described in [[Dev:NFC|NFC]] and used to store the commands, signatures and cryptographic keys used in ApplePay transactions.
+
+The programming interface is spread across the following binaries:
+* /lib/exec/[[Dev:seld|seld]]
+* /usr/lib/libnfshared.dylib
+
+Unlike the PN548 element - the commands for the secure element appear to be embedded in the seld daemon.
+
+Communication to the secure element is performed through XPC calls to [[Dev:seld|seld]].

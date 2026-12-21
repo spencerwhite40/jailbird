@@ -1,0 +1,20 @@
+Source: https://theapplewiki.com/wiki/Dev:MediaPlayer.framework
+Revision: 292145 (2025-04-14T20:03:23Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 2.0
+| classID = MP
+| docs = [https://developer.apple.com/documentation/mediaplayer?language=objc Media Player]
+}}
+
+In Apple's words, "The Media Player framework provides facilities for playing movie, music, audio podcast, and audio book files."
+
+== Useful Links ==
+
+* [https://developer.apple.com/documentation/mediaplayer?language=objc Apple's documentation]
+* [http://developer.limneos.net/?framework=MediaPlayer.framework MediaPlayer.framework classdump]
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

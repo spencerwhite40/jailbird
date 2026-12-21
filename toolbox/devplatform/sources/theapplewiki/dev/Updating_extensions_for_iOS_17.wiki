@@ -1,0 +1,12 @@
+Source: https://theapplewiki.com/wiki/Dev:Updating_extensions_for_iOS_17
+Revision: 218038 (2024-07-08T09:02:27Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Let's collect knowledge like we've done [[:Category:Updating extensions|in the past]]. Feel free to paste in your notes and share what you've learned, even if they're a bit messy - somebody else can clean them up if needed. If you want to ask questions and share tips over chat with other developers, see [[Dev:Getting Help#Where to get help|Getting Help]].
+
+<!-- Adding something to this page? Remove the {{stub}} and this comment. Thanks! -->
+{{stub|software}}
+
+{{Navbox Updating Extensions}}
+
+[[Category:IOS 17]]

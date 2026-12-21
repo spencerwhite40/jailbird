@@ -1,0 +1,104 @@
+Source: https://theapplewiki.com/wiki/Dev:On-device_toolchains
+Revision: 216563 (2024-06-18T08:25:31Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+== iOS 16.0 Toolchains ==
+
+There are two main toolchains available, distributed on the [[Elucubratus]] and [[Procursus]] repositories respectively. 
+
+* '''Elucubratus''': Includes llvm, lldb, clang, ldid, tapi, libtapi, and cctools-port.
+* '''Procursus''': Install the build-essential package.
+
+== iOS 9.3 Toolchain ==
+
+The "iOS Toolchain" package on the BigBoss repo provides a useful toolchain capable of developing packages on jailbroken devices using the iOS SDK (tested up to the 9.3 SDK).
+
+It contains:
+
+* LLVM, Clang, and CompilerRT 3.7
+* LD64 253.3
+* Darwin CC Tools 877.5
+
+When used with Theos, it can produce binaries for arm, armv6, armv7, and armv7f using SDKs up to and including the iOS 6.1 SDK.
+
+== Comparison of available toolchains ==
+{{expand section|date=June 2024|Add Elucubratus and Procursus toolchains to the comparison}}
+
+{| class="wikitable"
+|-
+! 
+! iphone-gcc
+! LLVM+Clang for iOS
+|-
+! colspan="3" | General
+|-
+! Last updated
+| {{date|2008|07}}
+| {{date|2016|02|01}}
+|-
+! Maintainer
+| [[saurik]]
+| [[coolstar]]
+|-
+! Repository
+| [[Telesphoreo]]
+| [[BigBoss]]
+|-
+! colspan="3" | Compatibility
+|-
+! Architecture built for
+| arm
+| armv7
+|-
+! Supported architectures
+| arm, armv4t, armv6
+| armv4t, armv6, armv7, armv7f, armv7s, arm64
+|-
+! Default target
+| arm-apple-darwin9
+| armv7-apple-darwin14
+|-
+! Compiler version
+| GCC 4.0
+| LLVM 3.7.1
+|-
+! CCTools version
+| 286
+| 877.5
+|-
+! iOS SDK tools version
+| 2.0
+| 9.2
+|-
+! Maximum iOS SDK supported
+| 3.2
+| 9.3
+|-
+! colspan="3" | Features
+|-
+! C++ version supported
+| C++98
+| C++14
+|-
+! Objective-C supported
+| 2.0
+| 2.0
+|-
+! Objective-C blocks (4.0 SDK+)
+| {{no}}
+| {{yes}}
+|-
+! Objective-C ARC (5.0 SDK+)
+| {{no}}
+| {{yes}}
+|-
+! Objective-C literals & autosynthesize (5.1 SDK+)
+| {{no}}
+| {{yes}}
+|-
+! Linking with tbd files (9.0 SDK+)
+| {{no}}
+| {{yes}}
+|}
+
+[[Category:Development Tools]]

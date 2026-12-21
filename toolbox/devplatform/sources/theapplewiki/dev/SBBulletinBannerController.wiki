@@ -1,0 +1,25 @@
+Source: https://theapplewiki.com/wiki/Dev:SBBulletinBannerController
+Revision: 161215 (2022-11-14T19:04:05Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+SBBulletinBannerController can be used to post notifications to the user from a substrate tweak running inside Springboard.
+
+<syntaxhighlight lang="logos">
+BBBulletinRequest *bulletin = [[BBBulletinRequest alloc] init];  
+bulletin.sectionID =  @"com.application.identifier";  
+bulletin.title =  @"Title";  
+bulletin.message  = @"Message";  
+bulletin.date = [NSDate date];  
+SBBulletinBannerController *controller = [%c(SBBulletinBannerController) sharedInstance];
+if ([controller respondsToSelector:@selector(observer:addBulletin:forFeed:playLightsAndSirens:withReply:)])
+  [controller observer:nil addBulletin:bulletin forFeed:2 playLightsAndSirens:YES withReply:nil]; 
+else if ([controller respondsToSelector:@selector(observer:addBulletin:forFeed:)])
+  [controller observer:nil addBulletin:bulletin forFeed:2];
+[bulletin release];
+</syntaxhighlight>
+
+== References ==
+
+<references/>
+
+{{occlass|library=SpringBoard.app|navbox=1}}

@@ -1,0 +1,50 @@
+Source: https://theapplewiki.com/wiki/Dev:CFRunLoop
+Revision: 278652 (2025-01-15T03:19:23Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CFRunLoop''' and '''NSRunLoop''' are objects which represent the infinite loop associated with each thread for listening to input sources, timers, etc. and execute them when the event arrives. It is also known as [http://en.wikipedia.org/wiki/Event_loop event loops] outside Apple. 
+
+== Run loop modes ==
+Every thread has exactly one run loop, but each run loop has multiple ''modes''. Every input source can be added to one or more modes, and when that mode is run, only those sources will be listened. 
+
+The following are some run loop modes:
+{| class="wikitable"
+|-
+! Mode
+! Purpose
+! Part of common modes?
+|-
+| kCFRunLoopDefaultMode
+| The default run loop mode, almost encompasses every sources. You should always add sources and timers to this mode if there's no special reasons. Can be accessed with the symbol <tt>kCFRunLoopDefaultMode</tt> and <tt>NSDefaultRunLoopMode</tt>.
+| {{yes}} 
+|-
+| NSTaskDeathCheckMode
+| Used by [[Dev:NSTask|NSTask]] to check if the task is still running.
+| {{yes}}
+|-
+| _kCFHostBlockingMode<br />_kCFNetServiceMonitorBlockingMode<br />_kCFNetServiceBrowserBlockingMode<br />_kCFNetServiceBlockingMode<br />_kCFStreamSocketReadPrivateMode<br /> _kCFStreamSocketCanReadPrivateMode<br /> _kCFStreamSocketWritePrivateMode<br /> _kCFStreamSocketCanWritePrivateMode<br /> _kCFStreamSocketSecurityClosePrivateMode<br /> _kCFStreamSocketBogusPrivateMode<br />_kCFURLConnectionPrivateRunLoopMode<br />_kProxySupportLoadingPacPrivateMode<br />_kProxySupportSyncPACExecutionRunLoopMode<br />_kCFStreamSocketSecurityClosePrivateMode
+| Various private run loop modes used by [[Dev:CFNetwork.framework|CFNetwork]] for blocking operations
+| {{no}}
+|-
+| UITrackingRunLoopMode
+| UI tracking.
+| {{yes}}
+|-
+| GSEventReceiveRunLoopMode
+| Receiving system events.
+| {{no}}
+|-
+| com.apple.securityd.runloop
+| Communication with securityd. Used by [[Dev:SpringBoard.app|SpringBoard]] only.
+| {{no}}
+|-
+| FigPlayerBlockingRunLoopMode
+| QuickTime related.
+| {{no}}
+|}
+
+== External links ==
+
+* Official reference: http://developer.apple.com/iphone/library/documentation/CoreFoundation/Reference/CFRunLoopRef/Reference/reference.html {{webarchive|url=https://web.archive.org/web/20090721102206/http://developer.apple.com/iPhone/library/documentation/CoreFoundation/Reference/CFRunLoopRef/Reference/reference.html |date=1248171726 }}
+
+{{occlass|library=CoreFoundation.framework|navbox=1}}

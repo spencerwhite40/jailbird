@@ -1,0 +1,84 @@
+Source: https://theapplewiki.com/wiki/Dev:UIButton
+Revision: 278750 (2025-01-15T03:47:02Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIButton''' is a UI element, which is usually a button that the user can tap on to do some actions.
+
+== Button types ==
+{{function signature
+|signature=+(UIButton*)buttonWithType:(UIButtonType)type;
+|firmware=2.0 –
+}}
+There 6 documented button types and 9 undocumented button types
+{| class="wikitable"
+|-
+! Type
+! Class
+! Note
+|-
+| 0 (UIButtonTypeCustom)
+| UIButton
+|
+|-
+| 1 (UIButtonTypeRoundedRect)
+| UIRoundedRectButton
+|
+|-
+| 2 (UIButtonTypeDetailDisclosure)
+| UIButton
+| UITableNextButton.png / UITableNextButtonPressed.png
+|-
+| 3 (UIButtonTypeInfoLight)
+| UIButton
+| UIButtonBarInfo.png
+|-
+| 4 (UIButtonTypeInfoDark)
+| UIButton
+| UIButtonBarInfoDark.png
+|-
+| 5 (UIButtonTypeContactAdd)
+| UIButton
+| UIButtonBarContactAdd.png / UIButtonBarContactAddPressed.png
+|-
+| 100
+| [[Dev:UINavigationButton|UINavigationButton]]
+| style = 0
+|-
+| 101
+| UINavigationButton
+| style = 1
+|-
+| 102
+| UINavigationButton
+| style = 2
+|-
+| 110
+| [[Dev:UITexturedButton|UITexturedButton]]
+|
+|-
+| 111
+| [[Dev:UIGlassButton|UIGlassButton]]
+|
+|-
+| 112
+| UINavigationButton
+| style = 4
+|-
+| 113
+| UIRoundedRectButton
+| fillColor = [[Dev:UIColor|tableCellGroupedBackgroundColor]]
+|-
+| 114
+| [[Dev:UIPopoverButton|UIPopoverButton]]
+| Normal
+|-
+| 115
+| UIPopoverButton
+| Delete
+|}
+
+== References ==
+* Official documentation: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIButton_Class UIButton]
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIButton2.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

@@ -1,0 +1,100 @@
+Source: https://theapplewiki.com/wiki/Dev:UIDevice
+Revision: 278722 (2025-01-15T03:40:55Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIDevice''' is a singleton class that provides access to some properties of the current device. 
+
+== As a client to liblockdown ==
+Many important properties can be accessed via [[Dev:liblockdown.dylib|liblockdown]]. This can be used to bypass higher-level spoofing hacks. One has to use the liblockdown functions in MobileSubstrate initializers because UIKit was not ready at that time.
+
+{| class="wikitable"
+|-
+! UIDevice property
+! liblockdown key
+|-
+| model
+| kLockdownDeviceClassKey
+|-
+| localizedModel
+| kLockdownDeviceClassKey
+|-
+| uniqueIdentifier
+| kLockdownUniqueDeviceIDKey
+|-
+| buildVersion
+| kLockdownBuildVersionKey
+|-
+| systemVersion
+| kLockdownProductVersionKey
+|-
+| name
+| kLockdownDeviceNameKey
+|}
+
+== iPad mode (Wildcat) ==
+{{function signature
+|signature=@property(assign,nonatomic) BOOL isWildcat;
+|firmware=3.2 —
+}}
+iPad (codenamed Wildcat) has a drastically different user interface than iPhone/iPod touch, but all three share the same OS. In UIKit and [[Dev:SpringBoard.framework|SpringBoard]], this property is heavily used to determine which behavior should be used. 
+
+You should check against the public <code>userInterfaceIdiom</code> instead of using this property.
+
+== lsdidentifiers (Launch Services Daemon Identifiers) ==
+
+The identifiers are stored in the following file: <code>/private/var/db/lsd/com.apple.lsdidentifiers.plist</code>
+
+The launch services daemon (lsd) manages this file.
+
+{| class="wikitable"
+|-
+! property
+! lsdidentifiers key
+|-
+| advertisingIdentifier
+| LSAdvertiserIdentifier
+|-
+| identifierForVendor AppStore app
+| Vendor Name (e.g. Google, Inc.)
+|-
+| identifierForVendor Xcode deployed app
+| BundleID:[first parts of app's bundle ID] (e.g. com.malcolmhall)
+|-
+| identifierForVendor /Applications app or daemon
+| Path:[ExecutableName] (e.g. Path:pmpd)
+|}
+
+Each lsidentifiers key (except advertising) contains a dictionary using following keys:
+
+{| class="wikitable"
+|-
+! key
+! description
+|-
+| LSVendorIdentifier
+| a UUID (aka GUID)
+|-
+| LSApplications
+| In the case of Path: it is the list of paths e.g. /private/var/stash/Applications.zcoj2b/UDIDTest4.app/UDIDTest4. In the case of BundleID:[com.vendor] or VendorName it is a list of bundle IDs.
+|}
+
+It appears that when you install your app to /Applications, LaunchServices fills in the "identifierForVendor Xcode deployed app". However when you actually run your app and access the identifier, it then fills in the "identifierForVendor /Applications app" with a different ID and the app uses that one. This means you can't share the same ID for an app you are developing by both deploying from Xcode and also copying to /Applications. 
+
+A way to access the real identifierForVendor within an app launched from /Applications is to give the app the entitlement com.apple.lsapplicationproxy.deviceidentifierforvendor. Then add this:
+
+<syntaxhighlight lang=objc>
+@interface LSApplicationProxy 
++(id)applicationProxyForIdentifier:(id)arg1;
+-(NSUUID*)deviceIdentifierForVendor;
+@end
+ 
+NSString* realIdentifierForVendor = [[NSClassFromString(@"LSApplicationProxy") applicationProxyForIdentifier:[NSBundle mainBundle].bundleIdentifier] deviceIdentifierForVendor].UUIDString;
+</syntaxhighlight>
+
+These identifiers are backed up, however they will change if the user restores their backup to a new device, according to the Apple docs (but not fully verified). A Stack Overflow user [https://stackoverflow.com/questions/16520231/under-what-conditions-is-apples-advertisingidentifier-reset has done some testing].
+
+== References ==
+* Official reference: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIDevice_Class UIDevice]
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIDevice2.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

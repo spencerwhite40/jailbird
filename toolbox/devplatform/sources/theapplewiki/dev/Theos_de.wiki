@@ -1,0 +1,102 @@
+Source: https://theapplewiki.com/wiki/Dev:Theos/de
+Revision: 213378 (2024-03-26T08:22:40Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+<small>'''Languages: Deutsch &bull; [[Dev:Theos|English]]'''</small>
+
+'''Theos''' ist eine Sammlung aus Cross-Plattform-Entwicklungswerkzeugen um Software für iOS ohne Xcode entwickeln und weiterverteilen zu können. Es ist ein wichtiges Werkzeug für Entwickler, die sog. Tweaks und andere Erweiterungen entwickeln zu können; die Meisten benutzen Theos.
+
+== Overview ==
+
+Theos besteht aus einigen wichtigen Komponenten:
+
+* Einem Projektvorlagen-System ([[Dev:NIC|NIC]]), welches Vorlagen für verschiedene Projekte erstellen kann
+* Einem robusten Build-System auf Basis von GNU Make, welches direkt .deb-Dateien produzieren kann. Diese können im Cydia-Store vertrieben werden.
+* [[Dev:Logos|Logos]], einer Präprozessor-Bibliothek, welche das Entwickeln von MobileSubstrate-Erweiterungen einfach macht
+
+Theos wird in erster Linie für die Entwicklung von jailbreak-nahen Projekten benutzt (z.B. MobileSubstrat-Erweiterungen, PreferenceLoader bundles und Apps für Cydia), es kann jedoch auch für andere Verwendungszwecke eingesetzt werden. Möglich sind unter anderem die Entwicklung von SDK-basierten Apps ohne einen Mac oder Xcode zu benutzen. Theos läuft auf Windows, Linux, iOS und Mac OS X.
+
+Theos wird mit dem Skript [[Dev:Logify|Logify]] ausgeliefert. Dieses macht aus einer Objective-C Header-Datei einen Tweak der alle gefundenen Methoden "hookt" und jeden Aufruf in die syslog schreibt. Das ist sehr nützlich, um ohne viel "reverse-engineering" die Aufruf- und Hierarchiestrukturen der ge-Logify-ten Klasse herauszufinden.
+
+== Wo starte ich mit Theos ==
+
+Hauptartikel: [[Dev:Theos/Setup|Theos/Setup]].
+
+[http://stackoverflow.com/questions/6118814/is-there-anywhere-where-i-could-start-mobilesubstrate-tweaks-programming/11553722#11553722 Diese Stackoverflow-Antwort] könnte nützlich sein.
+
+Eine gute Dokumentation: [https://github.com/theiostream/theos-ref this Theos documentation by theiostream].
+
+== Theos variablen ==
+
+Man kann kannst Theos konfigurieren, indem man verschiedene Variablen in der Projekt-Makefile setzt. Alternativ kann man diese auch als Umgebungsvariable exportieren (dies beeinflusst alle Projekte!).
+
+''Unvollständig. Du kannst helfen, sie zu vervollständigen. [https://github.com/DHowett/theos/blob/master/documentation/makefiles.docbook Hier?]{{Dead link|date=July 2023 |bot=InternetArchiveBot |fix-attempted=yes }}''
+
+{| class="wikitable"
+|-
+! Variablenname
+! Beschreibung
+! Standardwert
+! Sonstiges
+|-
+| <code>THEOS</code>
+| Der Ordner, in dem Theos installiert wird. Hängt von vielen Faktoren ab.
+|
+* <tt>/opt/theos</tt> standardmäßig auf Mac OS und Linux
+* <tt>/var/theos</tt> standardmäßig auf iOS
+|
+|-
+| <code>PACKAGE_VERSION</code>
+| Die aktuelle Buildversion
+| <code>$(THEOS_PACKAGE_BASE_VERSION)-$(VERSION.INC_BUILD_NUMBER)</code>
+| [https://www.reddit.com/r/jailbreakdevelopers/comments/2mmc98/how_to_stop_theos_from_adding_a_build_number_to/cmd71fi/]{{Dead link|date=March 2024 |bot=InternetArchiveBot |fix-attempted=yes }}
+|-
+| <code>ARCHS</code>
+| Liste auf Chip-Architekturen, für die der Build kompiliert werden soll
+Mögliche Werte dieser Variable: <code>i386 x86_64 armv6 armv7 armv7s armv7f armv7v arm64</code>
+| 
+| 
+|-
+| <code>TARGET</code>
+| Die Target-Spezifikation für den aktuellen Build. Einige Werte können weggelassen werden.
+Format: <code>platform:compiler:sdk_version:deployment_version</code>
+| <code><local machine platform>:gcc:3.0:3.0</code>
+| 
+|-
+| <code>THEOS_DEVICE_IP</code>
+| Die IP-Adresse des Zielgerätes, um den Build über ssh zu installieren.
+| 
+| (Kann auch ein Hostname aus <code>~/.ssh/config</code> sein)
+|-
+| <code>THEOS_DEVICE_PORT</code>
+| Der ssh-Port des Zielgerätes.
+| <code>22</code>
+| 
+|-
+| <code>THEOS_BUILD_DIR</code>
+| Wohin die Builds (.deb-Dateien) nach dem kompilieren hin kommen.
+| <code>.</code>
+| 
+|-
+| <code>DEBUG</code>
+| Auf 1 setzen, um den Debug-Modus zu aktivieren.
+| undefiniert
+| 
+|}
+
+== Theos-Ordner ==
+
+''Unvollständig. Du kannst helfen, sie zu vervollständigen. [https://github.com/DHowett/theos/blob/master/documentation/makefiles.docbook Hier?]{{Dead link|date=July 2023 |bot=InternetArchiveBot |fix-attempted=yes }}''
+
+{| class="wikitable"
+|-
+! Pfad
+! Beschreibung
+! Sonstiges
+|-
+| <code>layout</code>
+| Der Pfad <tt>/</tt> auf dem Zielgerät. Nützlich für statische Ressourcen, die nicht im Installationsverzeichnis des Projektes landen sollten
+| 
+|}
+
+[[Category:Development Tools]]

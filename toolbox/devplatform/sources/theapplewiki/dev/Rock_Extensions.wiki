@@ -1,0 +1,19 @@
+Source: https://theapplewiki.com/wiki/Dev:Rock_Extensions
+Revision: 170562 (2023-01-31T15:04:31Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Package
+| developer = Rock Your Phone (Intelliborn)
+| package = com.rockyourphone.rockextensions
+| version = 1.01
+}}
+
+'''Rock Extensions''' is a fork of [[Dev:MobileSubstrate|MobileSubstrate]], which is notorious among the developers that make MobileSubstrate extensions behave erroneously. It cannot run on 3.x.
+
+== Difference with MobileSubstrate ==
+* [[Dev:Foundation.framework|Foundation.framework]] will always be loaded in Rock Extensions, while MobileSubstrate will not (in the newer versions). This may cause problems in some apps like Skype.
+* Rock Extensions has better crash handling than MobileSubstrate. For example, it features a crash reporter, and crashing extensions will be automatically disabled.
+* Rock Extensions uses an old fork of MobileSubstrate, which may miss some improvements.
+* Rock Extensions is closed-source.
+
+{{Navbox HookingLibs}}

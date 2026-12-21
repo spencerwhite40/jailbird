@@ -1,0 +1,88 @@
+Source: https://theapplewiki.com/wiki/Dev:UIApplication/Event_recording
+Revision: 161261 (2022-11-14T19:19:02Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+== Interface ==
+<syntaxhighlight lang="objc">
+@interface UIApplication
+-(void)_addRecorder:(id)recorder;
+-(void)_removeRecorder:(id)recorder;
+-(void)_playbackEvents:(NSArray*)events atPlaybackRate:(float)playbackRate messageWhenDone:(id)target withSelector:(SEL)selector;
+@end
+</syntaxhighlight>
+
+== Event recorder ==
+Event recording is supported by two private methods, <tt>-_addRecorder:</tt> and <tt>-_removeRecorder:</tt>. It uses the [http://en.wikipedia.org/wiki/Delegation_pattern delegation pattern]. The recorder object will be informed whenever an event arrives. There can be multiple event recorders.
+
+A recorder object must conform to the informal protocol
+<syntaxhighlight lang="objc">
+@protocol UIApplicationEventRecording
+-(void)recordApplicationEvent:(NSDictionary*)event;
+@end
+</syntaxhighlight>
+the argument ''event'' is the plist representation of the [[Dev:GSEvent|GSEvent]], converted using the <tt>GSEventCreatePlistRepresentation</tt> function.
+
+=== Example implementation ===
+This code will record events into the file <tt>events.plist</tt>.
+
+<syntaxhighlight lang="objc">
+@interface Recorder : NSObject {
+  NSMutableArray* eventList;
+}
+@end
+@implementation Recorder
+-(id)init {
+  if ((self = [super init]))
+    eventList = [[NSMutableArray alloc] init];
+  return self;
+}
+-(void)dealloc {
+  [eventList release];
+  [super dealloc];
+}
+-(void)save {
+  [eventList writeToFile:@"events.plist" atomically:YES];
+}
+-(void)recordApplicationEvent:(NSDictionary*)event {
+  [eventList addObject:event];
+}
+@end
+
+...
+
+// Start recording.
+Recorder* recorder = [[Recorder alloc] init];
+[[UIApplication sharedApplication] _addRecorder:recorder];
+
+...
+
+// Stop recording and save the files.
+[[UIApplication sharedApplication] _removeRecorder:recorder];
+[recorder save];
+[recorder release];
+</syntaxhighlight>
+
+== Event playback ==
+Event playbacks allows you to send recorded events back the UI elements. It can be used as a macro system, or UI unit testing.
+
+Playbacks are called through the <tt>-_playbackEvents:atPlaybackRate:messageWhenDone:withSelector:</tt> method.
+# The ''events'' is an NSArray of NSDictionary's (which are GSEvents). 
+# The ''playback rate'' is a number governing the speed the events will be sent. The larger the number, the faster it will go. By default you should pass 1.
+# The ''target'' is informed when the playback is done. The ''selector'' should have the signature
+<blockquote>
+<syntaxhighlight lang="objc">
+-(void)done:(NSDictionary*)info
+</syntaxhighlight>
+where the content of ''info'' is:
+* '''UIApplicationEventRecordingDeliveryTimeUserInfoKey''': An NSArray which contains the time where the corresponding event happened. 
+</blockquote>
+
+=== Example implementation ===
+Assume the events are recorded to <tt>event.plist</tt>:
+<syntaxhighlight lang="objc">
+NSArray* eventList = [NSArray arrayWithContentsOfFile:@"events.plist"];
+[[UIApplication sharedApplication] _playbackEvents:eventList atPlaybackRate:1.0f messageWhenDone:nil withSelector:NULL];
+</syntaxhighlight>
+
+== References ==
+* [http://networkpx.blogspot.com/2009/08/gsevent-recording-and-playback-in-30.html GSEvent Recording and Playback in 3.0].

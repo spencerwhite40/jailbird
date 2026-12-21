@@ -1,0 +1,49 @@
+Source: https://theapplewiki.com/wiki/Dev:Liblockdown.dylib
+Revision: 161168 (2022-11-14T18:41:27Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{lowercase}}
+
+'''liblockdown''' is a front end to communicate with the lockdown server ([[lockdownd]]). This front end can query, update or remove values in lockdownd. These values include system values such as the IMEI, UDID, etc.
+
+See also: [[Dev:libMobileGestalt.dylib|libMobileGestalt.dylib]].
+
+== Example ==
+<syntaxhighlight lang="c">
+LockdownConnectionRef connection = lockdown_connect();
+CFNumberRef totalBytes = lockdown_copy_value(connection, kLockdownDiskUsageDomainKey, kLockdownTotalDiskCapacityKey);
+lockdown_disconnect(connection);
+float totalBytes_float;
+CFNumberGetValue(totalBytes, kCFNumberFloatType, &totalBytes_float);
+printf("Size of your device = %.2g GB", totalBytes_float*1.0e-9);
+CFRelease(totalBytes);
+</syntaxhighlight>
+
+== Versions ==
+{| class="wikitable"
+|-
+! Firmware
+| 2.0
+| 2.1
+| 2.2
+| 3.0
+| 3.1
+| 3.2
+|-
+! SourceCache version
+| 285
+| 302.0.1
+| 313.1
+| 372.1
+| 394.3
+| 425.28
+|-
+! dylib version
+| colspan="6" | 1
+|}
+
+== References ==
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/liblockdown.h
+
+{{Navbox Frameworks}}
+[[Category:Dynamic Libraries]]

@@ -1,0 +1,48 @@
+Source: https://theapplewiki.com/wiki/Dev:PSEditingPane
+Revision: 161185 (2022-11-14T18:48:38Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''PSEditingPane''' is a subclass of [[Dev:UIView|UIView]] that provides custom code, instead of via [[Dev:PSSpecifier|PSSpecifier]]s, to manage the user interface. 
+
+== Editing pane in Specifier plist ==
+
+You may set the ''pane'' key of a specifier entry, so that when the specifier is tapped, your editing pane will be launched.
+
+An edit pane class is useless unless the ''detail'' key is [[Dev:PSDetailController|PSDetailController]] or its subclass is used. The edit pane itself is invoked in {{objcCall|PSDetailController|viewWillBecomeVisible:}}.
+
+In general, the ''pane'' can be not a subclass of PSEditingPane, but it must be a subclass of [[Dev:UIView|UIView]] and conforms to the informal protocol:
+
+<syntaxhighlight lang="objc">
+@protocol PSEditingPane
++(CGSize)defaultSize;
++(UIColor*)defaultBackgroundColor;
+-(void)setDelegate:(id)del;  // del usually is of type PSDetailController*
+@property(retain) PSSpecifier* preferenceSpecifier;
+@property(retain) id preferenceValue;
+-(BOOL)handlesDoneButton;    // return NO if you don't need a custom routine to save changes.
+-(BOOL)requiresKeyboard;
+@optional
+-(void)viewWillRedisplay;
+@end
+</syntaxhighlight>
+
+== Built-in editing panes ==
+
+The following panes are built-in in [[Dev:Preferences.framework|Preferences.framework]]:
+
+* PSMultiValueEditingPane (Include just a PSSegmentCell, useless by itself.)
+* PSTextEditingPane (A pane containing a text field and a keyboard.)
+
+and the following in [[Dev:Preferences.app|Preferences.app]]:
+
+* RegulatoryPane (A static image showing the device is FCC approved and in other countries as well.)
+* LegalMessagePane
+* TimeZonePane (Time zone selector. The returned value doesn't contain just time zone, but also city location.)
+* RingtonePane (Note that the ringtone will be played when selected.)
+
+== External links ==
+
+* Header: https://github.com/kennytm/iphone-private-frameworks/blob/master/Preferences/PSEditingPane.h
+
+{{occlass|library=Preferences.framework|navbox=1}}
+[[Category:Preferences]]

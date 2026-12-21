@@ -1,0 +1,40 @@
+Source: https://theapplewiki.com/wiki/ARMv7s
+Revision: 326507 (2026-02-18T08:16:00Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''ARMv7s''' is Apple's extension to [[ARMv7|ARMv7-A]], implemented by the [[A6]] and [[A6X]]. The "s" suffix refers to the CPU core in the A6 and A6X, codenamed "Swift" - the first to be designed in-house by Apple.
+
+The architecture is extended with instructions for VFPv4, Advanced SIMDv2, and integer division.<ref>https://web.archive.org/web/20210925121615/http://wanderingcoder.net/2010/07/19/ought-arm/</ref>
+
+It is reported by "hostinfo" as <code>armv7s</code>. Upon release of [[Xcode]] 4.5, the default list of architectures projects are compiled against was updated from <code>armv7</code> to <code>armv7 armv7s</code>. This was removed sometime after the introduction of [[ARM64]],{{when}} rendering it as <code>armv7 arm64</code>, likely due to the increase in compile time and binary size when building for all three architectures.
+
+== crt1.o Illegal Instruction ==
+Upon initially [[jailbreak]]ing the [[iPhone 5]], users found that some binaries would immediately crash on startup. When running from a bash shell, the user would see <code>Illegal instruction: 4</code>. It was determined that the build of crt1.o that had been released in [[Telesphoreo]]'s [[w:GNU Compiler Collection|GCC]] toolchain for [[ARMv6]] contained multiple uses of a non-standard opcode that was tolerated by all previous iPhone CPU cores, but not by the Swift core.<ref>https://web.archive.org/web/20140625222350/http://theiostream.tumblr.com/post/63923259800/patching-iphone-gcc-binaries-to-armv7s</ref><ref>https://github.com/theos/theos/issues/53</ref>
+
+A workaround to the issue is to patch and re-sign the binary in question:
+
+<syntaxhighlight lang="bash">
+sed -i 's/\x00\x30\x93\xe4/\x00\x30\x93\xe5/g;s/\x00\x30\xd3\xe4/\x00\x30\xd3\xe5/g;' foo
+ldid -s foo
+</syntaxhighlight>
+
+This changes the opcode in two instructions from <code>e4</code> to <code>e5</code>, as would otherwise be correctly produced by the compiler:
+
+<syntaxhighlight lang="diff">
+-000026a0   e4933000    ldr r3, [r3]
++000026a0   e5933000    ldr r3, [r3]
+
+-000027e0   e4d33000    ldrb    r3, [r3]
++000027e0   e5d33000    ldrb    r3, [r3]
+</syntaxhighlight>
+
+ARMv6 binaries linked by Apple's toolchain, and native ARMv7 and ARMv7s binaries linked by either toolchain, did not exhibit this issue.
+
+== External Links ==
+* [https://web.archive.org/web/20210925121615/http://wanderingcoder.net/2010/07/19/ought-arm/ Wandering Coder: A few things iOS developers ought to know about the ARM architecture] (archived)
+* [https://web.archive.org/web/20140625222350/http://theiostream.tumblr.com/post/63923259800/patching-iphone-gcc-binaries-to-armv7s theiostream: Patching iphone-gcc binaries to armv7s] (archived)
+
+== References ==
+<references />
+
+{{stub|hardware}}

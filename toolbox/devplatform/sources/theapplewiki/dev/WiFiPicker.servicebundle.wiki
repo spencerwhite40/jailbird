@@ -1,0 +1,7 @@
+Source: https://theapplewiki.com/wiki/Dev:WiFiPicker.servicebundle
+Revision: 160880 (2022-10-30T23:26:02Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+The '''WiFiPicker.servicebundle''' is a [[Dev:SpringBoard|SpringBoard]] plugin (found in /System/Library/SpringBoardPlugins)
+
+{{occlass|library=WiFiPicker.servicebundle|navbox=1}}

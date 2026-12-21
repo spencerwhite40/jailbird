@@ -1,0 +1,38 @@
+Source: https://theapplewiki.com/wiki/Dev:CTCall
+Revision: 278654 (2025-01-15T03:19:24Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CTCall''' is a set of APIs in [[Dev:CoreTelephony.framework|CoreTelephony.framework]] that is used to achieve various things related to phone calls.
+
+== Initiating a call ==
+To initiate a call without using [[Dev:MobilePhone.app|MobilePhone]], you can use the <tt>CTCallDial</tt> function.
+
+<syntaxhighlight lang=c>
+CFStringRef number = CFSTR("15555555555");
+CTCallRef call = CTCallDial(number);
+...
+CTCallHold(call);
+...
+CTCallResume(call);
+...
+CTCallDisconnect(call);
+
+</syntaxhighlight>
+
+The <tt>CTCallHold</tt>, <tt>CTCallResume</tt> and <tt>CTCallDisconnect</tt> (to end the call) functions can be used to hold call, resume a held call and end a call, respectively.
+
+* '''Note''': The phone number passed to <tt>CTCallDial</tt> must be normalized. For example, +1 (555) 555-5555 will become 15555555555 after normalization. You can use the [[Dev:CPPhoneNumber|CPPhoneNumberCopyNormalized]] function to normalize.
+
+== Getting the call history ==
+One can use the <tt>_CTCallCopyAllCalls</tt> function to get the call history as a list of CTCalls.
+<syntaxhighlight lang=c>
+CFArrayRef calls = _CTCallCopyAllCalls();
+NSLog(@"Calls: %@", calls);
+CFRelease(calls);
+</syntaxhighlight>
+
+== External links == 
+
+* Header: https://github.com/Cykey/ios-reversed-headers/blob/master/CoreTelephony/CTCall.h
+
+{{occlass|library=CoreTelephony.framework|navbox=1}}

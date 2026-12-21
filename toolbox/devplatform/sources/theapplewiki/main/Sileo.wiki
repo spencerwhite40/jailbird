@@ -1,0 +1,37 @@
+Source: https://theapplewiki.com/wiki/Sileo
+Revision: 222920 (2024-08-31T19:36:57Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox software
+| name = Sileo
+| title = Sileo
+| logo = [[File:Icon Sileo.png|170px]]
+| author = [https://x.com/elihwyma Amy]
+| released = {{Start date and age|2019|4|19|df=yes}}
+| latest release version = 2.5
+| latest release date = {{Start date and age|2023|6|8|df=yes}}
+| repo = {{URL|https://repo.getsileo.app}}
+| operating system = iOS
+| size = 2.76 MB
+| language = Afrikaans, Arabic, Catalan, Czech, Danish, German, Greek, English, Pirate English, Spanish, Finnish, French, Hebrew, Hungarian, Italian, Japanese, Korean, Malay, Norweigan Bokmål, Dutch, Polish, Portuguese, Portuguese (Brazil), Romanian, Russian, Serbian, Swedish, Thai, Turkish, Ukrainian, Vietnamese, Chinese, Simplified and Chinese, Traditional.
+| genre = Jailbreaking
+}}
+
+
+'''Sileo''' is an open source software installer created by Sileo Team ([https://www.twitter.com/cstar_ow CoolStar], [https://www.twitter.com/aesign_ Alessandro Chiarlitti] and [https://www.twitter.com/kabiroberai Kabir Oberai]) that uses the Debian [[APT]] system for package management. 
+
+Sileo supports all devices running iOS 12 and later.
+
+By default, Sileo includes third-party repos such as: a jailbreak-specific repo (e.g. Chimera, Odyssey, or Electra), bootstrap repo (e.g. Procursus or Elucubratus), Chariz, and Havoc. Prior to version 2.3, Packix took the place of Havoc, and the BigBoss and Dynastic repos were also included.
+
+
+
+== See Also ==
+* [[Sileo Errors]]
+
+
+{{Navbox Software}}
+
+[[Category:iOS Software]]
+[[Category:Jailbreaking]]
+[[Category:Package Manager]]

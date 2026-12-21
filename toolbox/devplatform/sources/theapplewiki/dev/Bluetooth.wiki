@@ -1,0 +1,15 @@
+Source: https://theapplewiki.com/wiki/Dev:Bluetooth
+Revision: 180402 (2023-08-01T02:52:30Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Useful resources for developing with Bluetooth private frameworks on iOS:
+
+* [https://code.google.com/p/btstack/ BTstack] - alternative Bluetooth stack for jailbroken devices, with SDP, RFCOMM, and, L2CAP APIs.
+
+* [https://github.com/michaeldorner/BeeTee BeeTee] - Demo application for bluetooth device scanning using the iOS private framework "BluetoothManager". (iOS 7 compatible)
+
+* [https://bitbucket.org/tristero/bluetooth-toggle-ios Bluetooth Toggle] {{webarchive|url=https://web.archive.org/web/20200622230554/https://bitbucket.org/tristero/bluetooth-toggle-ios |date=1592867154 }} - Uses iOS private framework "MobileBluetooth" to register and use lower-level Bluetooth calls (NOT iOS 7 compatible out of box).
+
+* [https://code.google.com/p/iphone-bluetooth/ iphone-bluetooth] - Useful info on using private framework "MobileBluetooth" for iOS 5/6 bluetooth monitoring, scanning, or development; also is a daemon to control native iPhone stack.
+
+* ''Add more here!''

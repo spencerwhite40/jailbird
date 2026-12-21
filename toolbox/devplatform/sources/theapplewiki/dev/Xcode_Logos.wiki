@@ -1,0 +1,71 @@
+Source: https://theapplewiki.com/wiki/Dev:Xcode_Logos
+Revision: 161309 (2022-11-14T20:28:02Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+== Using Logos and theos with Xcode ==
+[[Dev:Theos|Theos]] and Logos were designed to allow developers to do iOS development without Xcode, but many developers instead prefer to use Xcode because of its code highlighting and code completion functionality.
+This page contains methods to integrate Xcode with Theos.
+
+
+===crash-x's method ===
+I am sure many people have or will figure out better ways on how to do this, but for now I just want to get this started. 
+What I am posting is far from perfect, but is useable and I am sure it will be useful to some.
+I am using xCode just as a code editor and let theos handle everything else.<br />
+'''The basic steps are:'''<br />
+1. Use an Xcode project as a wrapper.<br />
+2. Logos .xm files have to be .mm files with .xmi symlinks.<br />
+3. Work around logos % directives breaking code completion.<br />
+
+==== 1. xcode project wrapper ====
+I am simply using LnL7's wrapper. Instructions on the github page
+https://github.com/LnL7/template-theosXcodeWrapper
+
+==== 2. xcode project wrapper ====
+Xcode does not accept .xm or .xmi files and does not complete code or highlight them. Xcode also does not accept symlinks. This means the actual files containing code have to be .mm. To make theos work with them, just create a symlink with the .xm or xmi filename and point theos' makefile to it.
+
+==== 3. Work around logos % directives breaking code completion ====
+Unfortunately just using the %hook and adding methods in that block confuses xcode and it does not highlight and code complete stuff.
+My solution for that problem is simply making xcode think that the hooked methods are in an @implementation block.
+My first attempt at that was something like:
+
+<syntaxhighlight lang="objc">
+
+#ifdef THEOS
+%group MyHooks
+%hook UIApplication
+#else
+@implementation UIApplication
+#endif
+
+- (void) openURL: (id) arg {
+	%orig;	
+}
+
+#ifdef THEOS
+%end
+%end
+#else
+@end
+#endif
+</syntaxhighlight>
+
+Add to your makefile:
+<syntaxhighlight lang= "bash">
+MyTweak_CFLAGS = -DTHEOS 
+</syntaxhighlight>
+
+This works, but it is ugly and just confused me while scrolling through the code.
+
+=== sticktron's method ===
+Xcode doesn't recognize the '''.x''' and '''.xm''' file extensions used by Logos, and therefore doesn't know how to apply syntax highlighting.<br>
+Adding support for a custom filetype in OS X is a bizarrely difficult process whereby you have to launch an application containing the new UTI registration information.<br>
+<br>
+Here is a simple application that registers .x and .xm files, available on GitHub:<br>
+Download [http://github.com/Sticktron/RegisterUTIsForLogos Source]<br>
+Download [http://github.com/Sticktron/RegisterUTIsForLogos/raw/master/Binaries/RegisterUTIsForLogosApp.zip Binary]<br>
+<br>
+''Instructions:''<br>
+Run the application, quit, and the new UTI will be registered system-wide.<br>
+Restart Xcode (or any other app) for it to recognize the new UTI.<br>
+Feel free to edit the Info.plist inside the app to add new UTIs for other filetypes you may need registered.
+<br>

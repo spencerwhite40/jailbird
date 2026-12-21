@@ -1,0 +1,37 @@
+Source: https://theapplewiki.com/wiki/Dev:SpringBoard
+Revision: 278678 (2025-01-15T03:19:33Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{about|the Objective-C class|the application|SpringBoard.app}}
+
+'''SpringBoard''' is the singleton class that manages the [[Dev:SpringBoard.app|SpringBoard]] application.
+
+== Monitoring Orientation of Top App ==
+Whenever the orientation of the top application is changed, <tt>-[SpringBoard noteUIOrientationChanged:display:]</tt> is called. Therefore, you can hook this method to be notified of the event.
+
+You can also hook SpringBoard's <tt>-(void)noteInterfaceOrientationChanged:(int)arg1 duration:(float)arg2</tt>
+
+== Orientation ==
+
+<tt>activeInterfaceOrientation</tt> shows present orientation  
+
+<tt>interfaceOrientationForCurrentDeviceOrientation</tt> shows the device orientation  
+
+Q: When will these be different?   
+
+A: If you have the device locked in portrait but a game plays in landscape these values will be different. activeInterfaceOrientation will be in landscape while interfaceOrientationForCurrentDeviceOrientation will still be in the locked portrait.
+
+== Sending messages to SpringBoard ==
+Because SpringBoard inherits from UIApplication, you can send messages to it as follows: <tt>[[SpringBoard sharedApplication] aMethod]</tt>
+
+== Getting the top SBApplication ==
+A reference to the top SBApplication may be obtained by using the following method: <tt>[[SpringBoard sharedApplication] _accessibilityFrontMostApplication]</tt>.
+
+== Monitoring when a new app or the homescreen is displayed ==
+
+Whenever a different app is displayed, <tt>frontDisplayDidChange:(id)newDisplay</tt> is called. <tt>newDisplay</tt> is a reference to the SBApplication of the displayed app if the app was switched to, or it is nil if the homescreen is now showing. However, in some situations, it may be a reference to a <tt>UIViewController</tt>. For example, when the lockscreen is shown, <tt>newDisplay</tt> references an instance of <tt>SBLockScreenViewController</tt>. Make sure you account this in your tweak.
+
+== References ==
+* Header: https://headers.cynder.me/index.php?sdk=ios/15.0&fw=PrivateFrameworks/SpringBoard.framework&file=Headers/SpringBoard.h {{webarchive|url=https://web.archive.org/web/20221007030955/https://headers.cynder.me/index.php?sdk=ios%2F15.0&fw=PrivateFrameworks%2FSpringBoard.framework&file=Headers%2FSpringBoard.h |date=1665112195 }}
+
+{{occlass|library=SpringBoard.app|navbox=1}}

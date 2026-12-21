@@ -1,0 +1,84 @@
+Source: https://theapplewiki.com/wiki/Dev:Updating_extensions_for_iOS_15/16
+Revision: 218027 (2024-07-08T08:59:11Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Let's collect knowledge like we've done [[:Category:Updating extensions|in the past]]. Feel free to paste in your notes and share what you've learned, even if they're a bit messy - somebody else can clean them up if needed. If you want to ask questions and share tips over chat with other developers, see [[Dev:Getting Help#Where to get help|Getting Help]].
+
+== Rootless ==
+{{main|Rootless}}
+
+The big change with iOS 15/16 is a transition to [[rootless]] jailbreaks. Due to the introduction of [[Signed System Volume]] in iOS 15, it is no longer feasible to continue installing packages to the system volume, located at <code>/</code>. Starting with [[palera1n]] 2.0, packages are now expected to be installed with a prefix of <code>/var/jb</code> on all file paths. This also critically comes with a change to the deb <code>Architecture</code> field, from <code>iphoneos-arm</code> to <code>iphoneos-arm'''64'''</code>, to differentiate "rootful" and "rootless" packages. (The architecture name is misleading - this does '''not''' change anything relating to arm64 packages prior to iOS 15.) If your package needs to support both, you can keep your existing package identifier. [[APT]] knows to install the latest version of your package that matches the device's architecture. Rootful packages '''will not''' install on rootless, and vice versa.
+
+Current versions of [[Sileo]] and [[Zebra]] fully support installing rootless packages. [[Cydia.app|Cydia]] will display duplicates of packages that are available in both architectures. However, installation will work as expected with either duplicate.
+
+Community support for rootless is still actively in progress. [[Dev:Theos|Theos]] has been updated with support; a rootless package can be built by setting <code>THEOS_PACKAGE_SCHEME=rootless</code>. [[Chariz]], [[Havoc]] and [[BigBoss]] repos support uploading rootless packages.
+
+== Developing tweaks for the palera1n tethered iOS 15.x JB ==
+
+This jailbreak is primarily a developer jailbreak and has certain restrictions.
+
+=== Procursus: New Signing Requirements ===
+
+iOS 15.0+ requires DER encoding of the entitlements, as such it is required that all tweaks are signed with an updated <code>ldid</code>. iOS 15.1+ adds a requirement on hash agility, added in <code>ldid</code> version <code>2.1.5-procursus3</code> which can be found [https://github.com/ProcursusTeam/ldid here].
+
+=== Low Power Mode ===
+
+iOS 15.0+ introduced a new framework for handling Low Power Mode called LowPowerMode.framework. Toggling Low Power Mode can be done via the <code>_PMLowPowerMode</code> class.
+
+<syntaxhighlight lang="objc">
+@interface _PMLowPowerMode : NSObject
++ (id)sharedInstance;
+- (NSInteger)getPowerMode; // 1 == Low Power Mode active
+- (void)setPowerMode:(NSInteger)arg0 fromSource:(id)arg1; // Source == @"SpringBoard"
+@end
+
+%hook ClassName
+- (void)toggleLowPower {
+    _PMLowPowerMode *lowPowerMode = [%c(_PMLowPowerMode) sharedInstance];
+    BOOL active = [lowPowerMode getPowerMode] == 1;
+    [lowPowerMode setPowerMode:!active fromSource:@"SpringBoard"];
+}
+%end
+</syntaxhighlight>
+
+== Framework Changes ==
+
+=== SpringBoardHome ===
+
+==== SBHIconGridSizeClassSizes ====
+
+This class is responsible for icon grid constraints.
+
+<code>SBHIconGridSizeClassSizes</code> in all arguments of methods and functions is now passed via pointer, instead of being passed as a raw struct.
+
+You can write code that supports both versions like so:
+
+<syntaxhighlight lang="objc">
+
+@interface SBIconListGridLayoutConfiguration : NSObject
+-(void)setIconGridSizeClassSizes:(SBHIconGridSizeClassSizes)sizes;
+@end
+
+@interface i15SBIconListGridLayoutConfiguration : NSObject
+-(void)setIconGridSizeClassSizes:(SBHIconGridSizeClassSizes *)sizes;
+@end
+
+...
+
+SBHIconGridSizeClassSizes sizes = { .small = { .columns = (short)widgetWidth(2, loadoutValueColumns), .rows = 2 },
+                                    .medium = { .columns = (short)widgetWidth(4, loadoutValueColumns), .rows = 2 },
+                                    .large = { .columns = (short)widgetWidth(4, loadoutValueColumns), .rows = 6 },
+                                    .extralarge = { .columns = (short)widgetWidth(4, loadoutValueColumns), .rows = 6 } };
+
+if (@available(iOS 15, *))
+    // Cast to the iOS 15 Interface so ARC allows us to compile this
+    // I need to double-check whether this actually needs to be allocated or whether passing it a stack pointer works fine.
+    [(i15SBIconListGridLayoutConfiguration *)config setIconGridSizeClassSizes:&sizes];
+else
+    [config setIconGridSizeClassSizes:sizes];
+</syntaxhighlight>
+
+{{Navbox Updating Extensions}}
+
+[[Category:IOS 15]]
+[[Category:IOS 16]]

@@ -1,0 +1,14 @@
+Source: https://theapplewiki.com/wiki/Dev:CFLog
+Revision: 255795 (2024-11-06T05:07:34Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CFLog''' is the backend of NSLog. It is useful for logging in apps where Foundation framework is not imported. 
+
+If you're writing a pure C framework, consider using [http://linux.die.net/man/3/syslog syslog(3)] {{webarchive|url=https://web.archive.org/web/20091017233032/http://linux.die.net/man/3/syslog |date=1255822232 }} instead.
+
+== External links ==
+
+* Official header of CFLog: http://opensource.apple.com/source/CF/CF-476.19/CFLogUtilities.h {{Webarchive|url=https://web.archive.org/web/20120605115714/http://opensource.apple.com/source/CF/CF-476.19/CFLogUtilities.h |date=2012-06-05 }}
+* Source code of CFLog: http://opensource.apple.com/source/CF/CF-476.19/CFUtilities.c {{Webarchive|url=https://web.archive.org/web/20120605115802/http://opensource.apple.com/source/CF/CF-476.19/CFUtilities.c |date=2012-06-05 }}
+
+{{occlass|library=CoreFoundation.framework}}

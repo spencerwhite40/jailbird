@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/Dev:CoreImage.framework
+Revision: 164216 (2022-12-21T05:19:27Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 5.0
+| classID = CI
+}}
+
+Image processing/analysis framework. 
+
+
+*  [https://developer.apple.com/documentation/coreimage Official Documentation]
+
+{{Navbox Frameworks}}

@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/Dev:CoreAudioKit.framework
+Revision: 164226 (2022-12-21T05:19:27Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 8.0
+| classID = AU
+}}
+
+Swift/ObjC++ framework for Audio related user interfaces.
+
+
+*  [https://developer.apple.com/documentation/coreaudiokit Official Documentation]
+
+{{Navbox Frameworks}}

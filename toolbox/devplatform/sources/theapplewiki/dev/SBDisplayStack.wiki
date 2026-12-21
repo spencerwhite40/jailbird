@@ -1,0 +1,32 @@
+Source: https://theapplewiki.com/wiki/Dev:SBDisplayStack
+Revision: 278674 (2025-01-15T03:19:32Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBDisplayStack''' was a private class in [[Dev:SpringBoard.app|SpringBoard]] that arranged [[Dev:SBDisplay|SBDisplay]]s until iOS 6. There were 4 display stacks, all being private and inaccessible directly, due to stripping. In iOS 6, the class was removed and replaced with [[Dev:SBWorkspace|SBWorkspace]]s for managing displays.
+As of 3.1, these 4 stacks were:
+{| class="wikitable"
+|-
+! VM address (3.1, armv6)
+! Stack name
+|-
+| *0x107540
+| __SBWPreactivateDisplayStack
+|-
+| *0x107544
+| __SBWActiveDisplayStack
+|-
+| *0x10753C
+| __SBWSuspendingDisplayStack
+|-
+| *0x107548
+| __SBWSuspendedEventOnlyDisplayStack
+|}
+
+If you want to use these stacks without hardcoding the pointer, you may hook <tt>-[SBDisplayStack init]</tt> and store a reference of the return values.
+
+== References ==
+
+<references/>
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/SpringBoard/SBDisplayStack.h
+
+{{occlass|library=SpringBoard.app|navbox=1}}

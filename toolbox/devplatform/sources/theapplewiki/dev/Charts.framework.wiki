@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/Dev:Charts.framework
+Revision: 164244 (2022-12-21T05:19:29Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 16.0
+| classID = Charts
+}}
+
+Charts.framework is a (pure) swift framework for constructing Charts.
+
+
+*  [https://developer.apple.com/documentation/charts Official Documentation]
+
+{{Navbox Frameworks}}

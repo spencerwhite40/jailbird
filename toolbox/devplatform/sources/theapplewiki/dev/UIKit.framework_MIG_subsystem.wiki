@@ -1,0 +1,49 @@
+Source: https://theapplewiki.com/wiki/Dev:UIKit.framework/MIG_subsystem
+Revision: 278684 (2025-01-15T03:19:35Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+This page lists all known [[Dev:MIG subsystem|MIG subsystem]]s of [[Dev:UIKit.framework|UIKit.framework]] in version 3.1. 
+
+== UIKit MIG Server ==
+=== General characteristics ===
+{| class="wikitable"
+|-
+! Bootstrap service name
+| ''appID''<tt>.UIKit.migserver</tt>
+|-
+! Subsystem server symbol
+| <tt>_UIXXUIKit_subsystem</tt>
+|-
+! Server prefix
+| _UIXX
+|-
+! Client prefix
+| UI
+|-
+! Routine IDs
+| 1,100,000 – 1,100,007
+|-
+! Routines count
+| 8
+|-
+! Client interface
+| [[Dev:UIKit.framework|UIKit.framework]] (used exclusively by [[Dev:SpringBoard.app|SpringBoard]])
+|}
+
+=== Routines ===
+{| class="wikitable"
+|-
+! ID !! Routine & Arguments
+! High-level server receiver
+! High-level client call
+{{MIGSubsysRow|1,100,000|HideTopMostMiniAlert|mach_port_t ''server'', int ''fenceID''|{{ObjcCall|_UIAlertManager|hideTopmostMiniAlert:|ClassMethod=1}}|{{ObjcCall|UIRemoteApplication|hideTopMostMiniAlert:}}}}
+{{MIGSubsysRow|1,100,001|ShowTopMostMiniAlert|mach_port_t ''server''|{{ObjcCall|_UIAlertManager|showTopmostMiniAlert|ClassMethod=1}}|{{ObjcCall|UIRemoteApplication|showTopMostMiniAlert}}}}
+{{MIGSubsysRow|1,100,002|StatusBarWillAnimateToHeight|mach_port_t ''server'', float ''height'', float ''duration'', int ''fenceID''|{{ObjcCall|UIApplication|statusBarWillAnimateToHeight:duration:fence:}}|{{ObjcCall|UIRemoteApplication|statusBarWillAnimateToHeight:duration:fence:}}}}
+{{MIGSubsysRow|1,100,003|SimpleRemoteAction|mach_port_t ''server'', int ''action''|{{ObjcCall|UIApplication|_postSimpleRemoteNotificationForAction:}}|{{ObjcCall|UIRemoteApplication|simpleRemoteActionDidOccur:}}}}
+{{MIGSubsysRow|1,100,004|SheetWithRemoteIdentifierDidDismiss|mach_port_t ''server'', const char* ''remoteID''|{{ObjcCall|UIApplication|_sheetWithRemoteIdentifierDidDismiss:|Category=UIApplication_RemoteSheet}}|{{ObjcCall|UIRemoteApplication|sheetWithRemoteViewIdentifierDidDismiss:}}}}
+{{MIGSubsysRow|1,100,005|RemoteNotificationRegistrationSucceeded|mach_port_t ''server'', void* ''token'', size_t ''tokenLength''|{{ObjcCall|UIApplicationDelegate|application:didRegisterForRemoteNotificationsWithDeviceToken:|isProtocol=1}}|{{ObjcCall|UIRemoteApplication|remoteNotificationRegistrationSucceededWithDeviceToken:}}}}
+{{MIGSubsysRow|1,100,006|RemoteNotificationRegistrationFailedWithError|mach_port_t ''server'', const char* ''domain'', int ''errorCode'', const char* ''localizedDescription''|{{ObjcCall|UIApplicationDelegate|application:didFailToRegisterForRemoteNotificationsWithError:|isProtocol=1}}|{{ObjcCall|UIRemoteApplication|remoteNotificationRegistrationFailedWithErrorDomain:code:localizedDescription:}}}}
+{{MIGSubsysRow|1,100,007|RemoteNotificationMessageDelivered|mach_port_t ''server''|{{ObjcCall|UIApplicationDelegate|application:didReceiveRemoteNotification:|isProtocol=1}}|{{ObjcCall|UIRemoteApplication|remoteNotificationMessageDelivered}}}}
+|}
+
+{{Navbox Classes|{{#titleparts:{{PAGENAME}}|1}}}}

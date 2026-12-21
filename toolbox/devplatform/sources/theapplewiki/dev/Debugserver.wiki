@@ -1,0 +1,166 @@
+Source: https://theapplewiki.com/wiki/Dev:Debugserver
+Revision: 216867 (2024-06-21T18:15:37Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{lowercase}}
+
+'''debugserver''' is a console app that acts as server for remote gdb or lldb debugging. It is installed when a device is marked for development. It can be found in <code>/Developer/usr/bin/debugserver</code>. This is also the process invoked by Xcode to debug applications on the device.
+
+If you're using iOS 7 or later, see [[Dev:Debugging on iOS 7|Debugging on iOS 7]] for more context.
+
+== Command line options ==
+
+ debugserver [<options>] host:<port> [<prog-name> <arg1> <arg2> ...]
+
+''options'' can be as follows:
+
+{| class="wikitable"
+|-
+! Option
+! Effect
+|-
+| <code>-a</code> ''process''
+| Attach <code>debugserver</code> to ''process''. The ''process'' can be a pid or executable name.
+|-
+| <code>-d</code> ''integer''
+| Assign the waitfor-duration.
+|-
+| <code>-f</code> ''?''
+| ?
+|-
+| <code>-g</code>
+| Turn on debugging.
+|-
+| <code>-i</code> ''integer''
+| Assign the waitfor-interval.
+|-
+| <code>-l</code> ''filename''
+| Log to file. Set ''filename'' to '''stdout''' to log to standard output.
+|-
+| <code>-t</code>
+| Use task ID instead of process ID.
+|-
+| <code>-v</code>
+| Verbose.
+|-
+| <code>-w</code> ''?''
+| ?
+|-
+| <code>-x</code> ''method'' <br /><code>--launch</code>=''method''
+| How to launch the program. Can be one of:
+* '''auto''': Auto-detect the best launch method to use.
+* '''fork''': Launch program using <code>fork(2)</code> and <code>exec(3)</code>.
+* '''posix''': Launch program using <code>posix_spawn(2)</code>.
+* '''backboard''': Launch program via BackBoard Services.
+The '''backboard''' option is only available in the closed-source version included in Xcode.
+|-
+| <code>--lockdown</code>
+| Obtain parameters from <code>lockdown</code> (?)
+|}
+
+== Patching for process attaching ==
+
+The vanilla <code>debugserver</code> lacks the <code>task_for_pid()</code> entitlement. For building and debugging your own apps on a properly provisioned device, this is not a problem; assuming your project and device are properly configured with your active iOS Developer Program, <code>debugserver</code> should have no trouble attaching to an app built and sent down to the device by Xcode. However, debugserver cannot attach to any other processes, including other apps from the App Store, due to lack of entitlement to allow <code>task_for_pid()</code>. An entitlement must be inserted into the binary to allow this. '''Note: The /Developer directory is actually a mounted read-only ramdisk. You cannot add any entitlements to the copy of debugserver installed there; it must be extracted to another directory and used from there.'''
+
+'''0.''' <code>cd ~</code>
+
+'''1.''' Save the following as <code>ent.xml</code>:
+<syntaxhighlight lang="xml">
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.springboard.debugapplications</key>
+	<true/>
+	<key>get-task-allow</key>
+	<true/>
+	<key>task_for_pid-allow</key>
+	<true/>
+	<key>run-unsigned-code</key>
+	<true/>
+</dict>
+</plist>
+</syntaxhighlight>
+
+'''2.''' Apply the entitlement with [[Dev:ldid|ldid]]:
+ ldid -Sent.xml debugserver
+
+== Attaching to a process ==
+
+'''1.''' On the device, type:
+ ./debugserver 0.0.0.0:1234 -a "YouTube"
+
+'''Example:'''
+ My-iPhone-5S:~ root# '''./debugserver *:1234 -a "YouTube"'''
+ debugserver-300.2 for arm64.
+ Attaching to process YouTube...
+ Spawning general listening thread.
+ Spawning kqueue listening thread.
+ Listening to port 1234 for a connection from *...
+
+'''2.''' On your Mac, launch lldb and type the following commands (but replace the IP with your device's IP):
+ platform select remote-ios
+ process connect connect://192.168.2.104:1234
+
+'''Example:'''
+ mbkim:Debug_Server Kim$ lldb
+ (lldb) '''platform select remote-ios'''
+   Platform: remote-ios
+  Connected: no
+   SDK Path: "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/DeviceSupport/7.0"
+  SDK Roots: [ 0] "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/DeviceSupport/4.2"
+ [...]
+  SDK Roots: [21] "/Users/Kim/Library/Developer/Xcode/iOS DeviceSupport/7.0.4 (11B554a)"
+ (lldb) '''process connect connect://192.168.2.104:1234'''
+ Process 2612 stopped
+ * thread #1: tid = 0x30d1e, 0x3ba51a84 libsystem_kernel.dylib`mach_msg_trap + 20, queue = 'com.apple.main-thread, stop reason = signal SIGSTOP
+     frame #0: 0x3ba51a84 libsystem_kernel.dylib`mach_msg_trap + 20
+ libsystem_kernel.dylib`mach_msg_trap + 20:
+ -> 0x3ba51a84:  pop    {r4, r5, r6, r8}
+    0x3ba51a88:  bx     lr
+ 
+ libsystem_kernel.dylib`mach_msg_overwrite_trap:
+    0x3ba51a8c:  mov    r12, sp
+    0x3ba51a90:  push   {r4, r5, r6, r8}
+ (lldb) '''po [[UIApplication sharedApplication] delegate]'''
+ <YTAppDelegate: 0x15e635a0>
+ (lldb) 
+
+=== Debugging through USB instead of WiFi ===
+
+If you find that debugging through WiFi is a little slow, or if you need to debug an app while WiFi is off, you can use usbmuxd to connect through USB. Refer to [[Dev:SSH Over USB|SSH Over USB]], replacing the source and destination ports with <code>1234</code> and using <code>localhost</code> instead of an IP.
+
+Connect with lldb:
+ (lldb) '''process connect connect://localhost:1234'''
+ Process 2612 stopped
+ ...
+
+== Example session (old instructions) ==
+
+'''Note: these instructions only work on iOS 6 and older. For iOS 7, follow the example above.'''
+
+'''1.''' Copy MobileNotes to your Mac, e.g. to <code>/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS3.1.sdk/Applications/MobileNotes.app/MobileNotes</code>.
+
+'''2.''' On the device, type:
+ ~/debugserver -x spring host:6789 /Applications/MobileNotes.app/MobileNotes
+This will launch MobileNotes and wait for the remote debugger.
+
+'''3.''' Launch the debugger and attach it to the remote process:
+If using '''GDB''':
+* On your Mac, launch <code>/Developer/Platforms/iPhoneOS.platform/Developer/usr/libexec/gdb/gdb-arm-apple-darwin</code>.
+* Type the following in <code>gdb</code>:
+ set shlib-path-substitutions / /Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS3.1.sdk/
+ file /Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS3.1.sdk/Applications/MobileNotes.app/MobileNotes
+ target remote-macosx 192.168.1.101:6789
+Where 192.168.1.101 should be replaced by the actual IP address of your device. The remote debug connection is now complete.
+
+If using '''LLDB''':
+* On your Mac, launch <code>lldb</code>.
+* Type the following in <code>lldb</code>:
+ platform select remote-ios
+ process connect connect://192.168.1.101:6789
+
+'''4.''' Enter <code>c</code> to continue and do whatever you want.
+
+== External links ==
+
+* [http://code.google.com/p/iphone-debugserver/ iphone-debugserver project]

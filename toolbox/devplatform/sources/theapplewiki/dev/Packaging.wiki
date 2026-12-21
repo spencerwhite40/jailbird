@@ -1,0 +1,259 @@
+Source: https://theapplewiki.com/wiki/Dev:Packaging
+Revision: 294540 (2025-06-01T13:01:30Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Packaging is the step prior to sharing or releasing a tweak/application/tool/library/theme. Here you put all your project files into a single nicely wrapped file that others can install on their devices.
+
+Cydia is based on Debian [[APT]] ([[w:Advanced Packaging Tool|Advanced Packaging Tool]]), so a lot of general documentation about packaging for APT also applies to packaging for Cydia.
+
+''To do: bring over [[Dev:MobileSubstrate Pitfalls#Packaging]] too.''
+
+== Best Practices ==
+
+* Do not create mobile-owned files and/or directories in your package. Stay out of [[Filesystem:/private/var/mobile|mobile's home directory]]!
+** All package files are installed as root. Your software should create any required files or directories at runtime.
+** This is doubly important for preferences. A user's preferences do not belong in a package: if preferences are stored in the package, they will be overwritten when you release an update, and deleted when the user uninstalls your software (even temporarily!)
+* Do not use postinst/preinst/extrainst_ for file management purposes!
+** Do not store in the package files or directories that your software could create.
+** Do not enforce permissions that your package should contain. dpkg uses an expressive packaging format that has support for permissions, ownership, and links. Use that support!
+* Make sure your package doesn't include hidden .DS_Store, ._*, or Thumbs.db files.
+** <code>export COPYFILE_DISABLE=1</code> will disable resource forks (._* files) being included on OS X with Theos.
+** Adding <code>find . -name '.DS_Store' -type f -delete</code> to your package staging commands will ensure they are deleted before packaging.
+* When building with Theos, use <code>make package FINALPACKAGE=1</code> when building a release you intend to upload to your repository.
+
+== Tools ==
+
+=== dpkg-deb ===
+
+Likely the most ideal software to use for packaging .debs. Part of the dpkg suite. 
+
+Some repo software requires the <code>-Zgzip</code> flag, so I would advise using this. 
+
+Example usage:
+
+<syntaxhighlight lang="bash">
+dpkg-deb --build -Zgzip -z9 my/tweak/staging/directory packages/
+</syntaxhighlight>
+
+This will build the contents of <code>my/tweak/staging/directory</code> (see [[#Staging|Staging]]) into a package located in the folder <code>packages</code>. 
+
+" To do: Add other utilities (.pl, .py, et al.) usage, etc). "
+
+== DEBIAN folder ==
+
+=== Control file ===
+
+{| class="wikitable"
+!width="21%"| Field
+!width="30%"| Example
+!width="47%"| Description
+|-
+| Package
+| <code>com.yourcompany.tweak</code>
+| Unique Identifier for your tweak. Should typically follow the standard format to avoid conflicting names
+|-
+| Name
+| <code>MyCoolTweak</code>
+| Name of your tweak, as displayed in package managers
+|-
+| Depends
+| <code>firmware (&gt;= 13.0), mobilesubstrate, preferenceloader</code>
+| Package identifiers of packages your tweak depends on
+|-
+| Version
+| <code>1.0.0</code>
+| Version of your tweak. See Semantic Versioning
+|-
+| Architecture*
+| <code>iphoneos-arm</code>
+| Architecture of your package. Use iphoneos-arm for rootful and iphoneos-arm64 for rootless.
+|-
+| Description
+| <code>An awesome MobileSubstrate tweak!</code>
+| A short description of your package
+|-
+| Maintainer
+| <code>Username &lt;email@example.com&gt;</code>
+| Displayed maintainer name and contact email
+|-
+| Author
+| <code>Username &lt;email@example.com&gt;</code>
+| Displayed author name and contact email
+|-
+| Section
+| <code>Tweaks</code>
+| Section (as displayed in the category browser per repo) the tweak falls under
+|-
+| Installed-Size*
+| <code>5392</code>
+| Unpacked size of your package. Your packager (Theos, et al.) should generate this.
+|-
+| Tag*
+| <code>cydia::commercial, compatible::ios13</code>
+| Tags for Cydia (version compatibility, should we color it blue, etc)
+|-
+| Icon
+| <code><nowiki>https://example.com/com.yourcompany.tweak/icon@3x.png</nowiki></code>
+| Link (url) to an image to be used to represent your package
+|-
+| Depiction
+| <code><nowiki>https://example.com/com.yourcompany.tweak/</nowiki></code>
+| Link to a webpage displayed in your package manager
+|}
+
+Fields with a * are typically added by your repo. Verify yourself with your repo as to which fields need to be added by you and which are added by the repository.
+
+If you need to list dependencies or conflicting packages, Debian's packaging manual may be useful (because Cydia packaging is based on Debian packaging): [https://www.debian.org/doc/debian-policy/ch-relationships.html#s-depsyntax Syntax of relationship fields], [https://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps Dependencies], [https://www.debian.org/doc/debian-policy/ch-relationships.html#s-conflicts Conflicts] -- or if you're submitting this package to a default repository, you can just ask your repository maintainer for help with this.
+
+For information on the package version format and how versions are sorted, see [https://manpages.ubuntu.com/manpages/jammy/en/man7/deb-version.7.html this page] of the Debian packaging manual.
+
+=== Other files ===
+
+You can add <code>preinst</code>, <code>postinst</code>, <code>extrainst_</code>, <code>prerm</code>, and <code>postrm</code> files to run scripts at various points of the package installation and uninstallation lifecycle. It's important to be conservative with this code - as [[Dev:Best Practices|Best Practices]] explains, "Do not use postinst/preinst/extrainst_ for file management purposes! Do not store in the package files or directories that your software could create. Do not enforce permissions that your package should contain. dpkg uses an expressive packaging format that has support for permissions, ownership, and links. Use that support!"
+
+If your package scripts have problems, especially upon uninstallation, this can be very frustrating for your user because that can be very hard to fix for them. You don't want to cause the dreaded [[Cydia_Errors#subprocess_pre-removal_script_returned_error_exit_status_.5Bnumber.5D|"subprocess pre-removal script returned error" and "Sub-process /usr/bin/dpkg returned an error code"]] error messages. A related unfortunate reality is that if your package has complex scripts, that can increase the chances that if a pirate repository poorly repackages your tweak, somebody doing "try before they buy" can run into those error messages and get frustrated.
+
+Documentation about these scripts in the Debian packaging manual: [https://www.debian.org/doc/manuals/debian-faq/pkg-basics.en.html#maintscripts basics] and [https://www.debian.org/doc/debian-policy/ch-maintainerscripts.html more info].
+
+==== extrainst_ ====
+<code>extrainst_</code> is a custom extension included in [[Telesphoreo]] builds of dpkg, and other distributions based on it, including [[Elucubratus]] and [[Procursus]]. It can be used in situations where the standard set of dpkg maintenance scripts (<code>preinst</code>, <code>postinst</code>, <code>prerm</code>, and <code>postrm</code>) are not sufficient.
+
+It is documented in [[User:saurik|saurik]]'s original [https://web.archive.org/web/20230204151317/http://www.telesphoreo.org/pipermail/cydia-packagers/2008-September/000249.html announcement thread]:
+
+<blockquote>
+I get a lot of requests for things like "I want to run stuff after the install, but only on install, not on upgrade". APT/dpkg is miserable at this. Its sad, but true. It has a file called postinst, but postinst is really designed for reconfiguring a package, not for installing it: its called /long after/ the package is installed (like, APT will go on and install more things and then queue up the postinst files to the very end) and it doesn't /really/ know anything about the package.
+
+Example: in a postinst you know that the previous configuration on disk was from version 1.0, but not that 1.0 itself was actually on disk. And if you are a new install it still tells you that /you're/ already the configuration there (which is really just a stupid semantic).
+
+/So/, after dealing with an issue in a package with _BigBoss_, I have decided to do something about this: I have added to dpkg a new script called extrainst_. This script takes one of two arguments: install or upgrade (in which case you also get the version you are upgrading from), and is designed to completely ignore configuration files (so if you were previously in a configuration file only state that isn't considered "installed"). I believe that this new script now provides a very simple conceptualization for how you do "extra stuff" during an install.
+
+In fact, if you are previously coming from Installer, this script will likely feel like "ahhhh".
+
+To use this new script (which yes, really ends in an underscore) your package should <code>Pre-Depends: dpkg (>= 1.13.25-5)</code>. This will make it so that that version of dpkg is actually available during the install and is used to run the scripts. (Yes, this will work even during the install using the old version of dpkg to upgrade dpkg and then switching to the new version of dpkg to install your script ;P).
+
+If this script fails then the install is considered to not have worked and the installation procedure will get rolled back (files will get removed, replaced back to the backup copies if it was an upgrade, and a million random scripts will get called with irritatingly complicated to remember arguments).
+
+(Note that this version of dpkg isn't up right now, but will be up within an hour or two: i.e., long before any of you is likely to bother to try to use it ;P).
+
+An example extrainst_:
+
+<syntaxhighlight lang="c">
+#!/bin/sh
+
+if [ $1 = install ] || [ $1 = upgrade ]; then
+    do_something awesome
+fi
+
+if [ $1 = upgrade ] && [ $2 = 1.0-4 ]; then
+   fix_bug_in old version
+fi
+</syntaxhighlight>
+</blockquote>
+
+==== Telling Cydia to respring/reboot etc. after install ====
+Using the <code>postinst</code>, <code>postrm</code>, or <code>extrainst_</code> maintenance script, a package can prompt the user for certain post-install commands. These are named "finish" states.
+
+Finish states are only supported by GUI package managers such as [[Cydia Installer|Cydia]], [[Sileo]], and [[Zebra]], and do not have any effect when the package is installed by any other means, such as by using <code>apt</code>, <code>apt-get</code>, or <code>dpkg</code> directly.
+
+If multiple packages specify a finish state, the highest one is chosen.
+
+{| class="wikitable"
+|+ <code>finish</code> Commands
+! Index
+! Command
+! Behavior
+! Notes
+|-
+! 0
+| <code>return</code>
+| No action - return to package manager
+|
+|-
+! 1
+| <code>uicache</code>
+| Clear the [[LaunchServices]] application icon cache
+| No longer implemented, as this is triggered automatically when installing an application to [[Filesystem:/Applications|/Applications]].
+|-
+! 2
+| <code>reopen</code>
+| Exit the package manager
+| Despite the name, no package manager implements reopening itself after exiting.
+|-
+! 3
+| <code>restart</code>
+| rowspan="2" | Restart [[SpringBoard]] (or equivalent system app)
+| rowspan="2" | Historically, <code>restart</code> restarted SpringBoard, but did not reload the [[Filesystem:/System/Library/LaunchDaemons/com.apple.SpringBoard.plist|launch daemon]]. <code>reload</code> was used for this purpose. Now, restart and reload are equivalent.
+|-
+! 4
+| <code>reload</code>
+|-
+! 5
+| <code>reboot</code>
+| Restart the device
+| On iOS 11.0+, reboots userspace (all processes are restarted; kernel stays running). Otherwise, does a full device reboot.
+|}
+
+Use the following maintenance shell script to specify a finish state:
+
+<syntaxhighlight lang="bash">
+#!/bin/sh
+# https://theapplewiki.com/wiki/Dev:Packaging
+finish() {
+	f="$1"
+
+	# No control fd: bail out
+	[ -z "$f" ] || [ -z "$CYDIA" ] && return
+	read -r fd ver <<EOT
+$CYDIA
+EOT
+
+	# Cydia control fd version < 1: bail out
+	[ "$ver" -ge 1 ] || return
+
+	echo "finish:${f}" >&$fd
+}
+
+finish restart
+exit 0
+</syntaxhighlight>
+
+Or if your maintenance script is a C program:
+
+<syntaxhighlight lang="c">
+#include <stdio.h>
+#include <stdlib.h>
+
+void finish(char *cmd) {
+	const char *cydia = getenv("CYDIA");
+	if (cydia == NULL) {
+		return;
+	}
+
+	int fd, version;
+	if (sscanf(cydia, "%d %d", &fd, &version) != 2 || version < 1) {
+		return;
+	}
+
+	FILE *fout = fdopen(fd, "w");
+	if (fout == NULL) {
+		return;
+	}
+
+	fprintf(fout, "finish:%s\n", cmd);
+	fclose(fout);
+}
+
+// Example main program:
+int main(int argc, char *argv[]) {
+	finish("restart");
+	return 0;
+}
+</syntaxhighlight>
+
+== Troubleshooting ==
+
+=== dpkg-deb ===
+
+=== Infinite upgrade ===
+
+If your Package Manager (Cydia, et al.) continuously shows a pending upgrade, there may be an error in your control file. This can be caused by a missing <code>Installed-Size</code> field. If you've packaged your tweak/theme manually, be sure to include this field.

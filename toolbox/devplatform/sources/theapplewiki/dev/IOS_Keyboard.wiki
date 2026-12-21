@@ -1,0 +1,108 @@
+Source: https://theapplewiki.com/wiki/Dev:IOS_Keyboard
+Revision: 160687 (2022-10-28T20:17:20Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+The '''iOS Keyboard''' is very complex but one of the most important elements of iOS.
+
+See also: [[Dev:UIPeripheralHostView|UIPeripheralHostView]], [[Dev:UIKeyboardImpl|UIKeyboardImpl]].
+
+== Sizes==
+
+These are approximate measurements in pixels.
+
+''Maybe it should be measured in points?''
+
+=== Portait (iPhone, default English US keyboard) ===
+
+Sizes:
+
+{| class="wikitable"
+! Item
+! Width
+! Height
+|-
+|Keyboard
+| 320
+| 216
+|-
+|Keycaps
+| 15.1
+| 18.8
+|-
+|Shift
+| 18.8
+| 18.8
+|-
+|123
+| 18.8
+| 18.8
+|-
+|Globe
+| 18.8
+| 18.8
+|-
+|Dictation
+| 15.1
+| 18.8
+|-
+|Space Bar
+| 7.1
+| 18.8
+|-
+|Return
+| 4.1
+| 18.8
+|-
+|Delete
+| 18.8
+| 18.8
+|}
+
+Spacing:
+
+{| class="wikitable"
+! Item
+! Width
+|-
+|Space between 2 keycaps
+| 7.5
+|-
+|Space between left edge of screen and Q
+| 7.5
+|-
+|Space between shift and Z
+| 7.5
+|-
+|Space between delete and M
+| 7.5
+|-
+|Space from left edge to A
+| 11.3
+|-
+|Space from right edge to L
+| 11.3
+|-
+|Space from top edge to first row
+| 7.5
+|-
+|Space from bottom edge to last row
+| 2
+|}
+
+=== Landscape (iPhone, default English US keyboard) ===
+
+Sizes:
+
+{| class="wikitable"
+! Item
+! Width
+! Height
+|-
+| Keyboard
+| 480 (3" devices) or 568 (4" devices)
+| 162
+|}
+
+== External links ==
+
+* http://www.idev101.com/code/User_Interface/keyboard.html

@@ -1,0 +1,226 @@
+Source: https://theapplewiki.com/wiki/Dev:Compiling_iOS_applications_on-device
+Revision: 220625 (2024-08-02T12:30:59Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+This article will be useful to anyone that does not have or want to buy a Mac to compile apps or does not want to pay the $100/year fee to run code on your own device.
+
+You don't even need a secondary desktop or a laptop to do this! However it is not recommended to physically code the app directly on-device using the virtual keyboard and iFile/MobileTerminal, unless if you're a masochist or something.
+
+== Prerequisites ==
+
+Acquire an iOS device with iOS 5 or higher and jailbreak it.
+
+This technically could work with lower iOS versions, but the available toolchain on Cydia was compiled for iOS 5.
+
+== Creating an "app" on the homescreen ==
+
+In order to draw you in, we'll start with the easy bit first. This will just put an icon on your homescreen. No coding required for this section.
+
+Run these commands (as <code>root</code>, default password <code>alpine</code>):
+
+<syntaxhighlight lang="bash">
+cd /Applications
+mkdir Test.app
+cd Test.app
+touch Test
+chmod +x Test
+</syntaxhighlight>
+
+Then create a file <code>Info.plist</code> in <code>/Applications/Test.app/</code> with the following contents:
+
+<syntaxhighlight lang="xml">
+<dict>
+    <key>CFBundleExecutable</key>
+    <string>Test</string>
+
+    <key>CFBundleIdentifier</key>
+    <string>net.iphonedevwiki.test</string>
+
+    <key>CFBundleName</key>
+    <string>LOL</string>
+
+</dict>
+</syntaxhighlight>
+
+Then <code>login</code> as <code>mobile</code> (default password <code>alpine</code>) and run:
+
+<syntaxhighlight lang="bash">
+uicache
+</syntaxhighlight>
+
+If you did everything right, once the command is done running you should see this on your homescreen:
+
+[[File:32b04b5cf33cd6f4790d106e3defc533.png]]
+(On iOS 6 and lower, there would be no lines in the white square)
+
+When you try to open the app, it will crash!
+
+That's because your app doesn't have any actual code in it, it's just an empty file so it automatically exits. That's where installing the toolchain comes in, so we can actually write and compile code that runs on iOS.
+
+== Install the toolchain ==
+
+Open Cydia and install these:
+
+* Tape archive
+* iOS toolchain
+* OpenSSH
+* wget
+
+Or just run <syntaxhighlight lang="bash">apt-get install tar org.coolstar.iostoolchain openssh wget</syntaxhighlight> as <code>root</code> (default password: <code>alpine</code>). Make sure to change the root and mobile passwords after installing OpenSSH.
+
+== Get the SDK ==
+
+Choose the SDK you want from here: https://github.com/theos/sdks/archive/90da5632a2045275b9cc1295ad5a1bdb36f2dfca.zip
+
+If the SDK you want isn't in there, you can extract the SDK from Xcode yourself. See [[Dev:Retrieving SDKs|Retrieving SDKs]].
+
+You can use any SDK you want (like iOS 2) as long as they have the frameworks you need, however it is recommended you use the iOS 7 SDK or later as the lower ones do not support arm64 (optimized for iPhone 5s and higher).
+
+Unzip the file, then copy iPhoneOS9.3.sdk to your device, I recommend creating a folder <code>/var/sdks</code> and putting it there.
+
+Then SSH into your device (user: <code>root</code> or <code>mobile</code>, default password: <code>alpine</code> for both) and run these commands:
+
+<syntaxhighlight lang="bash">
+cd /var/sdks
+ln -s iPhoneOS9.3.sdk Latest.sdk
+</syntaxhighlight>
+
+Boom. Your device can now compile iOS applications!
+
+== Finally, writing an actual working app ==
+
+This will not be the best written app in the world, but it will have enough explanation for you to understand what you need to do if you want multiple files.
+
+Make a folder in <code>/var/mobile</code> called <code>code</code> (or something), just somewhere to hold your code.
+
+Change directory into this folder and make 3 files: <code>main.m</code>, <code>TestLabel.h</code>, and <code>TestLabel.m</code>.
+
+=== <code>main.m</code> ===
+
+<syntaxhighlight lang="objc">
+#import <UIKit/UIKit.h>
+#import "TestLabel.h"
+
+@interface TestAppDelegate : UIResponder <UIApplicationDelegate>
+@property (nonatomic, strong) UIWindow *window;
+@end
+
+int main(int argc, char *argv[])
+{
+    @autoreleasepool
+    {
+        return UIApplicationMain(argc, argv, nil, NSStringFromClass(TestAppDelegate.class));
+    }
+}
+
+@implementation TestAppDelegate
+@synthesize window=_window;
+
+-(BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    self.window = [UIWindow.alloc initWithFrame:UIScreen.mainScreen.bounds];
+    self.window.backgroundColor = UIColor.redColor;
+
+    UILabel *label = [[TestLabel alloc] initWithBackgroundColor:self.window.backgroundColor];
+    [self.window addSubview:label];
+    [label release];
+
+    [self.window makeKeyAndVisible];
+
+    return true;
+}
+
+@end
+</syntaxhighlight>
+
+=== <code>TestLabel.h</code> ===
+
+<syntaxhighlight lang="objc">
+#import <UIKit/UIKit.h>
+
+@interface TestLabel : UILabel
+-(instancetype)initWithBackgroundColor:(UIColor *)backgroundColor;
+@end
+</syntaxhighlight>
+
+=== <code>TestLabel.m</code> ===
+
+<syntaxhighlight lang="objc">
+#import "TestLabel.h"
+
+@implementation TestLabel
+-(instancetype)initWithBackgroundColor:(UIColor *)backgroundColor
+{
+    if(self == [self init])
+    {
+        self.backgroundColor = backgroundColor;
+        self.textColor = UIColor.whiteColor;
+        self.text = @"rofl";
+        self.frame = CGRectMake(20,20,300,300);
+    }
+    return self;
+}
+@end
+</syntaxhighlight>
+
+== Compiling the code ==
+
+Run these commands:
+
+<syntaxhighlight lang="bash">
+clang -isysroot /var/sdks/Latest.sdk \
+      -c main.m
+clang -isysroot /var/sdks/Latest.sdk \
+      -c TestLabel.m
+clang -isysroot /var/sdks/Latest.sdk \
+       -framework Foundation \
+       -framework UIKit \
+       main.o TestLabel.o \
+       -o Test
+</syntaxhighlight>
+
+== Installing the app you compiled ==
+
+If you didn't get any errors, when you list the contents of the directory with your code in it you should see this:
+
+<syntaxhighlight lang="bash">
+main.m TestLabel.m TestLabel.h main.o TestLabel.o Test
+</syntaxhighlight>
+
+Copy <code>Test</code> into /Applications/Test.app/ and overwrite the old empty <code>Test</code> file you created earlier.
+
+Then, go ahead and open the app again and you should see this:
+
+[[File:4fd0b2623ffbdcb5c19e5e959bb25344.png|200px]]
+
+WAU, that AMAZING!!!1!
+
+== Other details ==
+
+=== Using other frameworks ===
+
+For example, if you wanted to use AVFoundation, add the <code>-framework AVFoundation</code> flag during the last compile step (similar to how I used <code>-framework UIKit</code> and <code>-framework Foundation</code>). 
+
+=== Removing the black letterboxing on 4-inch devices ===
+
+To get the app to use the entire screen real-estate you need to add a file named <code>Default-568h@2x.png</code> to <code>/Applications/Test.app/</code>. The file needs to be 640x1136 pixels. Instead of creating it yourself, you could just copy it in from another application (like <code>/Applications/Cydia/Default-568h@2x.png</code>).
+
+You will also need to run <code>uicache</code> again as <code>mobile</code> in order to see these changes take effect.
+
+=== Enabling automatic reference counting (ARC) ===
+
+Add the <code>-fobjc-arc</code> flag when compiling.
+
+=== Icons, default backgrounds, entitlements, iPad compatibility, etc ===
+
+Check out [https://developer.apple.com/library/ios/documentation/General/Reference/InfoPlistKeyReference/Introduction/Introduction.html Apple's documentation] on the subject. You can also look in any of the other <code>Info.plist</code>s in the <code>/Applications/</code> directory on your device! <code>Cydia.app</code> would be a good place to start.
+
+Every change to <code>Info.plist</code> or  the application's icons must be followed by the command <code>uicache</code> as <code>mobile</code> in order to see changes take effect.
+
+=== Uninstalling ===
+
+Delete it from <code>/Applications/</code> and run <code>uicache</code> as <code>mobile</code> again. iOS thinks it's a system app, so you can't delete it like a normal iOS app.
+
+=== Getting it on the App Store ===
+
+lol

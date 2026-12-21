@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/Dev:CHIP.framework
+Revision: 160611 (2022-10-28T13:01:50Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = ?
+| classID = chip
+}}
+
+
+While CHIP is a "public framework", it has no documentation. It is a C/C++ framework.
+
+Within the OS, it's primarily used within [[Dev:HomeKitDaemon.framework|HomeKitDaemon.framework]], and appears to be a Bluetooth communication helper.
+
+{{Navbox Frameworks}}

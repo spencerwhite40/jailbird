@@ -1,0 +1,46 @@
+Source: https://theapplewiki.com/wiki/Dev:SBStatusBarController
+Revision: 161227 (2022-11-14T19:06:36Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBStatusBarController''' is a singleton class that manages the status bar in iOS 3.0 - 3.2. You can access the singleton instance with the nonstandard method as follows:
+<syntaxhighlight lang="objc">
++(id)sharedStatusBarController
+</syntaxhighlight>
+
+== Double Height Status Bar ==
+
+There are a few methods used generally for a double height status bar.
+
+==== Activation ====
+{{Function signature|signature=- (void)setDoubleHeightMode:(int)mode glowAnimationEnabled:(BOOL)enabled bundleID:(NSString *)id;|firmware=3.0 – 3.2}}
+{{Function signature|signature=- (void)setDoubleHeightMode:(int)mode glowAnimationEnabled:(BOOL)enabled bundleID:(NSString *)id priority:(int)priority;|firmware=3.0 – 3.2}}
+These methods activate and deactivate the double height status bar. The parameters are as follows:
+* '''mode''': Generally, color of the status bar. Options are listed below:
+** '''1''': Green, fixed text: "Touch to return to call".
+** '''2''': Red. Text is in the form "PREFIX STATUS".
+** '''3''': Red. Appears to be the same as 2.
+** '''4''': Blue, used in tethering. Form is "STATUS".
+* '''enabled''': Controls the glowing of the status bar.
+* '''id''': Bundle ID to set the mode for. Can be nil, but not suggested.
+* '''priority''': Not sure, but assumed to be the priority for this bundle ID and the double height status bar.
+
+==== Deactivation ====
+{{Function signature|signature=- (void)clearDoubleHeightStatusBarForBundleID:(NSString *)bundleID;|firmware=3.0 – 3.2}}
+{{Function signature|signature=- (int)doubleHeightMode;|firmware=3.0 – 3.2}}
+Gets or clears the double height status bar mode.
+
+==== Text ====
+{{Function signature|signature=- (void)setDoubleHeightPrefixText:(NSString *)text bundleID:(NSString *)id;|firmware=3.0 – 3.2}}
+{{Function signature|signature=- (NSString *)doubleHeightPrefixText;|firmware=3.0 – 3.2}}
+{{Function signature|signature=- (void)setDoubleHeightStatusText:(NSString *)text bundleID:(NSString *)id;|firmware=3.0 – 3.2}}
+{{Function signature|signature=- (NSString *)doubleHeightStatusText;|firmware=3.0 – 3.2}}
+These methods set and retrieve the status bar text. For different modes, different portions of the text is used, see above for details. Parameters:
+* '''text''': The text that you wish to set.
+* '''id''': The bundle ID you wish to set the text for,
+
+== References ==
+
+<references/>
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/SpringBoard/SBStatusBarController.h
+
+{{occlass|library=SpringBoard.app|navbox=1}}

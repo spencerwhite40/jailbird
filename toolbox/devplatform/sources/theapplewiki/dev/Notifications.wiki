@@ -1,0 +1,38 @@
+Source: https://theapplewiki.com/wiki/Dev:Notifications
+Revision: 180288 (2023-07-27T19:07:37Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''Not''' to be confused with the notifications a user receives in the Notification Center (or push notifications), a '''notification''' is a message sent to one or more observing objects to inform them of an event in a program. 
+
+''To do: explain what they are, how to use them and why they are useful.''
+
+Relevant APIs:
+* [https://developer.apple.com/library/mac/documentation/Cocoa/Reference/Foundation/Classes/nsnotificationcenter_Class/Reference/Reference.html NSNotificationCenter]
+* [https://developer.apple.com/library/mac/documentation/cocoa/reference/foundation/classes/NSDistributedNotificationCenter_Class/Reference/Reference.html NSDistributedNotificationCenter]
+* [[Dev:CPDistributedNotificationCenter|CPDistributedNotificationCenter]]
+* [[Dev:CPDistributedMessagingCenter|CPDistributedMessagingCenter]]
+* [https://developer.apple.com/library/mac/documentation/CoreFoundation/Reference/CFNotificationCenterRef/Reference/reference.html CFNotificationCenter] {{webarchive|url=https://web.archive.org/web/20140603091357/https://developer.apple.com/library/mac/documentation/CoreFoundation/Reference/CFNotificationCenterRef/Reference/reference.html |date=1401786837 }}
+* [https://developer.apple.com/library/mac/documentation/Darwin/Reference/DarwinNotify/Reference/reference.html notify] {{webarchive|url=https://web.archive.org/web/20140604003402/https://developer.apple.com/library/mac/documentation/Darwin/Reference/DarwinNotify/Reference/reference.html |date=1401842042 }}
+
+Darwin notifications are handled by [[Dev:notifyd|notifyd]].
+
+== List of Notification pages ==
+
+Here is a list of notification pages that have been linked to from this wiki.
+
+This list is incomplete. You can help by expanding it. Or creating the listed pages. You can use [[Dev:Cycript|Cycript]] and [https://github.com/uroboro/NotificationExplorer NotificationExplorer] to retrieve the notifications that exist in a process.
+
+{{#ask: [[Dev:~*/Notifications]] | format=ul}}
+
+== See also ==
+
+* [[Dev:IPC|IPC]]
+* [[Dev:Updating extensions for iOS 7#Inter-process communication|Updating extensions for iOS 7#Inter-process communication]]
+* [[Dev:libobjcipc|libobjcipc]]
+
+== External links ==
+
+* [https://developer.apple.com/library/mac/documentation/Darwin/Conceptual/MacOSXNotifcationOv/Introduction/Introduction.html OS X Notification Overview]
+* [https://developer.apple.com/library/mac/documentation/Cocoa/Conceptual/Notifications/Introduction/introNotifications.html Notification Programming Topics]
+* [https://developer.apple.com/library/mac/documentation/Darwin/Conceptual/KernelProgramming/Mach/Mach.html Mach Overview]
+* [https://developer.apple.com/library/mac/samplecode/NotifyTool/Listings/NotifyTool_c.html notify example]

@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/Dev:CoreBluetooth.framework
+Revision: 164224 (2022-12-21T05:19:27Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 5.0
+| classID = CB
+}}
+
+Framework for communicating with Bluetooth devices.
+
+
+*  [https://developer.apple.com/documentation/corebluetooth Official Documentation]
+
+{{Navbox Frameworks}}

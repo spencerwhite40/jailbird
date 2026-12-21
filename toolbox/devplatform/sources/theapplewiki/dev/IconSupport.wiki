@@ -1,0 +1,59 @@
+Source: https://theapplewiki.com/wiki/Dev:IconSupport
+Revision: 189309 (2023-11-07T04:14:11Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox Package
+|developer=Sakurina, chpwn, ashikase
+|version=1.8.1-1
+|package=com.chpwn.iconsupport
+}}
+'''IconSupport''' is a library that helps icon-layout-modifying tweaks play nicely together.
+
+This library supports up to iOS 11 and is no longer maintained.
+
+Quoted from its depiction:
+
+<blockquote>
+<p>IconSupport is a package for use by extensions that modify how SpringBoard lays-out icons (such as extensions that change the number of icons shown per row/column).</p>
+<p>Normally, syncing with iTunes or booting into Mobile Substrate's Safe Mode would cause these modified layouts to be reset; IconSupport prevents this.</p>
+<p>IconSupport also handles repairing layouts when installing and uninstalling IconSupport-enabled extensions.</p>
+</blockquote>
+
+Quoted from the README of its [https://github.com/Xuzz/IconSupport source on GitHub]:
+
+<blockquote>
+<p>Uses a unique ID for each combination of packages, so icon state is never lost via respring or uninstalling a new package.</p>
+</blockquote>
+
+== How to use this library ==
+
+Headers are available from [https://github.com/grp/IconSupport/blob/master/Extension/4.0/ISIconSupport.h IconSupport's GitHub project]. If using Theos, place the headers in <code>$THEOS/include/IconSupport</code>.
+
+=== Include directive ===
+
+<syntaxhighlight lang="objc">
+#import <IconSupport/ISIconSupport.h>
+</syntaxhighlight>
+
+=== Packaging ===
+
+Add to your package's control file:
+
+* <code>, com.chpwn.iconsupport</code> to the <code>Depends</code> field.
+
+== Usage ==
+
+<syntaxhighlight lang="logos">
+ %ctor {
+	dlopen("/Library/MobileSubstrate/DynamicLibraries/IconSupport.dylib", RTLD_NOW);
+	 [[%c("ISIconSupport") sharedInstance] addExtension:@"theNameOfMyExtension"];
+}
+</syntaxhighlight>
+
+== External links ==
+
+* [https://github.com/Xuzz/IconSupport source on GitHub].
+
+{{Navbox Library}}
+
+[[Category:Directories in /Library]]

@@ -1,0 +1,122 @@
+Source: https://theapplewiki.com/wiki/Dev:CepheiPrefs
+Revision: 160646 (2022-10-28T14:59:43Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox Package
+|developer=HASHBANG
+|version=1.16
+|package=ws.hbang.common
+}}
+CepheiPrefs is a framework that provides preference related convenience methods.
+
+== How to use this framework ==
+
+Headers are available from [https://github.com/hbang/libcephei Cephei’s Github project] and the framework can be found at <code>/Library/Frameworks/Cephei.framework</code> on a device where Cephei is installed. Theos and Dragon both include the headers so you don’t have to worry about installing them!
+
+=== Include directive ===
+
+<code>#import &lt;CepheiPrefs/CepheiPrefs.h&gt;</code>
+
+=== Makefile ===
+
+Add to your preference bundle Makefile: <code>CepheiPrefs</code> to the <code>XXX_EXTRA_FRAMEWORKS</code> variable.
+
+=== Dragon ===
+
+Add to your DragonMake file: <code>CepheiPrefs</code> to the <code>frameworks</code> in the preferences module.
+
+=== Packaging ===
+
+Add to your package’s control file: <code>ws.hbang.common</code> to the <code>Depends</code> field.
+
+== Getting preferences to work with Cephei ==
+
+In order to use CepheiPrefs features you need to subclass <code>HBRootListController</code> for the root controller or <code>HBListController</code>
+
+<syntaxhighlight lang="objc">@interface XXXRootPreference : HBRootListController
+@end
+
+@implementation XXXRootPreference
+    // Any normal preference actions here
+@end </syntaxhighlight>
+== Changing a pane’s appearance ==
+
+The HBAppearanceSettings class provides methods to change the appearance of a preference pane from colors to changing status bar style
+
+<syntaxhighlight lang="objc">@implementation XXXRootPreference
+- (instancetype)init {
+    self = [super init];
+
+    if (self) {
+        HBAppearanceSettings *appearanceSettings = [[HBAppearanceSettings alloc] init];
+        appearanceSettings.tintColor = [UIColor blackColor];
+        // Applying
+        self.hb_appearanceSettings = appearanceSettings;
+    }
+
+    return self;
+}
+@end</syntaxhighlight>
+== Using custom preference cells ==
+
+CepheiPrefs also provides custom preference cells, to use them, put them in a preference plist that subclasses <code>HBRootListController</code> or <code>HBListController</code>
+
+=== Image cell ===
+
+Display an image in a cell.
+
+<pre class="plist">&lt;dict&gt;
+    &lt;key&gt;cellClass&lt;/key&gt;
+    &lt;string&gt;HBImageTableCell&lt;/string&gt;
+    &lt;key&gt;height&lt;/key&gt;
+    &lt;integer&gt;50&lt;/integer&gt;
+    &lt;key&gt;icon&lt;/key&gt;
+    &lt;string&gt;icon.png&lt;/string&gt;
+&lt;/dict&gt;</pre>
+=== HBLinkTableCell ===
+
+Displays a button when tapped, goes to the URL. Can be used with or without any cell type but setting to <code>PSButtonCell</code> applies a tint to it.
+
+<pre class="plist">&lt;dict&gt;
+    &lt;key&gt;cellClass&lt;/key&gt;
+    &lt;string&gt;HBLinkTableCell&lt;/string&gt;
+    &lt;key&gt;label&lt;/key&gt;
+    &lt;string&gt;iPhone Dev Wiki&lt;/string&gt;
+    &lt;key&gt;url&lt;/key&gt;
+    &lt;string&gt;https://iphonedev.wiki&lt;/string&gt;
+&lt;/dict&gt;</pre>
+=== HBPackageTableCell ===
+
+Displays a package cell with icon and name and when tapped, opens package in Cydia.
+
+<pre class="plist">&lt;dict&gt;
+    &lt;key&gt;cellClass&lt;/key&gt;
+    &lt;string&gt;HBPackageTableCell&lt;/string&gt;
+    &lt;key&gt;label&lt;/key&gt;
+    &lt;string&gt;Chirp&lt;/string&gt;
+    &lt;key&gt;packageIdentifier&lt;/key&gt;
+    &lt;string&gt;some.package.id&lt;/string&gt;
+    &lt;!-- If package is not in a default repo, include this --&gt;
+    &lt;key&gt;packageRepository&lt;/key&gt;
+    &lt;string&gt;https://some.repo.com&lt;/string&gt;
+&lt;/dict&gt;</pre>
+=== HBTwitterCell ===
+
+Displays a cell with name and Twitter avatar.
+
+<pre class="plist">&lt;dict&gt;
+    &lt;key&gt;cellClass&lt;/key&gt;
+    &lt;string&gt;HBTwitterCell&lt;/string&gt;
+    &lt;key&gt;label&lt;/key&gt;
+    &lt;string&gt;exampleName&lt;/string&gt;
+    &lt;key&gt;user&lt;/key&gt;
+    &lt;string&gt;exampleUser&lt;/string&gt;
+&lt;/dict&gt;</pre>
+== See also ==
+
+* [[Dev:Cephei|Cephei]]
+
+== External links ==
+
+* [https://github.com/hbang/libcephei Cephei’s source code]
+* [https://hbang.github.io/libcephei/index.html Cephei’s documentation]

@@ -1,0 +1,34 @@
+Source: https://theapplewiki.com/wiki/Dev:IOSOpenDev/fr
+Revision: 160688 (2022-10-28T20:17:39Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+<small>'''Languages: [[Dev:iOSOpenDev|English]] &bull; français'''</small>
+
+== Qu'est ce qu'IOSOpenDev ? ==
+
+iOSOpenDev est un projet open-source qui met en place le SDK iOS pour permettre le développement ouvert à Xcode pour des  projets de type jailbreak qui ne sont pas pris en charge, ni autorisés par défaut et fournit des templates à Xcode pour construire des projets de type jailbreak ainsi que des outils nécessaires au développement .
+==But d'IOSOpenDev ==
+
+Le but d'IOSOpenDev est de permettre aux développeurs de créer leur tweak ou projet jailbreak en utilisant  Xcode et son moteur de génération d'applications natif.
+
+
+== Configuration minimale requise ==
+
+Mac OS X 10.6 (Snow Leopard) ou meilleur <br />
+Xcode 4.0 ou meilleur
+
+== Procédure d'installation ==
+
+Télécharger la dernière version d' iOSOpenDev Installer à partir de : http://iosopendev.com/download/.<br />
+Lors d'erreur d'installation , se référer à : https://github.com/kokoabim/iOSOpenDev/wiki/Troubleshoot.
+
+== Ressources ==
+
+Suivre le développeur : http://twitter.com/@kokoabim<br />
+Visiter le site web: http://iosopendev.com/<br />
+Lire le wiki du site: https://github.com/kokoabim/iOSOpenDev/wiki/_pages<br />
+Voir les sources: https://github.com/kokoabim
+
+==Obtenir de l'aide ==
+
+Si vous avez des difficultés , vous pouvez rejoindre le chan irc #iosopendev sur irc.saurik.com

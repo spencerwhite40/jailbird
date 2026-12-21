@@ -1,0 +1,35 @@
+Source: https://theapplewiki.com/wiki/Dev:NCVibrantLightStyling
+Revision: 161288 (2022-11-14T19:55:45Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''NCVibrantLightStyling''' is a subclass of NCVibrantStyling
+
+==Source Code==
+<syntaxhighlight lang="objc">
+@implementation NTXVibrantLightStyling
+- (_UIVisualEffectLayerConfig *)_layerConfig {
+   NSDictionary *filterAttributes = @{@"inputReversed":[NSNumber numberWithBool:[self _inputReversed]]};
+   _UIVisualEffectVibrantLayerConfig *layerConfig;
+   layerConfig = [_UIVisualEffectVibrantLayerConfig layerWithVibrantColor:[self _burnColor]
+								tintColor:[self _darkenColor]
+							       filterType:[self blendMode]
+						         filterAttributes:filterAttributes];
+   return layerConfig;
+}
+- (NSString *)blendMode {
+   return kCAFilterVibrantLight;
+}
+- (CAFilter *)composedFilter {
+   if (![self valueForKey:@"_composedFilter"]) {
+	CAFilter *composedFilter = [CAFilter filterWithType:[self blendMode]];
+	[composedFilter setValue:(id)[[self _burnColor] CGColor] forKey:@"inputColor0"];
+	[composedFilter setValue:(id)[[self _darkenColor] CGColor] forKey:@"inputColor1"];
+	[composedFilter setValue:[NSNumber numberWithBool:[self _inputReversed]] forKey:@"inputReversed"];
+	[self setValue:composedFilter forKey:@"_composedFilter"];
+   }
+   return (CAFilter *)[self valueForKey:@"_composedFilter"];
+}
+@end
+</syntaxhighlight>
+
+{{occlass|library=UserNotificationsUIKit.framework|navbox=1}}

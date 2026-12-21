@@ -1,0 +1,74 @@
+Source: https://theapplewiki.com/wiki/Cydia_Substrate
+Revision: 291249 (2025-04-05T10:06:59Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{distinguish|Cydia.app}}
+{{for|developer documentation|Dev:Cydia Substrate}}
+{{Infobox software
+ | name                   = Cydia Substrate
+ | title                  = Cydia Substrate
+ | logo                   = [[File:Cydia Substrate.png|200px]]
+ | developer              = [[saurik|Jay Freeman]] (saurik)
+ | released               = {{Start date and age|2008|08|11|df=yes}}<ref name="telesphoreo" />
+ | discontinued           = yes
+ | ver layout             = stacked
+ | latest release version = {{plainlist|
+* [[Telesphoreo]]: 0.9.6301 / {{Start date and age|2016|09|12|df=yes}}<ref name="telesphoreo" />
+* [[Elucubratus]]: 0.9.7113 / {{Start date and age|2021|04|28|df=yes}}<ref name="elucubratus" />
+* [[Android]]: 0.9.4011 / {{Start date and age|2013|09|27|df=yes}}<ref name="playstore" />
+}}
+ | programming language   = {{plainlist|
+* [[wikipedia:Assembly language|Assembly]]
+* [[wikipedia:C (programming language)|C]]
+* [[wikipedia:C++|C++]]
+* [[wikipedia:Objective-C|Objective-C]]
+}}
+ | operating system       = {{plainlist|
+* [[iOS]]
+* [[Android]]
+}}
+ | replaced_by            = {{plainlist|
+* [[Substitute]]
+* [[libhooker]]
+}}
+ | genre                  = Code injection platform
+ | license                = [[w:Freeware|Freeware]]
+ | website                = {{URL|http://www.cydiasubstrate.com/}}
+}}
+
+'''Cydia Substrate''' (formerly Mobile Substrate, commonly shortened to Substrate) was a platform that made it easier to develop third-party addons for iOS.
+
+Cydia Substrate's initial code grew out of the core hooking functionality of the WinterBoard project. After the value of this code as its own library became clear, it was split into a separate package named Mobile Substrate for others to use. As a demonstration of this new library's versatility, [https://cydia.saurik.com/package/com.saurik.iphone.fid/ Five Icon Dock] was released. Dynamic library code injected by Cydia Substrate is referred to as an "extension", or more commonly, a "tweak".
+
+Initial versions of Cydia Substrate were simply a loader for other dynamic libraries, using a manual patch of SpringBoard's [[LaunchDaemon]] plist for injection. Later versions inject into [[launchd]], configuring the environment of all spawned processes to inject the Cydia Substrate loader. A key feature, Safe Mode (internally '''MobileSafety'''), was introduced to provide a user-friendly fallback when [[SpringBoard]] crashes.
+
+Cydia Substrate provides a set of APIs that can be used to hook Objective-C methods, in addition to function symbols, at runtime. This follows its principle that all modifications should be done using runtime techniques, ensuring safety fallbacks that can prevent the device from entering a [[Brick|crash loop]] or other situation that is difficult to recover from. It later received support for hooking arbitrary memory addresses that may be protected by [[Dev:Code Signing|code signing]].
+
+The source code of Cydia Substrate was initially released under the {{SPDX|BSD-3-clause}}. The project grappled with what was seen as unfair competition from projects based on Cydia Substrate, particularly [[Rock]] Extensions and Mobile Enhancer. On {{date|2010|08|17}}, with version 0.9.3366, the license was adjusted to the {{SPDX|LGPL-3.0-or-later}}. As this still did not deter these projects, after the release of 0.9.3995, source code ceased to be released publicly. The final public commit is dated {{date|2012|01|11}}.<ref>https://web.archive.org/web/20130107031948/http://gitweb.saurik.com/substrate.git/shortlog</ref>
+
+Following the discontinuation of the [[Telesphoreo]] repository in the iOS 11 jailbreak cycle, Cydia Substrate eventually was released for iOS 11 on [[Elucubratus]].
+
+There are two "final" releases of Cydia Substrate. The latest version on Telesphoreo is 0.9.6301, released on {{date|2016|09|12}}, supporting iOS 2.0 through 10.3.4.<ref name="telesphoreo">http://apt.saurik.com/debs/</ref> The latest version on Elucubratus is 0.9.7113, released on {{date|2021|04|28}}, supporting iOS 11.0 through 14.8.1 (with the exception of [[A12]] and later due to [[wikipedia:Return-oriented programming#Pointer Authentication Codes (PAC)|pointer authentication]]).<ref name="elucubratus">https://apt.elucubratus.com/debs/1443.00/</ref>
+
+== Troubleshooting ==
+As always, extra code means higher potential for crashing, and Cydia Substrate can solve this. Should [[SpringBoard]] crash for any reason (which is quite common once let loose on [[Cydia Installer|Cydia]] as there are a large number of SpringBoard extensions), Cydia Substrate will temporarily put the SpringBoard into Safe Mode with extensions disabled, so you can troubleshoot the problem.
+
+If one is trying to troubleshoot a problem that isn't causing SpringBoard crashes but is suspected of being caused by an extension using Cydia Substrate, Safe Mode can manually be entered using the SBSettings application available in Cydia by hitting its "Power" button and choosing the "Safe Mode" option.
+
+If you find that your device won't boot, you can force Cydia Substrate to not run by holding down the volume up key while the Apple boot logo is visible. This requires version 0.9.3997 or newer. Devices without a capable version can be forced into Safe Mode from a ramdisk or ssh by typing:
+
+ touch /var/mobile/Library/Preferences/com.saurik.mobilesubstrate.dat
+
+== Android ==
+On {{date|2013|05|15}}, [https://web.archive.org/web/20170110195857/https://play.google.com/store/apps/details?id=com.saurik.substrate Cydia Substrate for Android] was released on the [[w:Google Play|Google Play Store]], alongside [https://web.archive.org/web/20170312231805/https://play.google.com/store/apps/details?id=com.saurik.winterboard WinterBoard].<ref>https://twitter.com/saurik/status/334357924287750144</ref><ref>https://twitter.com/saurik/status/334357963647098880</ref> It is able to inject into apps and hook [http://www.cydiasubstrate.com/inject/android/ native libraries] and [http://www.cydiasubstrate.com/inject/dalvik/ Java methods] in the [[wikipedia:Dalvik (software)|Dalvik]] Java virtual machine, on [[ARMv6]], [[ARMv7]], and [[Intel|x86]] devices running Android 2.3 through 4.3.1. The device must be [[w:Rooting (Android)|rooted]] for injection to be possible.
+
+Aside from WinterBoard, it does not appear that any apps were released on the Google Play Store that made use of Cydia Substrate. On {{date|2014|11|04}}, [[wikipedia:Android Lollipop|Android 5.0]] was released, replacing Dalvik with [[wikipedia:Android Runtime|Android Runtime]] (ART). Cydia Substrate was not updated to support ART. Cydia Substrate and WinterBoard were delisted from the Google Play Store in 2017 or 2018.<ref name="playstore">https://web.archive.org/web/20170110195857/https://play.google.com/store/apps/details?id=com.saurik.substrate</ref>
+
+== See Also ==
+* [[Dev:Cydia Substrate|Cydia Substrate info for developers]]
+
+== References ==
+<references />
+
+[[Category:Software]]
+[[Category:Cydia Packages]]

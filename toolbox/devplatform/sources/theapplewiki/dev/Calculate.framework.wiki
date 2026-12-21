@@ -1,0 +1,33 @@
+Source: https://theapplewiki.com/wiki/Dev:Calculate.framework
+Revision: 126092 (2022-10-14T16:38:16Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 2.0
+}}
+
+The '''Calculate''' framework provides a single function, <tt>CalculatePerformExpression</tt>, whose only purpose is to evaluate a mathematical expression in a string. The usage as same as the Mac OS X counterpart, and is documented in [http://code.google.com/p/undocumented-goodness/source/browse/trunk/UndocumentedGoodness/main.m].
+
+== Recognized expressions ==
+* Binary operators:
+** and, or, nor, xor, +, -, *, /, <<, >>
+* Constants:
+** pi
+* Unary functions:
+** sqrt, cbrt, exp, ln, log, sin, cos, tan, asin, acos, atan, sind, cosd, tand, asind, acosd, atand, sinh, cosh, tanh, asinh, acosh, atanh, ceil, floor, fabs, rint, lgamma, erf, erfc
+* Binary functions:
+** pow, fmod, hypot, rem
+* Miscellaneous:
+** x! (factorial), -x (unary minus)
+
+=== Changing mode and precision in "runtime" ===
+The evaluation mode can be changed in runtime with the <tt>integer</tt>, <tt>double</tt> and <tt>decimal</tt> keyword, e.g.
+* <tt>integer 8/3</tt> (returns 2)
+
+The precision can be changed in runtime with <tt>precision=</tt>x, where 0 ≤ x ≤ 16.
+
+== Header ==
+* http://code.google.com/p/undocumented-goodness/source/browse/trunk/Calculate/CalculatePrivate.h
+
+{{Navbox Frameworks}}

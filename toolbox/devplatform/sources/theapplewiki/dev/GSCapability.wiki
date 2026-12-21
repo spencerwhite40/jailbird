@@ -1,0 +1,505 @@
+Source: https://theapplewiki.com/wiki/Dev:GSCapability
+Revision: 312484 (2025-09-23T23:22:05Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{occlass|library=GraphicsServices.framework}}
+
+'''GSCapability''' is a group of C functions that checks the ''capability'' of the device. A capability can be anything from a simple boolean value (such as whether the device can take pictures) to a complex structure (such as the screen dimensions).
+
+* '''Note''': On iOS 7, GSSystemHasCapability (see example below) crashes with _abort unless you query for @'explicitContentRestriction". You should use [[Dev:LibMobileGestalt.dylib|MGGetBoolAnswer]] instead.
+
+See also: [[GSC bit]].
+
+== Example code ==
+
+<syntaxhighlight lang="c">
+if (GSSystemHasCapability(kGSMagnetometerCapability)) {
+  direction = get_direction();
+} else {
+  printf("This device has no compass\n");
+}
+</syntaxhighlight>
+
+== Extracting the capability dictionary ==
+The capabilities are stored as a plist in a shared memory region named "<tt>GSCapabilities</tt>". You can use this code to extract it:
+<syntaxhighlight lang="c">
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <CoreFoundation/CoreFoundation.h>
+static CFDictionaryRef GSCopyCapabilities(void) {
+	int shm = shm_open("GSCapabilities", 0);
+	assert(shm != -1);
+	
+	struct stat shm_stat;
+	int fstat_ret = fstat(shm, &shm_stat);
+	assert(fstat_ret == 0);
+	
+	void* map = mmap(NULL, shm_stat.st_size, 1, 1, shm, 0);
+	assert(map >= 0);
+	
+	CFIndex len = *(CFIndex*)map;
+	CFDataRef data = CFDataCreateWithBytesNoCopy(NULL, (const UInt8*)map + sizeof(len), len, kCFAllocatorNull);
+	assert(data != NULL);
+	
+	CFPropertyListRef propList = CFPropertyListCreateFromXMLData(NULL, data, kCFPropertyListImmutable, NULL);
+	CFRelease(data);
+	
+	munmap(map, len);
+	close(shm);
+	
+	return propList;
+}
+</syntaxhighlight>
+
+This shared memory is constructed by the [[Dev:SBPlatformController|SBPlatformController]] class in [[Dev:SpringBoard.app|SpringBoard]].
+
+== Default capabilities of various devices ==
+{{main|List of MobileGestalt keys}}
+
+{| class="wikitable sortable"
+|-
+! Capabilities
+! [[iPod touch]]
+! [[iPhone]]
+! [[iPhone 3GS]]
+! [[iPad]]
+! [[iPhone 4]]
+|-
+| kGSTelephonyCapability <br /> "<tt>telephony</tt>"
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{No}}
+| {{Yes}} 
+
+|-
+| kGSCellularDataCapability <br /> "<tt>cellular-data</tt>"
+| {{No}}
+| {{?}}
+| {{?}}
+| {{Yes}}
+| {{?}} 
+|-
+| kGSSMSCapability <br /> "<tt>sms</tt>"
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{No}}
+| {{Yes}} 
+|-
+| kGSCameraCapability <br /> "<tt>still-camera</tt>"
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{No}}
+| {{Yes}} 
+|-
+| kGSVideoCameraCapability <br /> "<tt>video-camera</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{No}}
+| {{Yes}} 
+|-
+| kGSAutoFocusCameraCapability <br /> "<tt>auto-focus-camera</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{No}}
+| {{Yes}} 
+|-
+| kGSH264EncoderCapability <br /> "<tt>h264-encoder</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}} 
+|-
+| kGSWiFiCapability <br /> "<tt>wifi</tt>"
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSAccelerometerCapability <br /> "<tt>accelerometer</tt>"
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSMagnetometerCapability <br /> "<tt>magnetometer</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSGPSCapability <br /> "<tt>gps</tt>"
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{No}}
+| {{Yes}}
+|-
+| kGSLocationServicesCapability <br /> "<tt>location-services</tt>"
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSMicrophoneCapability <br /> "<tt>microphone</tt>"
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSPeer2PeerCapability <br /> "<tt>peer-peer</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSOpenGLES1Capability <br /> "<tt>opengles-1</tt>"
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSOpenGLES2Capability <br /> "<tt>opengles-2</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSARMV6ExecutionCapability <br /> "<tt>armv6</tt>"
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSARMV7ExecutionCapability <br /> "<tt>armv7</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSDisplayPortCapability <br /> "<tt>display-port</tt>"
+| {{No}}
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSContainsCellularRadioCapability <br /> "<tt>contains-cellular-radio</tt>"
+| {{No}}
+| {{?}}
+| {{?}}
+| {{Yes}}
+| {{?}}
+|-
+| kGSVolumeButtonCapability <br /> "<tt>volume-buttons</tt>"
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSRingerSwitchCapability <br /> "<tt>ringer-switch</tt>"
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{No}}
+| {{Yes}}
+|-
+| kGSPiezoClickerCapability <br /> "<tt>piezo-clicker</tt>"
+| {{Yes}}
+| {{No}}
+| {{No}}
+| {{No}}
+| {{No}}
+|-
+| kGSBluetoothCapability <br /> "<tt>bluetooth</tt>"
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSUnifiedIPodCapability <br /> "<tt>unified-ipod</tt>"
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{No}}
+| {{Yes}}
+|-
+| kGSYouTubeCapability <br /> "<tt>youtube</tt>"
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSYouTubePluginCapability <br /> "<tt>youtubePlugin</tt>"
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSGreenTeaDeviceCapability<ref name="green-tea">"Green-Tea" is a code name for devices sold in China. Green-Tea devices have restricted access to various applications e.g. Maps.</ref> <br /> "<tt>green-tea</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{No}}
+| {{No}}
+|-
+| kGSNotGreenTeaDeviceCapability<ref name="green-tea"/> <br /> "<tt>not-green-tea</tt>"
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSInternationalSettingsCapability <br /> "<tt>international-settings</tt>"
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSPlatformStandAloneContactsCapability <br /> "<tt>stand-alone-contacts</tt>"
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSDelaySleepForHeadsetClickCapability <br /> "<tt>delay-sleep-for-headset-click</tt>"
+| {{No}}
+| {{Yes}}
+| {{No}}
+| {{No}}
+| {{No}}
+|-
+| kGSLaunchApplicationsWhileAnimatingCapability <br /> "<tt>launch-applications-while-animating</tt>"
+| {{No}}
+| {{No}}|| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSLoadThumbnailsWhileScrollingCapability <br /> "<tt>load-thumbnails-while-scrolling</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSSensitiveUICapability <br /> "<tt>sensitive-ui</tt>"
+| {{No}}
+| {{?}}
+| {{?}}
+| {{?}}
+| {{?}}
+|-
+| kGSAppleInternalInstallCapability <br /> "<tt>apple-internal-install</tt>"
+| {{No}}
+| {{No}}
+| {{No}}
+| {{No}}
+| {{No}}
+|-
+| kGSHasAllFeaturesCapability <br /> "<tt>all-features</tt>"
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSNikeIpodCapability <br /> "<tt>nike-ipod</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{No}}
+| {{Yes}}
+|-
+| kGSApplicationInstallationCapability <br /> "<tt>applicationInstallation</tt>"
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSVoiceControlCapability <br /> "<tt>voice-control</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{No}}
+| {{Yes}}
+|-
+| kGSProximitySensorCapability <br /> "<tt>proximity-sensor</tt>"
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{No}}
+| {{Yes}}
+|-
+| kGSGasGaugeBatteryCapability<ref>Gas-gauge capability allows accurate monitoring of the battery level</ref> <br /> "<tt>gas-gauge-battery</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|- 
+| kGSAccessibilityCapability <br /> "<tt>accessibility</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSMMSCapability <br /> "<tt>mms</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{no}}
+| {{Yes}}
+|-
+| kGSEncryptedDataPartitionCapability <br /> "<tt>encrypted-data-partition</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSEncodeAACCapability <br /> "<tt>encode-aac</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{?}}
+| {{Yes}}
+|-
+| kGS720pPlaybackCapability <br /> "<tt>720p</tt>"
+| {{No}}
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSDisplayFCCLogosViaSoftwareCapability <br /> "<tt>fcc-logos-via-software</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{Yes}}
+| {{Yes}}
+|-
+| kGSHideNonDefaultApplicationsCapability <br /> "<tt>hide-non-default-apps</tt>"
+| {{No}}
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{No}}
+|-
+| kGSWildcatCapability<ref>"Wildcat" is the codename of iPad.</ref> <br /> "<tt>wildcat</tt>"
+| {{No}}
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{No}}
+|-
+| kGSDataPlanCapability <br /> "<tt>data-plan</tt>"
+| {{No}}
+| {{?}}
+| {{?}}
+| {{Yes}}
+| {{?}}
+|-
+| kGSCameraFlashCapability <br /> "<tt>camera-flash</tt>"
+| {{No}}
+| {{No}}
+| {{No}}
+| {{No}}
+| {{Yes}}
+|-
+| kGSCanRasterizeEfficientlyCapability <br /> "<tt>can-rasterize-efficiently</tt>"
+| {{?}}
+| {{?}}
+| {{?}}
+| {{?}}
+| {{?}}
+|-
+| kGSFrontFacingCameraCapability <br /> "<tt>front-facing-camera</tt>"
+| {{No}}
+| {{No}}
+| {{No}}
+| {{No}}
+| {{Yes}}
+|-
+| kGSHiDPICapability <br /> "<tt>horiz</tt>"
+| {{No}}
+| {{No}}
+| {{No}}
+| {{No}}
+| {{Yes}}
+|-
+| kGSIOSurfaceBackedImagesCapability <br /> "<tt>io-surface-backed-images</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{?}}
+| {{Yes}}
+|-
+| kGSMultitaskingCapability <br /> "<tt>multitasking</tt>"
+| {{No}}
+| {{No}}
+| {{Yes}}
+| {{No}}
+| {{Yes}}
+|-
+| kGSVeniceCapability<ref>"Venice" is used to determine if video conferencing is allowed. It is not known what Venice stands for.</ref> <br /> "<tt>venice</tt>"
+| {{No}}
+| {{No}}
+| {{No}}
+| {{No}}
+| {{Yes}}
+|-
+| kGSTelephonyMaximumGeneration <br /> "<tt>telephony-maximum-generation</tt>"
+| 0 
+| 2.5
+| 3.5
+| {{?}}
+| 3.5
+|-
+| kGSDeviceNameString <br /> "<tt>device-name</tt>"
+| iPod
+| iPhone
+| iPhone
+| iPad
+| iPhone
+|-
+| kGSMarketingNameString <br /> "<tt>marketing-name</tt>"
+| iPod touch
+| iPhone
+| iPhone 3GS
+| iPad
+| iPhone
+|-
+| kGSScreenDimensionsCapability<ref>This capability is a dictionary with 4 members. Only width and height are shown here.</ref> <br /> "<tt>screen-dimensions</tt>"
+| 320 &times; 480
+| 320 &times; 480
+| 320 &times; 480
+| 768 &times; 1024
+| 640 &times; 960
+|}
+
+== References ==
+<references/>
+* http://github.com/kennytm/iphone-private-frameworks/blob/master/GraphicsServices/GSCapability.h

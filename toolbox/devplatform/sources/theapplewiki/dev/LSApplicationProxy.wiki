@@ -1,0 +1,48 @@
+Source: https://theapplewiki.com/wiki/Dev:LSApplicationProxy
+Revision: 169785 (2023-01-15T02:08:34Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''LSApplicationProxy''' is an object that provides information about App Store applications via a proxy.
+
+== Using LSApplicationProxy in your project ==
+
+Add MobileCoreServices to your Makefile
+
+<syntaxhighlight lang="make">
+Tweak_PRIVATE_FRAMEWORKS = MobileCoreServices
+</syntaxhighlight>
+
+Header:
+<syntaxhighlight lang=objc>
+@interface LSApplicationProxy : NSObject
++ (id)applicationProxyForIdentifier:(id)arg1;
+- (NSString *)localizedNameForContext:(id)arg1; // iOS 11+
+- (NSString *)localizedName; // iOS 5-10
+- (NSURL *)bundleURL;
+- (NSURL *)containerURL;
+- (NSString *)bundleExecutable;
+- (NSString *)bundleIdentifier;
+- (NSString *)vendorName;
+- (NSString *)teamID;
+- (NSString *)applicationType;
+- (NSSet *)claimedURLSchemes;
+- (BOOL)isDeletable;
+@end
+</syntaxhighlight>
+
+== Creating an application proxy ==
+
+<syntaxhighlight lang=objc>
+LSApplicationProxy *proxy = [LSApplicationProxy applicationProxyForIdentifier:bundleIdentifier];
+NSString *genre = [proxy genre];
+</syntaxhighlight>
+
+== Getting display name for an application proxy ==
+
+<syntaxhighlight lang=objc>
+// iOS 11+
+NSString *name = [proxy localizedNameForContext:nil];
+
+// iOS 5-10
+NSString *name = [proxy localizedName];
+</syntaxhighlight>

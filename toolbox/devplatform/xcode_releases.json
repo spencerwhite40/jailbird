@@ -1,0 +1,1891 @@
+{
+ "source": "github.com/xcodereleases/data",
+ "releases": [
+  {
+   "xcode": "10.3",
+   "build": "10G8",
+   "kind": "gm",
+   "date": "2019-07-22",
+   "requires_macos": "10.14.3",
+   "ios_sdks": [
+    "12.4"
+   ],
+   "swift": "5.0.1",
+   "clang": "10.0.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_10.3/Xcode_10.3.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_10_3_release_notes/"
+  },
+  {
+   "xcode": "10.2.1",
+   "build": "10E1001",
+   "kind": "gm",
+   "date": "2019-04-17",
+   "requires_macos": "10.14.3",
+   "ios_sdks": [
+    "12.2"
+   ],
+   "swift": "5.0.1",
+   "clang": "10.0.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_10.2.1/Xcode_10.2.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_10_2_1_release_notes/"
+  },
+  {
+   "xcode": "10.2",
+   "build": "10E125",
+   "kind": "gm",
+   "date": "2019-03-25",
+   "requires_macos": "10.14.3",
+   "ios_sdks": [
+    "12.2"
+   ],
+   "swift": "5.0",
+   "clang": "10.0.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_10.2/Xcode_10.2.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_10_2_release_notes"
+  },
+  {
+   "xcode": "10.1",
+   "build": "10B61",
+   "kind": "gm",
+   "date": "2018-10-30",
+   "requires_macos": "10.13.6",
+   "ios_sdks": [
+    "12.1"
+   ],
+   "swift": "4.2.1",
+   "clang": "10.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_10.1/Xcode_10.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_10_1_release_notes"
+  },
+  {
+   "xcode": "10.0",
+   "build": "10A255",
+   "kind": "gm",
+   "date": "2018-09-17",
+   "requires_macos": "10.13.6",
+   "ios_sdks": [
+    "12.0"
+   ],
+   "swift": "4.2",
+   "clang": "10.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_10/Xcode_10.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_10_release_notes"
+  },
+  {
+   "xcode": "11.7",
+   "build": "11E801a",
+   "kind": "gm",
+   "date": "2020-09-01",
+   "requires_macos": "10.15.2",
+   "ios_sdks": [
+    "13.7"
+   ],
+   "swift": "5.2.4",
+   "clang": "11.0.3",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_11.7/Xcode_11.7.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-11_7-release-notes"
+  },
+  {
+   "xcode": "11.6",
+   "build": "11E708",
+   "kind": "gm",
+   "date": "2020-07-15",
+   "requires_macos": "10.15.2",
+   "ios_sdks": [
+    "13.6"
+   ],
+   "swift": "5.2.4",
+   "clang": "11.0.3",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_11.6/Xcode_11.6.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-11_6-release-notes"
+  },
+  {
+   "xcode": "11.5",
+   "build": "11E608c",
+   "kind": "gm",
+   "date": "2020-05-20",
+   "requires_macos": "10.15.2",
+   "ios_sdks": [
+    "13.5"
+   ],
+   "swift": "5.2.4",
+   "clang": "11.0.3",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_11.5/Xcode_11.5.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_11_5_release_notes"
+  },
+  {
+   "xcode": "11.4.1",
+   "build": "11E503a",
+   "kind": "gm",
+   "date": "2020-04-16",
+   "requires_macos": "10.15.2",
+   "ios_sdks": [
+    "13.4.1"
+   ],
+   "swift": "5.2.2",
+   "clang": "11.0.3",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_11.4.1/Xcode_11.4.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_11_4_1_release_notes"
+  },
+  {
+   "xcode": "11.4",
+   "build": "11E146",
+   "kind": "gm",
+   "date": "2020-03-24",
+   "requires_macos": "10.15.2",
+   "ios_sdks": [
+    "13.4"
+   ],
+   "swift": "5.2",
+   "clang": "11.0.3",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_11.4/Xcode_11.4.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_11_4_release_notes"
+  },
+  {
+   "xcode": "11.3.1",
+   "build": "11C505",
+   "kind": "gm",
+   "date": "2020-01-13",
+   "requires_macos": "10.14.4",
+   "ios_sdks": [
+    "13.2.2"
+   ],
+   "swift": "5.1.3",
+   "clang": "11.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_11.3.1/Xcode_11.3.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_11_3_1_release_notes"
+  },
+  {
+   "xcode": "11.3",
+   "build": "11C29",
+   "kind": "gm",
+   "date": "2019-12-10",
+   "requires_macos": "10.14.4",
+   "ios_sdks": [
+    "13.2.2"
+   ],
+   "swift": "5.1.3",
+   "clang": "11.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_11.3/Xcode_11.3.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_11_3_release_notes"
+  },
+  {
+   "xcode": "11.2.1",
+   "build": "11B500",
+   "kind": "gm",
+   "date": "2019-11-12",
+   "requires_macos": "10.14.4",
+   "ios_sdks": [
+    "13.2.2"
+   ],
+   "swift": "5.1.2",
+   "clang": "11.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_11.2.1/Xcode_11.2.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_11_2_1_release_notes"
+  },
+  {
+   "xcode": "11.2",
+   "build": "11B52",
+   "kind": "gm",
+   "date": "2019-10-31",
+   "requires_macos": "10.14.4",
+   "ios_sdks": [
+    "13.2"
+   ],
+   "swift": "5.1.2",
+   "clang": "11.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_11.2/Xcode_11.2.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_11_2_release_notes"
+  },
+  {
+   "xcode": "11.1",
+   "build": "11A1027",
+   "kind": "gm",
+   "date": "2019-10-07",
+   "requires_macos": "10.14.4",
+   "ios_sdks": [
+    "13.1"
+   ],
+   "swift": "5.1",
+   "clang": "11.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_11.1/Xcode_11.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_11_1_release_notes/"
+  },
+  {
+   "xcode": "11.0",
+   "build": "11A420a",
+   "kind": "gm",
+   "date": "2019-09-20",
+   "requires_macos": "10.14.4",
+   "ios_sdks": [
+    "13.0"
+   ],
+   "swift": "5.1",
+   "clang": "11.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_11/Xcode_11.xip",
+   "notes": "https://developer.apple.com/documentation/xcode_release_notes/xcode_11_release_notes"
+  },
+  {
+   "xcode": "12.5.1",
+   "build": "12E507",
+   "kind": "release",
+   "date": "2021-06-21",
+   "requires_macos": "11.0",
+   "ios_sdks": [
+    "14.5"
+   ],
+   "swift": "5.4.2",
+   "clang": "12.0.5",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_12.5.1/Xcode_12.5.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-12_5_1-release-notes"
+  },
+  {
+   "xcode": "12.5",
+   "build": "12E262",
+   "kind": "release",
+   "date": "2021-04-26",
+   "requires_macos": "11.0",
+   "ios_sdks": [
+    "14.5"
+   ],
+   "swift": "5.4",
+   "clang": "12.0.5",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_12.5/Xcode_12.5.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-12_5-release-notes"
+  },
+  {
+   "xcode": "12.4",
+   "build": "12D4e",
+   "kind": "release",
+   "date": "2021-01-26",
+   "requires_macos": "10.15.4",
+   "ios_sdks": [
+    "14.4"
+   ],
+   "swift": "5.3.2",
+   "clang": "12.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_12.4/Xcode_12.4.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-12_4-release-notes"
+  },
+  {
+   "xcode": "12.3",
+   "build": "12C33",
+   "kind": "release",
+   "date": "2020-12-14",
+   "requires_macos": "10.15.4",
+   "ios_sdks": [
+    "14.3"
+   ],
+   "swift": "5.3.2",
+   "clang": "12.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_12.3/Xcode_12.3.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-12_3-release-notes/"
+  },
+  {
+   "xcode": "12.2",
+   "build": "12B45b",
+   "kind": "release",
+   "date": "2020-11-12",
+   "requires_macos": "10.15.4",
+   "ios_sdks": [
+    "14.2"
+   ],
+   "swift": "5.3.1",
+   "clang": "12.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_12.2/Xcode_12.2.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-12_2-release-notes"
+  },
+  {
+   "xcode": "12.1",
+   "build": "12A7403",
+   "kind": "gm",
+   "date": "2020-10-20",
+   "requires_macos": "10.15.4",
+   "ios_sdks": [
+    "14.1"
+   ],
+   "swift": "5.3",
+   "clang": "12.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_12.1/Xcode_12.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-12_1-release-notes/"
+  },
+  {
+   "xcode": "12.0.1",
+   "build": "12A7300",
+   "kind": "gm",
+   "date": "2020-09-24",
+   "requires_macos": "10.15.4",
+   "ios_sdks": [
+    "14.0"
+   ],
+   "swift": "5.3",
+   "clang": "12.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_12.0.1/Xcode_12.0.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-12_0_1-release-notes"
+  },
+  {
+   "xcode": "12.0",
+   "build": "12A7209",
+   "kind": "gm",
+   "date": "2020-09-17",
+   "requires_macos": "10.15.4",
+   "ios_sdks": [
+    "14.0"
+   ],
+   "swift": "5.3",
+   "clang": "12.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_12/Xcode_12.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-12-release-notes/"
+  },
+  {
+   "xcode": "13.4.1",
+   "build": "13F100",
+   "kind": "release",
+   "date": "2022-06-02",
+   "requires_macos": "12.0",
+   "ios_sdks": [
+    "15.5"
+   ],
+   "swift": "5.6.1",
+   "clang": "13.1.6",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_13.4.1/Xcode_13.4.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-13_4_1-release-notes"
+  },
+  {
+   "xcode": "13.4",
+   "build": "13F17a",
+   "kind": "release",
+   "date": "2022-05-16",
+   "requires_macos": "12.0",
+   "ios_sdks": [
+    "15.5"
+   ],
+   "swift": "5.6.1",
+   "clang": "13.1.6",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_13.4/Xcode_13.4.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-13_4-release-notes"
+  },
+  {
+   "xcode": "13.3.1",
+   "build": "13E500a",
+   "kind": "release",
+   "date": "2022-04-11",
+   "requires_macos": "12.0",
+   "ios_sdks": [
+    "15.4"
+   ],
+   "swift": "5.6",
+   "clang": "13.1.6",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_13.3.1/Xcode_13.3.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-13_3_1-release-notes"
+  },
+  {
+   "xcode": "13.3",
+   "build": "13E113",
+   "kind": "release",
+   "date": "2022-03-14",
+   "requires_macos": "12.0",
+   "ios_sdks": [
+    "15.4"
+   ],
+   "swift": "5.6",
+   "clang": "13.1.6",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_13.3/Xcode_13.3.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-13_3-release-notes"
+  },
+  {
+   "xcode": "13.2.1",
+   "build": "13C100",
+   "kind": "release",
+   "date": "2021-12-17",
+   "requires_macos": "11.3",
+   "ios_sdks": [
+    "15.2"
+   ],
+   "swift": "5.5.2",
+   "clang": "13.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_13.2.1/Xcode_13.2.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-13_2_1-release-notes"
+  },
+  {
+   "xcode": "13.2",
+   "build": "13C90",
+   "kind": "release",
+   "date": "2021-12-13",
+   "requires_macos": "11.3",
+   "ios_sdks": [
+    "15.2"
+   ],
+   "swift": "5.5.2",
+   "clang": "13.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_13.2/Xcode_13.2.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-13_2-release-notes"
+  },
+  {
+   "xcode": "13.1",
+   "build": "13A1030d",
+   "kind": "release",
+   "date": "2021-10-25",
+   "requires_macos": "11.3",
+   "ios_sdks": [
+    "15.0"
+   ],
+   "swift": "5.5.1",
+   "clang": "13.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_13.1/Xcode_13.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-13_1-release-notes"
+  },
+  {
+   "xcode": "13.0",
+   "build": "13A233",
+   "kind": "release",
+   "date": "2021-09-20",
+   "requires_macos": "11.3",
+   "ios_sdks": [
+    "15.0"
+   ],
+   "swift": "5.5",
+   "clang": "13.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_13/Xcode_13.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-13-release-notes"
+  },
+  {
+   "xcode": "14.3.1",
+   "build": "14E300c",
+   "kind": "release",
+   "date": "2023-06-01",
+   "requires_macos": "13.0",
+   "ios_sdks": [
+    "16.4"
+   ],
+   "swift": "5.8.1",
+   "clang": "14.0.3",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_14.3.1/Xcode_14.3.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-14_3_1-release-notes"
+  },
+  {
+   "xcode": "14.3",
+   "build": "14E222b",
+   "kind": "release",
+   "date": "2023-03-30",
+   "requires_macos": "13.0",
+   "ios_sdks": [
+    "16.4"
+   ],
+   "swift": "5.8",
+   "clang": "14.0.3",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_14.3/Xcode_14.3.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-14_3-release-notes"
+  },
+  {
+   "xcode": "14.2",
+   "build": "14C18",
+   "kind": "release",
+   "date": "2022-12-13",
+   "requires_macos": "12.5",
+   "ios_sdks": [
+    "16.2"
+   ],
+   "swift": "5.7.2",
+   "clang": "14.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_14.2/Xcode_14.2.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-14_2-release-notes"
+  },
+  {
+   "xcode": "14.1",
+   "build": "14B47b",
+   "kind": "release",
+   "date": "2022-11-01",
+   "requires_macos": "12.5",
+   "ios_sdks": [
+    "16.1"
+   ],
+   "swift": "5.7.1",
+   "clang": "14.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_14.1/Xcode_14.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-14_1-release-notes"
+  },
+  {
+   "xcode": "14.0.1",
+   "build": "14A400",
+   "kind": "release",
+   "date": "2022-09-26",
+   "requires_macos": "12.5",
+   "ios_sdks": [
+    "16.0"
+   ],
+   "swift": "5.7",
+   "clang": "14.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_14.0.1/Xcode_14.0.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-14_0_1-release-notes"
+  },
+  {
+   "xcode": "14.0",
+   "build": "14A309",
+   "kind": "release",
+   "date": "2022-09-12",
+   "requires_macos": "12.5",
+   "ios_sdks": [
+    "16.0"
+   ],
+   "swift": "5.7",
+   "clang": "14.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_14/Xcode_14.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-14-release-notes"
+  },
+  {
+   "xcode": "15.4",
+   "build": "15F31d",
+   "kind": "release",
+   "date": "2024-05-13",
+   "requires_macos": "14.0",
+   "ios_sdks": [
+    "17.5"
+   ],
+   "swift": "5.10",
+   "clang": "15.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_15.4/Xcode_15.4.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-15_4-release-notes"
+  },
+  {
+   "xcode": "15.3",
+   "build": "15E204a",
+   "kind": "release",
+   "date": "2024-03-05",
+   "requires_macos": "14.0",
+   "ios_sdks": [
+    "17.4"
+   ],
+   "swift": "5.10",
+   "clang": "15.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_15.3/Xcode_15.3.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-15_3-release-notes"
+  },
+  {
+   "xcode": "15.2",
+   "build": "15C500b",
+   "kind": "release",
+   "date": "2024-01-08",
+   "requires_macos": "13.5",
+   "ios_sdks": [
+    "17.2"
+   ],
+   "swift": "5.9.2",
+   "clang": "15.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_15.2/Xcode_15.2.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-15_2-release-notes"
+  },
+  {
+   "xcode": "15.1",
+   "build": "15C65",
+   "kind": "release",
+   "date": "2023-12-11",
+   "requires_macos": "13.5",
+   "ios_sdks": [
+    "17.2"
+   ],
+   "swift": "5.9.2",
+   "clang": "15.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_15.1/Xcode_15.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-15_1-release-notes"
+  },
+  {
+   "xcode": "15.0.1",
+   "build": "15A507",
+   "kind": "release",
+   "date": "2023-10-18",
+   "requires_macos": "13.5",
+   "ios_sdks": [
+    "17.0"
+   ],
+   "swift": "5.9",
+   "clang": "15.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_15.0.1/Xcode_15.0.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-15_0_1-release-notes"
+  },
+  {
+   "xcode": "15.0",
+   "build": "15A240d",
+   "kind": "release",
+   "date": "2023-09-18",
+   "requires_macos": "13.5",
+   "ios_sdks": [
+    "17.0"
+   ],
+   "swift": "5.9",
+   "clang": "15.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_15/Xcode_15.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-15-release-notes"
+  },
+  {
+   "xcode": "16.4",
+   "build": "16F6",
+   "kind": "release",
+   "date": "2025-05-27",
+   "requires_macos": "15.3",
+   "ios_sdks": [
+    "18.5"
+   ],
+   "swift": "6.1.2",
+   "clang": "17.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_16.4/Xcode_16.4.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-16_4-release-notes"
+  },
+  {
+   "xcode": "16.3",
+   "build": "16E140",
+   "kind": "release",
+   "date": "2025-03-31",
+   "requires_macos": "15.2",
+   "ios_sdks": [
+    "18.4"
+   ],
+   "swift": "6.1",
+   "clang": "17.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_16.3/Xcode_16.3.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-16_3-release-notes"
+  },
+  {
+   "xcode": "16.2",
+   "build": "16C5032a",
+   "kind": "release",
+   "date": "2024-12-11",
+   "requires_macos": "14.5",
+   "ios_sdks": [
+    "18.2"
+   ],
+   "swift": "6.0.3",
+   "clang": "16.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_16.2/Xcode_16.2.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-16_2-release-notes"
+  },
+  {
+   "xcode": "16.1",
+   "build": "16B40",
+   "kind": "release",
+   "date": "2024-10-28",
+   "requires_macos": "14.5",
+   "ios_sdks": [
+    "18.1"
+   ],
+   "swift": "6.0.2",
+   "clang": "16.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_16.1/Xcode_16.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-16_1-release-notes"
+  },
+  {
+   "xcode": "16.0",
+   "build": "16A242d",
+   "kind": "release",
+   "date": "2024-09-16",
+   "requires_macos": "14.5",
+   "ios_sdks": [
+    "18.0"
+   ],
+   "swift": "6.0",
+   "clang": "16.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_16/Xcode_16.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-16-release-notes"
+  },
+  {
+   "xcode": "2.5",
+   "build": "8M2558",
+   "kind": "release",
+   "date": "2007-10-29",
+   "requires_macos": "10.4",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_2.5_developer_tools/xcode25_8m2558_developerdvd.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_2.5_developer_tools/relnotesxcode25.pdf"
+  },
+  {
+   "xcode": "2.4.1",
+   "build": "8M1910",
+   "kind": "release",
+   "date": "2006-10-30",
+   "requires_macos": "10.4",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_2.4.1/xcode_2.4.1_8m1910_6936315.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_2.4.1/xcode_2.4.1.readme.pdf"
+  },
+  {
+   "xcode": "2.4",
+   "build": "8K1079",
+   "kind": "release",
+   "date": "2006-08-17",
+   "requires_macos": "10.4",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_2.4/xcode_2.4_8k1079_6936199.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_2.4/xcode_2.4_readme.pdf"
+  },
+  {
+   "xcode": "2.3",
+   "build": "8M1780",
+   "kind": "release",
+   "date": "2006-05-23",
+   "requires_macos": "10.4",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_2.3/xcode_2.3_8m1780_oz693620813.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_2.3/xcode_2.3_readme_20060522.pdf"
+  },
+  {
+   "xcode": "26.6",
+   "build": "17F113",
+   "kind": "release",
+   "date": "2026-06-25",
+   "requires_macos": "26.2",
+   "ios_sdks": [
+    "26.5",
+    "26.5"
+   ],
+   "swift": "6.3.3",
+   "clang": "21.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_26.6/Xcode_26.6_Universal.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-26_6-release-notes"
+  },
+  {
+   "xcode": "26.5",
+   "build": "17F42",
+   "kind": "release",
+   "date": "2026-05-11",
+   "requires_macos": "26.2",
+   "ios_sdks": [
+    "26.5",
+    "26.5"
+   ],
+   "swift": "6.3.2",
+   "clang": "21.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_26.5/Xcode_26.5_Universal.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-26_5-release-notes"
+  },
+  {
+   "xcode": "26.4.1",
+   "build": "17E202",
+   "kind": "release",
+   "date": "2026-04-16",
+   "requires_macos": "26.2",
+   "ios_sdks": [
+    "26.4.1",
+    "26.5"
+   ],
+   "swift": "6.3.1",
+   "clang": "21.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_26.4.1/Xcode_26.4.1_Universal.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-26_4_1-release-notes"
+  },
+  {
+   "xcode": "26.4",
+   "build": "17E192",
+   "kind": "release",
+   "date": "2026-03-24",
+   "requires_macos": "26.2",
+   "ios_sdks": [
+    "26.4",
+    "26.4"
+   ],
+   "swift": "6.3",
+   "clang": "21.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_26.4/Xcode_26.4_Universal.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-26_4-release-notes"
+  },
+  {
+   "xcode": "26.3",
+   "build": "17C529",
+   "kind": "release",
+   "date": "2026-02-26",
+   "requires_macos": "15.6",
+   "ios_sdks": [
+    "26.2",
+    "26.4"
+   ],
+   "swift": "6.2.4",
+   "clang": "17.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_26.3/Xcode_26.3_Universal.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-26_3-release-notes"
+  },
+  {
+   "xcode": "26.2",
+   "build": "17C52",
+   "kind": "release",
+   "date": "2025-12-12",
+   "requires_macos": "15.6",
+   "ios_sdks": [
+    "26.2",
+    "26.2"
+   ],
+   "swift": "6.2.3",
+   "clang": "17.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_26.2/Xcode_26.2_Universal.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-26_2-release-notes"
+  },
+  {
+   "xcode": "26.1.1",
+   "build": "17B100",
+   "kind": "release",
+   "date": "2025-11-11",
+   "requires_macos": "15.6",
+   "ios_sdks": [
+    "26.1",
+    "26.1"
+   ],
+   "swift": "6.2.1",
+   "clang": "17.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_26.1.1/Xcode_26.1.1_Universal.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-26_1-release-notes"
+  },
+  {
+   "xcode": "26.1",
+   "build": "17B55",
+   "kind": "release",
+   "date": "2025-11-03",
+   "requires_macos": "15.6",
+   "ios_sdks": [
+    "26.1",
+    "26.1"
+   ],
+   "swift": "6.2.1",
+   "clang": "17.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_26.1/Xcode_26.1_Universal.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-26_1-release-notes"
+  },
+  {
+   "xcode": "26.0.1",
+   "build": "17A400",
+   "kind": "release",
+   "date": "2025-09-22",
+   "requires_macos": "15.6",
+   "ios_sdks": [
+    "26.0",
+    "26.0"
+   ],
+   "swift": "6.2",
+   "clang": "17.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_26.0.1/Xcode_26.0.1_Universal.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-26_0_1-release-notes"
+  },
+  {
+   "xcode": "26.0",
+   "build": "17A324",
+   "kind": "release",
+   "date": "2025-09-15",
+   "requires_macos": "15.6",
+   "ios_sdks": [
+    "26.0",
+    "26.0"
+   ],
+   "swift": "6.2",
+   "clang": "17.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_26/Xcode_26_Universal.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-26-release-notes"
+  },
+  {
+   "xcode": "27.3",
+   "build": "27C47",
+   "kind": "release",
+   "date": "2026-12-14",
+   "requires_macos": "26.6",
+   "ios_sdks": [
+    "27.3"
+   ],
+   "swift": "6.4.4",
+   "clang": "21.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_27.3/Xcode_27.3.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-27_3-release-notes"
+  },
+  {
+   "xcode": "27.2",
+   "build": "27B52",
+   "kind": "release",
+   "date": "2026-10-29",
+   "requires_macos": "26.6",
+   "ios_sdks": [
+    "27.2"
+   ],
+   "swift": "6.4.2",
+   "clang": "21.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_27.2/Xcode_27.2.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes"
+  },
+  {
+   "xcode": "27.1",
+   "build": "27A9275",
+   "kind": "release",
+   "date": "2026-10-15",
+   "requires_macos": "26.6",
+   "ios_sdks": [
+    "27.1"
+   ],
+   "swift": "6.4",
+   "clang": "21.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_27.1/Xcode_27.1.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-27_1-release-notes"
+  },
+  {
+   "xcode": "27.0",
+   "build": "27A266a",
+   "kind": "release",
+   "date": "2026-09-14",
+   "requires_macos": "26.6",
+   "ios_sdks": [
+    "27.0"
+   ],
+   "swift": "6.4",
+   "clang": "21.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_27/Xcode_27.xip",
+   "notes": "https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes"
+  },
+  {
+   "xcode": "3.2.6",
+   "build": "10M25xx",
+   "kind": "release",
+   "date": "2011-03-06",
+   "requires_macos": "10.6.4",
+   "ios_sdks": [
+    "4.3"
+   ],
+   "swift": null,
+   "clang": "1.7",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_3.2.6_and_ios_sdk_4.3__final/xcode_3.2.6_and_ios_sdk_4.3.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_3.2.6_and_ios_sdk_4.3__final/xcode_3_and_ios_sdk_4.3_readme.pdf"
+  },
+  {
+   "xcode": "3.2.5",
+   "build": "10M2423",
+   "kind": "release",
+   "date": "2010-11-18",
+   "requires_macos": "10.6.4",
+   "ios_sdks": [
+    "4.2"
+   ],
+   "swift": null,
+   "clang": "1.6",
+   "download": "https://download.developer.apple.com/ios/ios_sdk_4.2__final/xcode_3.2.5_and_ios_sdk_4.2_final.dmg",
+   "notes": "https://download.developer.apple.com/ios/ios_sdk_4.2__final/readme_xcode_3.2.5_and_ios_4.2.pdf"
+  },
+  {
+   "xcode": "3.2.4",
+   "build": "10M2309",
+   "kind": "release",
+   "date": "2010-09-06",
+   "requires_macos": "10.6.2",
+   "ios_sdks": [
+    "3.2",
+    "4.1"
+   ],
+   "swift": null,
+   "clang": "1.5",
+   "download": "https://download.developer.apple.com/ios/ios_sdk_4.1__final/xcode_3.2.4_and_ios_sdk_4.1.dmg",
+   "notes": "https://download.developer.apple.com/ios/ios_sdk_4.1__final/finalv2_about_xcode_3.2.4_and_ios_sdk_4.1.pdf"
+  },
+  {
+   "xcode": "3.2.3",
+   "build": "10M2262",
+   "kind": "release",
+   "date": "2010-08-10",
+   "requires_macos": "10.6.2",
+   "ios_sdks": [
+    "3.2",
+    "4.0.2"
+   ],
+   "swift": null,
+   "clang": "1.5",
+   "download": "https://download.developer.apple.com/ios/ios_sdk_4.0.2__final/xcode_3.2.3_and_ios_sdk_4.0.2.dmg",
+   "notes": null
+  },
+  {
+   "xcode": "3.2.2",
+   "build": "10M2154",
+   "kind": "release",
+   "date": "2010-03-29",
+   "requires_macos": "10.6.2",
+   "ios_sdks": [
+    "3.2"
+   ],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_3.2.2_developer_tools_beta_20728/xcode322_2148_developerdvd.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_3.2.2_developer_tools_beta_20728/about_xcode_3.2.2.pdf"
+  },
+  {
+   "xcode": "3.2.1",
+   "build": "10M2020",
+   "kind": "release",
+   "date": "2009-10-07",
+   "requires_macos": "10.6",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_3.2.1_developer_tools/xcode321_10m2003_developerdvd.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_3.2.1_developer_tools/about_xcode_3.2.1.pdf"
+  },
+  {
+   "xcode": "3.2",
+   "build": "10A432",
+   "kind": "release",
+   "date": "2009-08-26",
+   "requires_macos": "10.6",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_3.2/xcode3210a432.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_3.2/about_xcode_3.2.pdf"
+  },
+  {
+   "xcode": "3.1.4",
+   "build": "9M2809",
+   "kind": "release",
+   "date": "2009-07-09",
+   "requires_macos": "10.5.7",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_3.1.4_developer_tools/xcode314_2809_developerdvd.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_3.1.4_developer_tools/about_xcode_tools_3.1.4.pdf"
+  },
+  {
+   "xcode": "3.1.3",
+   "build": "9M2736",
+   "kind": "release",
+   "date": "2009-06-16",
+   "requires_macos": "10.5.7",
+   "ios_sdks": [
+    "3.1.3"
+   ],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_3.1.3_developer_tools/xcode313_2736_developerdvd.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_3.1.3_developer_tools/about_xcode_tools_3.1.3.pdf"
+  },
+  {
+   "xcode": "3.1.2",
+   "build": "9M2621",
+   "kind": "release",
+   "date": "2008-11-23",
+   "requires_macos": "10.5",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_3.1.2_developer_tools/xcode312_2621_developerdvd.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_3.1.2_developer_tools/about_xcode_tools_3.1.2.pdf"
+  },
+  {
+   "xcode": "3.1.1",
+   "build": "9M2517",
+   "kind": "release",
+   "date": "2008-07-23",
+   "requires_macos": "10.5",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_3.1.1_developer_tools_preview_1/xcode311_9m2517_developerdvd.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_3.1.1_developer_tools_preview_1/about_xcode_3.1.1_tools.pdf"
+  },
+  {
+   "xcode": "3.1",
+   "build": "9M2199",
+   "kind": "release",
+   "date": "2008-07-10",
+   "requires_macos": "10.5",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_3.1_developer_tools/xcode31_2199_developerdvd.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_3.1_developer_tools/about_xcode_tools_3.1.pdf"
+  },
+  {
+   "xcode": "3.0",
+   "build": "9A581",
+   "kind": "release",
+   "date": "2007-10-25",
+   "requires_macos": "10.5",
+   "ios_sdks": [
+    "2.0"
+   ],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_3.0/xcode_3.0.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_3.0/xcode_3.0_release_notes.pdf"
+  },
+  {
+   "xcode": "4.6.3",
+   "build": "4H1503",
+   "kind": "release",
+   "date": "2013-06-12",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "10B141"
+   ],
+   "swift": null,
+   "clang": "4.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.6.3/xcode4630916281a.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW600"
+  },
+  {
+   "xcode": "4.6.2",
+   "build": "4H1003",
+   "kind": "release",
+   "date": "2013-04-15",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "10B141"
+   ],
+   "swift": null,
+   "clang": "4.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.6.2/xcode4620419895a.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW603"
+  },
+  {
+   "xcode": "4.6.1",
+   "build": "4H512",
+   "kind": "release",
+   "date": "2013-03-14",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "10B141"
+   ],
+   "swift": null,
+   "clang": "4.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.6.1/xcode4610419628a.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW612"
+  },
+  {
+   "xcode": "4.6",
+   "build": "4H127",
+   "kind": "release",
+   "date": "2013-01-28",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "10B141"
+   ],
+   "swift": null,
+   "clang": "4.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.6/xcode460417218a.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_4.6/release_notes_xcode46gm.pdf"
+  },
+  {
+   "xcode": "4.5.2",
+   "build": "4G2008a",
+   "kind": "release",
+   "date": "2012-11-01",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "10A403"
+   ],
+   "swift": null,
+   "clang": "4.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.5.2/xcode4520418508a.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_4.5.2/release_notes_xcode_4.5.2.pdf"
+  },
+  {
+   "xcode": "4.5.1",
+   "build": "4G1004",
+   "kind": "release",
+   "date": "2012-10-03",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "10A403"
+   ],
+   "swift": null,
+   "clang": "4.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.5.1/xcode4510417539a.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_4.5.1/release_notes_xcode_4.5.1.pdf"
+  },
+  {
+   "xcode": "4.5",
+   "build": "4G182",
+   "kind": "release",
+   "date": "2012-09-19",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "10A403"
+   ],
+   "swift": null,
+   "clang": "4.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.5/xcode_4.5.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW643"
+  },
+  {
+   "xcode": "4.4.1",
+   "build": "4F1003",
+   "kind": "release",
+   "date": "2012-08-07",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "9B176"
+   ],
+   "swift": null,
+   "clang": "4.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.4.1/xcode_4.4.1_6938145.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW670"
+  },
+  {
+   "xcode": "4.3.3",
+   "build": "4E3002",
+   "kind": "release",
+   "date": "2012-06-07",
+   "requires_macos": "10.7",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": "3.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.3.3_for_lion/xcode_4.3.3_for_lion.dmg",
+   "notes": null
+  },
+  {
+   "xcode": "4.3.2",
+   "build": "4E2002",
+   "kind": "release",
+   "date": "2012-03-21",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "9B176"
+   ],
+   "swift": null,
+   "clang": "3.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.3.2/xcode_432_lion.dmg",
+   "notes": null
+  },
+  {
+   "xcode": "4.4",
+   "build": "4F134",
+   "kind": "release",
+   "date": "2012-03-15",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "9B174"
+   ],
+   "swift": null,
+   "clang": "4.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.4_21362/xcode446938108a.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_4.4_21362/release_notes_xcode44gm.pdf"
+  },
+  {
+   "xcode": "4.3.1",
+   "build": "4E1019",
+   "kind": "release",
+   "date": "2012-03-05",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "9B176"
+   ],
+   "swift": null,
+   "clang": "3.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.3.1_for_lion_21267/xcode_431_lion.dmg",
+   "notes": null
+  },
+  {
+   "xcode": "4.3",
+   "build": "4E109",
+   "kind": "release",
+   "date": "2012-02-12",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "9A334"
+   ],
+   "swift": null,
+   "clang": "3.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.3_for_lion_21266/xcode_43_lion.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW699"
+  },
+  {
+   "xcode": "4.2.1",
+   "build": "4D502",
+   "kind": "release",
+   "date": "2011-11-17",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "9A334"
+   ],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.2.1_for_lion_21265/installxcode_421_lion.dmg",
+   "notes": null
+  },
+  {
+   "xcode": "4.2",
+   "build": "4D199",
+   "kind": "release",
+   "date": "2011-10-12",
+   "requires_macos": "10.7",
+   "ios_sdks": [
+    "9A334"
+   ],
+   "swift": null,
+   "clang": "3.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.2_for_lion_21264/installxcode_42_lion.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW713"
+  },
+  {
+   "xcode": "4.1",
+   "build": "4B110f",
+   "kind": "release",
+   "date": "2011-08-29",
+   "requires_macos": "10.6.8",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": "2.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.1_for_snow_leopard_21110/xcode_4.1_for_snow_leopard.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_4.1_for_snow_leopard_21110/xcode_4.1_for_snow_leopard_readme.pdf"
+  },
+  {
+   "xcode": "4.0.2",
+   "build": "4A2002a",
+   "kind": "release",
+   "date": "2011-04-12",
+   "requires_macos": "10.6.8",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": "2.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.0.2_and_ios_sdk_4.3/xcode_4.0.2_and_ios_sdk_4.3.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_4.0.2_and_ios_sdk_4.3/final_xcode_4.0.2_readme.pdf"
+  },
+  {
+   "xcode": "4.0.1",
+   "build": "4A1006",
+   "kind": "release",
+   "date": "2011-03-23",
+   "requires_macos": "10.6.8",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4.0.1_and_ios_sdk_4.3/xcode_4.0.1_and_ios_sdk_4.3.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_4.0.1_and_ios_sdk_4.3/xcode_4.0.1_readme.pdf"
+  },
+  {
+   "xcode": "4.0",
+   "build": "4A304a",
+   "kind": "release",
+   "date": "2011-03-09",
+   "requires_macos": "10.6.8",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": "2.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_4_and_ios_sdk_4.3__final/xcode_4_and_ios_sdk_4.3__final.dmg",
+   "notes": "https://download.developer.apple.com/Developer_Tools/xcode_4_and_ios_sdk_4.3__final/xcode_4_rn.pdf"
+  },
+  {
+   "xcode": "5.1.1",
+   "build": "5B1008",
+   "kind": "release",
+   "date": "2014-04-10",
+   "requires_macos": "10.8",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": "5.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_5.1.1/xcode_5.1.1.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW504"
+  },
+  {
+   "xcode": "5.1",
+   "build": "5B130a",
+   "kind": "release",
+   "date": "2014-03-10",
+   "requires_macos": "10.8",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": "5.1",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_5.1/xcode_5.1.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW512"
+  },
+  {
+   "xcode": "5.0.2",
+   "build": "5A3005a",
+   "kind": "release",
+   "date": "2013-11-11",
+   "requires_macos": "10.8",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": "5.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_5.0.2/xcode_5.0.2.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW536"
+  },
+  {
+   "xcode": "5.0.1",
+   "build": "5A2053",
+   "kind": "release",
+   "date": "2013-10-22",
+   "requires_macos": "10.8",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": "5.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_5.0.1/xcode_5.0.1.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW544"
+  },
+  {
+   "xcode": "5.0",
+   "build": "5A1413",
+   "kind": "release",
+   "date": "2013-09-16",
+   "requires_macos": "10.8",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": "5.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_5/xcode_5.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW578"
+  },
+  {
+   "xcode": "6.4",
+   "build": "6E35b",
+   "kind": "release",
+   "date": "2015-06-30",
+   "requires_macos": "10.10",
+   "ios_sdks": [
+    "12H141"
+   ],
+   "swift": "1.2",
+   "clang": "6.1.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_6.4/Xcode_6.4.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW364"
+  },
+  {
+   "xcode": "6.3.2",
+   "build": "6D2105",
+   "kind": "release",
+   "date": "2015-05-18",
+   "requires_macos": "10.10",
+   "ios_sdks": [
+    "12F69"
+   ],
+   "swift": "1.2",
+   "clang": "6.1.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_6.3.2/Xcode_6.3.2.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW368"
+  },
+  {
+   "xcode": "6.3.1",
+   "build": "6D1002",
+   "kind": "release",
+   "date": "2015-04-21",
+   "requires_macos": "10.10",
+   "ios_sdks": [
+    "12F69"
+   ],
+   "swift": "1.2",
+   "clang": "6.1.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_6.3.1/Xcode_6.3.1.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW370"
+  },
+  {
+   "xcode": "6.3",
+   "build": "6D570",
+   "kind": "release",
+   "date": "2015-04-08",
+   "requires_macos": "10.10",
+   "ios_sdks": [
+    "12F69"
+   ],
+   "swift": "1.2",
+   "clang": "6.1.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_6.3/Xcode_6.3.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW378"
+  },
+  {
+   "xcode": "6.2",
+   "build": "6C131e",
+   "kind": "release",
+   "date": "2015-03-09",
+   "requires_macos": "10.9.4",
+   "ios_sdks": [
+    "12D508"
+   ],
+   "swift": "1.1",
+   "clang": "6.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_6.2/Xcode_6.2.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW412"
+  },
+  {
+   "xcode": "6.1.1",
+   "build": "6A2008a",
+   "kind": "release",
+   "date": "2014-12-02",
+   "requires_macos": "10.9.4",
+   "ios_sdks": [
+    "12A365"
+   ],
+   "swift": "1.1",
+   "clang": "6.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_6.1.1/xcode_6.1.1.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW423"
+  },
+  {
+   "xcode": "6.1",
+   "build": "6A1052d",
+   "kind": "release",
+   "date": "2014-10-20",
+   "requires_macos": "10.9.4",
+   "ios_sdks": [],
+   "swift": "1.1",
+   "clang": "6.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_6.1/56841_xcode_6.1.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW432"
+  },
+  {
+   "xcode": "6.0.1",
+   "build": "6A317",
+   "kind": "release",
+   "date": "2014-09-17",
+   "requires_macos": "10.9.4",
+   "ios_sdks": [
+    "12A365"
+   ],
+   "swift": "1.0",
+   "clang": "6.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/xcode_6.0.1/xcode_6.0.1.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW450"
+  },
+  {
+   "xcode": "6.0",
+   "build": "6A313",
+   "kind": "release",
+   "date": "2014-09-09",
+   "requires_macos": "10.9.4",
+   "ios_sdks": [],
+   "swift": null,
+   "clang": null,
+   "download": null,
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW453"
+  },
+  {
+   "xcode": "7.3.1",
+   "build": "7D1014",
+   "kind": "release",
+   "date": "2016-05-03",
+   "requires_macos": "10.11",
+   "ios_sdks": [
+    "13E230"
+   ],
+   "swift": "2.2",
+   "clang": "7.3.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_7.3.1/Xcode_7.3.1.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW217"
+  },
+  {
+   "xcode": "7.3",
+   "build": "7D175",
+   "kind": "release",
+   "date": "2016-03-21",
+   "requires_macos": "10.11",
+   "ios_sdks": [
+    "13E230"
+   ],
+   "swift": "2.2",
+   "clang": "7.3.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_7.3/Xcode_7.3.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW233"
+  },
+  {
+   "xcode": "7.2.1",
+   "build": "7C1002",
+   "kind": "release",
+   "date": "2016-02-02",
+   "requires_macos": "10.10.5",
+   "ios_sdks": [
+    "13C75"
+   ],
+   "swift": "2.1.1",
+   "clang": "7.0.2",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_7.2.1/Xcode_7.2.1.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW264"
+  },
+  {
+   "xcode": "7.2",
+   "build": "7C68",
+   "kind": "release",
+   "date": "2015-12-08",
+   "requires_macos": "10.10.5",
+   "ios_sdks": [
+    "13C75"
+   ],
+   "swift": "2.1.1",
+   "clang": "7.0.2",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_7.2/Xcode_7.2.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW270"
+  },
+  {
+   "xcode": "7.1.1",
+   "build": "7B1005",
+   "kind": "release",
+   "date": "2015-11-05",
+   "requires_macos": "10.10.5",
+   "ios_sdks": [
+    "13B137"
+   ],
+   "swift": null,
+   "clang": null,
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_7.1.1/Xcode_7.1.1.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW291"
+  },
+  {
+   "xcode": "7.1",
+   "build": "7B91b",
+   "kind": "release",
+   "date": "2015-10-21",
+   "requires_macos": "10.10.5",
+   "ios_sdks": [
+    "13B137"
+   ],
+   "swift": "2.1",
+   "clang": "7.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_7.1/Xcode_7.1.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW300"
+  },
+  {
+   "xcode": "7.0.1",
+   "build": "7A1001",
+   "kind": "release",
+   "date": "2015-09-28",
+   "requires_macos": "10.10.3",
+   "ios_sdks": [
+    "13A340"
+   ],
+   "swift": "2.0",
+   "clang": "7.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_7.0.1/Xcode_7.0.1.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW324"
+  },
+  {
+   "xcode": "7.0",
+   "build": "7A220",
+   "kind": "release",
+   "date": "2015-09-16",
+   "requires_macos": "10.10.3",
+   "ios_sdks": [
+    "13A340"
+   ],
+   "swift": "2.0",
+   "clang": "7.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_7/Xcode_7.dmg",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW326"
+  },
+  {
+   "xcode": "8.3.3",
+   "build": "8E3004b",
+   "kind": "release",
+   "date": "2017-06-05",
+   "requires_macos": "10.12",
+   "ios_sdks": [
+    "14E8301"
+   ],
+   "swift": "3.1",
+   "clang": "8.1.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_8.3.3/Xcode_8.3.3.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW870"
+  },
+  {
+   "xcode": "8.3.2",
+   "build": "8E2002",
+   "kind": "release",
+   "date": "2017-04-18",
+   "requires_macos": "10.12",
+   "ios_sdks": [
+    "14E269"
+   ],
+   "swift": "3.1",
+   "clang": "8.1.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_8.3.2/Xcode_8.3.2.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW853"
+  },
+  {
+   "xcode": "8.3.1",
+   "build": "8E1000a",
+   "kind": "release",
+   "date": "2017-04-06",
+   "requires_macos": "10.12",
+   "ios_sdks": [
+    "14E269"
+   ],
+   "swift": "3.1",
+   "clang": "8.1.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_8.3.1/Xcode_8.3.1.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW848"
+  },
+  {
+   "xcode": "8.3",
+   "build": "8E162",
+   "kind": "release",
+   "date": "2017-03-27",
+   "requires_macos": "10.12",
+   "ios_sdks": [
+    "14E269"
+   ],
+   "swift": "3.1",
+   "clang": "8.1.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_8.3/Xcode_8.3.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW160"
+  },
+  {
+   "xcode": "8.2.1",
+   "build": "8C1002",
+   "kind": "release",
+   "date": "2016-12-19",
+   "requires_macos": "10.11.5",
+   "ios_sdks": [
+    "14C89"
+   ],
+   "swift": "3.0.2",
+   "clang": "8.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_8.2.1/Xcode_8.2.1.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW157"
+  },
+  {
+   "xcode": "8.2",
+   "build": "8C38",
+   "kind": "release",
+   "date": "2016-12-12",
+   "requires_macos": "10.11.5",
+   "ios_sdks": [
+    "14C89"
+   ],
+   "swift": "3.0.2",
+   "clang": "8.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_8.2/Xcode_8.2.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW9"
+  },
+  {
+   "xcode": "8.1",
+   "build": "8B62",
+   "kind": "release",
+   "date": "2016-10-27",
+   "requires_macos": "10.11.5",
+   "ios_sdks": [
+    "14B72"
+   ],
+   "swift": "3.0.1",
+   "clang": "8.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_8.1/Xcode_8.1.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW24"
+  },
+  {
+   "xcode": "8.0",
+   "build": "8A218a",
+   "kind": "release",
+   "date": "2016-09-13",
+   "requires_macos": "10.11.5",
+   "ios_sdks": [
+    "14A345"
+   ],
+   "swift": "3.0",
+   "clang": "8.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_8/Xcode_8.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW78"
+  },
+  {
+   "xcode": "9.4.1",
+   "build": "9F2000",
+   "kind": "release",
+   "date": "2018-06-19",
+   "requires_macos": "10.13.2",
+   "ios_sdks": [
+    "11.4"
+   ],
+   "swift": "4.1.2",
+   "clang": "9.1.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_9.4.1/Xcode_9.4.1.xip",
+   "notes": "https://developer.apple.com/library/archive/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-DontLinkElementID_1"
+  },
+  {
+   "xcode": "9.4",
+   "build": "9F1027a",
+   "kind": "release",
+   "date": "2018-05-29",
+   "requires_macos": "10.13.2",
+   "ios_sdks": [
+    "11.4"
+   ],
+   "swift": "4.1.2",
+   "clang": "9.1.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_9.4/Xcode_9.4.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-DontLinkElementID_1"
+  },
+  {
+   "xcode": "9.3.1",
+   "build": "9E501",
+   "kind": "release",
+   "date": "2018-05-10",
+   "requires_macos": "10.13.2",
+   "ios_sdks": [
+    "11.3"
+   ],
+   "swift": "4.1",
+   "clang": "9.1.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_9.3.1/Xcode_9.3.1.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-DontLinkElementID_1"
+  },
+  {
+   "xcode": "9.3",
+   "build": "9E145",
+   "kind": "release",
+   "date": "2018-03-29",
+   "requires_macos": "10.13.2",
+   "ios_sdks": [
+    "11.3"
+   ],
+   "swift": "4.1",
+   "clang": "9.1.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_9.3/Xcode_9.3.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-DontLinkElementID_1"
+  },
+  {
+   "xcode": "9.2",
+   "build": "9C40b",
+   "kind": "release",
+   "date": "2017-12-04",
+   "requires_macos": "10.12.6",
+   "ios_sdks": [
+    "15C107"
+   ],
+   "swift": "4.0.3",
+   "clang": "9.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_9.2/Xcode_9.2.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW936"
+  },
+  {
+   "xcode": "9.1",
+   "build": "9B55",
+   "kind": "release",
+   "date": "2017-10-31",
+   "requires_macos": "10.12.6",
+   "ios_sdks": [
+    "15B87"
+   ],
+   "swift": "4.0.2",
+   "clang": "9.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_9.1/Xcode_9.1.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW881"
+  },
+  {
+   "xcode": "9.0.1",
+   "build": "9A1004",
+   "kind": "release",
+   "date": "2017-10-15",
+   "requires_macos": "10.12.6",
+   "ios_sdks": [
+    "15A372"
+   ],
+   "swift": "4.0",
+   "clang": "9.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_9.0.1/Xcode_9.0.1.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW922"
+  },
+  {
+   "xcode": "9.0",
+   "build": "9A235",
+   "kind": "release",
+   "date": "2017-09-12",
+   "requires_macos": "10.12.6",
+   "ios_sdks": [
+    "15A372"
+   ],
+   "swift": "4.0",
+   "clang": "9.0.0",
+   "download": "https://download.developer.apple.com/Developer_Tools/Xcode_9/Xcode_9.xip",
+   "notes": "https://developer.apple.com/library/content/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html#//apple_ref/doc/uid/TP40001051-CH1-SW878"
+  }
+ ]
+}

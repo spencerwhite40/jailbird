@@ -1,0 +1,268 @@
+Source: https://theapplewiki.com/wiki/Dev:NSURL
+Revision: 278725 (2025-01-15T03:41:00Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''NSURL''' is a class that holds a URL. 
+
+== Pre-registered URL scheme ==
+There are a bunch of URL schemes reserved within iOS. You cannot register these schemes in your app.
+{| class="wikitable sortable"
+|-
+! Scheme
+! Form
+! Handler
+! Public
+! Usage
+|-
+| ftp
+| -
+| [[Dev:MobileSafari.app|MobileSafari]]
+| {{yes}}
+| File transfer protocol.
+|-
+| http
+| -
+| [[Dev:MobileSafari.app|MobileSafari]]
+| {{yes}}
+| Hypertext transfer protocol.
+|-
+| https
+| -
+| [[Dev:MobileSafari.app|MobileSafari]]
+| {{yes}}
+| HTTP Secure.
+|-
+| feed
+| [http://en.wikipedia.org/wiki/Feed_URI_scheme]
+| [[Dev:MobileSafari.app|MobileSafari]]
+| {{yes}}
+| Web Feed.
+|-
+| feeds
+| -
+| [[Dev:MobileSafari.app|MobileSafari]]
+| {{yes}}
+| Web Feed?
+|-
+| calshow
+| <tt>calshow:</tt>''x''<tt>?eventid=</tt>''id''
+| [[Dev:MobileCal.app|MobileCal]]
+| {{no}}
+| Used in <tt>-[</tt><tt>[[Dev:SBCalendarAlertItem|SBCalendarAlertItem]] revealEvent]</tt>.
+|-
+| calinvite
+| <tt>calinvite:eventid=</tt>''id''
+| [[Dev:MobileCal.app|MobileCal]]
+| {{no}}
+| Used in <tt>-[</tt><tt>[[Dev:SBInvitationAlertItem|SBInvitationAlertItem]] revealEvent]</tt>.
+|-
+| calinvitelist
+| ?
+| [[Dev:MobileCal.app|MobileCal]]
+| {{no}}
+| ?
+|-
+| mailto
+| [http://www.ianr.unl.edu/internet/mailto.html] {{webarchive|url=https://web.archive.org/web/20091216113016/http://www.ianr.unl.edu/internet/mailto.html |date=1260963016 }}
+| [[Dev:MobileMail.app|MobileMail]]
+| {{yes}}
+| Sending emails.
+|-
+| sms
+| <tt>sms:</tt>''phoneNumber''
+| [[Dev:MobileSMS.app|MobileSMS]]
+| {{yes}}
+| Sending SMS.
+|-
+| tel
+| <tt>tel:</tt>''phoneNumber''
+| [[Dev:MobilePhone.app|MobilePhone]]
+| {{yes}}
+| Telephone.
+|-
+| telprompt
+| <tt>telprompt:</tt>''phoneNumber''
+| [[Dev:MobilePhone.app|MobilePhone]]
+| {{yes}}
+| Telephone with prompt. Available only in 3.0 –.
+|-
+| callto
+| ?
+| [[Dev:MobilePhone.app|MobilePhone]]
+| {{no}}
+| ?
+|-
+| telshow
+| <tt>telshow://</tt>
+| [[Dev:MobilePhone.app|MobilePhone]]
+| {{no}}
+| ?
+|-
+| tellock
+| <tt>tellock://</tt> 
+| [[Dev:MobilePhone.app|MobilePhone]]
+| {{no}}
+| ?
+|-
+| telanswer
+| <tt>telanswer:</tt>''something''<tt>/</tt> 
+| [[Dev:MobilePhone.app|MobilePhone]]
+| {{no}}
+| Used in <tt>-[</tt><tt>[[Dev:SBCallAlertDisplay|SBCallAlertDisplay]] answer:]</tt>.
+|-
+| telemergency
+| <tt>telemergency://</tt>
+| [[Dev:MobilePhone.app|MobilePhone]]
+| {{no}}
+| ?
+|-
+| vmshow
+| <tt>vmshow:</tt>''integer''
+| [[Dev:MobilePhone.app|MobilePhone]]
+| {{no}}
+| Voicemail. Used in <tt>-[</tt><tt>[[Dev:SBVoiceMailAlertItem|SBVoiceMailAlertItem]] performUnlockAction]</tt>.
+|-
+| maps
+| <tt>maps:</tt>''params''
+| [[Dev:Maps.app|Maps]]
+| {{yes}}
+| Maps. URLs of this type can be interpreted as <tt><nowiki>http://maps.google.com/maps?</nowiki></tt>''params''.
+|-
+| prefs
+| <tt>prefs:</tt>''params''
+| [[Dev:Preferences.app|Preferences]]
+| {{no}}
+| Preferences. ''params'' can be like <tt>root=General&amp;path=About</tt>.
+|-
+| youtube
+| <tt>youtube:</tt>''videoID''
+| [[Dev:YouTube.app|YouTube]]
+| {{yes}} 
+| YouTube video. URLs of this type can be interpreted as <tt><nowiki>http://www.youtube.com/v/</nowiki></tt>''videoID''.
+|-
+| itms
+| -
+| [[Dev:MobileStore.app|MobileStore]]
+| {{yes}}
+| iTunes Music Store.
+|-
+| itmss
+| -
+| [[Dev:MobileStore.app|MobileStore]]
+| {{yes}}
+| ?
+|-
+| itms-apps
+| -
+| [[Dev:AppStore.app|AppStore]]
+| {{yes}}
+| ?
+|-
+| itms-appss
+| -
+| [[Dev:AppStore.app|AppStore]]
+| {{yes}}
+| ?
+|-
+| webcal
+| [http://en.wikipedia.org/wiki/Webcal]
+| [[Dev:SpringBoard.app|SpringBoard]]
+| {{yes}}
+| WebCal subscription.
+|-
+| doubletap
+| <tt>doubletap://</tt>''displayID''
+| [[Dev:SpringBoard.app|SpringBoard]]
+| {{no}}
+| The application will be launched when user double tapped the home button. 
+|-
+| search
+| <tt>search://</tt>''displayID''<tt>/</tt>''domain''<tt>/</tt>''identifier''
+| [[Dev:SpringBoard.app|SpringBoard]]
+| {{no}}
+| ?
+|-
+| rdar
+| <tt>rdar:</tt>''url''
+| [[Dev:MobileSafari.app|MobileSafari]]
+| {{yes}}
+| Radars (bug reporter). URLs of this type can be interpreted as <tt><nowiki>https://bugreport.apple.com/cgi-bin/WebObjects/RadarWeb.woa/wa/openURL?url=</nowiki></tt>''url''.
+|-
+| radar
+| <tt>radar:</tt>''url''
+| [[Dev:MobileSafari.app|MobileSafari]]
+| {{yes}}
+| Radars (bug reporter). Equivalent to <tt>rdar:</tt>.
+|-
+| javascript
+| -
+| [[Dev:MobileSafari.app|MobileSafari]]
+| {{no}}
+| Execute Javascript. Can only be used in MobileSafari.
+|-
+| ff
+| <tt>ff:</tt>''param'' '''or''' <tt>maps:</tt>''param''
+| [[Dev:FriendFinderApp.app|FriendFinderApp]]
+| {{?}}
+| Friend finder URL. Not usable yet. 
+|-
+| springboard
+| <tt>springboard:/</tt>''command''
+| [[Dev:SpringBoard.app|SpringBoard]]
+| {{no}}
+| SpringBoard command. Seems abandoned. Only referred in <tt>-[</tt><tt>[[Dev:UIApplication|UIApplication]] _runSpringboardCommand:]</tt>.
+|-
+| webclip
+| ?
+| [[Dev:MobileSafari.app|MobileSafari]]
+| {{no}}
+| ?
+|-
+| audio-player-event
+| ?
+| [[Dev:MobileMusicPlayer.app|MobileMusicPlayer]]
+| {{no}}
+| ?
+|-
+| video-player-event
+| ?
+| [[Dev:MobileMusicPlayer.app|MobileMusicPlayer]]
+| {{no}}
+| ?
+|-
+| photos-event
+| ?
+| [[Dev:MobileSlideShow.app|MobileSlideShow]]
+| {{?}}
+| 
+|}
+
+In addition, common Jailbroken devices also have <tt>cydia</tt> and <tt>apptapp</tt> scheme reserved for [[Dev:Cydia.app|Cydia]].
+
+=== Friend Finder URLs ===
+Friend finder URLs are handled by the unknown application "com.apple.FriendFinderApp". It may be similar in function to [http://www.google.com/intl/en_us/latitude/intro.html Google Latitude]<ref>iPhone URL Schemes – Including Google Latitude: http://www.dc-studios.net/blog/?p=148</ref>. 
+
+There are 4 kinds of friend finder URLs:
+* '''"ff/acc" URLs:''' These are of the form <tt>ff:t=</tt>''token''. These URLs will be transformed to <tt><nowiki>https://iphone-services.apple.com/ff/acc?t=</nowiki></tt>''token''<tt>&amp;bid=0</tt>. There are also <tt>maps:t=</tt>''token'' which the only difference is <tt>bid=1</tt>.
+* '''"ff/su" URLs:''' These are of the form <tt>ff:em=</tt>''email''. These URLs will be transformed to <tt><nowiki>https://iphone-services.apple.com/ff/su?em=</nowiki></tt>''email''.
+* '''Friend-to-friend URLs:''' These are of the form <tt>maps:ffsourceuserid=</tt>''sourceFriend''<tt>&ffdestuserid=</tt>''destFriend''.
+* '''Friend URLs:''' These are of the form <tt>maps:ffuserid=</tt>''friend''.
+
+=== Launching Private URL schemes ===
+Private URLs can be launched using <tt>-[LSApplicationWorkspace openSensitiveURL:withOptions:]</tt>, which is in the MobileCoreServices framework. (On iOS 7 this method seems to cause a delay)
+For example the following will open the Preferences app to the Brightness & Wallpaper section:
+<syntaxhighlight lang="objc">[[LSApplicationWorkspace defaultWorkspace] openSensitiveURL:[NSURL URLWithString:@"prefs:root=Wallpaper"] withOptions:nil]</syntaxhighlight>
+
+* Note: Private URL schemes will only be opened with the "sensitive" method. The method returns YES on success.
+
+Alternatively from the SpringBoard you can use the method <tt>-[SpringBoard applicationOpenURL:]</tt> e.g:
+<syntaxhighlight lang="objc">[[SpringBoard sharedApplication] applicationOpenURL:[NSURL URLWithString:@"prefs:root=Wallpaper"]]</syntaxhighlight>
+
+
+== References ==
+<references/>
+* Official reference: [http://developer.apple.com/iphone/library/documentation/Cocoa/Reference/Foundation/Classes/NSURL_Class NSURL]
+* Apple URL Scheme Reference: http://developer.apple.com/safari/library/featuredarticles/iPhoneURLScheme_Reference/Introduction/Introduction.html {{webarchive|url=https://web.archive.org/web/20100131031548/http://developer.apple.com/safari/library/featuredarticles/iPhoneURLScheme_Reference/Introduction/Introduction.html |date=1264907748 }}
+* UIKit additions: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/NSURL.h
+* Repository of URL schemes registered by AppStore apps: http://handleopenurl.com/ {{webarchive|url=https://web.archive.org/web/20110204183044/http://handleopenurl.com/ |date=1296844244 }}
+{{occlass|library=Foundation.framework|navbox=1}}

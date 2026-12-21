@@ -1,0 +1,24 @@
+Source: https://theapplewiki.com/wiki/Dev:Message.framework
+Revision: 127587 (2022-10-14T16:56:06Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 2.0
+}}
+
+'''Message''' is the framework that manages mail messages.
+
+== Structure of Email messages storage ==
+Email messages are mainly stored in the SQLite3 database <tt>~/Library/Mail/Envelope Index</tt> (or anything returned in <tt>-[MailMessageLibrary defaultDatabasePath]</tt>), and supplemented by the file hierarchy in this directory. The correct database will be used only when you login as <tt>mobile</tt>.
+
+The database has 6 tables, the main 3 are <tt>mailboxes</tt>, <tt>messages</tt> and <tt>message_data</tt>. 
+
+=== Mailbox ===
+'''Mailboxes''' are email-storing "folders" in an account. Each mailbox has an associated URL like <tt>imap://user@imap.server.com/INBOX</tt> and <tt>as://user@server.com/uuid/Mail:DEFAULT</tt>. The database records only the number of total, unread and deleted downloaded messages.
+
+=== Messages ===
+'''Messages''' are the actual emails. The metadata are stored in the <tt>messages</tt> and the actual messages themselves are in <tt>message_data</tt>, and if they're too big, the file system. 
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

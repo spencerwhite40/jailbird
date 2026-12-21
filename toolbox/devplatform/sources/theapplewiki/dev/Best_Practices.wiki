@@ -1,0 +1,14 @@
+Source: https://theapplewiki.com/wiki/Dev:Best_Practices
+Revision: 180491 (2023-08-07T01:02:47Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Use the following guidelines to avoid your package or app being fragile and to increase the chances of it being accepted by a community host.
+
+== Applications and Tweaks ==
+* <code>NSHomeDirectory()</code> doesn't guarantee that it will return <code>/var/mobile</code>, especially from within sandboxed processes.
+** If your code is running as root, use extra caution when writing files that mobile can access - you might break the file's access permissions.
+** App Store apps will return their sandbox data path from <code>NSHomeDirectory()</code>.
+* See [[Dev:Cydia Substrate Pitfalls|Cydia Substrate Pitfalls]] for additional guidelines regarding tweaks.
+* You should consider the UDID deprecated like Apple has for some time, but if you need the device's UDID, use [[Dev:libMobileGestalt.dylib|libMobileGestalt.dylib]].
+* If you need to use singletons, see [[Dev:Singleton pattern|singleton pattern]] for advice.
+* If you need to respring from a tweak and you are targeting iOS 6 - 7, kill backboardd instead of SpringBoard. Killing SpringBoard has been known to cause some issues regarding the backlight. For iOS 8 and newer, if possible, use <code>[[Dev:FBSSystemService#Relaunch SpringBoard with relaunch URL|SBSRelaunchAction]]</code> or <code>-[HBRespringController respring]</code> from [https://hbang.github.io/libcephei/Classes/HBRespringController.html Cephei] for a more appropriate way to respring. Simply killing the processes can destroy battery usage data (the feature since iOS 8).

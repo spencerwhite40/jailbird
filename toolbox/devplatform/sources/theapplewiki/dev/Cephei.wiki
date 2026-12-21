@@ -1,0 +1,66 @@
+Source: https://theapplewiki.com/wiki/Dev:Cephei
+Revision: 160645 (2022-10-28T14:59:27Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox Package
+|developer=HASHBANG
+|version=1.16
+|package=ws.hbang.common
+}}
+Cephei is a framework that provides various convenience methods.
+
+== How to use this framework ==
+
+Headers are available from [https://github.com/hbang/libcephei Cephei’s Github project] and the framework can be found at <code>/Library/Frameworks/Cephei.framework</code> on a device where Cephei is installed. Theos includes the headers so you don’t have to worry about installing them!
+
+=== Include directive ===
+
+<code>#import &lt;Cephei/Cephei.h&gt;</code>
+
+=== Makefile ===
+
+Add to your Makefile: 
+
+<code>Cephei</code> to the <code>XXX_EXTRA_FRAMEWORKS</code> variable.
+
+=== Packaging ===
+
+Add to your package’s control file: 
+
+<code>ws.hbang.common</code> to the <code>Depends</code> field.
+
+== Getting a tweak’s preferences ==
+
+The HBPreferences class allows for easy access to preferences. Note: Cephei does not allow you to access most Apple preferences (preferences that have their identifier starting with <code>com.apple</code>).
+
+<syntaxhighlight lang="logos">%ctor {
+    // The identifier must be the preference identifier of the bundle wanted
+    HBPreferences *preferences = [[HBPreferences alloc] initWithIdentifier:@"com.example.ExamaplePreference"];
+    // Getting the value of a cell with the key of enabled
+    BOOL enabled;
+    // Returns the value set for the key, or default set in preferences if no value has been set. If no default, returns nil
+    enabled = [preferences boolForKey:@"enabled"];
+    // The register methods automatically update the variable that gets passed to them. If no preference has been set, the variable is set to the default passed
+    [preferences registerBool:enabled default:YES forKey:@"enabled"];
+}</syntaxhighlight>
+In order to have the <code>-registerObject:default:forKey</code> methods to automatically update, a notification, set to the preference identifier with <code>/ReloadPrefs</code> appended, needs be posted.
+
+<pre class="plist">&lt;dict&gt;
+&lt;!-- Interesting preference cell --&gt;
+    &lt;key&gt;PostNotification&lt;/key&gt;
+    &lt;string&gt;com.example.ExamaplePreference/ReloadPrefs&lt;/string&gt;
+&lt;/dict&gt;</pre>
+== Converting hex color to UIColor ==
+
+Cephei provides a method to easily convert CSS style hex color to UIColor.
+
+<syntaxhighlight lang="objc">UIColor *color = [UIColor hb_colorWithPropertyListValue:@"#ffa1aa"];</syntaxhighlight>
+== See also ==
+
+* [[Dev:CepheiPrefs|CepheiPrefs]]
+
+== External links ==
+
+* [https://github.com/hbang/libcephei Cephei’s source code] 
+
+* [https://hbang.github.io/libcephei/index.html Cephei’s documentation]

@@ -1,0 +1,165 @@
+Source: https://theapplewiki.com/wiki/Dev:Getting_Started
+Revision: 222190 (2024-08-19T00:04:37Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{update|date=June 2024}}
+
+This is a guide on getting started with [[jailbreak]] tweak development.
+
+== Learning C and Objective-C ==
+
+If you have no programming experience and you want to write extensions/tweaks, you'll need to learn a lot about Objective-C and developing ordinary apps for iOS. (If you'd like to first try modifying code in simple ways to explore some possibilities, you can try the paid package [http://getflex.co/ Flex], on the BigBoss repository in Cydia.)
+
+To give you a taste, [https://www.codeschool.com/paths/ios Code School has an iOS programming course for beginners] {{webarchive|url=https://web.archive.org/web/20140122204930/https://www.codeschool.com/paths/ios |date=1390423770 }}, with a [https://www.codeschool.com/courses/try-objective-c free interactive guide to getting started with Objective-C]. You can also try the [http://www.codecademy.com/ free courses offered by Codecademy] {{webarchive|url=https://web.archive.org/web/20140117005113/http://www.codecademy.com/ |date=1389919873 }} - they're not about Objective-C or iOS, but they can give you a general sense of what programming is like.
+
+For further study:
+
+* Apple's developer documentation - see [https://developer.apple.com/xcode/ the Xcode page] and [https://developer.apple.com/library/ios/referencelibrary/GettingStarted/RoadMapiOS/index.html#//apple_ref/doc/uid/TP40011343 Start Developing iOS Apps Today].
+
+* Videos: [https://itunes.apple.com/us/course/developing-ios-7-apps-for/id733644550 Stanford's "Developing iOS 7 Apps for iPhone and iPad" class on iTunes U] {{webarchive|url=https://web.archive.org/web/20140328004654/https://itunes.apple.com/us/course/developing-ios-7-apps-for/id733644550 |date=1395967614 }} and [https://www.thenewboston.com/videos.php?cat=33 The New Boston video tutorials] {{webarchive|url=https://web.archive.org/web/20150321034601/https://www.thenewboston.com/videos.php?cat=33 |date=1426909561 }}. There are more recommendations for videos and blogs in [https://www.codementor.io/learn-ios-development this list from CodeMentor] {{webarchive|url=https://web.archive.org/web/20141009223440/https://www.codementor.io/learn-ios-development |date=1412894080 }}.
+
+* Books: [http://www.amazon.com/Programming-Objective-C-Edition-Developers-Library/dp/0321967607 ''Programming in Objective-C'' by Stephen G. Kochan], [http://www.amazon.com/Objective-C-Programming-Ranch-Guide-Guides/dp/032194206X ''Objective-C Programming: The Big Nerd Ranch Guide'' by Aaron Hillegass], and [http://www.amazon.com/iOS-Programming-Ranch-Guide-Guides/dp/0321942051 ''iOS Programming: The Big Nerd Ranch Guide'' by Aaron Hillegass, Joe Conway, and Christian Keur] {{webarchive|url=https://web.archive.org/web/20161105075158/https://www.amazon.com/iOS-Programming-Ranch-Guide-Guides/dp/0321942051 |date=1478332318 }}.
+
+* Forums: [http://iphonedevsdk.com/ unofficial iPhone Dev SDK forum] and [http://stackoverflow.com/questions/tagged/ios Stack Overflow].
+
+It's good to learn some C too; it'll give you a better foundation for learning Objective-C. You'll want to know about pointer arithmetic, the Objective-C runtime, buffer overflows, bitwise operations, the model-view-controller pattern, etc.
+
+Ideally you'll get to a point where you're comfortable writing and running code for iOS. If you're already there, definitely keep reading!
+
+== Setting up Theos ==
+
+Follow [[Dev:Theos/Setup|Theos/Setup]] to set up your [[Dev:Theos|Theos]] environment by installing Theos and creating your first project. These links may also be helpful: [http://stackoverflow.com/questions/6118814/is-there-anywhere-where-i-could-start-mobilesubstrate-tweaks-programming/11553722#11553722 guide on Stack Overflow], [https://github.com/theiostream/theos-ref this Theos documentation by theiostream], and [https://github.com/r-plus/dotfiles/blob/master/install_theos.sh Theos Install Script].
+
+You'll probably also want to read more about [[Dev:MobileSubstrate|Cydia Substrate]] - see [http://www.cydiasubstrate.com/id/264d6581-a762-4343-9605-729ef12ff0af/ saurik's Substrate documentation].
+
+== Finding example projects ==
+
+Here is a list of just a few of the many open source projects that can be used as examples: [[Dev:Open Source Projects|Open Source Projects]].
+
+For some simple example projects you can build with Theos, see [https://github.com/codyd51/Theos-Examples codyd51's Theos Examples].
+
+Not finding what you are looking for? Try searching through [http://www.github.com GitHub] for iOS Tweaks with a simple trick, "extension:xm".
+
+Example:
+
+<code>
+extension:xm SBAwayController
+</code>
+
+Using the above code will search GitHub for all files with the extension .xm (because Theos by default creates a Tweak.xm file when creating a new tweak). The example above will result in finding [https://github.com/search?q=extension%3Axm+SBAwayController&ref=cmdform tweaks that reference SBAwayController]. Not all developers use the .xm file extension, but a large number do, and this will help you in finding those examples.
+
+== Looking at frameworks, classes, and processes ==
+
+To figure out what code to modify, you'll want to explore around iOS and apps.
+
+You can extract Objective-C class interfaces with [http://stevenygard.com/projects/class-dump/ class-dump], [https://code.google.com/p/networkpx/wiki/class_dump_z class_dump_z], or [https://github.com/limneos/classdump-dyld classdump-dyld]. Remember that the resulting files are not the original headers, so use them with caution.
+
+You can also find other developers have done this process for many frameworks and compiled their work into github repositories (e.g. [https://github.com/nst/iOS-Runtime-Headers iOS-Runtime-Headers]).
+
+For further help, take a look at [https://www.youtube.com/watch?v=aabrNwI1-Go Finding classes/methods and using them] by Sassoty.
+
+See [[Dev:Reverse Engineering Tools|Reverse Engineering Tools]] for detailed information about these tools and many others, including [[Dev:Logify|Logify]].
+
+See [[Dev:Notifications|Notifications]] for information about observing and posting notifications informing observers of events within a process and for IPC purposes, for example.
+
+== Prototyping a tweak ==
+
+You can use [[Dev:Cycript|Cycript]] to explore running processes. Check out the [http://www.cycript.org/manual/ official manual], especially the [http://www.cycript.org/manual/#5719c21b-68d2-4647-9d97-bcdbeea7f929 section about process injection]. For a demo, see [http://www.youtube.com/watch?v=Ox09rWJTuCA&feature=youtu.be Adam Bell's JailbreakCon talk] ([https://github.com/b3ll/JailbreakCon2013 example code and slides]).
+
+== Building your tweak ==
+
+After prototyping you will want to make your tweak into a project to build it and debug it. To achieve this you will most likely use [[Dev:Theos|Theos]]. It is available for different platforms including iOS and Mac OS, and, to a certain extent, Linux. On Mac OS you can use Xcode's command line tools, but for the other platforms you should use a toolchain. On iOS there are two available toolchains ([[Dev:On-device toolchains|On-device toolchains]]), and [http://coolstar.org/iOSToolchainOnWindows.html there is a project for Windows].
+
+To learn about setting up your package's control file, see [http://www.saurik.com/id/7 saurik's article on building packages]. If you need to list dependencies or conflicting packages, Debian's packaging manual may be useful (because Cydia packaging is based on Debian packaging): [https://www.debian.org/doc/debian-policy/ch-relationships.html#s-depsyntax Syntax of relationship fields], [https://www.debian.org/doc/debian-policy/ch-relationships.html#s-binarydeps Dependencies], [https://www.debian.org/doc/debian-policy/ch-relationships.html#s-conflicts Conflicts] -- or if you're submitting this package to a default repository, you can just ask your repository maintainer for help with this.
+
+== Debugging ==
+
+See [[Dev:Debugging on iOS 7|Debugging on iOS 7]] for how to run gdb and/or lldb.
+
+[[System Log]] has useful tips about accessing the device's syslog.
+
+The Crash Reporter package in Cydia is a convenient way to grab crash reports, and it's helpful to run [https://github.com/ashikase/symbolicate symbolicate] (also available in Cydia) on crash reports to get more detail.
+
+[http://sharedinstance.net/2014/02/debugging-memory-issues/ Debugging memory issues in Substrate tweaks]
+
+== A few problems you may run into while getting started ==
+
+''Problem: Whenever I run programs I compile with your toolchain, they are immediately "Killed". I hate Apple :(.''<br/>
+Solution: iOS only wants to run signed code. Jailbreaks patch the signature verification out of the kernel, but you still need to at least add a valid CodeDirectory to the binary that contains SHA1 hashes of the executable. See [[Dev:Code Signing|Code Signing]] for a few ways to do this.
+
+''Problem: I tried copying a graphical program to the iPhone, and ran it from the command line. I am nearly 100% certain my program is correct, and I did your codesign instructions, but it doesn't work.''<br/>
+Solution: You can't run things from the command line, you have to run them from SpringBoard.
+
+''Problem: OK, but when I copied the file to /Applications it didn't even show up in SpringBoard.''<br/>
+Solution: iOS caches the Info.plist files of all installed applications in a centralized place. The fastest/best way to handle this cache is to install UIKit Tools and then run its uicache  as mobile:
+<syntaxhighlight lang=bash>su mobile -c uicache</syntaxhighlight>
+
+''Problem: When I add setuid bits to my program, it no longer starts up and syslog doesn't seem to provide any useful information, either (True?).''<br/>
+Solution: I am not quite certain what is preventing this. However, it is easy to defeat: replace your program with a two line shell script that, in turn, runs your program. Example, maybe MyProgram (setuid) gets renamed to MyProgram_, and MyProgram (not setuid) becomes the script:
+<syntaxhighlight lang=bash>#!/bin/bash
+dir=$(dirname "$0")
+exec "${dir}"/MyProgram_ "$@"</syntaxhighlight>
+
+== Publishing your package in a default repository ==
+
+When you've completed a project, you may want to submit it to one of Cydia's default repositories (sources) for distribution.
+
+'''Context about Cydia:''' Unlike the App Store, which is a centralized system, Cydia itself does not host/distribute packages - instead, Cydia is a way to browse and install packages from repositories. By default, Cydia comes with a list of good repositories (independently-owned but work closely with the makers of Cydia) - so if you want to distribute a package to the general audience of Cydia users, submitting it to a default repository is a good plan. If you use a default repository and want to sell your package, you can choose to use the Cydia Store system so that people have a simple way to purchase it. You can also choose to run your own repository (see [[Dev:Repository Management|Repository Management]]) and ask interested users to type your repository address into Cydia to get your package.
+
+These are your options for default repositories, with links to information about submitting:
+
+* [http://thebigboss.org/hosting-repository-cydia/submission BigBoss]
+* [https://seller.chariz.com/ Chariz]
+* [https://havoc.app/ Havoc]
+
+If you aren't sure which to pick, look up what your favorite developers use, or ask other developers for suggestions (if you don't already know any other developers, [[Dev:IRC|IRC]] may be helpful). If you have questions, email is usually the best way to get in contact with repository managers.
+
+For questions about the Cydia Store system for paid packages, you can ask your repository manager; they've helped many developers figure this out. See also: [[Dev:Cydia Store Integration|Cydia Store Integration]].
+
+== Some guides on other sites ==
+
+* [https://www.youtube.com/playlist?list=PLFfSWxWm1or7fqB340OYjF8deWRWSDytc YouTube playlist that teaches you how to write Cydia tweaks] by Sassoty + [https://www.youtube.com/watch?v=sH60TbYkyYs&list=PLFfSWxWm1or4JPINH2_bCHoG2kgGuC0_6 more videos about learning to use libraries].
+* [http://jontelang.com/guide/Introduction.html Guide/tutorial/collection of things/etc for jailbroken iOS development] by jontelang
+* [http://iky1e.tumblr.com/post/9561218739/jailbroken-development-starter-pack Jailbroken Development : Starter Pack] by iKy1e (Freerunnering)
+* [http://www.ijailbreak.com/cydia/cydia-tweak-mobilesubstrate-programming-guide/ A Beginners Guide To Getting Started In Cydia Tweak Development]
+* [http://brandontreb.com/beginning-jailbroken-ios-development-getting-the-tools Beginning Jailbroken iOS Development – Getting The Tools] {{Webarchive|url=https://web.archive.org/web/20130725031509/http://brandontreb.com/beginning-jailbroken-ios-development-getting-the-tools |date=2013-07-25 }} + [http://brandontreb.com/beginning-jailbroken-ios-development-building-and-deployment Building And Deployment] {{Webarchive|url=https://web.archive.org/web/20131118103027/http://brandontreb.com/beginning-jailbroken-ios-development-building-and-deployment |date=2013-11-18 }} + [http://brandontreb.com/beginning-jailbroken-ios-development-your-first-tweak Your First Tweak] {{Webarchive|url=https://web.archive.org/web/20130911085137/http://brandontreb.com/beginning-jailbroken-ios-development-your-first-tweak |date=2013-09-11 }}
+* [http://www.andyibanez.com/64-how-to-create-mobilesubstrate-tweaks-for-ios How To Create A MobileSubstrate Tweak for iOS]
+* [https://www.reddit.com/r/jailbreak/comments/20nxy8/flex_to_mobilesubstrate_a_beginners_guide_to/ Flex to MobileSubstrate: A beginner's guide to making a tweak]
+* [https://www.reddit.com/r/jailbreak/comments/1o4e2a/i_made_a_really_really_really_boring_video_of_me/ "I made a really really (really) boring video of me setting up a basic jailbreak-development-environment from scratch."]
+* [https://github.com/iosre/iOSAppReverseEngineering The free book iOS App Reverse Engineering] is by far the most serialized and thorough tutorial of jailbreak development and iOS reverse engineering.
+
+Also check out the [[Dev:list of development blogs|list of development blogs]] for more writing by tweak developers.
+
+== Theos challenges ==
+
+This section is a set of tweaks/apps that can be created with Theos for new or experienced developers to practice with.
+
+{| class="wikitable"
+|-
+! Title
+! Description
+! Example
+! Need Help?
+|-
+| LaunchNotifier
+| Show a UIAlertView on the screen after any app has been launched. The title of the UIAlertView is the name of the app being opened.
+| [http://i.imgur.com/HfkI2Xa.jpg Example] {{webarchive|url=https://web.archive.org/web/20140813215918/http://i.imgur.com/HfkI2Xa.jpg |date=1407967158 }}
+| [http://www.andyibanez.com/64-how-to-create-mobilesubstrate-tweaks-for-ios Guide]
+|-
+| AskLaunch
+| Show a UIAlertView after tapping an app, asking the user whether they want to launch it or not.
+| [http://i.imgur.com/ImQssZK.jpg Example] {{webarchive|url=https://web.archive.org/web/20140813215931/http://i.imgur.com/ImQssZK.jpg |date=1407967171 }}
+|
+|-
+| TransparentSBEditor
+| Make the SpringBoard icons transparent while editing, instead of jittering.
+| [http://i.imgur.com/z6SqZnZ.png Example] {{webarchive|url=https://web.archive.org/web/20140813224656/http://i.imgur.com/z6SqZnZ.png |date=1407970016 }}
+|
+|}
+
+If you're interested in ideas for something else to build, the [http://www.reddit.com/r/jailbreak/search?q=request&sort=new&restrict_sr=on "Request" tag on r/jailbreak] has lots of tweak ideas from real people.
+
+== See also ==
+
+* [[Dev:Next Steps After Getting Started|Next Steps After Getting Started]]
+* [[Dev:Getting Help|Getting Help]]

@@ -1,0 +1,37 @@
+Source: https://theapplewiki.com/wiki/Dev:CPMIGServerSource
+Revision: 278733 (2025-01-15T03:44:41Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CPMIGServerSource''' is a CF class that creates a convenient function to hook a MIG-generated subsystem to a run loop.
+
+== Example code ==
+
+<syntaxhighlight lang="c">
+#include <GraphicsServices/GSEvent.h>
+#include <AppSupport/CPMIGServerSource.h>
+#include <CoreFoundation/CoreFoundation.h>
+#include <mach/mach.h>
+#include "myMIGSubsys.h"
+
+extern struct mig_subsystem myMIGSubsys_subsystem;
+
+...
+
+	mach_port_t port = GSRegisterPurpleNamedPort("com.yourcompany.myMIGSubsys");
+	struct mach_port_limits queueSize = {16};
+	kern_return_t err = mach_port_set_attributes(mach_task_self(), port, MACH_PORT_LIMITS_INFO, &queueSize, 1);
+	if (err) {
+		CFLog(kCFLogLevelWarning, CFSTR("Cannot set queue size: %s\n"), mach_error_string(err));
+	}
+	CPMIGServerSourceRef source = CPCreateMIGServerSource(&myMIGSubsys_subsystem, port, 0);
+	CFRunLoopAddSource(CFRunLoopGetCurrent(), source, kCFRunLoopCommonModes);
+	CFRelease(source);
+
+...
+</syntaxhighlight>
+
+== External links ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/AppSupport/CPMIGServerSource.h
+
+{{occlass|library=AppSupport.framework|navbox=1}}

@@ -1,0 +1,46 @@
+Source: https://theapplewiki.com/wiki/Dev:LibMobileGestalt.dylib
+Revision: 173517 (2023-02-26T05:42:08Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{lowercase}}
+
+'''libMobileGestalt''' is a library that can be used to get various system values such as the UDID, disk usage, device version and much more. It is comparable to [[Dev:liblockdown.dylib|liblockdown.dylib]]. See also [[Dev:lockdownd|lockdownd]].
+
+== MGCopyAnswer ==
+<syntaxhighlight lang=c>
+// Common form: MGCopyAnswer(CFStringRef string);
+CFStringRef value = MGCopyAnswer(kMGDeviceColor);
+NSLog(@"Value: %@", value);
+CFRelease(value);
+</syntaxhighlight>
+
+== MGGetBoolAnswer (iOS 7+) ==
+<syntaxhighlight lang=c>
+// bool MGGetBoolAnswer(CFStringRef key);
+bool value = MGGetBoolAnswer(CFSTR("UIProceduralWallpaperCapability"));
+NSLog(@"Value: %d", value);
+</syntaxhighlight>
+
+== Generate Obfuscated Key ==
+<syntaxhighlight lang=objc>
+char buffer[256] = { 0 };
+snprintf(buffer, sizeof(buffer), "%s%s", "MGCopyAnswer", key);
+
+unsigned char md5Hash[CC_MD5_DIGEST_LENGTH] = { 0 };
+CC_MD5(buffer, (CC_LONG)strlen(buffer), md5Hash);
+
+NSData *data = [NSData dataWithBytes:md5Hash length:CC_MD5_DIGEST_LENGTH];
+NSString *obfuscatedKey = [[data base64EncodedStringWithOptions:0] substringToIndex:22];
+</syntaxhighlight>
+
+== References ==
+* Header: https://github.com/theos/headers/blob/master/MobileGestalt/MobileGestalt.h
+* Example: https://github.com/ProcursusTeam/uikittools-ng/blob/main/mgask.m
+* [[List of MobileGestalt keys]]
+
+== External links ==
+* [https://blog.timac.org/2017/0124-deobfuscating-libmobilegestalt-keys/ Deobfuscating libMobileGestalt keys]
+* [https://github.com/PoomSmart/MGKeys List of all decrypted keys]
+
+{{Navbox Frameworks}}
+[[Category:Dynamic Libraries]]

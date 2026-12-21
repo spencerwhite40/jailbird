@@ -1,0 +1,41 @@
+Source: https://theapplewiki.com/wiki/Dev:Internet_Plug-Ins
+Revision: 219603 (2024-07-18T18:42:50Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''Internet Plug-Ins''' is a directory in <tt>/System/Library/</tt> and <tt>/Library/</tt> that contains plug-ins for WebKit. As of iOS 6 and 7, the only default plugin there is QuickTime.
+
+== Structure of an Internet Plug-In ==
+Internet plug-ins should have an extension of <tt>.webplugin</tt>. The principal class should be a subclass of [[Dev:UIView|UIView]] and adopts the [http://developer.apple.com/library/mac/documentation/Cocoa/Reference/WebKit/Protocols/WebPlugInViewFactory_Protocol/Reference/Reference.html#//apple_ref/doc/uid/TP40003833 WebPlugInViewFactory] and [http://developer.apple.com/mac/library/documentation/Cocoa/Reference/WebKit/Protocols/WebPlugIn_Protocol/Reference/Reference.html WebPlugIn] {{webarchive|url=https://web.archive.org/web/20090903154750/http://developer.apple.com/mac/library/documentation/Cocoa/Reference/WebKit/Protocols/WebPlugIn_Protocol/Reference/Reference.html |date=1251992870 }} protocols:
+<syntaxhighlight lang="objc">
+@protocol WebPlugInViewFactory <NSObject>
+-(UIView*)plugInViewWithArguments:(NSDictionary*)args;
+@end
+
+@protocol WebPlugIn
+@optional
+-(void)webPlugInInitialize;
+-(void)webPlugInDestroy;
+-(void)webPlugInStop;
+-(void)webPlugInStart;
+
+-(id)objectForWebScript;
+
+-(void)webPlugInMainResourceDidFailWithError:(NSError*)error;
+-(void)webPlugInMainResourceDidFinishLoading;
+-(void)webPlugInMainResourceDidReceiveData:(NSData*)data;
+-(void)webPlugInMainResourceDidReceiveResponse:(NSURLResponse*)response;
+
+// UIKit extras
+-(BOOL)webPlugInReceivesEventsDirectly;   // inform UIKit that this plug-in should handle the events directly.
+-(void)webPlugInLayout;   // similar to UIView's -layoutSubview
+-(void)webPlugInDidDraw;  // similar to UIView's -drawRect:
+@end
+</syntaxhighlight>
+
+The <tt>Info.plist</tt> should contain some keys starting with <tt>WebPlugin…</tt>. See [http://developer.apple.com/legacy/library/documentation/InternetWeb/Conceptual/WebKit_PluginProgTopic/WebKitPluginTopics] for detail.
+
+== References ==
+* [http://developer.apple.com/legacy/library/documentation/InternetWeb/Conceptual/WebKit_PluginProgTopic/WebKitPluginTopics Introduction to WebKit Plug-in Programming Topics] (on Mac OS X; should be similar on iOS though).
+
+{{Navbox Library}}
+[[Category:Directories in /System/Library]]

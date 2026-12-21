@@ -1,0 +1,117 @@
+Source: https://theapplewiki.com/wiki/Dev:UIKit.framework
+Revision: 291794 (2025-04-08T02:11:39Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 1.0
+| classID = UI
+}}
+'''UIKit''' is a high-level Objective-C framework that manages the graphical front-end of the iPhoneOS. It is a public framework, and therefore its documentation can be found on [https://developer.apple.com/documentation/uikit?language=objc Apple's iPhone Dev Center]. Nevertheless, this is only a small part of the whole UIKit.
+
+== Parameters for UIKit applications ==
+UIKit recognizes the following these special command-line flags:
+{| class="wikitable"
+|-
+! Flag
+! Purpose
+|-
+| <tt>-BuildDefaultPNG</tt>
+| Write the default PNG image to <tt>~/Library/Caches/AppSnapshots/''BundleID''.png</tt><br />(by calling <tt>-[UIApplication _writeApplicationDefaultPNGSnapshot]</tt> on start up).
+|-
+| <tt>-RegisterForSystemEvents</tt>
+| Allow this app to receive system events which normally should be received by SpringBoard.
+|}
+
+== Versions ==
+{| class="wikitable"
+|-
+! Firmware
+! SourceCache<br>version
+! dylib<br>version
+|-
+| 2.0
+| 738
+| 229
+|-
+| 2.1
+| 747.36
+| 747.19
+|-
+| 2.2
+| 747.36.52
+| 752
+|-
+| 3.0
+| 963.10
+| 819
+|-
+| 3.1
+| 984.38
+| 1000
+|-
+| 3.2
+| 1145.66
+| 1100
+|-
+| 4.0
+| 1261.6
+| 1200
+|-
+| 4.1
+| 1262.60.3
+| 1300
+|-
+| 4.2
+| 1447.6.4
+| 1400
+|-
+| 4.2.6
+| 1447.28
+| 1410
+|-
+| 4.3
+| 1448.89
+| 1500
+|}
+
+== Environment variables ==
+UIKit recognizes the following environment variables
+{| class="wikitable"
+|-
+! Name
+! Purpose
+|-
+| UIKIT_PACKED_IMAGE_MAPS
+| An integer: 0 to disable mapped images (.artwork files) entirely; 1 for normal use; 2 to log operations regarding mapped images.
+|-
+| KB_RECORDING_ENABLED
+| Whether to enable keyboard recording or not. (The KeyboardRecordingEnabled key of the <tt>com.apple.Preferences</tt> preferences must be set to true for this to be effective.)
+|-
+| CF_BENCH_MODE
+| [[Dev:UICoverFlowLayer|Cover Flow]] benchmark mode. Available values are:
+* Disabled
+* NoAnimation
+* JustSitThere
+* FastTap
+* ScrubBackAndForth
+* LongScrub
+* ShortScrub
+* ScrubAndWait
+* FlipCover
+|-
+| CF_BENCH_IMAGE_MODE
+| Cover Flow benchmark image mode. Available values are:
+* NormalImage
+* SingleImage
+* NoImage
+|-
+| CF_BENCH_DISABLE_ENV_PRINT<br />CF_BENCH_PERF_LOG<br />CF_BENCH_TICK_MODE<br />CF_BENCH_TIGHT_LOOP_TIME<br />CF_BENCH_LONG_SCRUB_SPEED<br />CF_BENCH_SKIP_IMAGE_LOAD
+| Other Cover Flow benchmark parameters.
+|-
+| COVERFLOW_LINEAR_FILTERING<br />COVERFLOW_SPACING
+| Some Cover Flow settings.
+|}
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

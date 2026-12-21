@@ -1,0 +1,21 @@
+Source: https://theapplewiki.com/wiki/Dev:CPExclusiveLock
+Revision: 278731 (2025-01-15T03:44:41Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CPExclusiveLock''' provides system-wide locking through temporary files. You use CPExclusiveLock like any other <code>NSLocking</code>-conformant classes.
+
+<syntaxhighlight lang="objc">
+CPExclusiveLock* syslock = [[CPExclusiveLock alloc] initWithName:@"MyExclusiveLock"];
+[syslock lock];
+[device doOperation:1 :2 :3 :4];
+[syslock unlock];
+</syntaxhighlight>
+
+A CPExclusiveLock will create a temporary file in <code>~/Library/Caches</code>. If the name is given, it will be used as the filename.
+When the lock is acquired, the object will open the temporary file with <code>O_NONBLOCK|O_EXLOCK|O_CREAT</code> mode.
+
+== External links ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/AppSupport/CPExclusiveLock.h
+
+{{occlass|library=AppSupport.framework|navbox=1}}

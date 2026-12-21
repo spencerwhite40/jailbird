@@ -1,0 +1,19 @@
+Source: https://theapplewiki.com/wiki/Dev:SBSyncController
+Revision: 215687 (2024-06-02T13:44:50Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+== Kill all applications in switcher ==
+
+1. First kill all the applications
+
+<syntaxhighlight lang="objc">[(SBSyncController *)[NSClassFromString(@"SBSyncController") sharedInstance] _killApplications];</syntaxhighlight>
+
+2. Then remove the applications from the switcher
+
+iOS 7
+<syntaxhighlight lang="objc">[[[NSClassFromString(@"SBAppSwitcherModel") sharedInstance] valueForKey:@"_recentDisplayIdentifiers"] removeAllObjects];</syntaxhighlight>
+
+iOS 8
+<syntaxhighlight lang="objc">[[[NSClassFromString(@"SBAppSwitcherModel") sharedInstance] valueForKey:@"_recentDisplayLayouts"] removeAllObjects];</syntaxhighlight>
+
+{{occlass|library=SpringBoard.app|navbox=1}}

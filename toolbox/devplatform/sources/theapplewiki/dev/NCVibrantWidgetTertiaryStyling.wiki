@@ -1,0 +1,20 @@
+Source: https://theapplewiki.com/wiki/Dev:NCVibrantWidgetTertiaryStyling
+Revision: 161295 (2022-11-14T19:57:03Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+==Source Code==
+<syntaxhighlight lang="objc">
+@implementation NCVibrantWidgetTertiaryStyling
+- (CGFloat)alpha {
+   return 1.0;
+}
+- (UIColor *)color {
+   return [UIColor colorWithRed:0 green:0 blue:0 alpha:0.13];
+}
+- (long long)style {
+   return 7;
+}
+@end
+</syntaxhighlight>
+
+{{occlass|library=UserNotificationsUIKit.framework|navbox=1}}

@@ -1,0 +1,11 @@
+Source: https://theapplewiki.com/wiki/Dev:MailAccount
+Revision: 278737 (2025-01-15T03:44:42Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''MailAccount''' (was '''Account''' in 2.x) is an abstract class that represents a mail-receiving account. This class also contains a lot of useful class methods that can obtain various mail-related class instances.
+
+
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/Message/MailAccount.h
+
+{{occlass|library=Message.framework|navbox=1}}

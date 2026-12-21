@@ -1,0 +1,67 @@
+Source: https://theapplewiki.com/wiki/Dev:SpringBoard.app
+Revision: 180919 (2023-08-26T07:38:23Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{see also|Filesystem:/System/Library/CoreServices/SpringBoard.app}}
+
+{{infobox Application
+| bundle = com.apple.springboard
+| path = /System/Library/CoreServices/SpringBoard.app
+| since = 1.0
+| classID = SB
+}}
+<small>'''Languages: English &bull; [[Dev:SpringBoard.app/th|ไทย]]'''</small>
+
+'''SpringBoard''' is the application launcher for the iPhone; it provides all application launching services, icon management, statusbar control, and everything else that's supposed to be filled in on this page at a later date. For the class that manages Springboard.app, see [[Dev:SpringBoard|SpringBoard]].
+
+Starting in iOS 6, some of SpringBoard's former functions are now in [[Dev:backboardd|backboardd]].
+
+== Reverse Engineering ==
+
+As of iOS 13.5 application code is now located entirely in frameworks in the [[Dev:dyld_shared_cache|dyld_shared_cache]]. The SpringBoard.app (along with others in /Applications) are all just shims). Reverse engineering can be done through the methods outlined in [[Dev:dyld_shared_cache|Shared_cache_static_analysis]]
+
+== Workflow logging ==
+SpringBoard reserves UNIX signal 31 (SIGUSR2) to toggle workflow logging. It can log pushing/popping [[Dev:SBDisplay|displays]] from [[Dev:SBDisplayStack|display stacks]], application launching, etc. As of iOS 6.0, this signal will toggle [[Dev:SBWorkspace|SBWorkspace]] logging. It'll output to /tmp/SBWorkspaceLogs-''date''.log and the syslog.
+
+Sending signal 31 to SpringBoard will rotate between these 4 logging styles:
+# Stop logging.
+# Start silent logging.
+# Start logging to syslog.
+# Dump workflow log.
+
+== HID logging ==
+SpringBoard reserves UNIX signal '''30''' (SIGUSR1) to toggle HID logging. It can log multitouch events, accelerometer events, button presses, etc. 
+
+Sending signal 30 to SpringBoard will rotate between these 6 logging styles:
+# Off.
+# SpringBoard Events
+# MultiTouch Gesture Events
+# MultiTouch HID Events
+# MultiTouch HID & Gesture Events
+# Accelerometer events
+
+== Versions ==
+{| class="wikitable"
+|-
+! Firmware
+| 2.0
+| 2.1
+| 2.2
+| 3.0
+| 3.1
+| 3.2
+|-
+! SourceCache version
+| 656.4
+| 713.4
+| 716.45
+| 919.5
+| 956.17
+| 1065.74
+|-
+|}
+
+{{Navbox Classes}}
+{{Navbox Software}}
+
+[[Category:iOS Software]]

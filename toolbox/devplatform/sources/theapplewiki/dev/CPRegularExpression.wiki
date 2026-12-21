@@ -1,0 +1,36 @@
+Source: https://theapplewiki.com/wiki/Dev:CPRegularExpression
+Revision: 292148 (2025-04-15T04:50:10Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CPRegularExpression''' is a wrapper around the POSIX [https://pubs.opengroup.org/onlinepubs/007908799/xsh/regex.h.html regex.h] library.
+
+As of iOS 4.0, [https://developer.apple.com/documentation/foundation/nsregularexpression NSRegularExpression] exists as public API, making use of the more complete [[w:International Components for Unicode|ICU4C]] regex engine. Use this instead of the private CPRegularExpression.
+
+== Example code ==
+
+<syntaxhighlight lang="objc">
+NSString* test = [NSString stringWithContentsOfFile:@"TestFile.txt"];
+NSRange curRange = NSMakeRange(0, [test length]);
+
+CPRegularExpression* re = [CPRegularExpression regularExpressionWithString:@"([-_[:alpha:]]+)=['\"]?([^'\">[:blank:]]*)['\"]?"];
+NSUInteger subexprCount = [re numberOfSubexpressions];
+NSRange subexprs[subexprCount];
+while (1) {
+	NSRange newRange = [re matchedRangeForString:test range:curRange subexpressionRanges:subexprs count:subexprCount];
+	if (newRange.location == NSNotFound) {
+		break;
+	} else {
+		NSLog(@"%@ -> %@", [test substringWithRange:subexprs[0]], [test substringWithRange:subexprs[1]]);
+		
+		// Changing the range alone is buggy.
+		test = [test substringFromIndex:newRange.location + newRange.length];
+		curRange.length = [test length];
+	}
+}
+</syntaxhighlight>
+
+== External links ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/AppSupport/CPRegularExpression.h
+
+{{occlass|library=AppSupport.framework|navbox=1}}

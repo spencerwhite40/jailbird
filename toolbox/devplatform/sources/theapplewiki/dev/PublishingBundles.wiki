@@ -1,0 +1,11 @@
+Source: https://theapplewiki.com/wiki/Dev:PublishingBundles
+Revision: 160742 (2022-10-28T21:29:36Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''Publishing Bundles''' are bundles used exclusively by [[Dev:MobileSlideShow.app|MobileSlideShow.app]] to publish a video to YouTube and MobileMe. These two values are hardcoded, so without patching, one cannot add other publishing bundles.
+
+== Structure of a Publishing Bundle ==
+Publishing bundles should have an extension of <tt>.bundle</tt>. The principle class must be a subclass of [[Dev:PLPublishingAgent|PLPublishingAgent]] (in [[Dev:PhotoLibrary.framework|PhotoLibrary.framework]]).
+
+{{navbox Library}}
+[[Category:Directories in /System/Library]]

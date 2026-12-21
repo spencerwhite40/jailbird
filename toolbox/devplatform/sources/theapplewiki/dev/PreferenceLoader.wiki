@@ -1,0 +1,437 @@
+Source: https://theapplewiki.com/wiki/Dev:PreferenceLoader
+Revision: 292150 (2025-04-15T05:49:58Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox Package
+|screenshot=PrefLoaderScreenshot.png
+|developer=[[User:DHowett|Dustin Howett]]
+|version=2.2.6
+|package=preferenceloader
+}}
+
+'''PreferenceLoader''' is an open-source<ref>[http://github.com/DHowett/preferenceloader PreferenceLoader Source]</ref> [[Dev:MobileSubstrate|MobileSubstrate]] based utility that allows developers to add entries to the [[Dev:Preferences.app|Settings]] application, similar to the Settings bundles that AppStore apps use.
+
+The approach PreferenceLoader takes is different from other approaches in that the Settings-iPhone.plist and Settings-iPod.plist files are not modified on disk. When the [[Dev:Preferences.app|Settings]] application is loaded, entries are read from plists in <tt>/Library/PreferenceLoader/Preferences/</tt> and are dynamically added to the list before the AppStore applications' preferences group.
+
+PreferenceLoader also allows [[Dev:PreferenceBundles|PreferenceBundles]] to be loaded from <tt>/Library/PreferenceBundles/</tt><ref name="1.2">PreferenceLoader version 1.2 and later</ref><ref>Bundles can also be loaded from /System/Library/PreferenceBundles/, but this is no longer the preferred method as of PreferenceLoader 1.2</ref>.
+
+== Entry file ==
+
+{{main|Dev:Preferences specifier plist}}
+
+Each entry is defined in its own plist. There are at least three ways to approach preferences support for your tweaks.
+
+=== Reduced approach ===
+
+Provides a switch on the root section of the preferences (like Airplane Mode). Recommended for configuration-less tweaks.
+
+<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>entry</key>
+	<dict>
+		<key>cell</key>
+		<string>PSSwitchCell</string>
+		<key>defaults</key>
+		<string>com.test.TestSettings</string>
+		<key>label</key>
+		<string>Test</string>
+		<key>key</key>
+		<string>enabled</string>
+		<key>default</key>
+		<true/>
+		<key>icon</key>
+		<string>TestIcon.png</string>
+		<key>PostNotification</key>
+		<string>com.test.TestSettings/preferences.changed</string>
+	</dict>
+</dict>
+</plist>
+</syntaxhighlight>
+
+This sets up an entry called <code>Test</code> with an icon loaded from <code>TestIcon.png</code> to the left and a UISwitch on the right, starting in the ON position, saving the value in <code>[NSHomeDirectory() stringByAppendingFormat:@"/Library/Preferences/%s.plist", "com.test.TestSettings"]</code> for the key <tt>enabled</tt> and posting a Darwin notification named <code>com.test.TestSettings/preferences.changed</code>.
+
+=== Simple Approach ===
+
+Provides a pane where other cells can appear (like Wi-Fi). Recommended for configuration-friendly tweaks. Here's an example:
+
+<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>entry</key>
+	<dict>
+		<key>cell</key>
+		<string>PSLinkCell</string>
+		<key>icon</key>
+		<string>TestIcon.png</string>
+		<key>label</key>
+		<string>Test</string>
+	</dict>
+	<key>title</key>
+	<string>Test Settings</string>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>defaults</key>
+			<string>com.test.TestSettings</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>label</key>
+			<string>Enabled</string>
+			<key>default</key>
+			<true/>
+			<key>PostNotification</key>
+			<string>com.test.TestSettings/preferences.changed</string>
+		</dict>
+	</array>
+</dict>
+</plist>
+</syntaxhighlight>
+
+This sets up an entry called <code>Test</code> with an icon loaded from <code>TestIcon.png</code> to the left. The pushed page has the title set to <tt>Test Settings</tt>. The page will only contain a cell with the label <tt>Enabled</tt> UISwitch on the right, starting in the ON position, saving the value in <code>[NSHomeDirectory() stringByAppendingFormat:@"/Library/Preferences/%s.plist", "com.test.TestSettings"]</code> for the key <tt>enabled</tt> and posting a Darwin notification named <code>com.test.TestSettings/preferences.changed</code>.
+
+For more preferences values you can add [[Dev:Preferences_specifier_plist|specifier]] dictionaries to the <tt>items</tt> array.
+
+There is a good tutorial on [http://modmyi.com/forums/file-mods/22453-how-make-custom-menus-preferences-app-custom-preferences.html how to create settings plists on MMi] {{webarchive|url=https://web.archive.org/web/20091219004709/http://modmyi.com/forums/file-mods/22453-how-make-custom-menus-preferences-app-custom-preferences.html |date=1261183629 }}.
+
+=== PreferenceBundle Approach ===
+
+You can create custom settings pages that are able to execute code. This only requires a plist that loads a [[Dev:PreferenceBundles|PreferenceBundle]]. Here's an example:
+
+<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>entry</key>
+	<dict>
+		<key>cell</key>
+		<string>PSLinkCell</string>
+		<key>label</key>
+		<string>Test</string>
+		<key>icon</key>
+		<string>TestIcon.png</string>
+		<key>isController</key>
+		<true/>
+		<key>bundle</key>
+		<string>TestSettings</string>
+	</dict>
+</dict>
+</plist>
+</syntaxhighlight>
+
+This sets up an entry called <code>Test</code> with an icon loaded from <code>TestIcon.png</code> to the left. The rest of the details are up to the bundle named <tt>TestSettings</tt>.
+
+== Filtering<ref name="2.2.0-1">PreferenceLoader version 2.2.0-1 and later</ref> ==
+
+In a way similar to that of [[Dev:MobileSubstrate#MobileLoader|MobileSubstrate]], PreferenceLoader supports filters for entry plists and specifiers. The filter should be a dictionary for the key <tt>pl_filter</tt> which can contain these keys:
+
+* '''CoreFoundationVersion''' (array): The entry or specifier is loaded or displayed only if the version of [[Dev:CoreFoundation.framework|CoreFoundation.framework]] is above the specified value or within the specified range. Currently, only the first 2 values are checked.
+{{CoreFoundation Version Table|center=1}}
+
+Below sample specifier will filter for iOS 6.0 or later.
+{|
+|- valign="top"
+|
+{{Collapse|1=<syntaxhighlight lang="javascript">{
+	cell = PSSwitchCell;
+	defaults = "com.your.tweak";
+	label = "Your Tweak";
+	key = enabled;
+	default = 1;
+	icon = "/Applications/Preferences.app/icon-table@2x.png";
+	PostNotification = "com.your.tweak/preferences.changed";
+	pl_filter = {
+		CoreFoundationVersion = (
+			"793.00"
+		);
+	};
+}
+</syntaxhighlight>|2=NeXTSTEP style}}
+||
+{{Collapse|1=<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>cell</key>
+	<string>PSSwitchCell</string>
+	<key>defaults</key>
+	<string>com.test.TestSettings</string>
+	<key>label</key>
+	<string>Test Setting</string>
+	<key>key</key>
+	<string>testKey</string>
+	<key>default</key>
+	<true/>
+	<key>pl_filter</key>
+	<dict>
+		<key>CoreFoundationVersion</key>
+		<array>
+			<string>793.00</string>
+		</array>
+	</dict>
+</plist>
+</syntaxhighlight>|2=XML style}}
+|}
+
+To provide a range specify the lower bound first (checked as "greater or equal than") and the upper bound second (checked as "less than").
+The filter below will filter for iOS 4.X.	
+{|
+|- valign="top"
+| NeXTSTEP style
+| XML style
+|-
+|
+<syntaxhighlight lang="javascript">{
+	pl_filter = {
+		CoreFoundationVersion = (
+			"550.32",
+			"675.00"
+		);
+	};
+}
+</syntaxhighlight>
+||
+<syntaxhighlight lang="xml">
+	<key>pl_filter</key>
+	<dict>
+		<key>CoreFoundationVersion</key>
+		<array>
+			<string>550.32</string>
+			<string>675.00</string>
+		</array>
+	</dict>
+</syntaxhighlight>
+|}
+
+== Localization<ref name="1.2">PreferenceLoader version 1.2 and later</ref> ==
+
+Preferences.framework can localize strings in specifier properties, such as titles and labels.
+
+Place your specifier plists and icons in a folder within <tt>/Library/PreferenceLoader/Preferences/</tt>. For each <tt>file</tt>.plist file and for each language you have translations for, create a <tt>file</tt>.strings.
+
+Here's an example:
+
+{|
+|+ style="text-align: left;" | /Library/PreferenceLoader/Preferences/Example/a.plist
+|- valign="top"
+|
+{{Collapse|1=<syntaxhighlight lang="javascript">{
+	entry =     {
+		cell = PSLinkCell;
+		icon = "/Applications/Preferences.app/icon-table@2x.png";
+		label = A;
+	};
+	items =     (
+				{
+			cell = PSLinkCell;
+			label = b;
+		},
+				{
+			cell = PSEditTextCell;
+			footerAlignment = 1;
+			keyboard = dvorak;
+			label = FOOD;
+			placeholder = BREAD;
+		}
+	);
+	title = "PSSpecifier Localization";
+}
+</syntaxhighlight>|2=NeXTSTEP style}}
+||
+{{Collapse|1=<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<key>entry</key>
+	<dict>
+		<key>cell</key>
+		<string>PSLinkCell</string>
+		<key>icon</key>
+		<string>/Applications/Preferences.app/icon-table@2x.png</string>
+		<key>label</key>
+		<string>A</string>
+	</dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSLinkCell</string>
+			<key>label</key>
+			<string>b</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSEditTextCell</string>
+			<key>footerAlignment</key>
+			<string>1</string>
+			<key>keyboard</key>
+			<string>dvorak</string>
+			<key>label</key>
+			<string>FOOD</string>
+			<key>placeholder</key>
+			<string>BREAD</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>PSSpecifier Localization</string>
+</plist>
+</syntaxhighlight>|2=XML style}}
+|}
+
+
+{|
+|+ style="text-align: left;" | /Library/PreferenceLoader/Preferences/Example/en.lproj/a.strings
+|- valign="top"
+|
+{{Collapse|1=<syntaxhighlight lang="javascript">{
+	BREAD = "Bread and cheese";
+	FOOD = Food;
+}
+</syntaxhighlight>|2=NeXTSTEP style}}
+||
+{{Collapse|1=<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<key>BREAD</key>
+	<string>Bread and cheese</string>
+	<key>FOOD</key>
+	<string>Food</string>
+</plist>
+</syntaxhighlight>|2=XML style}}
+|}
+
+
+{|
+|+ style="text-align: left;" | /Library/PreferenceLoader/Preferences/Example/es.lproj/a.strings
+|- valign="top"
+|
+{{Collapse|1=<syntaxhighlight lang="javascript">{
+	BREAD = "Pan y queso";
+	FOOD = Comida;
+}
+</syntaxhighlight>|2=NeXTSTEP style}}
+||
+{{Collapse|1=<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<key>BREAD</key>
+	<string>Pan y queso</string>
+	<key>FOOD</key>
+	<string>Comida</string>
+</plist>
+</syntaxhighlight>|2=XML style}}
+|}
+
+
+{|
+|+ style="text-align: left;" | /Library/PreferenceLoader/Preferences/Example/b.plist
+|- valign="top"
+|
+{{Collapse|1=<syntaxhighlight lang="javascript">{
+	items =     (
+				{
+			cell = PSTitleValueCell;
+			label = VEHICLE;
+			value = CAR;
+		}
+	);
+	title = "PSSpecifier Localization";
+}
+</syntaxhighlight>|2=NeXTSTEP style}}
+||
+{{Collapse|1=<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSTitleValueCell</string>
+			<key>label</key>
+			<string>VEHICLE</string>
+			<key>value</key>
+			<string>CAR</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>PSSpecifier Localization</string>
+</plist>
+</syntaxhighlight>|2=XML style}}
+|}
+
+
+{|
+|+ style="text-align: left;" | /Library/PreferenceLoader/Preferences/Example/en.lproj/b.strings
+|- valign="top"
+|
+{{Collapse|1=<syntaxhighlight lang="javascript">{
+	CAR = Car;
+	VEHICLE = Vehicle;
+}
+</syntaxhighlight>|2=NeXTSTEP style}}
+||
+{{Collapse|1=<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<key>CAR</key>
+	<string>Car</string>
+	<key>VEHICLE</key>
+	<string>Vehicle</string>
+</plist>
+</syntaxhighlight>|2=XML style}}
+|}
+
+
+{|
+|+ style="text-align: left;" | /Library/PreferenceLoader/Preferences/Example/es.lproj/b.strings
+|- valign="top"
+|
+{{Collapse|1=<syntaxhighlight lang="javascript">{
+	CAR = Auto;
+	VEHICLE = Vehiculo;
+}
+</syntaxhighlight>|2=NeXTSTEP style}}
+||
+{{Collapse|1=<syntaxhighlight lang="xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<key>CAR</key>
+	<string>Auto</string>
+	<key>VEHICLE</key>
+	<string>Vehiculo</string>
+</plist>
+</syntaxhighlight>|2=XML style}}
+|}
+
+== Example code ==
+
+https://github.com/NoahSaso/theos-examples/tree/master/preferenceloader
+
+== References ==
+<references />
+
+== See also ==
+
+* [[Dev:PreferenceBundles|PreferenceBundles]]
+* [[Dev:Preferences specifier plist|Preferences specifier plist]]
+
+== External links ==
+
+* [http://jontelang.com/guide/chapter3/the-settings.html Settings how to]
+
+{{Navbox Library}}
+[[Category:Directories in /Library]]
+[[Category:Preferences]]

@@ -1,0 +1,48 @@
+Source: https://theapplewiki.com/wiki/Dev:OBWelcomeController
+Revision: 161188 (2022-11-14T18:49:56Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''OBWelcomeController''' is a view controller subclass in [[Dev:OnBoardingKit.framework|OnBoardingKit.framework]].
+
+==Creating an instance==
+<syntaxhighlight lang="objc">
+OBWelcomeController *exampleWelcomeController = [[OBWelcomeController alloc] initWithTitle:@"Example Title" detailText:@"Example Details" icon:[UIImage systemImageNamed:@"circle" contentLayout:2];
+</syntaxhighlight>
+====A few notes====
+- <tt>contentLayout:2</tt> seems to be the only way to go. Other options appear to crash.
+
+- You can use any regular UIImage. The system image is used here as an example.
+
+- Outside of <tt>contentLayout</tt>, all arguments for initializing (and for adding an item - explained in the next section) can be nil. If an argument is nil, its corresponding view is not created, and OBWelcomeController adapts the spacing accordingly.
+
+==Adding items to the controller==
+<syntaxhighlight lang="objc">
+[exampleWelcomeController addBulletedListItemWithTitle:@"Item 1" description:@"A nice-looking, responsive description." image:[UIImage systemImageNamed:@"app"];
+
+[exampleWelcomeController addBulletedListItemWithTitle:@"Item 2" description:@"This can be as long as you want, as the view automatically sizes itself - even centering the icon for the item accordingly!" image:[UIImage systemImageNamed:@"plus.app"];
+
+[exampleWelcomeController addBulletedListItemWithTitle:@"Item 3" description:@"Look at you, making fancy views. If only Apple would make this framework public." image:[UIImage systemImageNamed:@"app.badge"];
+</syntaxhighlight>
+
+==Managing the button tray==
+===Inlining the button tray===
+By default, the button tray has a blur effect behind it if the bulleted list goes past where the button tray would normally be. If you would rather have the button tray placed below the list, so that the user must scroll to see the button tray, just set:
+<syntaxhighlight lang="objc">
+exampleWelcomeController._shouldInlineButtonTray = YES;
+</syntaxhighlight>
+
+This also removes the blur effect from the button tray.
+
+==Pushing the controller==
+<syntaxhighlight lang="objc">
+[aViewController presentViewController:exampleWelcomeController animated:YES completion:nil];
+</syntaxhighlight>
+
+==Example Controller==
+For an in-depth example, [https://gist.github.com/chrisharper22/17541f484f05542b0ad78a1e334835da view this example] GitHub Gist by Simalary (Chris).
+
+==External links==
+https://gist.github.com/chrisharper22/17541f484f05542b0ad78a1e334835da
+
+
+{{occlass|library=OnBoardingKit.framework|navbox=on}}

@@ -1,0 +1,15 @@
+Source: https://theapplewiki.com/wiki/Dev:Cydia_Store_Integration
+Revision: 160632 (2022-10-28T14:34:49Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+When you have questions about '''Cydia Store integration''', the right person to ask is your repository manager. If you aren't yet registered with a [[Dev:Getting Started#Publishing your package in a default repository|default repository]], set that up and then ask your repository manager.
+
+But here are some links. You might be interested in this, for example, if you're building [[Dev:Tweak DRM|tweak DRM]] that checks to see if a package is purchased.
+
+* [http://test.saurik.com/cydia-packagers/API4%2520v10.pdf Cydia Store Application Programming Interface] (documentation)
+* [http://test.saurik.com/cydia-packagers/refindex5.php.txt Reference implementation in PHP]
+
+Unofficial links:
+
+* [https://github.com/switchpwn/pyCydia pyCydia], Cydia API wrapper in Python
+* [https://github.com/eswick/cydia_go_api cydia_go_api], Cydia API wrapper in Go

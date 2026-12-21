@@ -1,0 +1,18 @@
+Source: https://theapplewiki.com/wiki/Dev:Retrieving_SDKs
+Revision: 128105 (2022-10-14T17:26:41Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SDKs''' (Software Development Kits) are bundles that contain headers, binaries, and other tools needed to build for a specific version of iOS. These can be found within Xcode at <code>Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs</code>.
+
+== Retrieving without a Mac ==
+The legal way to download an SDK without access to a Mac is to download a copy of Xcode from Apple. These are available at [https://developer.apple.com/downloads/index.action developer.apple.com] (free developer registration required). Usually the latest SDK is best, but if you want an older version, find the Xcode version containing it from [https://xcodereleases.com/ this table]. 
+
+A shareware program, [http://www.acutesystems.com/scrtm.htm TransMac], can extract Xcode DMGs on Windows. Open the DMG in the program, then use the left directory tree to navigate to <code>xcode.dmg/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs</code>. Right-click the SDK directory and choose "Copy To".
+
+Alternatively, grab a copy from [http://resources.airnativeextensions.com/ios/ here].
+
+''Expansion needed: How can modern Xcode .xip releases be extracted on Windows/Linux?''
+
+=== Troubleshooting ===
+
+As of iOS 8, some people found that those instructions didn't work with the latest version of TransMac (version 11), but version 10.6 may work.

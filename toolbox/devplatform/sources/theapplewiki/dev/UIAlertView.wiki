@@ -1,0 +1,48 @@
+Source: https://theapplewiki.com/wiki/Dev:UIAlertView
+Revision: 278724 (2025-01-15T03:40:58Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIAlertView''' is a class to display alert messages on screen. For iOS 8+, see also [[Dev:UIAlertController|UIAlertController]].
+
+== Showing with Undo dialog animation ==
+{{function signature
+|signature=-(void)showWithAnimationType:(int)type;
+|firmware=3.0 –
+}}
+Unlike all other dialogs which pops up, the Undo dialog appears by jiggling in from the side. You can do so with {{code|lang=objc|[alert showWithAnimationType:1]}}.
+
+This animation is removed in iOS 7, leaving only the standard animation.
+
+== Adding text fields ==
+{{function signature
+|signature=-(UIAlertSheetTextField*)addTextFieldWithValue:(NSString*)defaultText label:(NSString*)promptText;
+|firmware=2.0 –
+}}
+{{function signature
+|signature=-(UIAlertSheetTextField*)textFieldAtIndex:(NSInteger)index;
+|firmware=2.0 –
+}}
+{{function signature
+|signature=-(UIAlertSheetTextField*)textField;
+|firmware=2.0 –
+}}
+{{function signature
+|signature=-(NSInteger)textFieldCount;
+|firmware=2.0 –
+}}
+
+You can create multiple text fields using the -addTextFieldWithValue:label: method. If you only need 1 text field, using the -textField method will automatically create only 1 for you. When the alert view has text fields, it will only be available in portrait position.
+
+== Subtitle and tagline ==
+[[Image:Screenshot_2009.12.04_23.16.46.png|thumb|right|How subtitle and tagline look like.]]
+
+{{function signature|signature=@property(nonatomic,copy) NSString* subtitle;|firmware=2.0 –}}
+{{function signature|signature=-(void)setTaglineText:(NSString*)taglineText|firmware=2.0 –}}
+
+Subtitle and tagline are two additional styles of text which you could place on an alert view. Subtitle appears below the title, and tagline appears below the message.
+
+== References ==
+* Official reference: [http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIAlertView_Class UIAlertView]
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIAlertView.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

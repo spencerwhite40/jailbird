@@ -1,0 +1,18 @@
+Source: https://theapplewiki.com/wiki/Dev:URLCompression.framework
+Revision: 271511 (2024-12-24T15:15:57Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 14.0
+}}
+
+The '''URLCompression''' library is used to encode and decode URLs as a part of encoding and decoding app clip codes in [[Dev:AppClip.framework|AppClip.framework]].
+
+The properties of the URLCompression framework can be inferred from Apple's [https://developer.apple.com/documentation/appclip/encoding-a-url-in-an-app-clip-code documentation] of which URLs make for good App Clip URLs.
+
+These codes (and the associated URLCompression library) are also used in the Apple Pay for Web framework, demonstrated at [https://applepaydemo.apple.com/ applepaydemo.apple.com].
+
+The URLCompression framework can be most easily decompiled using the [https://developer.apple.com/documentation/appclip/creating-app-clip-codes-with-the-app-clip-code-generator App Clip code generator] developer tool published by Apple.{{clarify}} This seems to show a library written in C++ using [[w:Huffman coding|Huffman coding]] for encoding an arbitrary URL into a byte string. These byte strings are then processed with [[w:Reed–Solomon error correction|Reed–Solomon error correction]] before being encoded into the recognizable App Clip code image.
+
+{{Navbox Frameworks}}

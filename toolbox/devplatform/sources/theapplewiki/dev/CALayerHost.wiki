@@ -1,0 +1,17 @@
+Source: https://theapplewiki.com/wiki/Dev:CALayerHost
+Revision: 278726 (2025-01-15T03:44:39Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CALayerHost''' is a [[Dev:CALayer|CALayer]] subclass which renders another layer's render context. It also allows touches to be sent directly to the process which contains the original [[Dev:CALayer|CALayer]]. Touches are delivered to [[Dev:backboardd|backboardd]] by [[Dev:IOKit|IOKit]], which then calls the current [[Dev:CAWindowDisplayServer|CAWindowDisplayServer]]'s ''-contextIdAtPosition:'' method to retrieve the context ID that the touches should be sent to.
+
+{{function signature
+|signature=@property(assign) unsigned contextId;
+|firmware=2.0 –
+}}
+Setting this property makes the [[Dev:CALayerHost|CALayerHost]] display the context of the layer that has that contextId.
+
+== External links ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/QuartzCore/CALayerHost2.h
+
+{{occlass|library=QuartzCore.framework|navbox=1}}

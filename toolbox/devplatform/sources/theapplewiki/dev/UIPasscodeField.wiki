@@ -1,0 +1,23 @@
+Source: https://theapplewiki.com/wiki/Dev:UIPasscodeField
+Revision: 278743 (2025-01-15T03:44:44Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIPasscodeField''' is a segmented group of text fields for entering fixed-length passcode. This is similar to the SpringBoard passcode entry and is in fact used there. 
+
+All appearance settings must be done only once, because frame is being overdrawn.
+
+== UIPasscodeField's delegate ==
+Delegates of UIPasscodeField must conform to the following informal protocol:
+<syntaxhighlight lang="objc">
+@protocol UIPasscodeFieldDelegate
+@optional
+-(void)passcodeFieldDidAcceptEntry:(UIPasscodeField*)field;
+-(BOOL)passcodeField:(UIPasscodeField*)field shouldInsertText:(NSString*)text;
+-(void)passcodeFieldTextDidChange:(UIPasscodeField*)field;
+@end
+</syntaxhighlight>
+
+== References ==
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIPasscodeField.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

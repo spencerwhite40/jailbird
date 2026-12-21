@@ -1,0 +1,27 @@
+Source: https://theapplewiki.com/wiki/Secure_Enclave_Processor
+Revision: 291922 (2025-04-13T10:19:07Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{distinguish|Secure Element}}
+
+The '''Secure Enclave''' is a coprocessor of the [[A7]] and newer chips, used for data protection, [[Touch ID]], and [[Face ID]]. The purpose of the Secure Enclave is to handle keys that are sensitive enough to require isolation from other processors in the device. Isolation is achieved with a hardware filter.
+
+It shares RAM with the [[Application Processor|application processor]], but its portion of the RAM (known as TZ0) is encrypted. The secure enclave itself is a flashable 4MB AKF processor core called the Secure Enclave Processor (SEP), as documented in [https://patents.google.com/patent/US20130308838A1 patent US20130308838]. The technology used is similar to ARM's [[w:TrustZone|TrustZone]]/SecurCore, but contains proprietary code for Apple KF cores in general and SEP specifically. It is also responsible for generating the UID key on [[A9]] and newer chips that protects user data at rest.
+
+The SEP is located in the [[DeviceTree]] under <code>IODeviceTree:/arm-io/sep</code>, and is manged by the [[AppleSEPManager]] driver, as seen in [https://web.archive.org/web/20130923194253/http://winocm.com/images/ioregdump.txt this IORegistry dump].
+
+== SEP OS ==
+The SEP operating system is named SEP OS, and is based on [https://web.archive.org/web/20121224054207/http://www.ertos.nicta.com.au/software/darbat/ L4/Darwin] (Darbat), a port of [[Kernel|Darwin]] to the L4 microkernel.<ref>https://www.blackhat.com/docs/us-16/materials/us-16-Mandt-Demystifying-The-Secure-Enclave-Processor.pdf</ref><ref>https://web.archive.org/web/20190404203802/https://ts.data61.csiro.au/publications/papers/Lee_Gray_06.pdf</ref> A tool named [[seputil]] is used to communicate with it.
+
+== Vulnerabilities ==
+The SEP in [[A8]], [[A9]], [[A10]], and [[T2]] series SoCs are vulnerable to the [[blackbird Exploit]], allowing an attacker to achieve unsigned code execution on the SEP via the application processor. The SEP in [[A7]] SoCs is vulnerable to the similar [[hardbird Exploit]].
+
+== External Links ==
+* [http://www.forbes.com/sites/quora/2013/09/18/what-is-apples-new-secure-enclave-and-why-is-it-important/ What Is Apple's New Secure Enclave And Why Is It Important?]
+* [https://www.blackhat.com/docs/us-16/materials/us-16-Mandt-Demystifying-The-Secure-Enclave-Processor.pdf Black Hat USA 2016: Demystifying the Secure Enclave Processor]
+* [https://web.archive.org/web/20190404203802/https://ts.data61.csiro.au/publications/papers/Lee_Gray_06.pdf Geoffrey Lee and Charles Gray: L4/Darwin: Evolving UNIX] (2006)
+
+== References ==
+<references />
+
+{{Navbox Apple Silicon|coprocessor}}

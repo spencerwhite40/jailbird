@@ -1,0 +1,12 @@
+Source: https://theapplewiki.com/wiki/Dev:WFWiFiManager
+Revision: 278688 (2025-01-15T03:19:37Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''WFWiFiManager''' is a class found in the [[Dev:WiFiPicker.servicebundle|WiFiPicker]] service bundle. '''WFWiFiManager''' is used to perform WiFi related tasks such as scanning for and retrieving lists of networks. As it is a [[Dev:SpringBoard.app|SpringBoard]] plugin, it is not accessible elsewhere.
+
+== Example Usage ==
+<syntaxhighlight lang="objc">
+[[objc_getClass("WFWiFiManager") sharedInstance] knownNetworks];
+</syntaxhighlight>
+
+{{occlass|library=WiFiPicker.servicebundle|navbox=1}}

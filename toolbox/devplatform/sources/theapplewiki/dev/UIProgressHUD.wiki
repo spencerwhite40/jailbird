@@ -1,0 +1,27 @@
+Source: https://theapplewiki.com/wiki/Dev:UIProgressHUD
+Revision: 278744 (2025-01-15T03:44:44Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+[[Image:UIProgressHUDs.png|thumb|right|UIProgressHUD when shown, and set to "done" state respectively.]]
+'''UIProgressHUD''' is a view which occupies the whole window for showing a short progress message. This view is private, that means you shouldn't use them for AppStore apps, but alternatives<ref>MBProgressHUD: http://github.com/jdg/MBProgressHUD</ref> exist.
+
+Also note that UIProgressHUD is just a normal view. It will not block interactions to other background views.
+
+== Using UIProgressHUD ==
+<syntaxhighlight lang="objc">
+UIProgressHUD* hud = [[UIProgressHUD alloc] initWithFrame:CGRectZero];
+[hud setText:@"Loading, please wait."];
+[hud showInView:someView];
+...
+[hud done];
+...
+[hud hide];
+...
+[hud release];
+</syntaxhighlight>
+
+== References ==
+<references/>
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIProgressHUD.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

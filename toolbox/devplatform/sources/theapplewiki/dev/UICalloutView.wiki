@@ -1,0 +1,41 @@
+Source: https://theapplewiki.com/wiki/Dev:UICalloutView
+Revision: 161259 (2022-11-14T19:18:20Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+[[Image:UICalloutView.png|right|framed|UICalloutView in action]]
+
+'''UICalloutView''' is a "callout" view which looks like a dialog box. It was used in [[Dev:MobileMaps.app|MobileMaps.app]]. 
+
+== Using UICalloutView ==
+<syntaxhighlight lang="objc">
+UICalloutView* callout = [UICalloutView sharedCalloutView];
+[callout setTitle:@"Title"];
+[callout setSubtitle:@"subtitle"];
+[callout addTarget:self action:@selector(closeCalloutView:)];
+[window addSubview:callout];
+[callout setAnchorPoint:CGPointMake(80, 40) boundaryRect:[UIScreen mainScreen].applicationFrame animate:YES];
+
+...
+
+-(void)closeCalloutView:(UIButton*)sender {
+  [(UICalloutView*)sender.superview fadeOutWithDuration:1];
+}
+</syntaxhighlight>
+
+== UICalloutView delegate ==
+{{Function signature|firmware=2.0 –|signature=@property(assign,nonatomic) id delegate;}}
+
+One could assign a delegate to a UICalloutView. The delegate must conform to the informal protocol:
+<syntaxhighlight lang="objc">
+@protocol UICalloutViewDelegate
+@optional
+-(void)calloutView:(UICalloutView*)calloutView willMoveToAnchorPoint:(CGPoint)newPoint animated:(BOOL)animated;
+-(void)calloutView:(UICalloutView*)calloutView didMoveToAnchorPoint:(CGPoint)newPoint animated:(BOOL)animated;
+@end
+</syntaxhighlight>
+
+== Reference ==
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UICalloutView.h
+* The iPhone Developer's Cookbook by Erica Sadun, Chapter 8, Recipe: Adding Callout Views. ISBN 978-0321555458.
+
+{{occlass|library=UIKit.framework|navbox=on}}

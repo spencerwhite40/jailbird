@@ -1,0 +1,42 @@
+Source: https://theapplewiki.com/wiki/Dev:AVFlashlight
+Revision: 161155 (2022-11-14T18:36:29Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''AVFlashlight''' is a private class introduced in iOS 7 for turning the device's LED flash on or off. The example application that uses this class is Control Center in [[Dev:SpringBoard|SpringBoard]].
+
+== Methods ==
+
+{{function signature
+|signature=+(BOOL)hasFlashlight;
+|firmware=7.0 —
+}}
+
+The method {{ObjcCall|AVFlashlight|hasFlashlight|ClassMethod=1}} indicates the LED flash availability. It is equivalent to <code>MGGetBoolAnswer(CFSTR("camera-flash"))</code>
+
+{{function signature
+|signature=-(BOOL)setFlashlightLevel:(CGFloat)level withError:(NSError *)error;
+|firmware=7.0 —
+}}
+
+The method {{ObjcCall|AVFlashlight|setFlashlightLevel:withError:}} is used for setting the flashlight level.
+
+== Example usage ==
+
+<syntaxhighlight lang=objc>
+static AVFlashlight *flashlight;
+
+...
+
+// Make sure you don't have any other AVFlashlight object instantiated, or this flashlight won't be functional.
+if ([AVFlashlight hasFlashlight]) {
+	flashlight = [AVFlashlight new];
+	[flashlight setFlashlightLevel:1.0 withError:nil];
+}
+
+...
+
+// Do this when you want to turn power/light off the LED flash
+[flashlight turnPowerOff];
+</syntaxhighlight>
+
+{{occlass|library=AVFoundation.framework|navbox=1}}

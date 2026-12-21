@@ -1,0 +1,31 @@
+Source: https://theapplewiki.com/wiki/Dev:Mobile_Enhancer
+Revision: 180421 (2023-08-01T02:59:46Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Package
+| developer = RiP Dev
+| package = com.ripdev.men
+| version = 3.0.3
+}}
+
+'''Mobile Enhancer''' is the oldest (since 1.x) runtime patching mechanism on the iPhoneOS. It is the ARM port of [http://unsanity.com/haxies/ape Application Enhancer] {{webarchive|url=https://web.archive.org/web/20091110003109/http://unsanity.com/haxies/ape/ |date=1257813069 }} by Unsanity. Since Mobile Enhancer is a closed-source framework, and the developer has never released any example code on how to use this package, [[Dev:MobileSubstrate|MobileSubstrate]] has soon surpassed it to be the de facto hooking framework.
+
+== Hooking ==
+Mobile Enhancer does not provide any hooking APIs. 
+
+== Loading ==
+Extensions for Mobile Enhancer are packages as bundles with path extension <tt>.men</tt>. They can be located in <tt>/var/MobileEnhancer/</tt> or <tt>/Library/MobileEnhancer/</tt>. 
+
+The bundle must define an external C function,
+<syntaxhighlight lang="c">
+int MENModuleMain(CFBundleRef extension_bundle, CFBundleRef main_bundle, int argc, char* argv[]);
+</syntaxhighlight>
+which does the hooking. If this function returns 0, ''extension_bundle'' will be retained.
+
+Mobile Enhancer supports filtering by the bundle's Info.plist. The Info.plist should have a key called '''MENMatchInfo''' which is a dictionary that can contain these values:
+* '''CFBundleIdentifier''' (string or array): Loads the extension only when the running application matches the specified bundle ID.
+
+== PseudoSubstrate ==
+[http://ripdev.org/2008/12/pseudosubstrate.html PseudoSubstrate] was a wrapper on top of Mobile Enhancer that can load MobileSubstrate extensions. This package seems no longer available.
+
+{{Navbox HookingLibs}}

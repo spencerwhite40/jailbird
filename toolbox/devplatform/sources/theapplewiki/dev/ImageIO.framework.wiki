@@ -1,0 +1,13 @@
+Source: https://theapplewiki.com/wiki/Dev:ImageIO.framework
+Revision: 278665 (2025-01-15T03:19:28Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 2.0
+| classID = CGImage
+}}
+
+The '''ImageIO''' framework is a direct port of the Mac OS X's equivalent, except that it is private in iOS. Usage of this framework is illustrated in this [https://developer.apple.com/library/ios/documentation/graphicsimaging/conceptual/ImageIOGuide/imageio_basics/ikpg_basics.html official reference]. Usually, it is unnecessary to use these functions, as [[Dev:UIKit.framework|UIKit]]'s [[Dev:UIImage|UIImage]] can read most of the formats.
+
+{{Navbox Frameworks}}

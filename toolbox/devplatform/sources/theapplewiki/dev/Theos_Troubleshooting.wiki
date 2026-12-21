@@ -1,0 +1,194 @@
+Source: https://theapplewiki.com/wiki/Dev:Theos/Troubleshooting
+Revision: 180424 (2023-08-01T03:01:38Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Before jumping to popular forums (StackOverflow, Reddit, IRC channels) to ask your questions, first give your error a good read, try looking for generic errors that might cover the one you are experiencing problems with. Use said forums but to find if your question has been asked before; chances are, it was! If you have exhausted your options, looked beyond the tenth page of a specific google query, think your question twice and ask it to yourself; would you understand what it is you are asking? If so, ask away.
+
+Consider reading these articles too: [http://mattgemmell.com/what-have-you-tried/ What have you tried?] and [http://howett.net/badprogrammer.html Solving your skillset problems] {{webarchive|url=https://web.archive.org/web/20140624205222/http://howett.net/badprogrammer.html |date=1403643142 }}.
+
+== Empty $THEOS or corrupt symlink ==
+
+<pre>Makefile:N: theos/makefiles/common.mk: Not a directory
+Makefile:N: /tweak.mk: No such file or directory</pre>
+
+''N is a linenumber.''
+
+Either <code>$THEOS</code> is empty or the theos symlink in your project(s) points to a wrong path (not <code>$THEOS</code>).
+
+To fix the former, run:
+
+ export THEOS=[[Dev:Theos/Setup#Definitions|platform_dependent_path]]
+
+Remember to have this exported on every session, method depends on the terminal you use.
+
+To fix the latter, run in each directory the symlink is "broken":
+
+ rm theos; ln -s $THEOS
+
+== Missing SDK ==
+
+If you get this message:
+
+<pre>".../theos/makefiles/targets/PPP/iphone.mk:21: *** first argument to 'word' function must be greater than 0. stop."</pre>
+
+''PPP is the platform of the working machine.''
+
+It means that you don't have SDKs in <code>$THEOS/sdks</code>. See [[Dev:Theos/Setup#Also_for_Linux_and_iOS_.28and_other_operating_systems_other_than_Mac_OS_X.29:_Retrieving_SDKs|this section]].
+
+== Small SDK ==
+
+If you get this message:
+
+<pre>ld: file too small (length=LLL) file. '.../theos/sdks/iPhoneOSX.Y.sdk/usr/ZZZ' for architecture armAAA.</pre>
+
+''LLL is a size, potentially 0 on most cases, X & Y are sdk version, ZZZ is a file path, AAA is architecture suffix (v6, v7, v7s, 64).''
+
+It probably means that you have a faulty SDK in some way. One common mistake, while using Theos on an iOS device, is to extract the SDK on a PC and then copy over the files. This usually results in various errors in the extraction that translate in not being able to compile. Instead, copy the SDK in the compressed form and extract it on the device. Do not worry if this takes time, it will preserve all file attributes.
+
+== Default settings ==
+
+If you get this message:
+
+<pre>.../theos/makefiles/targets/Darwin-arm64/iphone.mk:43: Targeting iOS 4.0 and higher is not supported with iphone-gcc. Forcing clang.</pre>
+
+It means that you haven't set up your <code>TARGET</code> environment variable correctly. See [[Dev:Theos#Theos variables|Theos#Theos variables]].
+
+== Missing Substrate header ==
+
+If you get this message:
+
+<pre>FFF:LLL:10: fatal error: 'substrate.h' file not found
+#include <substrate.h>
+         ^
+1 error generated.</pre>
+
+''FFF is a file path, LLL is a line number.''
+
+This means that you are missing the Substrate header (see [[Dev:Theos/Setup#On_Mac_OS_X_or_Linux|step #6 in setting up Theos for OS X or Linux]]). To fix this you need to copy <code>/Library/Frameworks/CydiaSubstrate.framework/Headers/CydiaSubstrate.h</code> to your local <code>$THEOS/include</code> folder and rename it to <code>substrate.h</code>.
+
+== Missing Substrate symbols ==
+
+If you get this message:
+
+<pre> FFF:LLL:CCC: error: implicit declaration of function 'MSFindSymbol' is invalid in C99 [-Werror,-Wimplicit-function-declaration]</pre>
+
+''FFF is a file path, LLL is a line number, CCC is a column number.''
+
+It probably means that you have an old Substrate header (see [[Dev:Theos/Setup#On_Mac_OS_X_or_Linux|step #6 in setting up Theos for OS X or Linux]]). To fix this you need to copy <code>/Library/Frameworks/CydiaSubstrate.framework/Headers/CydiaSubstrate.h</code> to your local <code>$THEOS/include</code> folder and rename it to <code>substrate.h</code>.
+
+== Missing Substrate library ==
+
+If you get either of these messages:
+
+<pre>Bootstrapping CydiaSubstrate...
+Compiling iPhoneOS CydiaSubstrate stub... default target? failed, what?
+cp: cannot stat ‘_out/*’: No such file or directory
+cp: cannot stat ‘libsubstrate.dylib’: No such file or directory</pre>
+
+Or
+
+<pre>ld: warning: ignoring file .../theos/lib/libsubstrate.dylib, file was built for armXXX which is not the architecture being linked (armYYY): .../theos/lib/libsubstrate.dylib</pre>
+
+''XXX and YYY are architecture suffixes (v6, v7, v7s, 64).''
+
+This means that you are missing the Substrate library to link with (see [[Dev:Theos/Setup#On_Mac_OS_X_or_Linux|step #6 in setting up Theos for OS X or Linux]]) or you have an old version of the library. Either way, get an up-to-date version of the file from the device at <code>/Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate</code>, copy it to your local <code>$THEOS/lib</code> folder, and rename it to <code>libsubstrate.dylib</code>.
+
+'''More detail about how to fix this:'''
+
+OS X and Linux users can use the following command to copy the file (using the [https://en.wikipedia.org/wiki/Secure_copy#SCP_program scp program]), where '''<code>DEVICE_IP</code>''' should be replaced with the IP address of your device where you have Substrate installed: 
+
+<code>scp -P PORT root@[DEVICE_IP]:/Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate $THEOS/lib/libsubstrate.dylib</code>
+
+Windows users can use [http://winscp.net/eng/download.php WinSCP] to connect to the device's IP address to locate the file and copy it over to their Theos installation.
+
+iOS users usually don't have this problem because they usually already have Substrate installed. However, they can have an outdated version of Substrate and need to update it.
+
+== Architecture (partial) incompatibility ==
+
+If you get this error while attempting to run the Theos New Instance Creator ([[Dev:NIC|NIC]]):
+
+<pre>Illegal instruction: 4</pre>
+
+It probably means you are using versions of tools that work on older devices but not on new ones. Read more on the issue [http://theiostream.tumblr.com/post/63923259800/patching-iphone-gcc-binaries-to-armv7s here] {{webarchive|url=https://web.archive.org/web/20150608173743/http://theiostream.tumblr.com/post/63923259800/patching-iphone-gcc-binaries-to-armv7s |date=1433785063 }}.
+
+It usually affects perl and rsync (installed from the default sources), so to fix this, run these commands as root on the device using SSH or MobileTerminal:
+
+<pre>sed -i'' 's/\x00\x30\x93\xe4/\x00\x30\x93\xe5/g;s/\x00\x30\xd3\xe4/\x00\x30\xd3\xe5/g;' /usr/bin/perl; ldid -s /usr/bin/perl
+sed -i'' 's/\x00\x30\x93\xe4/\x00\x30\x93\xe5/g;s/\x00\x30\xd3\xe4/\x00\x30\xd3\xe5/g;' /usr/bin/rsync; ldid -s /usr/bin/rsync</pre>
+
+== Spaces in Path ==
+
+While building a project mostly works even if the path to the project contains spaces, <code>make package</code> will fail. Make sure you don't have spaces in the project path.
+
+== Undefined platform ==
+
+If you get this message:
+
+<pre>theos/makefiles/common.mk:103: *** You did not specify a target, and the "" platform does not define a default target. Stop.</pre>
+
+or this one:
+
+<pre>theos/makefiles/common.mk:115: *** The "iphone" target is not supported on the "" platform. Stop.</pre>
+
+It probably means you are using a platform unsupported by Theos. If you are using iOS as a platform and on a 64bit device, you are probably getting this error. To fix this, you can do the following:
+
+<pre>sudo ln -s $THEOS/makefiles/platform/Darwin-arm{,64}.mk
+sudo ln -s $THEOS/makefiles/targets/Darwin-arm{,64}</pre>
+
+== Undefined symbols ==
+
+If you get this message:
+
+<pre>Undefined symbols for architecture armXXX:
+  "_OBJC_CLASS_$_SomeClass", referenced from:
+...
+ld: symbol(s) not found for architecture armXXX
+...</pre>
+
+It probably means that you are trying to use the SomeClass class directly. This usually happens when using private classes that exist in binaries and cannot be linked in the compilation of your tweak. To work around this one must get the class at runtime. There are at least three ways to do it:
+
+* %c(SomeClass)
+* objc_getClass("SomeClass")
+* NSClassFromString(@"SomeClass")
+
+So replace usages like:
+
+<syntaxhighlight lang="objc">
+	[SomeClass methodOrProperty]
+</syntaxhighlight>
+
+With one of these:
+
+<syntaxhighlight lang="objc">
+	[%c(SomeClass) methodOrProperty]
+	[objc_getClass("SomeClass") methodOrProperty]
+	[NSClassFromString(@"SomeClass") methodOrProperty]
+</syntaxhighlight>
+
+If, however, the class in question exists in a public or private framework from the SDK you are missing said framework in your <code>XXX_FRAMEWORKS</code> or <code>XXX_PRIVATE_FRAMEWORKS</code> list.
+
+Or if you get a message that looks like this:
+
+<pre>ld: warning: ignoring file /.../theos/lib/libsubstrate.dylib, missing required architecture armXXX in file /.../theos/lib/libsubstrate.dylib (2 slices)
+Undefined symbols for architecture armXXX:
+...
+ld: symbol(s) not found for architecture armXXX</pre>
+
+That means the Substrate dylib you are using doesn't contain the architecture you are linking. To fix this, get an up-to-date version of Substrate from the device at <code>/Library/Frameworks/CydiaSubstrate.framework/CydiaSubstrate</code>, copy it to your local <code>$THEOS/lib</code> folder, and rename it to <code>libsubstrate.dylib</code> For more detail about how to fix this, see the suggested command at [[#Missing Substrate library]].
+
+== Incompatible package compression ==
+While installing a package created with Theos, you may get the following error:
+
+<pre>
+dpkg-deb: file `package.deb' contains ununderstood data member data.tar.xz, giving up
+dpkg: error processing package.deb (--install):
+ subprocess dpkg-deb --fsys-tarfile returned error exit status 2
+Errors were encountered while processing:
+ package.deb
+</pre>
+
+This is because <code>dpkg-deb</code> now uses xz to compress the package, but Telesphoreo's old version of dpkg doesn't support it. You can force it to use dpkg-deb with a command line argument. Open <code>$THEOS/makefiles/package/deb.mk</code>. Find <code>$(FAKEROOT) -r dpkg-deb</code>, and after dpkg-deb, add <code>-Zlzma</code>. It should look similar this:
+
+<pre>
+$(FAKEROOT) -r dpkg-deb -Zlzma -b ...
+</pre>

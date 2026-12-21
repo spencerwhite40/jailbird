@@ -1,0 +1,29 @@
+Source: https://theapplewiki.com/wiki/ElleKit
+Revision: 218585 (2024-07-12T18:04:58Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{Infobox software
+| logo = [[File:ElleKit icon.png|85px]]
+| author = evelyneee
+| released = {{Start date and age|2022|12|18|df=yes}}
+| latest release version = 1.1.3
+| latest release date = {{Start date and age|2024|06|11|df=yes}}
+| repo = {{URL|https://github.com/evelyneee/ellekit}}
+| programming language = {{plainlist|
+* [[wikipedia:Swift (programming language)|Swift]]
+* [[wikipedia:C (programming language)|C]]
+}}
+| operating system = {{plainlist|
+* [[iOS]]
+* [[macOS]]
+}}
+| genre = Code injection platform
+| license = [[wikipedia:BSD licenses#3-clause|BSD 3-Clause]]
+| website = {{URL|https://ellekit.space}}
+}}
+
+'''ElleKit''' ("Elegant Low Level Elements Kit") is a code injection and hooking platform for x86_64 and [[ARM64]]. It can hook C and Objective-C functions on [[iOS]] 14.0 and later, and [[macOS]] Ventura and later.  It supports the [[Cydia Substrate]] and [[libhooker]] APIs and can also be used by calling the Swift functions directly.
+
+{{stub|software}}
+{{Navbox HookingLibs}}
+{{Navbox Library}}

@@ -1,0 +1,28 @@
+Source: https://theapplewiki.com/wiki/Dev:IPC
+Revision: 179640 (2023-07-16T22:55:34Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''Inter Process Communication''' (IPC) is a method that allows processes to send each other messages and data. It is a form of communication available on multiple multitasking platforms and implemented on various languages. This page focuses on C family based IPC for iOS programs. [http://en.wikipedia.org/wiki/Inter-process_communication Wikipedia entry].
+
+Processes are assigned independent spaces of memory. This prevents the modification of other processes' variables and states, adding to the overall security and stability of a program. This also disables direct communication between programs. To address this, [[Dev:IPC|IPC]] allows different processes to communicate between each other to send and receive information such as notification flags or chunks of data.
+
+Depending on the kind of information to be sent, different methods will be more appropriate for each situation. Notifying that a process has finished a task would require just a flag to be raised but sending an image would require each byte that composes the image to be sent.
+
+These are some of the existing methods to implement IPC on iOS:
+
+* [[Dev:RocketBootstrap#CPDistributedMessagingCenter_Example|CPDistributedMessagingCenter]]
+* [[Dev:LightMessaging|LightMessaging]]
+* [[Dev:Unix sockets|Unix sockets]]
+* [https://developer.apple.com/library/mac/documentation/macosx/conceptual/bpsystemstartup/chapters/CreatingXPCServices.html XPC]
+* [[Dev:Notifications|Notifications]]
+* [[Dev:libobjcipc|libobjcipc]]
+
+== XPC ==
+
+XPC is used for remote views. One such application is third party keyboards on iOS 8.
+
+== See also ==
+
+* [http://nshipster.com/inter-process-communication/ NSHipster IPC article]
+* [https://github.com/rpetrich/RocketBootstrap RocketBootstrap] is a workaround to an issue on iOS 7 and newer, described at [[Dev:Updating extensions for iOS 7#Inter-process communication]].
+* [https://rpetri.ch/jbcon2016/JailbreakCon2016.pdf Tweaks on a multi-process iOS by Ryan Petrich, for JailbreakCon 2016].

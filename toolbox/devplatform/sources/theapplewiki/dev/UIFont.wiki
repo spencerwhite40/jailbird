@@ -1,0 +1,266 @@
+Source: https://theapplewiki.com/wiki/Dev:UIFont
+Revision: 180427 (2023-08-01T03:01:55Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+<small>'''Languages: English &bull; [[Dev:UIFont/fr|français]]'''</small>
+
+'''UIFont''' is a class representing a font face and the font size. This class is built on top of [[Dev:GSFont|GSFont]].
+
+== Default font families ==
+{| class="wikitable sortable"
+|-
+! Family
+! Normal !! Bold !! Italic !! Bold-Italic
+! Example
+|-
+| '''AppleGothic'''
+| style="font-family: AppleGothic;" | AppleGothic
+|
+|
+|
+| style="font-family: AppleGothic;" | Korean-한국어-韓國語
+|-
+| '''Hiragino Kaku Gothic ProN'''
+| style="font-family: HiraKakuProN-W3;" | HiraKakuProN-W3
+| style="font-family: HiraKakuProN-W6;" | HiraKakuProN-W6
+|
+|
+| style="font-family: 'Hiragino Kaku Gothic ProN';" | Japanese-にほんご-ニヒンゴ-日本語
+|-
+| '''Arial Unicode MS'''
+| style="font-family: 'Arial Unicode MS';" | ArialUnicodeMS
+|
+|
+|
+| style="font-family: 'Arial Unicode MS';" | Unicode-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Heiti K'''
+| style="font-family: STHeitiK-Light;" | STHeitiK-Light
+| style="font-family: STHeitiK-Medium;" | STHeitiK-Medium
+|
+|
+| style="font-family: 'Heiti K';" | Korean-한국어-韓國語
+|-
+| '''DB LCD Temp'''
+| style="font-family: DBLCDTempBlack;" | DBLCDTempBlack
+|
+|
+|
+| style="font-family: 'DB LCD Temp';" | 0123456789abcdef
+|-
+| '''Helvetica'''
+| style="font-family: Helvetica;" | Helvetica
+| style="font-family: Helvetica; font-weight: bold;" | Helvetica-Bold
+| style="font-family: Helvetica; font-style: italic;" | Helvetica-Oblique
+| style="font-family: Helvetica; font-weight: bold; font-style: italic;" | Helvetica-BoldOblique 
+| style="font-family: Helvetica;" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Marker Felt'''
+| style="font-family: 'Marker Felt';" | MarkerFelt-Thin
+|
+|
+| 
+| style="font-family: 'Marker Felt';" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Times New Roman'''
+| style="font-family: 'Times New Roman';" | TimesNewRomanPSMT
+| style="font-family: 'Times New Roman'; font-weight: bold;" | TimesNewRomanPS-BoldMT
+| style="font-family: 'Times New Roman'; font-style: italic;" | TimesNewRomanPS-ItalicMT
+| style="font-family: 'Times New Roman'; font-weight: bold; font-style: italic;" | TimesNewRomanPS-BoldItalicMT
+| style="font-family: 'Times New Roman';" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Verdana'''
+| style="font-family: Verdana;" | Verdana
+| style="font-family: Verdana; font-weight: bold;" | Verdana-Bold
+| style="font-family: Verdana; font-style: italic;" | Verdana-Italic
+| style="font-family: Verdana; font-weight: bold; font-style: italic;" | Verdana-BoldItalic
+| style="font-family: Verdana;" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Georgia'''
+| style="font-family: Georgia;" | Georgia
+| style="font-family: Georgia; font-weight: bold;" | Georgia-Bold
+| style="font-family: Georgia; font-style: italic;" | Georgia-Italic
+| style="font-family: Georgia; font-weight: bold; font-style: italic;" | Georgia-BoldItalic
+| style="font-family: Georgia;" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Arial Rounded MT Bold'''
+| style="font-family: ArialRoundedMTBold;" | ArialRoundedMTBold
+|
+|
+|
+| style="font-family: 'Arial Rounded MT Bold';" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Trebuchet MS'''
+| style="font-family: 'Trebuchet MS';" | TrebuchetMS
+| style="font-family: 'Trebuchet MS'; font-weight: bold;" | TrebuchetMS-Bold
+| style="font-family: 'Trebuchet MS'; font-style: italic;" | TrebuchetMS-Italic
+| style="font-family: 'Trebuchet MS'; font-weight: bold; font-style: italic;" | Trebuchet-BoldItalic
+| style="font-family: 'Trebuchet MS';" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Heiti TC'''
+| style="font-family: STHeitiTC-Light;" | STHeitiTC-Light
+| style="font-family: STHeitiTC-Medium;" | STHeitiTC-Medium
+|
+|
+| style="font-family: 'Heiti TC';" | Traditional Chinese-繁體中文
+|-
+| '''Geeza Pro'''
+| style="font-family: 'Geeza Pro';" | GeezaPro
+| style="font-family: 'Geeza Pro'; font-weight: bold;" | GeezaPro-Bold
+|
+|
+| style="font-family: 'Geeza Pro';" | Arabic-العربية/Farsi-فارسی
+|-
+| '''Courier'''
+| style="font-family: Courier;" | Courier
+| style="font-family: Courier; font-weight: bold;" | Courier-Bold
+| style="font-family: Courier; font-style: italic;" | Courier-Oblique
+| style="font-family: Courier; font-weight: bold; font-style: italic;" | Courier-BoldOblique 
+| style="font-family: Courier;" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Arial'''
+| style="font-family: Arial;" | ArialMT
+| style="font-family: Arial; font-weight: bold;" | Arial-BoldMT
+| style="font-family: Arial; font-style: italic;" | Arial-ItalicMT
+| style="font-family: Arial; font-weight: bold; font-style: italic;" | Arial-BoldItalicMT
+| style="font-family: Arial;" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Heiti J'''
+| style="font-family: STHeitiJ-Light;" | STHeitiJ-Light
+| style="font-family: STHeitiJ-Medium;" | STHeitiJ-Medium
+|
+|
+| style="font-family: 'Heiti J';" | Japanese-にほんご-ニヒンゴ-日本語
+|-
+| '''Arial Hebrew'''
+| style="font-family: ArialHebrew;" | ArialHebrew
+| style="font-family: ArialHebrew-Bold;" | ArialHebrew-Bold
+|
+|
+| style="font-family: 'Arial Hebrew';" | Hebrew-עִבְרִית
+|-
+| '''Courier New'''
+| style="font-family: 'Courier New';" | CourierNewPSMT
+| style="font-family: 'Courier New'; font-weight: bold;" | CourierNewPS-BoldMT
+| style="font-family: 'Courier New'; font-style: italic;" | CourierNewPS-ItalicMT
+| style="font-family: 'Courier New'; font-weight: bold; font-style: italic;" | CourierNewPS-BoldItalicMT
+| style="font-family: 'Courier New';" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Zapfino'''
+| style="font-family: Zapfino;" | Zapfino
+|
+|
+|
+| style="font-family: Zapfino;" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''American Typewriter'''
+| style="font-family: 'American Typewriter';" | AmericanTypewriter
+| style="font-family: 'American Typewriter'; family-weight: bold;" | AmericanTypewriter-Bold
+|
+|
+| style="font-family: 'American Typewriter';" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Heiti SC'''
+| style="font-family: STHeitiSC-Light;" | STHeitiSC-Light
+| style="font-family: STHeitiSC-Medium;" | STHeitiSC-Medium
+|
+|
+| style="font-family: 'Heiti SC';" | Simplified Chinese-简体中文
+|-
+| '''Helvetica Neue'''
+| style="font-family: 'Helvetica Neue';" | HelveticaNeue
+| style="font-family: 'Helvetica Neue'; family-weight: bold;" | HelveticaNeue-Bold
+|
+|
+| style="font-family: 'Helvetica Neue';" | Latin-AMZamz157½ßĽΔΩθφДЫжю
+|-
+| '''Thonburi'''
+| style="font-family: Thonburi;" | Thonburi
+| style="font-family: Thonburi; family-weight: bold;" | Thonburi-Bold
+|
+|
+| style="font-family: Thonburi;" | Thai-ภาษาไทย
+|}
+
+== Default font sizes ==
+There are 4 font sizes that can be obtained using <tt>+[UIFont </tt>''someSize''<tt>]</tt>. The last 2 are conventional values.
+{| class="wikitable"
+|-
+! Name
+! Value
+|-
+| <tt>smallSystemFontSize</tt>
+| 12
+|-
+| <tt>systemFontSize</tt>
+| 14
+|-
+| <tt>labelFontSize</tt>
+| 17
+|-
+| <tt>buttonFontSize</tt>
+| 18
+|-
+| Default font size of [[Dev:UIButton|UIButton]]
+| 15
+|-
+| Default font size of [[Dev:UITextField|UITextField]]
+| 12
+|}
+
+== Undocumented methods ==
+=== +fontWithFamilyName:traits:size: ===
+{{Function signature
+|signature=+(UIFont*)fontWithFamilyName:(NSString*)familyName traits:(GSFontTraitMask)traits size:(CGFloat)fontSize;
+|firmware=2.0 –
+}}
+Returns a font with specific family name, traits (bold/italic) and font size. For example:
+<syntaxhighlight lang="objc">
+// Equivalent to [UIFont fontWithName:@"Arial-BoldMT" size:24]
+UIFont* font = [UIFont fontWithFamilyName:@"Arial" traits:GSBoldFontMask size:24];
+</syntaxhighlight>
+
+=== +fontWithMarkupDescription: ===
+{{Function signature
+|signature=+(UIFont*)fontWithMarkupDescription:(NSString*)markupDescription;
+|firmware=2.0 —
+}}
+Create a font using a CSS font description, e.g.
+<syntaxhighlight lang="objc">
+// Equivalent to [UIFont fontWithName:@"Arial-BoldMT" size:24]
+UIFont* font = [UIFont fontWithMarkupDescription:@"font-family: Arial; font-size: 24px; font-weight: bold;"];
+</syntaxhighlight>
+
+Unlike real CSS rules there are heavy restrictions on the "markup description":
+* The '''font-family''' rule must be exact. A list of fonts like <tt>Arial, Helvetica, sans-serif</tt> will not be supported by UIKit, and will always return <tt>nil</tt> regardless whether any font in the list is available.
+* The unit of '''font-size''' will always be interpreted as <tt>px</tt>. Names such as <tt>font-size: large</tt> will be considered as 0px.
+* '''font-weight''' can only be <tt>bold</tt> or not.
+* '''font-style''' can only be <tt>italic</tt> or not. In particular, <tt>oblique</tt> is not recognized and treated as <tt>normal</tt>.
+
+=== -traits ===
+{{Function signature
+|signature=-(GSFontTraitMask)traits;
+|firmware=2.0 –
+}}
+Returns the traits (bold/italic) of the font.
+
+=== -isFixedPitch ===
+{{Function signature
+|signature=-(BOOL)isFixedPitch;
+|firmware=2.0 –
+}}
+Returns whether the font is monospaced or not.
+
+=== -markupDescription ===
+{{Function signature
+|signature=-(NSString*)markupDescription;
+|firmware=2.0 –
+}}
+Returns the CSS rules that can reproduce this font.
+
+== References ==
+* Official documentation: http://developer.apple.com/iphone/library/documentation/UIKit/Reference/UIFont_Class/Reference/Reference.html
+* Extra header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIFont2.h
+* Font samples: http://blog.backpackholic.tv/attach/1/1169354710.png{{Dead link|date=August 2023 |bot=InternetArchiveBot |fix-attempted=yes }}
+
+{{occlass|library=UIKit.framework|navbox=on}}

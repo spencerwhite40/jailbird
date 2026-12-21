@@ -1,0 +1,170 @@
+Source: https://theapplewiki.com/wiki/Dev:UIViewAnimationState
+Revision: 278747 (2025-01-15T03:44:45Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIViewAnimationState''' is the manager class of [[Dev:UIView|UIView]] animation blocks. The system maintains a private global stack that contains all ''pending'' animation states. When a state is popped, the corresponding animation begins.
+
+The animations will all go back to [[Dev:QuartzCore.framework|QuartzCore]] (Core Animation).
+
+== Drag coefficient ==
+{{function signature
+|signature=CGFloat UIAnimationDragCoefficient();
+|firmware=2.0 –
+}}
+The ''drag coefficient'' is a multiplier applied on time measurements. A large drag coefficient can slow down animations.
+
+The drag coefficient is obtained with the <tt>UIAnimationDragCoefficient()</tt> function, which in turn is an ''integer'' of the key <tt>UIAnimationDragCoefficient</tt> in the preference file <tt>~/Library/Preferences/com.apple.UIKit.plist</tt>. 
+
+Drag coefficient will not affect non-UIKit animations.
+
+== Animation transitions ==
+{{see also|Dev:CATransition}}
+
+Besides the default 4, the iPhoneOS identifies tons of transition effects, all value numerical value starting from 101:
+
+{| class="wikitable"
+|-
+! Numeric
+! String
+! Available on 3.x
+! Comments
+|-
+| 0 (UIViewAnimationTransitionNone)
+| -
+| {{Yes}}
+|
+|-
+| 1 (UIViewAnimationTransitionFlipFromLeft)
+| oglFlip, fromLeft
+| {{Yes}}
+|
+|-
+| 2 (UIViewAnimationTransitionFlipFromRight)
+| oglFlip, fromRight
+| {{Yes}}
+|
+|-
+| 3 (UIViewAnimationTransitionCurlUp)
+| pageCurl
+| {{Yes}}
+|
+|-
+| 4 (UIViewAnimationTransitionCurlDown)
+| pageUnCurl
+| {{Yes}}
+|
+|-
+| 101 
+| pageCurl
+| {{Yes}}
+| Equivalent to UIViewAnimationTransitionCurlUp
+|-
+| 102
+| pageUnCurl
+| {{Yes}}
+| Equivalent to UIViewAnimationTransitionCurlDown
+|-
+| 103
+| suckEffect
+| {{Yes}}
+| Sucked to around (160, 360) on the screen.
+|-
+| 104
+| spewEffect
+| {{No}}
+|
+|-
+| 105
+| cameraIris
+| {{Yes}}
+| You should assume the view you're operating on has a black background.
+|-
+| 106
+| cameraIrisHollowClose
+| {{Yes}}
+|  First half of cameraIris.
+|-
+| 107
+| cameraIrisHollowOpen
+| {{Yes}}
+|  Second half of cameraIris.
+|-
+| 108
+| genieEffect
+| {{No}}
+| 
+|-
+| 109
+| unGenieEffect
+| {{No}}
+| 
+|-
+| 110
+| rippleEffect
+| {{Yes}}
+| 
+|-
+| 111
+| twist
+| {{No}}
+| 
+|-
+| 112
+| tubey
+| {{No}}
+| 
+|-
+| 113
+| swirl
+| {{No}}
+| 
+|-
+| 114
+| charminUltra
+| {{No}}
+| 
+|-
+| 115
+| zoomyIn
+| {{No}}
+| 
+|-
+| 116
+| zoomyOut
+| {{No}}
+| 
+|-
+| 117
+| oglApplicationSuspend
+| {{No}}
+| 
+|}
+
+=== Using suckEffect ===
+The most SDK-compatible way of using suckEffect is to use animation blocks. But the suction point by default is close to nowhere. Therefore you still need to use the undocumented method <tt>+[UIView setAnimationPosition:]</tt>:
+<syntaxhighlight lang="objc">
+[UIView beginAnimations:@"suck" context:NULL];
+[UIView setAnimationTransition:103 forView:myViewContainer cache:YES];
+[UIView setAnimationPosition:CGPointMake(12, 345)];
+[myView removeFromSuperview];
+[UIView commitAnimations];
+</syntaxhighlight>
+
+== Curl-up animation ==
+Starting from 3.2, you can mimic the Maps curl-up animation using animation blocks. The syntax is:
+<syntaxhighlight lang="objc">
+[UIView beginAnimations:@"curlUp" context:NULL];
+[UIView _setAnimationFilter:200 forView:view_to_curl_up];
+[UIView _setAnimationFilterValue:height_to_curl_for];
+[UIView commitAnimations];
+</syntaxhighlight>
+This is converted into a pageCurl filter, with the parameters:
+* inputRadius = 20
+* inputAngle = 4.5379 (= 260&deg;)
+* endTime = (200 + 0.174 width + 0.985 <tt>height_to_curl_for</tt>) / (200 + 0.174 width + 0.985 height), and clipped within [0.65, 0.9]
+
+== References ==
+* All animation names: http://www.waterworld.com.hk/en/node/74 {{webarchive|url=https://web.archive.org/web/20100111033426/http://www.waterworld.com.hk/en/node/74 |date=1263180866 }}
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIViewAnimationState.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

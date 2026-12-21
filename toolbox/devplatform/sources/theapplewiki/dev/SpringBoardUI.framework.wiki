@@ -1,0 +1,31 @@
+Source: https://theapplewiki.com/wiki/Dev:SpringBoardUI.framework
+Revision: 160823 (2022-10-30T22:36:37Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 2.1
+| classID = SB
+}}
+
+'''SpringBoardUI''' is a framework that provides classes to deal with UI Elements in SpringBoard. One commonly used Class is '''SBAwayViewPluginController''', which empowers the [[Dev:SpringBoardPlugins|SpringBoardPlugins]].
+
+=== History ===
+
+Back in '''iOS 3.0''' it only contained one class: '''SBAwayViewPluginController''' as described above. 
+
+In '''iOS 5 SBAlertItem''' has been introduced which is used to display UIAlertViews on SpringBoard. (Battery Notification Alerts, Sim Unlock Alert, and so on).
+
+With the release of '''iOS 6''' several classes regarding the LockScreen have been added such as '''SBDeviceLockEntryField'''. Moreover classes managing Notification Banners have been added.
+
+The redesign of '''iOS 7''' caused some more Classes in the SpringBoardUI framework dealing with Control Center: '''SBUIControlCenterButton''' and more.
+
+In '''iOS 8''' SpringBoardUI was cleaned up by removing the LockScreen related Classes. Some Plugin classes were added as well.
+
+*  [http://developer.limneos.net/?ios=3.0&framework=SpringBoardUI.framework iOS 3 Headers]
+*  [http://developer.limneos.net/?ios=5.0&framework=SpringBoardUI.framework iOS 5 Headers]
+*  [http://developer.limneos.net/?ios=6.0&framework=SpringBoardUI.framework iOS 6 Headers]
+*  [http://developer.limneos.net/?ios=7.0&framework=SpringBoardUI.framework iOS 7 Headers]
+*  [http://developer.limneos.net/?ios=8.0&framework=SpringBoardUI.framework iOS 8 Headers]
+
+{{Navbox Frameworks}}

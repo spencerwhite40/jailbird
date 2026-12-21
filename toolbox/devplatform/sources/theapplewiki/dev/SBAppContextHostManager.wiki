@@ -1,0 +1,96 @@
+Source: https://theapplewiki.com/wiki/Dev:SBAppContextHostManager
+Revision: 278671 (2025-01-15T03:19:31Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+The '''SBAppContextHostManager''' class was introduced in iOS 5 when [[Dev:SpringBoard.app|SpringBoard]]'s means for handling the [[Dev:SBAppContextHostView|SBAppContextHostView]] class was redesigned. The methods which track an applications [[Dev:SBContext|SBContext]]s and keep it updated with any changes were moved from [[Dev:SBAppContextHostView|SBAppContextHostView]] to [[Dev:SBAppContextHostManager|SBAppContextHostManager]]. Most of [[Dev:SBAppContextHostManager|SBAppContextHostManager]]s other methods control access to the single [[Dev:SBAppContextHostView|SBAppContextHostView]] each application has.
+
+
+== Context View Requesters ==
+When an object wants to manipulate an application, such as the multitasking gestures on the iPad sliding applications to one side, they use the application's [[Dev:SBAppContextHostView|SBAppContextHostView]] rather than manipulating the application itself. However, as [[Dev:SpringBoard.app|SpringBoard]] expanded how many classes use this single view the chance 2 could be using it at once increased. In iOS 5 apple introduced the [[Dev:SBAppContextHostManager|SBAppContextHostManager]] to manage all the different groups that want to access it.
+
+{{function signature
+|signature=- (void)enableHostingForRequester:([[Dev:NSString|NSString]]*)requester orderFront:(BOOL)orderFront;
+|firmware=5.0–5.1.1
+}}
+The requester is an NSString which is used to identify the request. Everything which wants to access the context view should use a unique id. This will add the requester to it's iVar "[[Dev:NSMutableArray|NSMutableArray]] *_hostRequesters;" which tells it to create an [[Dev:SBHostWrapperView|SBHostWrapperView]]. orderFront indicates whether or not the [[Dev:SBAppContextHostView|SBAppContextHostView]] should be added as a subview or not (and so become ''the'' active requester).
+
+
+{{function signature
+|signature=- (void)enableHostingForRequester:([[Dev:NSString|NSString]]*)requester priority:(int)priority;
+|firmware=6.0 -
+}}
+This method is the iOS 6 replacement for the above method. Rather then stating that the requester wants to be the activate requester now, it instead passes a priority (probably indicating how import it is it is the active requester). The range of values used for the priority variable are unknown<!-- If anyone knows please add a note about them -->.
+
+
+{{function signature
+|signature=- (void)orderRequesterFront:([[Dev:NSString|NSString]]*)requester;
+|firmware=5.0–
+}}
+This is the method that moves the [[Dev:SBAppContextHostView|SBAppContextHostView]] into the [[Dev:SBHostWrapperView|SBHostWrapperView]] associated with that requester. If the requester was not enabled then it is does nothing.
+
+
+{{function signature
+|signature=- ([[Dev:SBHostWrapperView|SBHostWrapperView]]*)hostViewForRequester:([[Dev:NSString|NSString]]*)requester;
+|firmware=5.0–
+}}
+This returns the [[Dev:SBHostWrapperView|SBHostWrapperView]] for the specified requester.
+
+
+{{function signature
+|signature=- (void)disableHostingForRequester:([[Dev:NSString|NSString]]*)requester;
+|firmware=5.0–
+}}
+This disables context hosting for the specified requester. The [[Dev:SBAppContextHostView|SBAppContextHostView]] is removed from the [[Dev:SBHostWrapperView|SBHostWrapperView]] for the requester, if it was active and removes the requester from the list of allowed requesters.
+
+
+{{function signature
+|signature=- (void)disableHostingForAllRequesters;
+|firmware=5.0–
+}}
+This disables context hosting for all enabled requesters.
+
+
+== Screenshots ==
+{{function signature
+|signature=- ([[Dev:IOSurfaceRef|IOSurfaceRef]])createIOSurfaceForFrame:([[Dev:CGRect|CGRect]])frame;
+|firmware=5.0–
+}}
+{{function signature
+|signature=- ([[Dev:IOSurfaceRef|IOSurfaceRef]])createIOSurfaceForFrame:([[Dev:CGRect|CGRect]])frame outTransform:([[Dev:CGAffineTransform|CGAffineTransform]])transform;
+|firmware=5.0–
+}}
+{{function signature
+|signature=- ([[Dev:IOSurfaceRef|IOSurfaceRef]])createIOSurfaceForFrame:([[Dev:CGRect|CGRect]])frame excludeContext:(unsigned int)contextId outTransform:([[Dev:CGAffineTransform|CGAffineTransform]])transform;
+|firmware=5.0–
+}}
+{{function signature
+|signature=- ([[Dev:IOSurfaceRef|IOSurfaceRef]])createIOSurfaceForFrame:([[Dev:CGRect|CGRect]])frame excludeContext:(unsigned int)contextId usePurpleGfx:(BOOL)purpleGfx outTransform:([[Dev:CGAffineTransform|CGAffineTransform]])transform;
+|firmware=5.0–
+}}
+These methods return a screenshot of the application, and only the application. As they only take a screenshot of the application, and not the screen, they should be the preferred method of getting app screenshots in iOS. Whereas functions such as UICreateScreenImage() include everything on screen, including the multitasking switcher or the notification center, these methods allow a screenshot of a currently running application.
+They allow you to specify a frame you want the image to be of, to exclude certain windows (such as say the status bar or an alert), and to apply other settings to the image.
+
+
+
+== Other methods ==
+
+{{function signature
+|signature=- ([[Dev:SBAppContextHostView|SBAppContextHostView]]*)_realContextHostViewWhichIReallyNeedToAccessAndIKnowWhatImDoingISwear;
+|firmware=5.0–
+}}
+This method returns not an [[Dev:SBHostWrapperView|SBHostWrapperView]] but the actual underlying [[Dev:SBAppContextHostView|SBAppContextHostView]] itself. The method name is meant to deter you from using it, and indeed you should '''not''' use this method. Even if you know what you are doing using the other methods is safer.
+
+
+{{function signature
+|signature=@property(readonly, nonatomic) unsigned int contextCount;
+|firmware=5.0–
+}}
+This returns the number of contexts the application has (the number of [[Dev:UIWindow|UIWindow]]s effectively).
+
+
+== References ==
+
+* iOS5 header: https://github.com/MarcoSero/SpringBoard-iOS-5.0/blob/master/SBAppContextHostManager.h
+* iOS6 header: https://github.com/caughtinflux/iOS-6-SpringBoard-Headers/blob/master/SBAppContextHostManager.h
+
+{{occlass|library=SpringBoard.app|navbox=1}}

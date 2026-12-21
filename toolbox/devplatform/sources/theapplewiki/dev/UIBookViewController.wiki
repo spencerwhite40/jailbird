@@ -1,0 +1,11 @@
+Source: https://theapplewiki.com/wiki/Dev:UIBookViewController
+Revision: 278738 (2025-01-15T03:44:42Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''UIBookViewController''' is a view controller that contains many sub-view-controllers and display them as a book, like the iPad contacts app. It is available starting from 3.2.
+
+[[Image:UIBookViewController.png|center]]
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/UIKit/UIBookViewController.h
+
+{{occlass|library=UIKit.framework|navbox=1}}

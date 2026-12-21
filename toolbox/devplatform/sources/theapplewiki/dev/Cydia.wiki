@@ -1,0 +1,57 @@
+Source: https://theapplewiki.com/wiki/Dev:Cydia
+Revision: 242215 (2024-09-25T00:04:25Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{see also|Cydia}}
+
+For information about running a repository, see [[Dev:Repository Management|Repository Management]] and [[Dev:Packaging|Packaging]].
+
+The wiki has [[Cydia Errors|a list of Cydia error messages and what they mean]].
+
+== Developing tweaks for Cydia ==
+
+''You can contribute advice and information here about making extensions for Cydia.''
+
+As of Cydia 1.1.19, you can build extensions (tweaks) for Cydia to add new features and modify existing ones.
+
+Cydia's code is open, so you can look at it to help you. Here is also a [https://www.reddit.com/r/jailbreak/comments/3by9l1/update_cydia_1119_released_no_longer_runs_as_root/csqo8ws?context=3 tip from saurik] though: "FWIW, I would recommend dumping headers for various reasons; my code uses a bunch of C++ templates and macros, it wasn't designed to work like a library so I don't separate interfaces from implementation as separate files in the general case, and frankly: dumping is a workflow that makes sense and is easily repeated; honestly, I, even as myself, would actually dump headers rather than scavenge them."
+
+== Contributing to Cydia ==
+{{historic|section}}
+
+If you're interested in contributing improvements to Cydia, the process is similar to [[Dev:WinterBoard|contributing to WinterBoard]]. The first step is to get in contact with saurik (preferably via IRC in the [https://kiwiirc.com/client/irc.saurik.com/#cydia #cydia channel on irc.saurik.com] {{Webarchive|url=https://web.archive.org/web/20160123114015/https://kiwiirc.com/client/irc.saurik.com/#cydia |date=2016-01-23 }} - see [[Dev:How to use IRC|How to use IRC]]) and discuss the idea you have in mind, or explain your skills and ask for suggestions about what to work on.
+
+(If you'd like to help with design, please don't start by showing Photoshop mockups - they generally can't be integrated in a practical way, since they usually don't address all of the constraints that Cydia is working under. Instead, it's helpful to start by explaining that you'd like to help with design, and show some examples of work you've done and what kind of design you like to do.)
+
+The most likely next step is that saurik will have some feedback for you on your idea, or some suggestions for things you could work on. Making improvements to complex software is usually an iterative process - in other words, it takes several rounds of discussion, adjustments, and improvements to get something that works well. (For example, Surenix worked with saurik on the [http://www.cydiasubstrate.com/ Cydia Substrate] icon, and he [https://www.youtube.com/watch?v=NDW3CiGGCUk#t=11m55s explained in a JailbreakCon talk] that it took several revisions and a lot of discussion to come up with a great icon.)
+
+After discussing your idea and working on it, saurik usually doesn't need a full code patch from you; if you can provide a proof of concept with a bit of useful code (or a bit of useful HTML/CSS), he can adapt that into the codebase in a way that makes sense for long-term maintenance.
+
+If you'd like to read Cydia's code, it's useful to note that the code is formatted/organized in a way you might not expect - saurik uses a command-line text editor called vim, and he uses a feature called [https://www.linux.com/learn/tutorials/442438-vim-tips-folding-fun "folds"] {{webarchive|url=https://web.archive.org/web/20150713004109/http://www.linux.com/learn/tutorials/442438-vim-tips-folding-fun |date=1436748069 }}. Check out [http://smartic.us/2009/04/06/code-folding-in-vim/ this video] {{webarchive|url=https://web.archive.org/web/20150718082213/http://smartic.us/2009/04/06/code-folding-in-vim/ |date=1437207733 }} and [http://vimcasts.org/episodes/how-to-fold/ this one too] to learn more if you like. You don't have to use vim folds to read Cydia's code, it just helps to know that to understand how the code is formatted.
+
+== URL Scheme ==
+
+Cydia has a [http://handleopenurl.com/scheme/cydia URL scheme] {{webarchive|url=https://web.archive.org/web/20150829165754/http://handleopenurl.com/scheme/cydia |date=1440867474 }}. 
+The following URLs can be used: 
+
+ cydia:// - open the previously opened page
+ cydia://home - shows home page
+ cydia://sections - shows list of sections
+ cydia://sections/Tweaks - shows list of packages in this section
+ cydia://changes - shows changes tab
+ cydia://installed - list of installed packages
+ cydia://sources - list of sources (aka repos) set up
+ cydia://package/lighttpd - open details page for package with this identifier
+ cydia://search/lighttpd - search for packages with this name or description
+ cydia://storage - displays pie charts of disk usage
+ cydia://url - open any URL (set target="_blank")
+
+Cydia also has a [[Dev:Repository_Management#Share_API|share API]] for managing repositories.
+
+== External links ==
+
+* Source: http://gitweb.saurik.com/cydia.git (git://git.saurik.com/cydia.git)
+
+{{Navbox Software}}
+
+[[Category:iOS Software]]

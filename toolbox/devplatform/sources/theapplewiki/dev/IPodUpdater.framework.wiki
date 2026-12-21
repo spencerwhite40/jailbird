@@ -1,0 +1,120 @@
+Source: https://theapplewiki.com/wiki/Dev:IPodUpdater.framework
+Revision: 297959 (2025-07-29T12:56:53Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{lowercase}}
+{{Infobox Framework
+| vis = Private
+| since = 10.14
+}}
+
+'''iPodUpdater.framework''' handles updating and restoring [[iPod]]s. Originally core to the [[iPod Updater]] app, it was split into a backend framework with the release of [[iTunes]] 7.0, which integrates iPod Updater's functionality.
+
+In macOS 10.14, the framework was moved from iTunes to [[Filesystem:/System/Library/PrivateFrameworks|PrivateFrameworks]] in the operating system.
+
+In macOS 10.15, iPod and iOS device management was moved to [[Finder]]. The iTunes code that consumes iPodUpdater.framework was split into [[Dev:AMPDevices.framework|AMPDevices.framework]].
+
+On Windows, the framework is compiled into iTunes.dll for iTunes, and AMPDevicesAgent.exe for [[Apple Devices]]. This article only covers the macOS implementation of the framework, as the Windows implementation has major differences.
+
+As of iTunes 12.13.7.1 and Apple Devices 1.1284.24577.0, iPodUpdater has not been ported to run on [[ARM64]] Windows. When attempting to update or restore an iPod, iTunes and Apple Devices display an error message that the current system is not supported.
+
+== Functions ==
+=== General ===
+==== VVVGetPodUpdaterLibraryVersion ====
+{{function signature|signature=void VVVGetPodUpdaterLibraryVersion(int *version)|firmware=iTunes 7.0 -}}
+
+Sets <code>version</code> to the internal version number of iPodUpdater.framework. It can be passed to {{code|lang=objc|+[FirmwareController userVisibleStringFromNumVersion:]}} to create a traditional version number. For example, <code>0x10402010</code> (as used in iTunes 10.6) becomes <code>10.4d16</code>.
+
+==== VVVSetLogVerbosity ====
+{{function signature|signature=int VVVSetLogVerbosity(void *unused, PodLogLevel level)|firmware=iTunes 7.0 -}}
+
+Override the logging verbosity level. <code>PodLogLevel</code> is the following enumeration:
+
+<syntaxhighlight lang="objc">
+typedef NS_ENUM(int, PodLogLevel) {
+	PodLogLevelTrace,
+	PodLogLevelStatus,
+	PodLogLevelError
+};
+</syntaxhighlight>
+
+If the key <code>updater-library-debug-level</code> in {{code|lang=objc|[NSUserDefaults standardUserDefaults]}} is set to a value greater than <code>0</code>, the specified log level is ignored, and the user defaults value is used instead.
+
+=== iPods ===
+==== VVVCreatePodWithID ====
+{{function signature|signature=int VVVCreatePodWithID(PodUpdaterController *updaterController, unsigned short *guid, const char *firmwarePath, Pod **pod)|firmware=iTunes 7.0 -}}
+
+Sets <code>pod</code> to a subclass of <code>Pod</code>, representing the device with the provided GUID. The [[Firmware/iPod|firmware]] should be unzipped in advance to a temporary path, to be provided as the <code>firmwarePath</code>. If an iPod is successfully instantiated, returns <code>0</code>, otherwise, returns <code>4</code>.
+
+==== VVVDeletePod ====
+{{function signature|signature=int VVVDeletePod(Pod *pod)|firmware=iTunes 7.0 -}}
+
+If <code>pod</code> is in a <code>podState</code> below <code>3</code>, tells <code>PodUpdaterController</code>, and in turn <code>PodController</code>, to remove it from their internal array of known iPods, and returns <code>0</code>. Otherwise, returns <code>5</code>.
+
+=== Updating and Restoring ===
+==== VVVCreatePodController ====
+{{function signature|signature=void VVVCreatePodController(PodUpdaterController *updaterController, const char *logPath)|firmware=iTunes 7.0 -}}
+
+Create an instance of <code>PodUpdaterController</code>, also initializing logging at the specified path. The name is misleading - this function creates an instance of <code>PodUpdaterController</code>, ''not'' <code>PodController</code>.
+
+==== VVVDeletePodController ====
+{{function signature|signature=int VVVDeletePodController(PodUpdaterController *updaterController)|firmware=iTunes 7.0 -}}
+
+When {{code|lang=objc|[updaterController state]}} is less than <code>3</code>, returns <code>2</code>. Otherwise, releases the PodUpdaterController and returns <code>0</code>.
+
+==== VVVSetControllerOption ====
+{{function signature|signature=int VVVSetControllerOption(PodUpdaterController *updaterController, int option, int value)|firmware=iTunes 7.0 -}}
+
+Equivalent to {{code|lang=objc|[updaterController setOption:option toValue:value]}}. Returns <code>1</code> if <code>updaterController</code> is nil, otherwise, returns <code>0</code>.
+
+==== VVVShouldAllowUpdate ====
+{{function signature|signature=int VVVShouldAllowUpdate(PodUpdaterController *updaterController, Pod *pod, int *reason)|firmware=iTunes 7.0 -}}
+
+Determine whether the device is in a state where it can be updated. If allowed, returns <code>0</code>. Otherwise, returns <code>8</code>. <code>reason</code> appears to be set to an additional error reason.
+
+==== VVVShouldAllowRestore ====
+{{function signature|signature=int VVVShouldAllowRestore(PodUpdaterController *updaterController, Pod *pod, int *reason)|firmware=iTunes 7.0 -}}
+
+Determine whether the device is in a state where it can be restored. If allowed, returns <code>0</code>. Otherwise, returns <code>8</code>. <code>reason</code> appears to be set to an additional error reason.
+
+==== VVVUpdatePod ====
+{{function signature|signature=int VVVUpdatePod(PodUpdaterController *updaterController, Pod *pod)|firmware=iTunes 7.0 -}}
+
+Update the specified iPod. The operating system and other firmware will be updated, while preserving the user's data.
+
+If the iPod is valid according to {{code|lang=objc|[updaterController isPodValid:]}}, returns a result from the internal <code>RestoreUpdatePod</code> function. Otherwise, the update does not occur, and the function returns <code>8</code>.
+
+==== VVVRestorePod ====
+{{function signature|signature=int VVVRestorePod(PodUpdaterController *updaterController, Pod *pod)|firmware=iTunes 7.0 -}}
+
+Restore the specified iPod. The storage will be formatted before the operating system is installed. Otherwise, it is identical to <code>VVVUpdatePod</code>.
+
+On a macOS host, the disk is formatted as HFS+ (Mac OS Extended). On a Windows host, the disk is formatted as FAT32.
+
+If the iPod is valid according to {{code|lang=objc|[updaterController isPodValid:]}}, returns a result from the internal <code>RestoreUpdatePod</code> function. Otherwise, the restore does not occur, and the function returns <code>8</code>.
+
+==== VVVGetCompletionInstructions ====
+{{function signature|signature=void VVVGetCompletionInstructions(PodUpdaterController *updaterController, void *unused, unsigned *value)|firmware=iTunes 7.0 -}}
+
+Equivalent to {{code|lang=objc|1=*value = [updaterController instructions]}}.
+
+==== VVVGetProgress ====
+{{function signature|signature=int VVVGetProgress(void *unused, PodUpdaterController *updaterController, float *value)|firmware=iTunes 7.0 -}}
+
+Equivalent to {{code|lang=objc|1=*value = [updaterController progress]}}. Returns <code>8</code> if updaterController is nil, otherwise, returns <code>0</code>.
+
+=== Breadcrumbs ===
+==== VVVGetNumberOfBreadCrumbs ====
+{{function signature|signature=int VVVGetNumberOfBreadCrumbs(void *unused, Pod *pod, BOOL *value)|firmware=iTunes 7.0 -}}
+
+If the iPod supports breadcrumbs, sets <code>value</code> to the count of breadcrumbs currently on the device and returns <code>0</code>, otherwise, returns <code>8</code>.
+
+==== VVVGetBreadCrumb ====
+{{function signature|signature=int VVVGetBreadCrumb(void *unused, Pod *pod, int index, int *value)|firmware=iTunes 7.0 -}}
+
+If the iPod supports breadcrumbs, sets <code>value</code> to the instance of <code>BreadCrumb</code> at the specified index, and returns <code>0</code>.
+
+If breadcrumbs are not supported, or <code>index</code> is out of bounds, returns <code>6</code>. If <code>pod</code> is nil, returns <code>8</code>.
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

@@ -1,0 +1,15 @@
+Source: https://theapplewiki.com/wiki/Dev:CoreSpotlight.framework
+Revision: 164192 (2022-12-21T05:19:25Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 9.0
+| classID = CS
+}}
+
+Index your app so users can search the content from Spotlight and Safari.
+
+*  [https://developer.apple.com/documentation/corespotlight Official Documentation]
+
+{{Navbox Frameworks}}

@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/Dev:CoreLocation.framework
+Revision: 164214 (2022-12-21T05:19:26Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 2.0
+| classID = CL
+}}
+
+Device GeoLocation Framework.
+
+
+*  [https://developer.apple.com/documentation/corelocation Official Documentation]
+
+{{Navbox Frameworks}}

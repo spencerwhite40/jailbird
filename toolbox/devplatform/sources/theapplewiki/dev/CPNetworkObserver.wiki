@@ -1,0 +1,35 @@
+Source: https://theapplewiki.com/wiki/Dev:CPNetworkObserver
+Revision: 278734 (2025-01-15T03:44:41Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''CPNetworkObserver''' allows you to query information regarding networking status on iOS.
+
+== Methods ==
+
+{{function signature
+|signature=+(CPNetworkObserver *)sharedNetworkObserver;
+}}
+
+Obtains the shared network observer.
+
+----
+
+{{function signature
+|signature=-(BOOL)isNetworkReachable;
+}}
+
+Tests if the network is reachable. (has shown unrealiable at times)
+
+----
+
+{{function signature
+|signature=-(BOOL)isWiFiEnabled;
+}}
+
+Tests whether Wi-Fi is enabled.
+
+== External links ==
+
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/AppSupport/CPNetworkObserver.h
+
+{{occlass|library=AppSupport.framework|navbox=1}}

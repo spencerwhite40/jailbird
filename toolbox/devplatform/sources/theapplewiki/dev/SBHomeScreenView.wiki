@@ -1,0 +1,6 @@
+Source: https://theapplewiki.com/wiki/Dev:SBHomeScreenView
+Revision: 128361 (2022-10-14T17:27:58Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+SBHomeScreenView can be accessed using
+     [[[[%c(SBUIController) sharedInstance] window] homeScreenViewController] view];

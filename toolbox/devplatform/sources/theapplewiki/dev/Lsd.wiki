@@ -1,0 +1,7 @@
+Source: https://theapplewiki.com/wiki/Dev:Lsd
+Revision: 160700 (2022-10-28T20:25:32Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{lowercase}}
+
+LSD (/usr/libexec/lsd), much like its namesake, is a gateway to a whole 'nother world, except here, the other world is just `__LSServerMain()`. The process contains no other instructions.

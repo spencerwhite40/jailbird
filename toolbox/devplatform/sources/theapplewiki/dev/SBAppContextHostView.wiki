@@ -1,0 +1,27 @@
+Source: https://theapplewiki.com/wiki/Dev:SBAppContextHostView
+Revision: 278672 (2025-01-15T03:19:31Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBAppContextHostView''' is a [[Dev:UIView|UIView]] subclass that is used for displaying an application when it is not actually open, or when it is being manipulated. In iOS 5, Apple split the management and tracking of contexts into [[Dev:SBAppContextHostManager|SBAppContextHostManager]], leaving SBAppContextHostView to simply be a container for the [[Dev:CALayerHost|CALayerHost]]s which represent each window.
+
+== Where it is used ==
+SBAppContextHostView is used for effects that need to seem as if they manipulate the application itself, for example, the multitasking switcher. When the switcher is shown, it slides the application up to reveal the bar, without affecting the app itself. This is accomplished by enabling context hosting, via the app's corresponding [[Dev:SBAppContextHostManager|SBAppContextHostManager]] class. This allows the SBAppContextHostView to display the app, rather than having the app display normally, and take up the entire screen.
+
+== How it fits into SpringBoard ==
+Each [[Dev:SBApplication|SBApplication]] has an [[Dev:SBAppContextHostManager|SBAppContextHostManager]] to monitor the applications contexts. Each [[Dev:SBAppContextHostManager|SBAppContextHostManager]] has an SBAppContextHostView. Below iOS 4 the SBAppContextHostView managed displaying the [[Dev:CALayerHost|CALayerHost]]s and tracking contexts. In iOS 5 and above this has been split up into 2 separate parts so that access to the view can be controlled by the [[Dev:SBAppContextHostManager|SBAppContextHostManager]], now that there are more classes using it. When an object asks an [[Dev:SBAppContextHostManager|SBAppContextHostManager]] for the view it instead returns an [[Dev:SBHostWrapperView|SBHostWrapperView]] with the SBAppContextHostView as a subview, so that it can then hand it to another object without causing the first any problems (besides a now empty [[Dev:SBHostWrapperView|SBHostWrapperView]]).
+
+== Special considerations ==
+=== Resizing ===
+As this UIView is little more than a container view for [[Dev:CALayerHost|CALayerHost]]s, the weirdness that comes from working with them is inherited by SBAppContextHostView. For example, the view (semi) ignores its frame and renders at the size it wants to. This is not completely true as with clipsToBounds turned on it will crop the part of the application showing to the rect specified as the frame, but the application will not scale for it. For a more detailed overview of the potential problems with using this class, look at [[Dev:CALayerHost|CALayerHost]] itself.<br />
+
+=== Render tree and superviews ===
+An SBAppContextHostView ''always'' wants to be in the render tree. If they aren't and the app creates a new [[Dev:UIWindow|UIWindow]] (copy and paste menu, [[Dev:UIAlertView|UIAlertView]]s and [[Dev:UIActionSheet|UIActionSheet]]s are a few examples) then it will crash the render server ([[Dev:SpringBoard.app|SpringBoard]] until iOS 6 when it became [[Dev:BackBoard|BackBoard]]). This means it always has to have a superview. Using [[Dev:SBAppContextHostManager|SBAppContextHostManager]]s methods to enable and disable context hosting will prevent this problem from happening.
+
+=== Don't touch SBAppContextHostView itself ===
+You should '''never''' use SBAppContextHostView directly. Instead go through the [[Dev:SBAppContextHostManager|SBAppContextHostManager]] which will give you an [[Dev:SBHostWrapperView|SBHostWrapperView]] to use with the SBAppContextHostView as a subview. This allows the [[Dev:SBAppContextHostManager|SBAppContextHostManager]] to manage all the different objects that want to use the SBAppContextHostView for different things with minimal conflicts.
+
+== References ==
+
+* Demonstration: http://www.youtube.com/watch?v=EYt0OtxgSZs
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/SpringBoard/SBAppContextHostView.h
+{{occlass|library=SpringBoard.app|navbox=1}}

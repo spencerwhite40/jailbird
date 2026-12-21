@@ -1,0 +1,36 @@
+Source: https://theapplewiki.com/wiki/Dev:Preferences.framework/Inheritance_hierarchy
+Revision: 160739 (2022-10-28T21:26:26Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{IH boilerplate|tree=
+* [[Dev:NSObject|NSObject]]
+** [[Dev:PSViewController|PSViewController]]
+*** [[Dev:PSListController|PSListController]]
+**** [[Dev:PSListItemsController|PSListItemsController]]
+**** [[Dev:PSSetupListController|PSSetupListController]]
+**** [[Dev:PSEditableListController|PSEditableListController]]
+*** [[Dev:PSDetailController|PSDetailController]]
+** [[Dev:PSSpecifier|PSSpecifier]]
+*** [[Dev:PSConfirmationSpecifier|PSConfirmationSpecifier]]
+*** [[Dev:PSTextFieldSpecifier|PSTextFieldSpecifier]]
+** [[Dev:PSRootController|PSRootController]]
+*** [[Dev:PSSetupController|PSSetupController]]
+** [[Dev:PSBundleController|PSBundleController]]
+** [[Dev:PSKeychainUtilities|PSKeychainUtilities]]
+** [[Dev:PSSystemConfiguration|PSSystemConfiguration]]
+** [[Dev:PSAlert|PSAlert]]
+* [[Dev:UITextView|UITextView]]
+** [[Dev:PSTextView|PSTextView]]
+* [[Dev:UIPreferencesTextTableCell|UIPreferencesTextTableCell]]
+** [[Dev:PSEditableTableCell|PSEditableTableCell]]
+* [[Dev:UIPreferencesTableCell|UIPreferencesTableCell]]
+** [[Dev:PSTableCell|PSTableCell]]
+*** [[Dev:PSTextViewTableCell|PSTextViewTableCell]]
+*** [[Dev:PSStaticTextTableCell|PSStaticTextTableCell]]
+*** [[Dev:PSImageCell|PSImageCell]]
+*** [[Dev:PSControlTableCell|PSControlTableCell]]
+* [[Dev:UIView|UIView]]
+** [[Dev:PSEditingPane|PSEditingPane]]
+*** [[Dev:PSMultiValueEditingPane|PSMultiValueEditingPane]]
+*** [[Dev:PSTextEditingPane|PSTextEditingPane]]
+}}

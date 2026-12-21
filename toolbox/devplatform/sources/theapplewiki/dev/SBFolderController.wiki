@@ -1,0 +1,27 @@
+Source: https://theapplewiki.com/wiki/Dev:SBFolderController
+Revision: 161216 (2022-11-14T19:04:15Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBFolderController''' is the superclass of [[Dev:SBRootFolderController|SBRootFolderController]]. You can use this class to create a new instance of SBFolderController for any SBFolder (you could also use another SBFolderController, which is relevant for folders within folders). This is useful if you need a SBFolderView.
+
+== iOS 8 ==
+
+<syntaxhighlight lang=objc>
+// Get an instance of SBFolderController
+SBIconController *iconController = [%c(SBIconController) sharedInstance];
+SBRootFolderController *rootFolderController = [iconController _rootFolderController];
+SBFolder *folder = [iconView.icon folder];
+Class controllerClass = [iconController controllerClassForFolder:folder];
+
+SBFolderController *innerFolder = [[[controllerClass alloc] initWithFolder:folder orientation:[iconController orientation] viewMap:[rootFolderController _viewMap]] autorelease];
+//Tell rootFolderController we have an innerFolderController
+[rootFolderController setInnerFolderController:innerFolder];
+
+//Folder view retrieved with:
+SBFolderView *view = [innerFolder contentView];
+
+//To close folder
+[rootFolderController _setInnerFolderOpen:NO animated:NO completion:nil];
+</syntaxhighlight>
+
+{{occlass|library=SpringBoard.app|navbox=1}}

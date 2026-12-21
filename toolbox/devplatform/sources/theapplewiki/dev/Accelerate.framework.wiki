@@ -1,0 +1,15 @@
+Source: https://theapplewiki.com/wiki/Dev:Accelerate.framework
+Revision: 125484 (2022-10-14T16:34:17Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 4.0
+| classID = 
+}}
+
+Quoting Apple, "Accelerate provides high-performance, energy-efficient computation on the CPU by leveraging its vector-processing capability."
+
+*  [https://developer.apple.com/documentation/accelerate Official Documentation]
+
+{{Navbox Frameworks}}

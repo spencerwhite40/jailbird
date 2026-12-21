@@ -1,0 +1,20 @@
+Source: https://theapplewiki.com/wiki/Dev:CoreGraphics.framework
+Revision: 291829 (2025-04-09T22:59:54Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 2.0
+| classID = CG
+| docs = [https://developer.apple.com/documentation/coregraphics Core Graphics]
+}}
+
+'''Core Graphics''' is a public framework for 2D graphics rendering.
+It's available since the first version of Mac OS X.
+All UI rendering on all Apple platforms relies on CoreGraphics.
+
+On Mac (not on iOS), this framework also has functions to interact with the display hardware and windowing system.
+
+All the API is C, but since Swift 3.0, object-oriented Swift bindings are also provided.
+
+{{Navbox Frameworks}}

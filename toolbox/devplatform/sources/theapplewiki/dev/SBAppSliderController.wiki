@@ -1,0 +1,31 @@
+Source: https://theapplewiki.com/wiki/Dev:SBAppSliderController
+Revision: 161210 (2022-11-14T19:02:50Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Notes about the app switcher (called the "app slider" on iOS 7), also known as the "task switcher" or "multitasking switcher".
+
+== Activating the app switcher ==
+
+<syntaxhighlight lang=objc>
+// Pre iOS 7
+[[%c(SBUIController) sharedInstance] activateSwitcher];
+
+// iOS 7
+[[%c(SBUIController) sharedInstance] _activateAppSwitcherFromSide:2];
+</syntaxhighlight>
+
+== Toggling the app switcher ==
+
+<syntaxhighlight lang=objc>
+[[%c(SBUIController) sharedInstance] _toggleSwitcher];
+</syntaxhighlight>
+
+== Determining if switcher is visible/showing == 
+
+<syntaxhighlight lang=objc>
+[[%c(SBUIController) sharedInstance] isAppSwitcherShowing]
+</syntaxhighlight>
+
+== References ==
+
+{{occlass|library=SpringBoard.app|navbox=1}}

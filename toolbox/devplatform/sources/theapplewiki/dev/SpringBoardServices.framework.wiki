@@ -1,0 +1,66 @@
+Source: https://theapplewiki.com/wiki/Dev:SpringBoardServices.framework
+Revision: 278680 (2025-01-15T03:19:34Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = ?
+| classID = SB / SBS
+}}
+
+'''SpringBoardServices.framework''' is a C (and partially Objective-C) library that allows you to invoke functions in [[Dev:SpringBoard.app|SpringBoard]] via IPC (Mach messages via [[Dev:MIG subsystem|MIG subsystem]]). 
+
+SpringBoardServices is a framework that is constantly changing. Almost every firmware has something different. Make sure you check the version if you use any function here. 
+
+<!-- Maybe split it out? -->
+
+== SB functions ==
+{{main|Dev:SpringBoard.app/MIG_subsystem}}
+
+SB functions are the low-level functions that directly communicate with SpringBoard via MIG subsystem. See <!-- See what? -->
+
+== SBS functions ==
+SBS functions are often a higher-level abstraction on top of SB functions. A typical feature is they do not require the ''port'' parameter.
+
+=== SBSSpringBoardServerPort ===
+{{Function signature|signature=mach_port_t SBSSpringBoardServerPort();|firmware=2.0 – 3.1}}
+Get the Mach port (send right) that can communicate with the SpringBoard. The return value can be used in the SB functions.
+
+=== Application-related functions ===
+{{Function signature|signature=CFStringRef SBSCopyIconImagePathForDisplayIdentifier(CFStringRef displayIdentifier);|firmware=2.0 – 4.0}}
+{{Function signature|signature=CFStringRef SBSCopyLocalizedApplicationNameForDisplayIdentifier(CFStringRef displayIdentifier);|firmware=2.0 – 4.0}}
+{{Function signature|signature=CFArrayRef SBSCopyPublicURLSchemes();|firmware=3.0 – 3.1}}
+
+<!--
+=== SBSCreateCompassCalibrationHUDAssertion ===
+[[Image:CompassHUD.png|right|thumb|The "Compass Interference" HUD.]]
+
+{{Function signature|signature=CFMachPortRef SBSCreateCompassCalibrationHUDAssertion();|firmware=3.0 – 3.1}}
+Show the "Compass Interference" HUD.
+-->
+
+== Versions ==
+{| class="wikitable"
+|-
+! Firmware
+| 2.0
+| 2.1
+| 2.2
+| 3.0
+| 3.1
+| 3.2
+|-
+! SourceCache version
+| colspan="2" | N/A
+| 716.45
+| 919.5
+| 956.17
+| 1065.74
+|-
+! dylib version
+| colspan="6" | 1
+|}
+
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

@@ -1,0 +1,43 @@
+Source: https://theapplewiki.com/wiki/Dev:SBRemoteNotificationServer
+Revision: 303246 (2025-09-13T18:32:55Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBRemoteNotificationServer''' is a singleton class that receives Apple push notifications.
+
+== Faking push notification ==
+
+Push notification may be faked locally these ways:
+
+<syntaxhighlight lang="objc">
+NSDictionary *userInfo = @{ @"aps" : @{ @"badge" : @5, @"alert" : @"hi" } };
+NSString *topic = @"com.yourcompany.appname";
+// topic must be an existing application identifier, or notification won't show.
+
+APSIncomingMessage *message = [[%c(APSIncomingMessage) alloc] initWithTopic:topic userInfo:userInfo];
+
+if (kCFCoreFoundationVersionNumber < 700) {
+	// pre iOS 6
+	[[%c(SBRemoteNotificationServer) sharedInstance] connection:nil didReceiveMessageForTopic:topic userInfo:userInfo];
+}  else if (kCFCoreFoundationVersionNumber < 1200) {  
+	// iOS 6/7/8
+	[[%c(SBRemoteNotificationServer) sharedInstance] connection:nil didReceiveIncomingMessage:message];
+} else if (kCFCoreFoundationVersionNumber < 1300) { 
+	// iOS 9
+	UNUserNotificationServer *userNotificationServer = [%c(UNUserNotificationServer) sharedInstance];
+	UNNotificationRegistrarConnectionListener *registrarConnectionListener = MSHookIvar<UNNotificationRegistrarConnectionListener *>(userNotificationServer, "_registrarConnectionListener");
+	UNRemoteNotificationServer *remoteNotificationServer = MSHookIvar<UNRemoteNotificationServer *>(registrarConnectionListener, "_removeNotificationServer");
+	[remoteNotificationServer connection:nil didReceiveIncomingMessage:message];
+} else {
+	// iOS 10
+	UNSUserNotificationServer *userNotificationServer = [%c(UNSUserNotificationServer) sharedInstance];
+	UNSRemoteNotificationServer *remoteNotificationServer = MSHookIvar<UNSRemoteNotificationServer *>(userNotificationServer, "_remoteNotificationService"); 
+	[message setTimestamp:[NSDate date]]; // required on iOS 10
+	[remoteNotificationServer connection:nil didReceiveIncomingMessage:message];
+}
+[message release];
+</syntaxhighlight>
+
+== References ==
+* Header: http://github.com/kennytm/iphone-private-frameworks/blob/master/SpringBoard/SBRemoteNotificationServer.h
+
+{{occlass|library=SpringBoard.app|navbox=1}}

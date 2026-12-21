@@ -1,0 +1,104 @@
+Source: https://theapplewiki.com/wiki/Models
+Revision: 348839 (2026-10-18T00:54:13Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{float toc|right}}
+[[iOS]] runs on various different '''models''' of devices. This page is used to give an overview of the different model numbers (or "M" numbers) used by devices. The model number of your device is located in the [[Filesystem:/Applications/Preferences.app|Settings app]] on the "General&nbsp;-&gt;&nbsp;About" screen under "Model".
+
+== Overview ==
+{{Navbox Devices}}
+
+== Format ==
+The model number of a device begins with a variable first letter or number representing the source of the device (replacement, engraved, etc.; see below). This is followed by four characters between either "A" and "Z" or "0" and "9" (most commonly only digits). Afterwards is either one or two characters representing the "[[Model Regions|region]]" of the device's origin. Depending on the software displaying the string, there may be a slash ("<code>/</code>") followed by a character<!-- TODO: Purpose -->.
+
+=== First Letter ===
+{{main|Model Regions}}
+The first letter or number in the model number represents the source of the device. Currently, there are nine known possible choices:
+* "<code>F</code>"/"<code>G</code>": refurbished unit
+* "<code>M</code>": retail unit
+* "<code>N</code>": replacement unit
+* "<code>P</code>": personalized (engraved) unit
+* "<code>3</code>": in-store demonstration unit
+* "<code>4</code>": "as-is" no warranty unit
+* "<code>5</code>": warranty-less (no Apple warranty, also called "as-is+") unit
+* "<code>99</code>": [[Prototypes|Prototype]]/Internal unit
+* "<code>677</code>": [[Apple Watch F5 Demo]] unit
+
+Note that devices whose Model Numbers start with "<code>3</code>" ''generally'' have unique Model Numbers compared to devices that have a letter as the first character.
+
+=== Device1,xxxx Identifiers ===
+Starting in 2021, Apple Bluetooth devices ceased to have descriptive identifier strings such as <code>AirPodsPro1,1</code>, and instead switched to identifiers following the format <code>Device1,xxxx</code>. The four or five digit number is the Bluetooth product identifier in decimal. This may have been implemented to prevent the product name from leaking before release.
+
+This can be found on a Mac through the Bluetooth section of System Report. For example, the product identifier of AirPods Pro 2 is <code>0x2014</code>. Converted from hex to decimal, this is <code>8212</code>. Hence, the device identifier is <code>Device1,8212</code>.
+
+== Finding Your Device ==
+To make searching this page easier, the first character is either "<code>M</code>" for normal devices or "<code>3</code>" for demo devices, and the "[[Model Regions|region]]" portion and everything after is removed (leaving us with the first five characters of the string).
+
+For example, let's say our model number is "<code>MC922LL/A</code>". The first letter is already "<code>M</code>", so we leave it alone. Next, we remove the "region" portion and everything after (the "<code>LL/A</code>" at the end) leaving us with "<code>MC922</code>". A "find-in-page" reveals this is a black 16&nbsp;GiB [[iPhone 4S]].
+
+If your device is not listed here, please add it yourself or contact an active user.
+
+<!-- Note to editors: this page consists of transcludes of subpages to make it easier to view and edit. To add devices, go to its respective subpage (you can use the edit button next to the header for this). -->
+{{/AirPods}}
+
+{{/AirTag}}
+
+{{/Apple TV}}
+
+{{/Apple Watch}}
+
+{{/Apple Vision}}
+
+{{/HomePod}}
+
+{{/Apple HomeView}}
+
+{{/iBeacon}}
+
+{{/iPad}}
+
+{{/iPad Air}}
+
+{{/iPad Pro}}
+
+{{/iPad mini}}
+
+{{/iPhone}}
+
+{{/iPod}}
+
+{{/iPod touch}}
+
+{{/Mac}}
+
+== See Also ==
+* [[List of AirPods]]
+* [[List of Apple TVs]]
+* [[List of Siri Remotes]]
+* [[List of Apple Watches]]
+* [[List of Apple Visions]]
+* [[List of HomePods]]
+* [[List of HomeViews]]
+* [[List of iPads]]
+* [[List of Apple Pencils]]
+* [[List of Smart Keyboards]]
+* [[List of iPad Airs]]
+* [[List of iPad Pros]]
+* [[List of iPad minis]]
+* [[List of iPhones]]
+* [[iPod]]
+** [[List of iPods]]
+** [[List of iPod minis]]
+** [[List of iPod nanos]]
+** [[List of iPod shuffles]]
+** [[List of iPod touches]]
+* [[Mac]]
+** [[List of MacBooks]]
+** [[List of MacBook Airs]]
+** [[List of MacBook Pros]]
+** [[List of iMacs]]
+** [[List of Mac Pros]]
+** [[List of Mac Studios]]
+** [[List of Mac minis]]
+** [[List of Xserves]]
+* [[Model Regions]]

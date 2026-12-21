@@ -1,0 +1,42 @@
+Source: https://theapplewiki.com/wiki/Dev:Hooking_Instance_Variables
+Revision: 161173 (2022-11-14T18:45:02Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+This page is dedicated to the use of the MSHookIvar function, included in [[Dev:Cydia Substrate|Cydia Substrate]], to modify instance variables. This function is meant to be used when one can't get an instance variable through instance methods.
+
+== Header definition ==
+
+<syntaxhighlight lang="cpp">
+template <typename Type_>
+static inline Type_ &MSHookIvar(id self, const char *name);
+</syntaxhighlight>
+
+Used like this:
+
+<code>type ivar = MSHookIvar<type>(object, ivar_name);</code>
+
+Where:
+
+# <tt>type</tt> is a primitive type (int, char, struct CGRect, a pointer or a reference to), a C++ class or an Objective-C class (NSObject *, UILabel *).
+# <tt>object</tt> is the variable that contains the target instance variable.
+# <tt>ivar_name</tt> is a '''C string''', not an Objective-C string (so no @ sign).
+
+== Example usage ==
+
+<syntaxhighlight lang="logos">
+// Given a private class
+@interface SBIconController : NSObject {
+	SBIconContentView *_contentView;
+}
++ (id)sharedInstance;
+@end
+
+// In some block of code:
+{
+	...
+	SBIconController *iconController = [%c(SBIconController) sharedInstance];
+	SBIconContentView *contentView = MSHookIvar<SBIconContentView *>(iconController, "_contentView");
+	// Would return the same as [[%c(SBIconController) sharedInstance] contentView];
+	...
+}
+</syntaxhighlight>

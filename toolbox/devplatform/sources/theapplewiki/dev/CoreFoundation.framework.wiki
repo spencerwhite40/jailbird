@@ -1,0 +1,128 @@
+Source: https://theapplewiki.com/wiki/Dev:CoreFoundation.framework
+Revision: 291812 (2025-04-08T19:01:47Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| since = 1.0
+| classID = CF
+| docs = [https://developer.apple.com/documentation/corefoundation?language=objc Core Foundation]
+}}
+
+'''CoreFoundation''' is a cross-platform C-based API that provides reference-counted data structures, IPC facilities, run loops, etc. A subset of it is open-sourced as "CF-Lite".
+
+This framework also provides some crucial Objective-C classes such as NSObject, NSString, NSArray, etc. 
+
+For one example of using CoreFoundation version numbers, see [[Dev:Updating extensions for iOS 7#Detecting iOS 7|Updating extensions for iOS 7#Detecting iOS 7]].
+
+== Versions ==
+{{CoreFoundation Version Table}}
+
+== Parameters for CoreFoundation applications ==
+CoreFoundation recognizes the following special command-line arguments:
+{| class="wikitable"
+|-
+! Flag
+! Purpose
+|-
+| <tt>-AppleLanguages</tt> "(''lang1'', ''lang2'', ...)"
+| Set the list of languages for localization.
+|}
+
+== Environment variables ==
+
+Application built with CoreFoundation will recognize the following environment variables
+
+{| class="wikitable sortable"
+|-
+! Name
+! Default
+! Purpose
+|-
+| __CF_USER_TEXT_ENCODING<ref name="tn2228">http://developer.apple.com/library/mac/technotes/tn2228/_index.html#//apple_ref/doc/uid/DTS40007991-CH1-SUBSECTION15</ref>
+| <tt>0x1f5:0:0</tt> (mobile) or <tt>0x0:0:0</tt> (root)
+| Override the default text encoding.
+|-
+| CFFIXED_USER_HOME
+| NULL
+| The home directory recognized by CoreFoundation. (Note that the system environment variable HOME is also in use.)
+|-
+| CFPREFERENCES_LOG_EQUAL_VALUES
+| false
+| Displays a debug-level log when trying to set an unmodified value in preferences (NSUserDefaults).
+|-
+| CFBundleDisableStringsSharing
+| false
+| Do not share <tt>*.strings</tt> files. (?)
+|-
+| IPHONE_SIMULATOR_DEVICE
+| <tt>iPhone</tt>
+| Used by the internal <tt>_CFGetProductName</tt> to get the current platform. This environment variable will be checked only when <tt>sysctl hw.machine</tt> returns a value other than <tt>iPhone</tt>, <tt>iPod</tt> or <tt>iPad</tt> (what about AppleTV?). 
+|-
+| CFPropertyListAllowImmutableCollections
+| false
+| Force collections (array, dictionary) parsed from property lists to be immutable.
+|-
+| CFUUIDVersionNumber<ref>http://www.monen.nl/DevDoc/releasenotes/CoreFoundation/RN-CoreFoundation/index.html#//apple_ref/doc/uid/TP40000994-DontLinkElementID_4{{Dead link|date=August 2023 |bot=InternetArchiveBot |fix-attempted=yes }}</ref>
+| 4
+| UUID version to use. Only supports 1 or 4.
+|-
+| __CF_DEBUG_EXPANDED_SET<br />CFCharacterSetCheckForExpandedSet
+| false
+| Enable check for expanded character sets. When an expanded set is detected, a warning "An expanded CFMutableCharacter has been detected.  Recommend to compact with CFCharacterSetCreateCopy" will be printed.
+|-
+| OAKeepAllocationStatistics<ref>http://gcc.gnu.org/ml/gcc/2002-08/msg01225.html</ref>
+| false
+| ?
+|-
+| NSObjCMessageLoggingEnabled<ref>http://developer.apple.com/library/mac/technotes/tn2004/tn2124.html#SECOBJECTIVEC</ref>
+| <tt>no</tt>
+| -
+|-
+| NSZombieEnabled<ref name="tn">http://developer.apple.com/mac/library/technotes/tn2004/tn2124.html#SECFOUNDATION {{webarchive|url=https://web.archive.org/web/20100114013014/http://developer.apple.com/mac/library/technotes/tn2004/tn2124.html#SECFOUNDATION |date=1263432614 }}</ref><ref>http://www.cocoadev.com/index.pl?NSZombieEnabled {{webarchive|url=https://web.archive.org/web/20091224074815/http://www.cocoadev.com/index.pl?NSZombieEnabled |date=1261640895 }}</ref> 
+| <tt>no</tt>
+| rowspan="3" | Use "zombies" for easier detection on misusing deallocated objects.
+|-
+| NSDeallocateZombies<ref name="tn" />
+| no
+|-
+| CFZombieLevel<ref>http://www.cocoadev.com/index.pl?CFZombie {{webarchive|url=https://web.archive.org/web/20091225114523/http://www.cocoadev.com/index.pl?CFZombie |date=1261741523 }}</ref>
+| 0
+|-
+| CFStringDisableROM
+| false
+| ?
+|-
+| CFLOG_FORCE_STDERR
+| false
+| Stream error from [[Dev:CFLog|CFLog]] to stderr too.
+|-
+| CFNETWORK_LIBRARY_PATH
+| <tt>/System/Library/Frameworks/CFNetwork.framework/CFNetwork</tt>
+| Manually set the path of the CFNetwork binary.
+|-
+| NSAutoreleaseHaltOnFreedObject
+| <tt>no</tt>
+| Kill the process immediately when calling <tt>-autorelease</tt> on a freed object.
+|-
+| NSAutoreleaseHaltOnNoPool
+| <tt>no</tt>
+| Kill the process immediately when calling <tt>-autorelease</tt> without a pool.
+|-
+| CFBundleUseDYLD
+| ?
+| Use low-level <tt>dyld(3)</tt> functions instead of <tt>dlopen(3)</tt>/etc. to check if a bundle is loaded or not.
+|-
+| CFProcessPath
+|  -
+| Manually set the process path.
+|-
+| USER<br />HOME<br />PATH<br />DYLD_IMAGE_SUFFIX<br />TZFILE<br />TZ
+| -
+| Various CF functions depend on these info.
+|}
+
+== References ==
+<references />
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

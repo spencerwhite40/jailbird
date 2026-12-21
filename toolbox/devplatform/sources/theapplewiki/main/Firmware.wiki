@@ -1,0 +1,37 @@
+Source: https://theapplewiki.com/wiki/Firmware
+Revision: 351712 (2026-11-13T10:04:00Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+A '''firmware''' is an [[IPSW File Format|IPSW]] file or [[OTA Updates|OTA update]] ZIP file that contains everything needed to install the core operating system of a device.
+
+To check for [[iOS]], [[iPod]], [[List of Apple TVs|Apple TV]], [[List of Apple HomeViews|Apple HomeView]] and [[List of HomePods|HomePod mini]] updates, [[iTunes]], [[Finder]], [[Apple Configurator]], and [[Apple Devices]] contact the main manifest at https://s.mzstatic.com/version. This manifest also contains [[Carrier Bundle|carrier bundles]]. There are separate manifests for [https://mesu.apple.com/assets/macos/com_apple_macOSIPSW/com_apple_macOSIPSW.xml macOS], [https://mesu.apple.com/assets/bridgeos/com_apple_bridgeOSIPSW/com_apple_bridgeOSIPSW.xml bridgeOS], and [https://mesu.apple.com/assets/visionos/com_apple_visionOSIPSW/com_apple_visionOSIPSW.xml visionOS].
+
+The first-generation [[Apple TV]] also uses a firmware manifest, found at https://mesu.apple.com/version.xml. It uses separate files, rather than consolidating them into an IPSW archive.
+
+The original use of the version manifest was to notify the user of [[Firmware/iPod|iPod firmware]] updates. The notification directs the user to the Apple Support website to download [[iPod Updater]]. With iTunes 7.0, iPod Updater functionality was merged into iTunes, using IPSW files to hold the firmware. iTunes 7.3 extends the manifest and IPSW file format to support the [[iPhone]].
+
+There is no public manifest of IPSWs for any [[List of Apple Watches|Apple Watch]], [[List of HomePods|HomePod]] (other than [[HomePod mini]] and [[HomePod mini 2]]), or [[Apple TV 4K]] and later. These devices exclusively use [[OTA Updates|OTA updates]], and can be recovered using [[recoveryOS]]. Some IPSW files have been discovered for these devices through various means, but lack of a user-accessible [[Lightning Connector|Lightning]] or [[USB-C Connector|USB-C]] port renders it difficult to make use of them.
+
+== Firmware List (by device) ==
+{{Navbox Firmware|firmware}}
+
+== See Also ==
+* [[Beta Firmware]]
+* [[Firmware Keys]]
+* [[OTA Updates]]
+* [[Beta OTA Updates]]
+* [[RecoveryOSUpdates]]
+* [[Rapid Security Responses]]
+* [[Beta Rapid Security Responses]]
+* [[Jailbreak]]
+* [[SHSH]]
+* [[VFDecrypt]]
+
+== External Links ==
+* Manifests:
+** [https://s.mzstatic.com/version iOS, iPod, Apple TV, Apple HomeView and HomePod mini]
+*** [https://itunes.apple.com/WebObjects/MZStore.woa/wa/com.apple.jingle.appserver.client.MZITunesClientCheck/version Mirror]
+** [https://mesu.apple.com/assets/bridgeos/com_apple_bridgeOSIPSW/com_apple_bridgeOSIPSW.xml bridgeOS]
+** [https://mesu.apple.com/assets/macos/com_apple_macOSIPSW/com_apple_macOSIPSW.xml macOS]
+** [https://mesu.apple.com/assets/visionos/com_apple_visionOSIPSW/com_apple_visionOSIPSW.xml visionOS]
+** [https://mesu.apple.com/version.xml Apple TV (1st generation)]

@@ -1,0 +1,37 @@
+Source: https://theapplewiki.com/wiki/Dev:SSH_Over_USB/th
+Revision: 160790 (2022-10-29T19:42:27Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+<small>'''Languages: [[Dev:SSH Over USB|English]] &bull; [[Dev:SSH Over USB/fr|français]] &bull; ไทย'''</small>
+
+== SSH ผ่าน USB โดยใช้ usbmuxd ==
+
+=== โดยใช้ Python ===
+ทดสอบแล้ว บน OS X และ Windows
+คุณจะต้องมี Python ติดตั้งลงบนระบบของคุณ
+
+* ดาวน์โหลดซอร์สแพ็กเกจ [http://marcansoft.com/blog/iphonelinux/usbmuxd/ usbmuxd] และแตกไฟล์
+* ไปที่โฟลเดอร์ python-client
+* รันคำสั่ง chmod +x tcprelay.py
+* รันคำสั่ง ./tcprelay.py -t 22:2222
+
+ตอนนี้เราก็จะสามารถเข้าใช้อุปกรณ์ผ่านคำสั่ง ssh root@localhost -p 2222 ได้แล้ว
+
+สวิตซ์ -t จะบอก tcprelay ให้เริ่มดำเนินการ และอนุญาตให้มีการ ssh ผ่านพอร์ตเดียวกันมากกว่าหนึ่ง
+
+ใช้คำสั่ง ./tcprelay.py --help สำหรับตัวเลือกอื่นๆ
+
+=== โดยไม่ใช้ Python ===
+
+* ดาวน์โหลดไฟล์ zip จาก [https://code.google.com/p/iphonetunnel-usbmuxconnectbyport/downloads/detail?name=itnl_rev8.zip OSX] หรือ [https://code.google.com/p/iphonetunnel-usbmuxconnectbyport/downloads/detail?name=itunnel_mux_rev71.zip Windows (32 bit)]
+* แตกไฟล์ไปยังที่อยู่ใดก็ได้
+* รันคำสั่ง <code>path/to/itunnel_mux.exe --lport 22 --iport 22</code>
+จากนั้นเชื่อมต่อไปยัง localhost โดยใช้ Wi-Fi
+
+== SSH ผ่าน USB โดยใช้ iFunBox GUI (Windows เท่านั้น) ==
+
+ฟีเจอร์นี้มีอยู่ใน iFunBox สำหรับ Windows เท่านั้น
+
+* ดาวน์โหลด [http://dl.i-funbox.com/ iFunBox] สำหรับ Windows ล่าสุดและทำการติตตั้ง
+* เลือก "Quick Toolbox" จากนั้นเลือก "USB Tunnel"
+* กำหนดพอร์ตตามที่เราต้องการ

@@ -1,0 +1,22 @@
+Source: https://theapplewiki.com/wiki/Dev:CoreTelephony.framework
+Revision: 179649 (2023-07-16T23:02:26Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Public
+| since = 1.0
+}}
+'''CoreTelephony''' is a public framework that manages telephony related tasks on iOS. It can be used as a frontend to communicate with [[Filesystem:/System/Library/Frameworks/CoreTelephony.Framework/Support/CommCenter|CommCenter]] which talks to the baseband directly. The public portion is only a tiny part of the whole framework.
+
+
+== iOS 7 Entitlements ==
+On iOS 7, Apple implemented additional security to ensure that applications cannot maliciously access a user's phone number. To do so, they have added the following entitlements:
+
+* '''com.apple.coretelephony.Identity.get''': Needed to use the ''CTSettingCopyMyPhoneNumber'' or ''CTSettingCopyMyPhoneNumberExtended'' functions.
+* '''com.apple.coretelephony.Calls.allow'''
+* '''com.apple.coretelephony.CTVoiceSupport.allow'''
+* '''com.apple.coretelephony.CTCarrierSettings.allow'''
+
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

@@ -1,0 +1,12 @@
+Source: https://theapplewiki.com/wiki/Dev:AdminLite.framework
+Revision: 324045 (2025-12-26T02:12:21Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 3.0
+}}
+
+The AdminLite framework's sole purpose is act as a client to the <tt>com.apple.AdminLite</tt> service. There are 2 functions in this framework, the high-level <tt>AdminLiteNVRAMSet</tt> and the low-level <tt>nvram_set</tt>.
+
+{{Navbox Frameworks}}

@@ -1,0 +1,16 @@
+Source: https://theapplewiki.com/wiki/Semi-tethered_jailbreak
+Revision: 352748 (2026-12-01T01:13:23Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+A '''semi-tethered''' jailbreak is one where the device needs to be connected to a computer to jailbreak, is able to start up on its own, but will no longer have a patched kernel, and therefore will not be able to run modified code. It will, however, still be usable for normal functions, just like stock iOS, unlike a [[tethered jailbreak]], which would not boot at all. To start with a patched kernel, the user must start the device with the help of the jailbreak tool.
+
+Many of the jailbreaks that use the [[limera1n (exploit)|limera1n exploit]] on the [[iPhone 4]] on iOS 7, such as [[Geeksn0w]], included a semi-tethered option. The [[checkra1n]] jailbreak only uses a semi-tethered approach.
+
+==See Also==
+*[[Jailbreak]]
+*[[Jailbreak Exploits]]
+*[[Untethered jailbreak]]
+*[[Tethered jailbreak]]
+*[[Semi-untethered jailbreak]]
+
+[[Category:Jailbreaking]]

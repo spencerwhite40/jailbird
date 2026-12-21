@@ -1,0 +1,12 @@
+Source: https://theapplewiki.com/wiki/Dev:ACTFramework.framework
+Revision: 125451 (2022-10-14T16:34:15Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 5.0
+}}
+
+ACTFramework is a framework related to the Camera app that currently mainly processes Panoramas
+
+{{Navbox Frameworks}}

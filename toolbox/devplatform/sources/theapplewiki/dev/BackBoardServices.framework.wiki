@@ -1,0 +1,58 @@
+Source: https://theapplewiki.com/wiki/Dev:BackBoardServices.framework
+Revision: 161159 (2022-11-14T18:38:32Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+{{infobox Framework
+| vis = Private
+| since = 6.0
+}}
+
+'''BackBoardServices''' is a framework that was introduced in iOS 6.0. It serves as a communication bridge between [[Dev:SpringBoard|SpringBoard]] and [[Dev:backboardd|backboardd]]. The framework itself has no function other than to communicate between SpringBoard's Mach messaging server and backboardd's XPC server. It is solely a small wrapper around the XPC API, to keep SpringBoard and backboardd from having to deal with it directly.
+
+The innards of BackBoardServices are quite simple. Almost every function in BackBoardServices creates an XPC connection with the opposing process, and then sends an XPC object identifying the function called. Then, the destination (being either SpringBoard or backboardd) receives the object, and performs the actual function, sending back a return value if necessary.
+
+BackBoardServices can be used for many system and hardware functions, including launching/closing applications, setting the backlight level and more.
+
+== Killing an application ==
+
+<syntaxhighlight lang=c>
+extern "C" void BKSTerminateApplicationForReasonAndReportWithDescription(NSString *bundleID, int reasonID, bool report, NSString *description);
+...
+BKSTerminateApplicationForReasonAndReportWithDescription(@"com.apple.mobilesafari", 5, false, NULL);
+</syntaxhighlight>
+
+You can specify the reason of terminating application (last argument) and choose whether to report this crash to system crash reporter (3rd argument).
+<syntaxhighlight lang=c>
+BKSTerminateApplicationForReasonAndReportWithDescription(@"com.apple.mobilesafari", 5, true, @"Killed because X.");
+</syntaxhighlight>
+
+== Killing all applications == 
+Again, it is not mandatory to specify a description but it is a good thing to consider doing.
+<syntaxhighlight lang=c>
+extern "C" void BKSTerminateApplicationGroupForReasonAndReportWithDescription(int applicationGroupID, int reasonID, bool report, NSString *description);
+...
+BKSTerminateApplicationGroupForReasonAndReportWithDescription(1, 5, 21, @"Kill ALL the apps!");
+</syntaxhighlight>
+
+== Setting Backlight Level ==
+
+The factor should be a number from 0.0 to 1.0, inclusive.
+ 
+<syntaxhighlight lang=c>
+extern "C" void BKSHIDServicesSetBacklightFactorWithFadeDuration(float factor, int duration);
+...
+BKSHIDServicesSetBacklightFactorWithFadeDuration(0.5, 0);
+</syntaxhighlight>
+
+== Detecting Ambient Light Sensor ==
+
+Check if Ambient Light Sensor exists or not. return 1 if exists.
+
+<syntaxhighlight lang=c>
+extern "C" int BKSHIDServicesAmbientLightSensorExists();
+...
+NSLog(@"Ambient Light Sensor exists: %i", BKSHIDServicesAmbientLightSensorExists());
+</syntaxhighlight>
+
+{{Navbox Classes}}
+{{Navbox Frameworks}}

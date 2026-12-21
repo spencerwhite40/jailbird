@@ -1,0 +1,31 @@
+Source: https://theapplewiki.com/wiki/Dev:SBAppStatusBarManager
+Revision: 161209 (2022-11-14T19:02:35Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+'''SBAppStatusBarManager''' is a singleton class (not available prior to iOS 7) that manages the status bar. You can access the singleton instance using the following method:
+<syntaxhighlight lang="objc">
++ (id)sharedInstance
+</syntaxhighlight>
+
+== Modification ==
+
+The following nonstandard method can be used to hide the status bar.
+<syntaxhighlight lang="objc">
+- (void)hideStatusBar;
+</syntaxhighlight>
+
+The following nonstandard method can be used to show the status bar.
+<syntaxhighlight lang="objc">
+- (void)showStatusBar;
+</syntaxhighlight>
+
+The following nonstandard method can be used to modify the opacity of the status bar.
+<syntaxhighlight lang="objc">
+- (void)setStatusBarAlpha:(float)alpha;
+</syntaxhighlight>
+
+However, it should be noted that all changes made to the status bar are temporary, and are reverted to defaults when an app is opened.
+
+== References ==
+* Header: https://gist.github.com/anonymous/7052315
+{{occlass|library=SpringBoard.app|navbox=1}}

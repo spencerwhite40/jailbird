@@ -1,0 +1,30 @@
+Source: https://theapplewiki.com/wiki/Dev:Updating_extensions_for_iOS_12
+Revision: 218039 (2024-07-08T09:03:02Z)
+Retrieved: 2026-12-21T04:21:28.264Z
+
+Let's collect knowledge like we did with [[Dev:Updating extensions for iOS 11|iOS 11]], [[Dev:Updating extensions for iOS 10|iOS 10]], [[Dev:Updating extensions for iOS 9|iOS 9]], [[Dev:Updating extensions for iOS 8|iOS 8]] and [[Dev:Updating extensions for iOS 7|iOS 7]] – paste in your notes and share what you've learned, and somebody else will organize it later. :) If you want to ask questions and share tips over chat with other developers, see [[Dev:How to use IRC|How to use IRC]] for how to connect to #theos and #iphonedev.
+
+== What has changed in iOS 12? (Classes, frameworks, etc.) ==
+
+=== Unc0ver issues ===
+
+==== OpenSSH ====
+
+OpenSSH is not available through the normal means. To install OpenSSH enable the option to install OpenSSH on the next jailbreak in unc0ver's settings.
+
+==== Apps ====
+
+Apps compiled and installed to /Applications aren't run as root. Unc0ver's version of Cydia modifies binaries' entitlements to include the following if they don't already:
+
+<syntaxhighlight lang="xml">
+	<key>platform-application</key>
+	<true/>
+	<key>com.apple.private.skip-library-validation</key>
+	<true/>
+	<key>com.apple.private.security.no-container</key>
+	<true/>
+</syntaxhighlight>
+
+{{Navbox Updating Extensions}}
+
+[[Category:IOS 12]]
