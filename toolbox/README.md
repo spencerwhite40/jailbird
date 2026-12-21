@@ -88,6 +88,17 @@ as single unchunked files and are now committed. A sixth (`palera1n-v1.4.2-sourc
 an older version, superseded by the v2.4 source that did come through clean)
 hit the exact same first-chunk block as the Dopamine builds — further
 confirming the pattern is about chunk content, not these specific files.
+**Update 2026-12-20 (vault run):** downloading the same tools straight from their GitHub releases on
+Spencer's PC, Windows Defender blocked Dopamine 3.0.13 (.ipa and .tipa), the palera1n macOS binary and
+both TrollInstallerX builds right after download. Dopamine 3.0.13 is the same file Drive refused to serve.
+Two independent scanners blocking the same exploit tool makes "malware scanners flag exploit code" the
+likely cause of the Drive failures too, more than chunk boundaries. Fix on the PC: a Defender exclusion
+for the toolbox folder (owner's decision), then restore from Protection history.
+
+Release binaries downloaded from official GitHub releases live in `toolbox/releases/<tool>/`, each with a
+manifest.json entry (source URL, tag, SHA-256, size). Files not in the repo yet are listed under
+`pending` in manifest.json. The full list of what's still needed is `toolbox/vault/VAULT_CHECKLIST.md`.
+
 **Lesson for next time:** don't assume a Drive procurement pass is exhaustive
 or static — it's worth re-sweeping Drive for new folders/files before
 reporting something as "still missing," since Duet appears to add material

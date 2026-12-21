@@ -202,8 +202,8 @@ def resolve(host, recipe, device):
                           "ios.cfw.guide", "documented"))
     win_ok = not (T["mac_linux_only"] and hos == "windows")
     if hos == "windows" and win_ok and T["tool"] and T["status"] != "needs_authoring" and T["tool"] not in ("Dopamine",):
-        ladder.append(item("If Defender deletes or blocks the tool: add a folder exclusion for the toolbox, re-extract, and re-verify the SHA-256 against manifest.json.",
-                           "common for exploit tools", "community", rung="env_fix"))
+        ladder.append(item("If Defender blocks the tool (file present but unreadable, or quarantined): the owner adds a Defender exclusion for the toolbox folder and restores the file from Protection history, then re-verify the SHA-256 against manifest.json.",
+                           "observed on Spencer's PC 2026-12-20: Defender blocked Dopamine 3.0.13 (.ipa/.tipa), palera1n macOS, TrollInstallerX right after download", "observed", rung="env_fix"))
     if hos == "windows" and win_ok and T["needs_dfu"]:
         ladder.append(item("If the tool can't see the device in DFU/Recovery: check Device Manager. Normal/Recovery need Apple's driver (from desktop iTunes). Zadig-based tools need libusbK on the DFU/Recovery device.",
                            "ios.cfw.guide Antares/PXLInstaller guides", "documented", rung="env_fix"))
