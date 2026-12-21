@@ -427,6 +427,38 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
                                 "battery_cycles": r.battery_cycles, "battery_temperature_c": r.battery_temperature_c,
                                 "charging": r.charging, "transport": r.transport} for r in rows]}
 
+    @app.post("/v1/admin/usb-reading")
+    def usb_reading(body: CheckInIn, actor: str = Depends(admin)):
+        """A USB read (identity, battery, diagnostics) from the machine the device is plugged into. Stored as a
+        `usb` check-in on the enrolled device with that UDID; not enrolled -> reported back, nothing stored."""
+        if not body.udid:
+            raise HTTPException(400, "reading has no UDID")
+        with session(settings) as s:
+            dev = s.exec(select(Device).where(Device.udid == body.udid, Device.revoked == False)).first()  # noqa: E712
+            if not dev:
+                return {"enrolled": False, "udid": body.udid,
+                        "note": "not in the fleet yet: fleet_register makes a pairing code for `ark enroll`"}
+            now = utcnow()
+            for f in ("product_type", "chip", "os_version", "os_build"):
+                if getattr(body, f):
+                    setattr(dev, f, getattr(body, f))
+            b = body.battery
+            if b:
+                for src, dst in (("level", "battery_level"), ("health", "battery_health"), ("cycles", "battery_cycles")):
+                    if getattr(b, src) is not None:
+                        setattr(dev, dst, getattr(b, src))
+            if body.diagnostics is not None:
+                dev.diagnostics = {**(dev.diagnostics or {}), "usb": body.diagnostics}
+            s.add(dev)
+            s.add(CheckIn(device_id=dev.id, received_at=now, transport="usb", remote_addr=None,
+                          os_version=body.os_version, os_build=body.os_build,
+                          battery_level=b.level if b else None, battery_health=b.health if b else None,
+                          battery_cycles=b.cycles if b else None, battery_temperature_c=b.temperature_c if b else None,
+                          charging=b.charging if b else None, payload=body.model_dump(mode="json", exclude_none=True)))
+            audit(s, actor, "diag.usb", dev.id)
+            s.commit()
+            return {"enrolled": True, "device_id": dev.id, "name": dev.name}
+
     @app.post("/v1/admin/devices/{device_id}/ssh")
     def device_ssh(device_id: str, body: SshIn, actor: str = Depends(admin)):
         from . import remote

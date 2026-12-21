@@ -15,7 +15,7 @@ echo "Python: $($PY --version)"
 
 [ -d .venv ] || "$PY" -m venv .venv
 .venv/bin/python -m pip install --upgrade pip --quiet
-.venv/bin/python -m pip install -e ".[test]" --quiet
+.venv/bin/python -m pip install -e ".[test,usb]" --quiet
 .venv/bin/python -m pytest -q || { echo "Tests failed - not continuing."; exit 1; }
 
 JB="$BACKEND/.venv/bin/jailbird"

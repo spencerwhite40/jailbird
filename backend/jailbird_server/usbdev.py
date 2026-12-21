@@ -1,0 +1,165 @@
+"""USB device access for the MCP server (catalog: device.*, diag.*), on the machine the device is plugged into.
+pymobiledevice3 (pure Python; optional extra `usb`) talks to Apple's lockdown and diagnostics services through
+usbmuxd (Apple Mobile Device Support / iTunes on Windows, built in on macOS, usbmuxd on Linux). No jailbreak needed.
+
+Every reading can be stored in the fleet registry (the device's health history) via the backend; reboot,
+shutdown and recovery are destructive for tethered/semi-tethered jailbreaks (the jailbreak is gone until re-run),
+so the MCP tools require confirm=True for them.
+"""
+from __future__ import annotations
+
+import asyncio
+from typing import Any
+
+IDENTITY_KEYS = ("DeviceName", "ProductType", "HardwareModel", "ProductVersion", "BuildVersion", "CPUArchitecture",
+                 "ChipID", "BoardId", "UniqueChipID", "UniqueDeviceID", "SerialNumber", "ModelNumber", "RegionInfo",
+                 "ActivationState", "PasswordProtected", "WiFiAddress", "BluetoothAddress", "BasebandVersion",
+                 "FirmwareVersion", "DeviceClass", "TimeZone")
+
+
+class UsbError(RuntimeError):
+    pass
+
+
+def _lib():
+    try:
+        from pymobiledevice3 import lockdown, usbmux  # noqa: F401
+        return lockdown, usbmux
+    except ImportError:
+        raise UsbError("USB support isn't installed: pip install -e .[usb] in backend/ (pymobiledevice3)") from None
+
+
+def run(coro):
+    return asyncio.run(coro)
+
+
+async def list_devices() -> list[dict[str, Any]]:
+    _, usbmux = _lib()
+    try:
+        devs = await usbmux.list_devices()
+    except Exception as e:  # noqa: BLE001  usbmuxd missing/not running
+        raise UsbError(f"usbmuxd not reachable ({e}). Windows: install Apple Devices or iTunes; Linux: usbmuxd.") from None
+    return [{"udid": d.serial, "connection": d.connection_type} for d in devs]
+
+
+async def _lockdown(udid: str | None):
+    lockdown, _ = _lib()
+    try:
+        return await lockdown.create_using_usbmux(serial=udid, autopair=True, connection_type="USB")
+    except Exception as e:  # noqa: BLE001
+        raise UsbError(f"can't open the device ({type(e).__name__}: {e}). Unlock it and tap Trust if asked.") from None
+
+
+async def info(udid: str | None = None) -> dict[str, Any]:
+    ld = await _lockdown(udid)
+    try:
+        allv = ld.all_values or {}
+        out = {k: allv.get(k) for k in IDENTITY_KEYS if allv.get(k) is not None}
+        try:
+            disk = await ld.get_value(domain="com.apple.disk_usage")
+            out["storage"] = {k: disk.get(k) for k in ("TotalDiskCapacity", "TotalDataCapacity", "TotalDataAvailable")
+                              if disk and disk.get(k) is not None}
+        except Exception:  # noqa: BLE001  not on every iOS
+            pass
+        try:
+            batt = await ld.get_value(domain="com.apple.mobile.battery")
+            if batt:
+                out["battery_basic"] = {"level": batt.get("BatteryCurrentCapacity"), "charging": batt.get("BatteryIsCharging")}
+        except Exception:  # noqa: BLE001
+            pass
+        return out
+    finally:
+        await ld.close()
+
+
+async def battery(udid: str | None = None) -> dict[str, Any]:
+    from pymobiledevice3.services.diagnostics import DiagnosticsService
+    ld = await _lockdown(udid)
+    try:
+        async with DiagnosticsService(ld) as d:
+            b = await d.get_battery_info()
+        if b is None:
+            return {"available": False}
+        out = {k: getattr(b, k) for k in ("level", "is_charging", "external_connected", "fully_charged", "cycle_count",
+                                          "design_capacity", "full_charge_capacity", "temperature", "voltage",
+                                          "instant_amperage")}
+        if b.design_capacity and b.full_charge_capacity:
+            out["health_percent"] = round(100 * b.full_charge_capacity / b.design_capacity, 1)
+        return {"available": True, **out}
+    finally:
+        await ld.close()
+
+
+async def crash_reports(udid: str | None = None, limit: int = 200) -> list[str]:
+    from pymobiledevice3.services.crash_reports import CrashReportsManager
+    ld = await _lockdown(udid)
+    try:
+        return (await CrashReportsManager(ld).ls("/", depth=-1))[:limit]
+    finally:
+        await ld.close()
+
+
+async def pull_crash_reports(dest: str, udid: str | None = None, match: str | None = None) -> str:
+    from pymobiledevice3.services.crash_reports import CrashReportsManager
+    ld = await _lockdown(udid)
+    try:
+        await CrashReportsManager(ld).pull(dest, "/", erase=False, match=match, progress_bar=False)
+        return dest
+    finally:
+        await ld.close()
+
+
+async def apps(udid: str | None = None) -> list[dict[str, Any]]:
+    from pymobiledevice3.services.installation_proxy import InstallationProxyService
+    ld = await _lockdown(udid)
+    try:
+        async with InstallationProxyService(ld) as ip:
+            res = await ip.get_apps(application_type="Any")
+        return sorted(({"bundle_id": k, "name": v.get("CFBundleDisplayName") or v.get("CFBundleName"),
+                        "version": v.get("CFBundleShortVersionString"), "type": v.get("ApplicationType")}
+                       for k, v in res.items()), key=lambda a: a["bundle_id"])
+    finally:
+        await ld.close()
+
+
+async def screenshot(dest: str, udid: str | None = None) -> str:
+    from pymobiledevice3.services.screenshot import ScreenshotService
+    ld = await _lockdown(udid)
+    try:
+        async with ScreenshotService(ld) as s:
+            png = await s.take_screenshot()
+    except Exception as e:  # noqa: BLE001
+        raise UsbError(f"screenshot needs the developer disk image mounted (iOS < 17) or developer mode: {e}") from None
+    finally:
+        await ld.close()
+    with open(dest, "wb") as f:
+        f.write(png)
+    return dest
+
+
+async def power(action: str, udid: str | None = None) -> dict[str, Any]:
+    from pymobiledevice3.services.diagnostics import DiagnosticsService
+    ld = await _lockdown(udid)
+    try:
+        if action == "recovery":
+            await ld.enter_recovery()
+        else:
+            async with DiagnosticsService(ld) as d:
+                await getattr(d, {"reboot": "restart", "shutdown": "shutdown"}[action])()
+        return {"ok": True, "action": action}
+    finally:
+        try:
+            await ld.close()
+        except Exception:  # noqa: BLE001  the device may already be gone
+            pass
+
+
+def checkin_payload(identity: dict, batt: dict | None) -> dict:
+    """Shape a USB reading like a device check-in, for the fleet registry's health history."""
+    b = batt or {}
+    return {"udid": identity.get("UniqueDeviceID"), "product_type": identity.get("ProductType"),
+            "os_version": identity.get("ProductVersion"), "os_build": identity.get("BuildVersion"),
+            "chip": f"0x{identity['ChipID']:04x}" if isinstance(identity.get("ChipID"), int) else None,
+            "battery": {"level": b.get("level"), "health": b.get("health_percent"), "cycles": b.get("cycle_count"),
+                        "temperature_c": b.get("temperature"), "charging": b.get("is_charging")} if b.get("available") else None,
+            "diagnostics": {"source": "usb", "identity": identity, "battery": b}}

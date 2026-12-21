@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+usb = ["pymobiledevice3>=11"]
 
 [project.scripts]
 jailbird = "jailbird_server.cli:main"

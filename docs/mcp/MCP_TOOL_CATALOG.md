@@ -47,14 +47,14 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `device` — any iOS device over USB, no jailbreak needed
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `device.detect` | What's plugged in and in which mode (normal/recovery/DFU/pwned DFU) | read |
-| `device.info` | All lockdown domains: identity, iOS, baseband, region, activation state, storage | read |
+| `device.detect` | What's plugged in and in which mode (normal/recovery/DFU/pwned DFU) (built for normal mode: `device_list`) | read |
+| `device.info` | All lockdown domains: identity, iOS, baseband, region, activation state, storage (built: `device_info`) | read |
 | `device.pair` / `device.unpair` / `device.trust_status` | Pairing and trust records | change |
-| `device.reboot` / `device.shutdown` | Power control | change |
-| `device.enter_recovery` / `device.exit_recovery` | Recovery mode by software | change |
+| `device.reboot` / `device.shutdown` | Power control (built: `device_power`, confirm required: a reboot ends tethered/semi-tethered jailbreaks) | destructive |
+| `device.enter_recovery` / `device.exit_recovery` | Recovery mode by software (enter built: `device_power recovery`, confirm required) | change |
 | `device.dfu_coach` | Live button-timing coach for DFU entry, confirms the mode by polling (the one physical step) | read |
-| `device.screenshot` / `device.screen_stream` | Capture the screen (mounts the developer disk image when needed) | read |
-| `device.apps` | List, install (.ipa), remove, archive apps | change |
+| `device.screenshot` / `device.screen_stream` | Capture the screen (mounts the developer disk image when needed) (screenshot built: `device_screenshot`) | read |
+| `device.apps` | List, install (.ipa), remove, archive apps (list built: `device_apps`) | change |
 | `device.profiles` | List, install, remove configuration profiles | change |
 | `device.files` | Browse/pull/push app containers, media (DCIM), crash logs | read/change |
 | `device.backup` / `device.backup_restore` | Full encrypted/unencrypted local backups; restore user data | read / destructive |
@@ -66,11 +66,11 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `diag` — hardware diagnostics
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `diag.full` | Everything readable for this device/iOS, stored as a snapshot | read |
-| `diag.battery` | Cycle count, design vs. full-charge capacity, health %, temperature, voltage, current, charger, battery serial/date | read |
+| `diag.full` | Everything readable for this device/iOS, stored as a snapshot (built: `diag_full`: identity, storage, battery health, crash list, dev profile, jailbreak plan; recorded as a `usb` check-in when the UDID is enrolled) | read |
+| `diag.battery` | Cycle count, design vs. full-charge capacity, health %, temperature, voltage, current, charger, battery serial/date (built: `diag_battery`) | read |
 | `diag.components` | Component serials (battery, display, cameras, biometrics) and mismatch flags | read |
 | `diag.storage` | Capacity, usage by category, NAND/storage health where exposed | read |
-| `diag.crashes` | Crash and kernel-panic logs, decoded with known hardware-fault signatures | read |
+| `diag.crashes` | Crash and kernel-panic logs, decoded with known hardware-fault signatures (list/pull built: `device_crash_reports`) | read |
 | `diag.chip` | CPID, BDID, ECID, bootrom version, checkm8 eligibility (works in DFU on dead devices) | read |
 | `diag.sensors` | All sensors, thermals, CPU/memory load (jailbroken) | read |
 | `diag.stress` | CPU/GPU/battery/storage stress tests with live readings (jailbroken) | change |

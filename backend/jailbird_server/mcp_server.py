@@ -42,6 +42,8 @@ mcp = MCPServer(
         "for a device/iOS/host), knowledge_matrix, dev_platform (mandatory before building for a device), "
         "knowledge_recipes, knowledge_devplatform, knowledge_sources, vault_search, archive_status, host_profiles. "
         "theme_push sends a theme to a fleet selector at runtime (no reinstall); theme_rollback withdraws it. "
+        "USB (this machine, no jailbreak): device_list, device_info, diag_battery, diag_full (records health "
+        "history), device_crash_reports, device_apps, device_screenshot, device_power (confirm required). "
         "ssh_run runs a root command on a device over SSH (audited, host key pinned). Devices: fleet_register makes a pairing code for `ark enroll`; fleet_retire revokes a device."
     ),
 )
@@ -156,6 +158,102 @@ def ssh_settings(target: str, host: str | None = None, port: int | None = None, 
     its pinned host key after the device was re-imaged or re-jailbroken (forget_hostkey)."""
     return backend.post(f"/v1/admin/devices/{target}/ssh/settings",
                         json={"ssh_host": host, "ssh_port": port, "ssh_user": user, "forget_hostkey": forget_hostkey})
+
+
+# ---------------- USB devices (device.*, diag.*): on this machine, no jailbreak needed ----------------
+from . import usbdev  # noqa: E402
+
+
+def _usb(coro):
+    try:
+        return usbdev.run(coro)
+    except usbdev.UsbError as e:
+        raise RuntimeError(str(e)) from None
+
+
+@mcp.tool(annotations=READ_ONLY)
+def device_list() -> list[dict[str, Any]]:
+    """iOS devices connected to THIS machine over USB (or usbmux Wi-Fi): UDID and connection type."""
+    return _usb(usbdev.list_devices())
+
+
+@mcp.tool(annotations=READ_ONLY)
+def device_info(udid: str | None = None) -> dict[str, Any]:
+    """Identity of a connected device read over USB (no jailbreak): model, board, iOS version/build, chip ID, ECID,
+    serial, activation and passcode state, Wi-Fi/Bluetooth addresses, baseband, storage, battery level.
+    udid: which device when several are plugged in (device_list)."""
+    return _usb(usbdev.info(udid))
+
+
+@mcp.tool(annotations=READ_ONLY)
+def diag_battery(udid: str | None = None) -> dict[str, Any]:
+    """Battery over USB from the IORegistry: level, cycle count, design vs full-charge capacity (true health %),
+    temperature, voltage, current, charging/external power."""
+    return _usb(usbdev.battery(udid))
+
+
+@mcp.tool(annotations=CHANGE)
+def diag_full(udid: str | None = None, record: bool = True) -> dict[str, Any]:
+    """Full plug-in read: identity + storage + battery health + crash-report list, plus the matching dev profile and
+    best jailbreak plan for the model/iOS it reports. record: store the reading in the fleet registry's health
+    history (when the device is enrolled; it is matched by UDID)."""
+    ident = _usb(usbdev.info(udid))
+    batt = _usb(usbdev.battery(udid))
+    try:
+        crashes = _usb(usbdev.crash_reports(udid, limit=100))
+    except RuntimeError as e:
+        crashes = [f"unavailable: {e}"]
+    out: dict[str, Any] = {"identity": ident, "battery": batt, "crash_reports": crashes}
+    pt, ver = ident.get("ProductType"), ident.get("ProductVersion")
+    if pt and ver:
+        try:
+            out["dev_platform"] = {k: v for k, v in kn.dev_platform(pt, ver).items() if k != "profile"}
+            out["jb_plan"] = {k: v for k, v in kn.jb_plan(pt, ver, ident.get("BuildVersion")).items()
+                              if k in ("plan", "result", "device_context")}
+        except kn.KnowledgeError as e:
+            out["knowledge"] = str(e)
+    if record:
+        try:
+            out["fleet"] = backend.post("/v1/admin/usb-reading", json=usbdev.checkin_payload(ident, batt))
+        except RuntimeError as e:
+            out["fleet"] = f"not recorded: {e}"
+    return out
+
+
+@mcp.tool(annotations=READ_ONLY)
+def device_crash_reports(udid: str | None = None, pull_to: str | None = None, match: str | None = None) -> Any:
+    """Crash and kernel-panic logs on a connected device. Without pull_to: the list. With pull_to (a folder on this
+    machine): copy them there (match: regex on names, e.g. 'panic'). A 'missing sensor' panic points at a bad part."""
+    if pull_to:
+        return {"pulled_to": _usb(usbdev.pull_crash_reports(pull_to, udid, match))}
+    return _usb(usbdev.crash_reports(udid))
+
+
+@mcp.tool(annotations=READ_ONLY)
+def device_apps(udid: str | None = None) -> list[dict[str, Any]]:
+    """Installed apps on a connected device (bundle id, name, version, User/System)."""
+    return _usb(usbdev.apps(udid))
+
+
+@mcp.tool(annotations=READ_ONLY)
+def device_screenshot(dest: str, udid: str | None = None) -> dict[str, Any]:
+    """Screenshot of a connected device saved as PNG at dest (a path on this machine). Needs the developer disk
+    image (iOS < 17) or developer mode."""
+    return {"saved": _usb(usbdev.screenshot(dest, udid))}
+
+
+@mcp.tool(annotations=DESTRUCTIVE)
+def device_power(action: str, udid: str | None = None, confirm: bool = False) -> dict[str, Any]:
+    """Reboot, shut down or put a connected device into recovery mode. action: reboot | shutdown | recovery.
+    A reboot or shutdown ends a tethered or semi-tethered jailbreak until it is re-run (check fleet_get's jailbreak
+    and knowledge_matrix's recipe_type first); recovery leaves the device in recovery until it is exited.
+    confirm must be true; without it this only reports what would happen."""
+    if action not in ("reboot", "shutdown", "recovery"):
+        raise RuntimeError("action must be reboot, shutdown or recovery")
+    if not confirm:
+        return {"dry_run": True, "action": action, "udid": udid,
+                "warning": "tethered/semi-tethered jailbreaks are lost until re-run; recovery needs exiting"}
+    return _usb(usbdev.power(action, udid))
 
 
 # ---------------- repo (Phase 2) ----------------

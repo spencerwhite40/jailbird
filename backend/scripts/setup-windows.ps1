@@ -27,7 +27,7 @@ Write-Host "Python: $py"
 if (-not (Test-Path .venv)) { Invoke-Expression "$py -m venv .venv" }
 $vpy = Join-Path $backend '.venv\Scripts\python.exe'
 & $vpy -m pip install --upgrade pip --quiet
-& $vpy -m pip install -e ".[test]" --quiet
+& $vpy -m pip install -e ".[test,usb]" --quiet
 Write-Host 'Installed.'
 
 # 3. Tests (must pass before anything is served)
