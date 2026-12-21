@@ -1,0 +1,28 @@
+Source: https://theapplewiki.com/wiki/Greeng0blin
+Revision: 296230 (2025-07-01T00:10:37Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}{{Infobox software
+| name                   = greeng0blin
+| title                  = greeng0blin
+| developer              = [https://twitter.com/nitoTV nitoTV]
+| released               = {{Start date and age|2018|02|10|df=yes}}
+| latest release version = 1.1
+| latest release date    = {{Start date and age|2018|02|10|df=yes}}
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| license                = [[wikipedia:Freeware|Freeware]]
+| website                = {{URL|https://nito.tv/}} (previously)
+}}
+'''greeng0blin''' is a [[semi-untethered jailbreak]] released for [[tvOS]]. greeng0blin was released on {{date|2018|02|10}} supporting tvOS 10.2.2.
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for tvOS 10]]
+[[Category:Semi-untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:tvOS Software]]

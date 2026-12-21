@@ -1,0 +1,36 @@
+Source: https://theapplewiki.com/wiki/Cinject
+Revision: 213249 (2024-03-22T20:18:29Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+{{Infobox software
+ | name                   = cinject
+ | title                  = cinject
+ | logo                   = 
+ | developer              = [[iPhone Dev Team]]
+ | released               = {{Start date and age|2012|01|20|df=yes}}
+ | latest release version = 0.5.4
+ | latest release date    = {{Start date and age|2012|06|04|df=yes}}
+ | operating system       = [[macOS]], [[Windows]]
+ | language               = English
+ | genre                  = Jailbreaking
+ | website                = [https://web.archive.org/web/20230729024332/https://sites.google.com/a/iphone-dev.com/files/home/ Archived website]
+}}
+
+'''Cinject''' is a command line tool by the [[iPhone Dev Team]] used to install the [[Rocky Racoon]] untethered jailbreak on iOS 5.1.1, developed because [[Absinthe]] is macOS-only. It is made available for [[macOS]] and Windows.
+
+== External Links ==
+*[https://sites.google.com/a/iphone-dev.com/files/home/cinject-readme.txt cinject README] {{webarchive|url=https://web.archive.org/web/20201007224237/https://87557555-a-e3ef4290-s-sites.googlegroups.com/a/iphone-dev.com/files/home/cinject-readme.txt?attachauth=ANoY7coW-j332QrpQ9vvfuDFFxhylJJkqcjBgWcdmF8iw6xBpNIYe-56PLjTL0lrtMkTcSokHvBRr1XndcLIArgerbWpSa8JTj3fyxloVPT6LIE4-8CATNeTdlrCcmHgLAOfGtj90IJHALN4eRB71s5AUxwee4PAfPmry4IRDwF9fXaTfEh_7iJdukOgrAqi3iEMtfZbAq4KEf3U1Pm2vRTn4E7PUk0gSg%3D%3D&attredirects=0 |date=1602110557 }}
+*[https://sites.google.com/a/iphone-dev.com/files/home/cinject-0.5.4.zip cinject 0.5.4] {{webarchive|url=https://web.archive.org/web/20201007224238/https://87557555-a-e3ef4290-s-sites.googlegroups.com/a/iphone-dev.com/files/home/cinject-0.5.4.zip?attachauth=ANoY7cpBaAVpxpLa6cB-s3axa_SZiReL_FJdnELuTkXiREQFs1nHua_stzzzeDFgkrp4YdQ0L7-xj2nl4xO0drJ7Fcc2ouC1PDDBeSTmqR0JozNsxgvAPSRS49XKiOK_ZcyscTxARpPaampn1yIFv4CbzQ5Q49luISKVpbrGZSLI7ApsP9vv0Bhtxp57BlaDJqK8gy67nkBWBybwis4V353NqiPxu8ypMA%3D%3D&attredirects=0 |date=1602110558 }}
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 5]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Windows Software]]

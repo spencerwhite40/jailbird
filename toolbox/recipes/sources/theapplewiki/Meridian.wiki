@@ -1,0 +1,119 @@
+Source: https://theapplewiki.com/wiki/Meridian
+Revision: 324422 (2026-01-12T04:18:43Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+ | name                   = Meridian
+ | title                  = Meridian
+ | logo                   = [[File:Meridian.png|128px]]
+ | developer              = [https://x.com/iBSparkes PsychoTea]
+ | released               = {{Start date and age|2018|01|04|df=yes}}
+ | latest preview version = 0.9-007
+ | latest preview date    = {{Start date and age|2018|09|27|df=yes}}
+ | operating system       = iOS
+ | language               = English
+ | genre                  = Jailbreaking
+ | website                = {{URL|https://meridian.sparkes.zone/}}
+}}
+
+'''Meridian''' is a [[semi-untethered jailbreak]] for all 64-bit devices running iOS 10.0-10.3.3, primarily developed by PsychoTea, with extensive contributions from others. Meridian works by sideloading an IPA using [[Cydia Impactor]] or using [[TotallyNotSpyware]] through Safari. The first public beta of Meridian was released on {{date|2018|01|04}}.
+
+Initially, due to "differences in implementation", users of Meridian needed to use SSH to download and install [https://web.archive.org/web/20210919021821/https://repo.midnight.team/debs/cydia.deb this deb], otherwise Cydia will not function. Normally this would be done automatically, but the site at repo.midnight.team went down in 2021.</s> As of {{date|2024|03|02}}, [https://repo.midnight.team repo.midnight.team] appears to be back up, so manually downloading/installing Cydia isn't required anymore.
+
+== Issues ==
+
+Due to reports of bootstrap issues when using this jailbreak, LukeZGD created the [[MeridianFix]] fork from this jailbreak with an updated bootstrap.
+
+== Version Change Log ==
+{| class="wikitable"
+|-
+! Version
+! Date
+! Changes
+|-
+| Public Beta 1
+| {{date|2018|01|04}}
+| initial release
+|-
+| Public Beta 2
+| {{date|2018|01|05}}
+|
+*Added 'done' button menu options 
+*Fixed Cydia crashing on launch (use 'Reinstall Cydia' on done screen) 
+*Fixed error for r/w remount failure not showing 
+*Fixed uicache entitlements 
+*Added options to reinstall Cydia, install dpkg, and re-extract the bootstrap
+|-
+| Public Beta 3
+| {{date|2018|01|06}}
+|
+*Fixed the r/w remount check 
+*Fixed the 'done' button popup on iPads
+|-
+| Public Beta 4
+| {{date|2018|01|07}}
+|
+*Fixed Cydia not showing up for some users 
+*Added a 'Delete Cydia' option under the advanced options menu
+|-
+| Public Beta 5
+| {{date|2018|01|16}}
+|
+*Fixed the 'Delete Cydia' option not working 
+*Added an 'Uninstall Meridian' option under the advanced options 
+*Moved the amfi patch back over to a separate bin - it will now re-patch amfid if it's ever killed 
+*Added a couple sets of offsets for some random beta versions 
+*Added containermanagerd patch 
+*Fuck signing services
+|-
+| Public Beta 6
+| {{date|2018|01|23}}
+|
+*Fixed the root r/w patch for <10.3 - Meridian now works on all 10.x 64-bit devices! Thanks @stek29! 
+*Updated dropbear to use /meridian/bins/sh - fixes issues with other JB's (Saigon, Yalu) 
+*Tidied up the installation/running process 
+*Fixed the lack of constrains on DRM ViewController
+|-
+| Pre-release 0.9-001
+| rowspan="3" | {{date|2018|08|07}}
+|
+* Have fun!
+|-
+| Pre-release 0.9-002
+|
+* Disabled the (broken) update checker
+|-
+| Pre-release 0.9-003
+|
+* Fixed the 'error code 2' bug when extract dpkgdb-base bootstrap
+|-
+| Pre-release 0.9-004
+| rowspan="2" | {{date|2018|08|14}}
+|
+* Switched to ldrestart instead of respring after jailbreaking - this will fix tweaks such as NO PLS RECOVERY (although expect longer respring times after initially jailbreaking)
+* Improved the pspawn proc blacklist
+|-
+| Pre-release 0.9-005
+|
+* Fixes the respring button not working for some users (oops)
+|-
+| Pre-release 0.9-006
+| {{date|2018|09|10}}
+|
+* Fixes jailbreakd failing to launch on older 10.x kernels (10.0->10.1.x ish) 
+* Code tidy & improvements
+|-
+| Pre-release 0.9-007
+| {{date|2018|09|27}}
+|
+* Fixed random freezes (still some minor issues to go, but should be much more stable now)
+|}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 10]]
+[[Category:Semi-untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:iOS Software]]

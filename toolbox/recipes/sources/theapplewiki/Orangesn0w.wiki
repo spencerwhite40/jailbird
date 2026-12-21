@@ -1,0 +1,33 @@
+Source: https://theapplewiki.com/wiki/Orangesn0w
+Revision: 213277 (2024-03-23T14:51:16Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+
+{{Infobox software
+| name                   = orangesn0w
+| title                  = orangesn0w
+| screenshot             = 
+| caption                = 
+| author                 = EveryApplesPro
+| developer              = 
+| released               = {{Start date|2013|11|28|df=yes}}
+| discontinued           = yes
+| latest release version = 
+| latest release date    = 
+| operating system       = 
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = [https://web.archive.org/web/20201010180529/sites.google.com/site/iostechhelping/ios/downloads Archived tutorial/downloads]
+}}
+
+orangesn0w is a [[tethered jailbreak]] for iOS 7.1 beta 1 on the [[iPhone 4]].
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 7]]
+[[Category:Tethered Jailbreaks]]

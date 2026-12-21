@@ -1,0 +1,50 @@
+Source: https://theapplewiki.com/wiki/QuickPwn
+Revision: 293292 (2025-05-07T21:48:24Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+ | logo                   = [[File:Pwnapple.png|128px]]
+ | screenshot             = QuickPwn Mac.png
+ | caption                = QuickPwn 1.0 on Mac OS X
+ | developer              = [[iPhone Dev Team]]
+ | released               = ?
+ | discontinued           = yes
+ | latest release version = 
+ | operating system       = {{plainlist|
+* [[macOS]]
+* [[Windows]]
+}}
+ | replaced_by            = [[redsn0w]]
+ | genre                  = Jailbreaking tool
+ | license                = [[wikipedia:Freeware|Freeware]]
+}}
+
+'''QuickPwn''' (codenamed "Pwnmetheus") was a program from the [[iPhone Dev Team]] that allowed people to quickly [[jailbreak]] their iPhoneOS 2.0 - 2.2.1 devices. Initially, it was only available as a Windows CLI tool, but [[User:Poorlad|poorlad]] created a GUI shortly afterwards. Later, a Mac OS X GUI was also released.
+
+The name was exploited (as "QuickPWN") by <code>quickpwn.com</code>, so the decision was made to discontinue QuickPwn in favor of [[redsn0w]].
+
+== Screenshots ==
+{{gallery
+ | title = Screenshots of QuickPwn 2.2-1
+ | File:Jailbreak1.jpg | Device detection
+ | File:Jailbreak2.jpg | Browse for firmware
+ | File:Jailbreak3.jpg | Firmware selected
+ | File:Jailbreak4.jpg | Select settings
+ | File:Jailbreak5.jpg | Preparing to Pwn
+ | File:Jailbreak6.jpg | Entering Recovery Mode
+ | File:Jailbreak7.jpg | Uploading ramdisk
+ | File:Jailbreak8.jpg | Finished
+}}
+
+== External Links ==
+* [https://mega.nz/folder/k4FAXCIB#Fk7pxs6ikYzL3YBvAGX5ig/folder/50lHETyB Unofficial download mirror (The Legacy Archives)]
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 2]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Windows Software]]

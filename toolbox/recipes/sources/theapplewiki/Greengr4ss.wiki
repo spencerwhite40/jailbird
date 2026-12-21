@@ -1,0 +1,35 @@
+Source: https://theapplewiki.com/wiki/Greengr4ss
+Revision: 351275 (2026-11-07T19:35:49Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+| name                   = Greengr4ss
+| title                  = Greengr4ss
+| screenshot             = 
+| caption                = 
+| author                 = posixninja
+| developer              = 
+| released               = {{Start date|2009|03|10|df=yes}}
+| discontinued           = yes
+| latest release version = 
+| latest release date    = 
+| operating system       = [[Windows]], [[macOS]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = [http://web.archive.org/web/20090314040717/http://www.ipodtouchfans.com/forums/showthread.php?t=155813 Archived tutorial]
+}}
+
+Greengr4ss is a [[untethered jailbreak]] for [[iPhone OS]] 2.2.1, specifically for the [[iPod2,1|iPod touch (2nd generation)]], packaged as a command-line utility.
+
+It makes use of the [[24kPwn]] exploit and the [[ARM7 Go]] exploit (uploaded via a specific [[DFU Mode|DFU]] image). 
+
+Additionally, it uses [[redsn0w Lite]] as a base. 
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 2]]
+[[Category:Untethered Jailbreaks]]

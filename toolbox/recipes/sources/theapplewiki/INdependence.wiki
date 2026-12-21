@@ -1,0 +1,38 @@
+Source: https://theapplewiki.com/wiki/INdependence
+Revision: 343467 (2026-08-10T05:34:59Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{DISPLAYTITLE:iNdependence}}
+
+{{Infobox software
+| name                   = iNdependence
+| title                  = iNdependence
+| logo                   = [[File:INdependence Icon.png|alt=The icon of the iNdependence jailbreak for iPhone OS 1.]]
+| screenshot             = 
+| caption                = 
+| author                 = operator@dialectro.com
+| developer              = 
+| released               = {{Start date|2007|09|06|df=yes}}
+| discontinued           = yes
+| latest release version = 1.4
+| latest release date    = {{Start date and age|2008|04|08|df=yes}}
+| operating system       = [[macOS]]
+| language               = [[wikipedia:English|English]]
+| license                = [[wikipedia:GNU_General_Public_License#Version_2|GPL v2]]
+| genre                  = Jailbreaking
+| repo                   = https://code.google.com/archive/p/independence/
+}}
+
+iNdependence is a Cocoa-based application for [[Mac OS X]] which provides an easy-to-use interface for [[jailbreak|jailbreaking]], [[hacktivation]], SSH installation, and managing ringtones, wallpapers, and applications for [[iPhone OS]] 1.x on the original [[iPhone]] and [[iPod touch]]. It is open source under the GNU v2 license.
+
+The source code for interacting with the iPhone has been broken out into a library (<code>libPhoneInteraction</code>) so that it can be easily reused by other applications.
+
+==External links==
+* [https://code.google.com/archive/p/independence/ Official site]
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Untethered Jailbreaks]]

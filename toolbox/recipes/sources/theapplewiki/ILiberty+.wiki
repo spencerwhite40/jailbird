@@ -1,0 +1,60 @@
+Source: https://theapplewiki.com/wiki/ILiberty+
+Revision: 343436 (2026-08-09T17:37:10Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+{{Infobox software
+| name = iLiberty+
+| title = iLiberty+
+| logo = [[File:ILiberty+ Logo.png|iLiberty+]]
+| screenshot = [[File:ILiberty+.png|thumb|center|alt=A screenshot of iLiberty+ running on a Windows XP virtual machine.]]
+| caption = iLiberty+ running on Windows XP
+| author = George Zhu
+| released = {{start date and age|2008|03|26}}
+| discontinued = yes
+| latest release version =
+| latest release date =
+| repo = 
+| operating system       = {{plainlist|
+* [[Windows]]
+* [[Mac OS X]]
+}}
+| size = 
+| language = 
+| genre = Jailbreaking
+| license = 
+| website = 
+}}
+
+iLiberty+ is a universal GUI tool to jailbreak, activate and as unlock firmwares 1.1.4 and earlier. It also has some extra functionalities.
+
+iLiberty was first developed as a personal tool for [http://george.insideiphone.com/ George Zhu] {{webarchive|url=https://web.archive.org/web/20080904164232/http://george.insideiphone.com/ |date=1220546552 }} himself. However, it later integrated [[iPlus]] (a CLI utility developed by AViegas) and became a public tool, and its name was changed to iLiberty+. 
+
+Features of iLiberty+ include:
+
+* Full range of iPhone hacking, including but not limited to jailbreaking, activation, unlocking, 3rd party application installation, etc.
+* Fully script-driven, allow unlimited external payloads
+* iPod touch support (jailbreak and application installation)
+* Directly download missing payloads in GUI
+* Proxy support for payloads download
+* Support both Installer and Cydia
+* Automatic online update
+
+iLiberty+ is available on both Windows as well as Mac OS X (named iLibertyX). The main developers are George Zhu, AViegas, francis, and pepijin, with help from many others within the community.
+
+==External Links==
+* [https://web.archive.org/web/20080329172358/http://ipluspwns.com/?q=node/144 Archive of message board discussing the release of iLiberty+ for Windows]
+* [https://web.archive.org/web/20080402204021/http://ipluspwns.com/?q=node/149 Archive of message board discussing the release of iLiberty+ for Mac]
+* [https://web.archive.org/web/20120101122455/http://iliberty.insideiphone.com/Setup/iLibertySetup_1.3.0.113.exe iLiberty 1.3.0 for Windows]
+* [https://web.archive.org/web/20170226073503/http://modmyi.com/files/iLibertyX.dmg Archive of iLibertyX for Mac OSX hosted by modmyi]
+
+[[Category:Hacking Software]]
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Windows Software]]

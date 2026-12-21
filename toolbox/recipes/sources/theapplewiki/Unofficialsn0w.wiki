@@ -1,0 +1,40 @@
+Source: https://theapplewiki.com/wiki/Unofficialsn0w
+Revision: 351274 (2026-11-07T19:25:45Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+
+{{stub|jailbreaking}}
+
+{{Infobox software
+| name                   = unofficialsn0w
+| title                  = unofficialsn0w
+| screenshot             = File:Unofficialsn0w_screenshot.jpg
+| screenshot alt         = A screenshot of unofficialsn0w running on Windows 7.
+| caption                = 
+| author                 = cyw00d
+| developer              = 
+| released               = {{Start date|2009|02|01|df=yes}}
+| discontinued           = yes
+| latest release version = 1.7
+| latest release date    = {{Start date and age|2009|02|14|df=yes}}
+| operating system       = [[Windows]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = [https://web.archive.org/web/20090303040858/http://ipodtouchfans.com/forums/showthread.php?t=138578 Archived release thread]
+}}
+
+unofficialsn0w is a [[tethered jailbreak]] for [[iPhone OS]] 2.2.1, specifically for the [[iPod2,1|iPod touch (2nd generation)]].
+
+It makes use of the [[ARM7 Go]]<ref>https://www.youtube.com/watch?v=O-5FQrRWs00</ref> exploit (uploaded via a patched [[DFU Mode|DFU]] image), which then allows the user to restore the device with a custom IPSW.
+
+== References ==
+
+{{reflist}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 2]]
+[[Category:Tethered Jailbreaks]]

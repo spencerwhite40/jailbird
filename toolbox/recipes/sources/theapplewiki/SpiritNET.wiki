@@ -1,0 +1,31 @@
+Source: https://theapplewiki.com/wiki/SpiritNET
+Revision: 213307 (2024-03-23T21:42:23Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+| name                   = SpiritNET
+| title                  = SpiritNET
+| screenshot             = 
+| caption                = 
+| author                 = 
+| developer              = InvoxiPlayGames
+| released               = {{Start date|2021|04|13|df=yes}}
+| discontinued           =
+| latest release version = 
+| latest release date    = 
+| operating system       = [[Windows]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = {{URL|https://invoxiplaygames.uk/projects/spiritnet/}}
+}}
+
+SpiritNET is a derivative of the [[Spirit]] jailbreak designed to run on modern Windows versions.
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 3]]
+[[Category:Untethered Jailbreaks]]

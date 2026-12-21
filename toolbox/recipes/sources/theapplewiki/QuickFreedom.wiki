@@ -1,0 +1,123 @@
+Source: https://theapplewiki.com/wiki/QuickFreedom
+Revision: 350854 (2026-11-02T03:04:19Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+| name                   = QuickFreedom
+| title                  = QuickFreedom
+| logo                   = QuickFreedom_Icon.png
+| screenshot             = QuickFreedom_Screenshot.png
+| caption                = A screenshot of the QuickFreedom jailbreak for [[iPhone OS]] 2.2.1 for the [[iPod touch (2nd generation)]], running on [[Windows]].
+| author                 = dancool999
+| developer              = 
+| released               = {{Start date|2009|03|11|df=yes}}
+| discontinued           = yes
+| latest release version = 2.0 beta
+| latest release date    = {{Start date and age|2009|07|01|df=yes}}
+| operating system       = [[Windows]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = [https://web.archive.org/web/20100325064859/http://quickfreedom.com/index.php Archived website]
+}}
+
+QuickFreedom, formerly QuickTether, was the first<ref>https://www.idownloadblog.com/2009/03/11/ipod-touch-2g-full-jailbreak-pc-tutorial/</ref> [[untethered]] jailbreak for the [[iPod touch (2nd generation)]] on [[iPhone OS]] 2.2.1 and [[iPhone OS]] 3.0, using the [[24kpwn]] exploit.
+
+It was advertised to support [[Windows]] XP and Vista.
+
+Advertised features include:
+* Easy to use 5-step process to jailbreak your [[iPhone OS]] 2.2.1 on the [[iPod touch (2nd generation)]]
+* Using custom boot and recovery logos
+* Changing logos without full restore
+* Installing [[Cydia]] and [[Icy]] (on 2.0 Beta) or [[Installer.app|Installer]] (Optional)
+* Full [[DFU Mode|DFU]] instructions for pre-jailbreak
+* iPod recognition of current connection state
+
+== Screenshots ==
+{{gallery
+ | title = Screenshots of QuickFreedom 1.2 Beta
+ | File:QuickFreedom Main Page.png | Main page
+ | File:QuickFreedom Custom Firmware Page.png | Custom firmware page
+ | File:QuickFreedom Boot Logo Page.png | Custom boot logo page
+}}
+
+== Release History ==
+QuickFreedom started off as QuickTether, a [[tethered_jailbreak|tethered]] jailbreak, with a planned 1.1 release being scrapped due to the release of an untether method<ref>https://web.archive.org/web/20090322085910/http://ipod2g.info/blog/2009/03/untethered.html</ref>.
+
+=== QuickTether ===
+{| class="wikitable"
+! Version
+! Date
+! Changes
+|-
+| 1.0.0 Beta<ref>https://web.archive.org/web/20090311090940/http://ipod2g.info/blog/2009/03/quicktether-beta-released.html</ref>
+| {{date|2009|03|01}}
+|
+*
+* Download QuickTether 1.0.0 Beta today!
+|-
+| 1.0.1<ref>https://web.archive.org/web/20090311030622/http://ipod2g.info/blog/2009/03/101-finished.html</ref>
+| {{date|2009|03|04}}
+|
+*
+* Just as a side note, Custom Recovery Logos are NOT possible due to signature checks done. However, boot logos work just fine :)
+|}
+
+=== QuickFreedom ===
+{| class="wikitable"
+! Version
+! Date
+! Changes
+|-
+| 1.1<ref>https://web.archive.org/web/20090314014725/http://ipod2g.info/blog/2009/03/quickfreedom-110-release.html</ref>
+| {{date|2009|03|11}}
+|
+*
+* Now you can have an untethered iPod 2G!
+* Please note this will format your iPod on restore so be sure to back everything up :)
+|-
+| 1.1.1<ref>https://web.archive.org/web/20090525060723/http://ipod2g.info/blog/2009/03/111-released.html</ref>
+| {{date|2009|03|12}}
+|
+*
+* 1% error - this will actually work not for people who had the 1% error, please wait a little while and it should start creating the firmware
+* LIBUSB Step 3/4 fix for x64 bit machines
+* Help added for Step-By-Step Tutorial and Instructions for Custom Boot Logo
+* Pre-Jailbreak slight adjustment to fix replugging.
+* LIBUSB installation detection slight fix
+|-
+| 1.2<ref>https://web.archive.org/web/20090803033022/http://ipod2g.info/blog/2009/03/version-12-release.html</ref>
+| {{date|2009|03|31}}
+|
+*
+* Change boot logo without full restore (Does not erase anything) - Select Already Jailbroken
+* New creation process
+* Displays custom boot logos
+* Improved copying and checking
+* Automatic recovery mode
+* Ultra-Fast Logo change
+|-
+| 2.0 Beta<ref>https://web.archive.org/web/20090801052041/http://ipod2g.info/blog/2009/07/quickfreedom-20-beta.html</ref>
+| {{date|2009|07|01}}
+|
+*
+* With QuickFreedom 2.0 Beta you can jailbreak your iPod Touch 2G wth 3.0 firmware.
+* I have not tested iPod 1G, iPhone or iPhone 3G. Make sure you have upgraded to the 3.0 firmware before using QuickFreedom 2.0 Beta. Remember this is a Beta and custom ipsw creation, boot logo changing, etc are not available until a later date.
+|}
+QuickFreedom was announced as End-of-Life on {{date|2009|08|25}}<ref>https://web.archive.org/web/20111129175015/http://ipod2g.info/blog/2009/08/end-of-quickfreedom.html</ref>.
+
+== References ==
+
+{{reflist}}
+
+== External Links ==
+* [https://www.instructables.com/Let-Us-Begin/ Tutorial for using QuickFreedom]
+* [https://www.youtube.com/watch?v=1rx4OO8Rw8U Video tutorial showing QuickFreedom running on Windows]
+* [https://web.archive.org/web/20090314040712/http://ipodtouchfans.com/forums/showthread.php?t=155875 Archived release thread]
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 2]]
+[[Category:Jailbreaks for iPhone OS 3]]
+[[Category:Untethered Jailbreaks]]

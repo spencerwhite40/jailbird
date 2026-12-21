@@ -1,0 +1,37 @@
+Source: https://theapplewiki.com/wiki/Untetherizer
+Revision: 350847 (2026-11-02T01:05:36Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+| name                   = Untetherizer
+| title                  = Untetherizer
+| logo                   = Untetherizer_icon.png
+| screenshot             = 
+| screenshot alt         =
+| author                 = Jaikob
+| developer              = 
+| released               = {{Start date|2009|03|13|df=yes}}
+| discontinued           = yes
+| latest release version = 2.0.6 beta
+| latest release date    = {{Start date and age|2009|04|13|df=yes}}
+| operating system       = [[macOS]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = [https://web.archive.org/web/20090519061823/http://www.ipodtouchfans.com/forums/showthread.php?t=157735 Archived release thread]
+}}
+
+{{stub|jailbreaking}}
+
+Untetherizer was an early [[untethered]] jailbreak for the [[iPod touch (2nd generation)]], using the [[24kpwn]] exploit, as a [[macOS]] counterpart to [[QuickFreedom]].
+
+It was based on [[redsn0w Lite]], with it using the [[ARM7 Go]] payload to jailbreak the device.
+
+== External links ==
+* [https://www.youtube.com/watch?v=wCT1KUjrB_g Video showing Untetherizer running on Mac OS X]
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 2]]
+[[Category:Untethered Jailbreaks]]

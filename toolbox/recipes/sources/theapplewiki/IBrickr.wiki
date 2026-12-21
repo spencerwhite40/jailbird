@@ -1,0 +1,90 @@
+Source: https://theapplewiki.com/wiki/IBrickr
+Revision: 343433 (2026-08-09T16:59:19Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+{{Infobox software
+| name = iBrickr
+| title = iBrickr
+| logo = [[Image:iBrickr Logo.png|iBrickr]]
+| screenshot = [[File:IBrickr 0.91.png|thumb|center|alt=iBrickr 0.91 running on a Windows XP virtual machine with an iPod touch 1st generation on iPhone OS 1.1.5 connected.]]
+| caption = iBrickr running on Windows XP
+| author = Nate True
+| released = {{Start date|2007|08|17|df=yes}} (0.7)
+| discontinued = yes
+| latest release version = Special 1.1.3 jailbreak edition
+| latest release date = {{Start date and age|2008|01|24|df=yes}}
+| repo = 
+| operating system = Windows, Mac OS X
+| size = 
+| language = 
+| genre = Jailbreaking
+| license = 
+| website = [https://web.archive.org/web/20090203191753/http://cre.ations.net/creation/ibrickr Archived website]
+}}
+
+iBrickr was a [[jailbreak]] for iPhone OS 1.0.x, which utilized [[Restore Mode]] for the jailbreak. Developed by [[Nate True]], it was able to install [[PXL File Format|PXL packages]] and custom ringtones. Version 0.9 introduced a feature to guide the user through a 1.1.1 to 1.0.2 [[Firmware downgrading|downgrade]].
+
+iBrickr was later retooled for the initial 1.1.3 jailbreak, excluding the aforementioned features. This implementation of the [[Soft Upgrade]] jailbreak method required a jailbroken installation of iPhone OS 1.1.1 or 1.1.2 on an [[iPhone]]. 
+
+Nate True was kicked out of the [[iPhone Dev Team]] after its release.
+
+== Technical Details ==
+iBrickr relies on the [[AFC|Apple File Conduit]] protocol to communicate with the device. If the device does not have an [[AFC#AFC2|Apple File Conduit "2"]] patch enabled (performed by some jailbreak tools such as [[iLiberty+]]), iBrickr will prompt the user to "Free your iPhone."
+
+A notable feature of iBrickr is its ability to install [[PXL File Format|PXL packages]] onto the device. This feature is found in iBrickr's "Applications" tab. Upon a fresh install of iPhone OS 1, never jailbroken with iBrickr or a different tool that provides <code>PXLdaemon</code> (such as [[ZiPhone]]), iBrickr will prompt the user to install the daemon. Once the daemon is installed, the user will be able to install and remove applications from the device. 
+
+== Release History ==
+{| class="wikitable"
+! Version
+! Changes
+|-
+! 0.5
+|
+* Custom sound management (make custom lock/unlock sounds, keyboard sound, etc) and file management
+|-
+! 0.6
+|
+* Adds support for jailbreaking in iPhone 1.0.2 firmware.
+|-
+! 0.7
+|
+* Replaces the Install Application button with "Browse Applications" - clicking an app icon in Browse will download and install it to your phone in one step.
+* Add integrated management for NES ROMs, Voice notes, and EBooks for the Books application.
+|-
+! 0.8
+|
+* Lets you upload multiple files at a time (for NES ROMs and File view only for now).
+* Lets you add ringtones without modifying your phone.
+* '''NOTE:''' Unmodded ringtone manager will cease to work properly when iTunes begins letting you buy ringtones.
+|-
+! 0.9
+|
+* Adds a guide through the process of downgrading a phone from 1.1.1 to 1.0.2. '''Note''' that this will not debrick phones that were unlocked before the upgrade.
+* Firmware download options are optimized, no more accidental restores.
+|-
+! 0.91
+|
+* Fixes the <code>iphoneinterface</code> crashing bug when installing applications.
+|-
+|}
+
+==External Links==
+* [https://web.archive.org/web/20090203191753/http://cre.ations.net/creation/ibrickr iBrickr info, with changelog up to v 0.91]
+* [https://web.archive.org/web/20090203191753/http://ibrickr.com/downloads/ibrickr_v0.91.zip iBrickr 0.91]
+* [https://web.archive.org/web/20090208193056/http://pxl.ibrickr.com/ iBrickr PXL repo]
+* [https://web.archive.org/web/20071011005549/http://iphone.exploit.org/pxl/ The exploit.org PXL repository]
+* [https://web.archive.org/web/20100105110134/http://cre.ations.net/blog/post/iphone-113-jailbreak-released iBrickr 1.1.3 Jailbreak info]
+* [https://web.archive.org/web/20141218041745/http://devices.natetrue.com/iphone/ibrickr-jb113.zip iBrickr 1.1.3 Jailbreak]
+* [https://web.archive.org/web/20141218041753/http://devices.natetrue.com/iphone/jb113.dmg Mac 1.1.3 package maker]
+* [https://code.google.com/archive/p/pxl Archive of PXL repository including the source code for PXLdaemon]
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Windows Software]]

@@ -1,0 +1,38 @@
+Source: https://theapplewiki.com/wiki/IDemocracy
+Revision: 343464 (2026-08-10T05:08:05Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+
+{{Infobox software
+| name                   = iDemocracy
+| title                  = iDemocracy
+| logo                   = [[File:IDemocracy Mac.png|thumb|center|alt=Icon of "iDemocracy 3.0 - Mac OS X Leopard FIXED," extracted from the binary.]]
+| screenshot             = 
+| caption                = 
+| author                 = Drakenza
+| developer              = 
+| released               = {{Start date and age|2007|10|20}}
+| discontinued           = yes
+| latest release version = 3.0
+| latest release date    = {{Start date and age|2008|05|04}}
+| operating system       = [[Windows]], [[macOS]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| repo                   = https://code.google.com/archive/p/idemocracy/
+}}
+
+iDemocracy is an [[untethered jailbreak]] for [[iPhone OS]] 1.1.1-1.1.4. It interfaced with the [[iPHUC]] utility to jailbreak the aforementioned devices.
+
+It utilized the [[Ramdisk Hack]], a common method of jailbreaking [[iPhone OS]] 1 devices. 
+
+It installed [[Installer.app]] onto the device.
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Untethered Jailbreaks]]

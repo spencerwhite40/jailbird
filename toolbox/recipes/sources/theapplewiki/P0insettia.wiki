@@ -1,0 +1,33 @@
+Source: https://theapplewiki.com/wiki/P0insettia
+Revision: 213280 (2024-03-23T14:59:27Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+
+{{Infobox software
+| name                   = p0insettia
+| title                  = p0insettia
+| screenshot             = 
+| caption                = 
+| author                 = dora2ios
+| developer              = 
+| released               = {{Start date|2021|11|17|df=yes}}
+| discontinued           = yes
+| latest release version = 
+| latest release date    = 
+| operating system       = [[iOS]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| repo                   = https://github.com/dora2ios/p0insettia
+}}
+
+p0insettia was a [[semi-untethered jailbreak]] for the [[iPhone 5]] on iOS 10.3.4.
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 10]]
+[[Category:Semi-untethered Jailbreaks]]

@@ -1,0 +1,47 @@
+Source: https://theapplewiki.com/wiki/AppTapp_Installer
+Revision: 343458 (2026-08-10T04:03:26Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{about|the jailbreak tool|the Installer package manager|Installer.app|other uses|Installer}}
+
+{{Infobox software
+ | name                   = AppTapp Installer
+ | title                  = AppTapp Installer
+ | logo                   = AppTapp icon.png
+ | screenshot             = [[File:AppTapp Installer.png|thumb|center|alt=A screenshot of AppTapp Installer taken on Mac OS X 10.4.]]
+ | caption                = AppTapp Installer running on [[Mac OS X]]
+ | developer              = [[Nullriver|Nullriver, Inc.]]
+ | released               = {{Start date and age|2007|08|27|df=yes}}<ref>https://www.intomobile.com/2007/08/27/nullrivers-apptappinstaller-makes-installing-the-iphone-installer-a-breeze/</ref>
+ | discontinued           = yes
+ | latest release version = 3.1
+ | latest release date    = {{Start date and age|2007|09|08|df=yes}}
+ | operating system       = [[macOS]], [[Windows]]
+ | language               = English
+ | genre                  = Jailbreaking
+ | website                = 
+}}
+
+'''AppTapp''' was one of the first [[jailbreak]] tools for the [[iPhone]], for iPhone OS 1.0.0-1.0.2. It works by downloading the [[firmware]] file for the version selected, extracting the [[Restore Ramdisk|restore ramdisk]] and [[kernelcache]], patching them, and uploading them and a new <code>[[Filesystem:/private/etc/fstab|fstab]]</code> as a payload to the [[iPhone]]. This file was only two lines long:
+
+<syntaxhighlight lang="text">
+/dev/disk0s1 / hfs rw 0 1
+/dev/disk0s2 /private/var hfs rw,noexec 0 2
+</syntaxhighlight>
+
+==External links==
+* [https://web.archive.org/web/20071010215432/http://www.nullriver.com/~zigzag/AppTappInstaller.zip Archived macOS download]
+* [https://web.archive.org/web/20071010215444/http://www.nullriver.com/~adam/AppTappInstaller.exe Archived Windows download]
+
+==References==
+{{reflist}}
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]

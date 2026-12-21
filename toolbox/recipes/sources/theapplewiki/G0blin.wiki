@@ -1,0 +1,53 @@
+Source: https://theapplewiki.com/wiki/G0blin
+Revision: 296233 (2025-07-01T01:01:12Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}{{Infobox software
+| name                   = g0blin
+| title                  = g0blin
+| logo                   = [[File:G0blin Logo.png|128px]]
+| developer              = [https://twitter.com/sticktron sticktron]
+| released               = {{Start date|2018|01|13|df=yes}}
+| discontinued           = {{Start date|2018|03|02|df=yes}}
+| latest release version = RC2
+| latest release date    = {{Start date and age|2018|01|29|df=yes}}
+| operating system       = iOS
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = [https://g0blin.sticktron.net/ g0blin.sticktron.net]
+}}
+'''g0blin''' is a [[semi-untethered jailbreak]] for 64-bit [[A7]]-[[A9]] devices running iOS 10.3.x. g0blin works by sideloading an IPA using tools like [[Cydia Impactor]]. g0blin is no longer updated due to the release of the more stable [[doubleH3lix]]<ref>https://twitter.com/sticktron/status/969596100234526720</ref>.
+
+=== Version Change Log ===
+{| class="wikitable"
+|-
+! Version
+! Date
+! Changes
+|-
+| <s>RC0</s>
+| <s>{{date|2018|01|13}}</s>
+| <s>Initial release</s>
+|-
+| RC1
+| {{date|2018|01|13}}
+| fixed bad math on execve patch
+|-
+| RC2
+| {{date|2018|01|29}}
+| 
+* fix respring panic
+* uninstalls dropbear, you can install OpenSSH instead
+* fix Cydia icon not always appearing
+* supports more device/OS version combos
+|}
+
+== References ==
+<references />
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Semi-untethered Jailbreaks]]
+[[Category:Jailbreaks for iOS 10]]

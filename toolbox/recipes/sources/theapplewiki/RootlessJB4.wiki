@@ -1,0 +1,33 @@
+Source: https://theapplewiki.com/wiki/RootlessJB4
+Revision: 213708 (2024-04-12T15:33:26Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+
+{{Infobox software
+| name                   = rootlessJB4
+| title                  = rootlessJB4
+| screenshot             = 
+| caption                = 
+| author                 =
+| developer              = brandonplank
+| released               = {{Start date|2020|02|21|df=yes}}
+| discontinued           = yes
+| latest release version = RC.2.1
+| latest release date    = {{Start date and age|2020|07|15|df=yes}}
+| operating system       = [[iOS]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| repo                   = https://github.com/brandonplank/rootlessJB4
+}}
+
+rootlessJB4 was a [[semi-untethered jailbreak]] for iOS 12.0-12.4.8. Notably, unlike all other jailbreaks of the time, it was the first truly [[rootless]] jailbreak, which means that it did not install any files in the system partition. However, because of its early release date, it did not support the Procursus-developed rootless package format that would become standard in iOS 15 and later jailbreaks (since it had not yet been invented) and thus tweak support for this jailbreak was extremely limited.
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 12]]
+[[Category:Semi-untethered Jailbreaks]]

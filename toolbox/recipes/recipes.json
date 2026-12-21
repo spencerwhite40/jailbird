@@ -13,36 +13,64 @@
    "kind": "jailbreak",
    "tool": "ayakurume",
    "jailbreak_type": "semi-tethered",
-   "via_safari": false,
-   "website": "https://github.com/dora2-iOS/ayakurume",
-   "latest_version": "1.0",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "research_only",
+   "status_reason": "WIP developer-only iOS 15 checkm8 jailbreak; tested only on iPhone 6s 15.7.1 and driven by SSHRD_Script + manual bootstrap.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/repos/dora2-iOS_ayakurume/README.md",
+     "quote": "WIP developer only iOS 15 jailbreak for checkm8 devices"
+    },
+    {
+     "file": "toolbox/recipes/sources/repos/dora2-iOS_ayakurume/README.md",
+     "quote": "iPhone 6s (iPhone8,1/N71AP) 15.7.1"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://github.com/dora2-iOS/ayakurume",
+   "latest_version": "1.0",
+   "appledb_notes": null
   },
   {
    "id": "jb-bakera1n",
    "kind": "jailbreak",
    "tool": "bakera1n",
    "jailbreak_type": "semi-tethered",
-   "via_safari": false,
-   "website": "https://kok3shidoll.web.app/bakera1n.html",
-   "latest_version": "v3.0.0-131d74d8",
-   "appledb_notes": "Compatible with A8(X) - A11 devices. A11 devices cannot use a passcode, Touch ID, Face ID, or Apple Pay in a jailbroken state, and must have never had a password after restoring on iOS 16. NOTE: This is a developer-oriented jailbreak, end users are recommended to use palera1n instead.",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "research_only",
+   "status_reason": "Developer-only checkm8 jailbreak (iOS 15.0-17.2) built on checkra1n 0.1337.x; newer versions rootless-only. palera1n is the user-facing equivalent.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Bakera1n.wiki",
+     "quote": "This tool is only intended for use by developers"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Bakera1n.wiki",
+     "quote": "the passcode must be disabled while in a jailbroken state"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://kok3shidoll.web.app/bakera1n.html",
+   "latest_version": "v3.0.0-131d74d8",
+   "appledb_notes": "Compatible with A8(X) - A11 devices. A11 devices cannot use a passcode, Touch ID, Face ID, or Apple Pay in a jailbroken state, and must have never had a password after restoring on iOS 16. NOTE: This is a developer-oriented jailbreak, end users are recommended to use palera1n instead."
   },
   {
    "id": "jb-def1nit3lyn0taja1lbr3aktool-installing-notajb",
@@ -1846,54 +1874,96 @@
    "kind": "jailbreak",
    "tool": "Fugu15",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://github.com/pinauten/Fugu15",
-   "latest_version": "1.0",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "research_only",
+   "status_reason": "Developer jailbreak for arm64e iOS 15-15.4.1: requires Xcode 14.1, a DRM'd App Store IPA and a self-hosted HTTPS server, and has no tweak injection. Dopamine (its successor) is the user route.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/repos/pinauten_Fugu15/README.md",
+     "quote": "Make sure you have Xcode ~~13/14~~ 14.1 installed"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Fugu15.wiki",
+     "quote": "It does not support tweak injection"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://github.com/pinauten/Fugu15",
+   "latest_version": "1.0",
+   "appledb_notes": null
   },
   {
    "id": "jb-kfund",
    "kind": "jailbreak",
    "tool": "kfund",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://github.com/wh1te4ever/kfund",
-   "latest_version": "1.0",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "research_only",
+   "status_reason": "Post-exploitation toolkit on kfd (iOS/iPadOS 16.0-16.6.1): resolution/supervise tweaks, not a jailbreak with a bootstrap.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/repos/wh1te4ever_kfund/README.md",
+     "quote": "kfund (Post-Exploitation)"
+    },
+    {
+     "file": "toolbox/recipes/sources/repos/wh1te4ever_kfund/README.md",
+     "quote": "iOS/iPadOS 16.0-16.6.1"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://github.com/wh1te4ever/kfund",
+   "latest_version": "1.0",
+   "appledb_notes": null
   },
   {
    "id": "jb-4039",
    "kind": "jailbreak",
    "tool": "4039",
    "jailbreak_type": "tethered",
-   "via_safari": false,
-   "website": "https://pastebin.com/cJMVL3Ce",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "research_only",
+   "status_reason": "SSH-only tethered jailbreak for iPhoneOS 1.1 on iPod touch; no app launching (1.1.1 SpringBoard patches don't work on 1.1). Distribution was a pastebin; no archived binary in the vault.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/4039.wiki",
+     "quote": "is a tethered iPhoneOS 1.1 jailbreak for the iPod touch"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/4039.wiki",
+     "quote": "the only way to launch 3rd-party apps on it is via SSH"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://pastebin.com/cJMVL3Ce",
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-absinthe-installing-absinthe",
@@ -2041,20 +2111,92 @@
   {
    "id": "jb-ac1dsn0w",
    "kind": "jailbreak",
-   "tool": "Ac1dsn0w",
+   "tool": "Ac1dSn0w",
    "jailbreak_type": "tethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "Beta 2",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Pwn Dev Team macOS tool, tethered iOS 5.0/5.0.1 on iPad, iPhone 3GS, iPhone 4, iPod touch 4. Boots without an IPSW because it embeds Apple code, which led to DMCA pulls: no archived binary in the vault.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Mac OS X",
+     "host_os": [
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get Ac1dSn0w Beta 2 for Mac OS X from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch Ac1dSn0w Beta 2 (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Put the device in DFU mode when the tool asks: device off and plugged in, hold Power 3 s, then Power+Home 10 s, release Power and keep holding Home until the tool sees DFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak' and leave the device connected until Ac1dSn0w Beta 2 reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Tethered: run Ac1dSn0w's boot option with the device in DFU after every reboot",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "No vault copy (pulled over embedded Apple code). redsn0w 0.9.15b3 covers the same devices and versions."
+    }
+   ],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Ac1dSn0w.wiki",
+     "quote": "from the Pwn Dev Team for iOS 5.0 and 5.0.1 on the iPad, iPhone 3GS, iPhone 4 and iPod touch (4th generation)"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Ac1dSn0w.wiki",
+     "quote": "operating system       = macOS"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Ac1dSn0w.wiki",
+     "quote": "directly embedding Apple code in their program"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": "Beta 2",
+   "appledb_notes": null
   },
   {
    "id": "jb-amethyst-installing-amethyst",
@@ -2461,18 +2603,97 @@
    "kind": "jailbreak",
    "tool": "AppTapp Installer",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "iPhone OS 1.0.0-1.0.2. The tool downloads the firmware, patches the restore ramdisk and kernelcache and uploads them; steps follow that flow.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
-   "requirements": [],
-   "notices": []
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
+   "requirements": [
+    {
+     "text": "iPhone (1st generation) or iPod touch on iPhone OS 1.0.0-1.0.2",
+     "links": []
+    },
+    {
+     "text": "Windows XP-era or PPC/Intel Mac OS X 10.4 host",
+     "links": []
+    }
+   ],
+   "variants": [
+    {
+     "name": "Windows or Mac OS X",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get AppTapp Installer for Windows/Mac OS X from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch AppTapp Installer (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable; activated device on 1.0-1.0.2",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak (select the device's firmware version)' and leave the device connected until AppTapp Installer reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "The tool fetches the IPSW, patches the ramdisk/kernel and pushes them; wait for the device to reboot",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "Confirm Installer.app on the home screen",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 2
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/AppTapp_Installer.wiki",
+     "quote": "for iPhone OS 1.0.0-1.0.2"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/AppTapp_Installer.wiki",
+     "quote": "It works by downloading the firmware file for the version selected"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-aquila-installing-aquila",
@@ -2853,36 +3074,188 @@
    "kind": "jailbreak",
    "tool": "blackra1n",
    "jailbreak_type": "tethered",
-   "via_safari": false,
-   "website": "http://www.blackra1n.com",
-   "latest_version": "RC3",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "geohot one-click for all devices on 3.1-3.1.2; tethered on new-bootrom devices. Press 'make it ra1n' again if it doesn't boot.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows or Mac OS X",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get blackra1n for the host from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch blackra1n (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Make it ra1n' and leave the device connected until blackra1n reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "If the device doesn't boot, press 'make it ra1n' again (tethered units)",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "Open the blackra1n app on the device and install Cydia",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 2
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Blackra1n.wiki",
+     "quote": "It jailbreaks all devices on 3.1, 3.1.1 and 3.1.2"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Blackra1n.wiki",
+     "quote": "plug in your iDevice and press \"Make it ra1n\""
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Blackra1n.wiki",
+     "quote": "If is does not boot, just press \"make it ra1n\" again"
+    }
+   ],
+   "via_safari": false,
+   "website": "http://www.blackra1n.com",
+   "latest_version": "RC3",
+   "appledb_notes": null
   },
   {
    "id": "jb-breezy",
    "kind": "jailbreak",
    "tool": "Breezy",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://code.google.com/archive/p/pxl/wikis/Breezy.wiki",
-   "latest_version": "20070908",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Mac counterpart to iBrickr for iPhone OS 1.0.x; needs the firmware file path for the jailbreak.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
-   "requirements": [],
-   "notices": []
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
+   "requirements": [
+    {
+     "text": "iPhone (1st generation) on iPhone OS 1.0.x",
+     "links": []
+    },
+    {
+     "text": "Mac OS X 10.4-era (Breezy 1.1+ also runs on PPC)",
+     "links": []
+    }
+   ],
+   "variants": [
+    {
+     "name": "Mac OS X (PPC or Intel)",
+     "host_os": [
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get Breezy 1.1.1 for Mac OS X from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch Breezy 1.1.1 (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak' and leave the device connected until Breezy 1.1.1 reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Point Breezy at the matching iPhone OS 1.0.x IPSW when asked",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "Wait for the restore-mode jailbreak to finish and the iPhone to reboot",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 2
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Breezy.wiki",
+     "quote": "Breezy was one of the first jailbreaks for iPhone OS 1.0.x"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Breezy.wiki",
+     "quote": "Made it so that the firmware path is only required when doing a jailbreak"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://code.google.com/archive/p/pxl/wikis/Breezy.wiki",
+   "latest_version": "20070908",
+   "appledb_notes": null
   },
   {
    "id": "jb-carbon-using-carbon",
@@ -3411,36 +3784,160 @@
    "kind": "jailbreak",
    "tool": "cinject",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://sites.google.com/a/iphone-dev.com/files/home/",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "iPhone Dev Team CLI that installs the Rocky Racoon untether on iOS 5.1.1 (for Windows users, since Absinthe was macOS-only at the time).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows or Mac OS X",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Device on iOS 5.1.1 already jailbroken (tethered/Absinthe) or follow cinject's README for a clean install",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Get cinject 0.5.4 and its README from the vault; run it from a terminal as the README shows",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Reboot: the Rocky Racoon untether should boot jailbroken",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 1,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "Absinthe 2.0.4 (greenpois0n) does the same job with a GUI on Windows/Mac/Linux."
+    }
+   ],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Cinject.wiki",
+     "quote": "used to install the Rocky Racoon untethered jailbreak on iOS 5.1.1"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Cinject.wiki",
+     "quote": "It is made available for macOS and Windows"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://sites.google.com/a/iphone-dev.com/files/home/",
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-coalfire",
    "kind": "jailbreak",
    "tool": "Coalfire",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://github.com/Coalfire-Research/iOS-11.1.2-15B202-Jailbreak",
-   "latest_version": "0.3c",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "iOS 11.1.2 (15B202) EXACTLY; sideload and leave the app running.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "IPA sideload",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get the Coalfire IPA from the vault (manifest.json) or its archived official link, and check its SHA-256",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Sideload the IPA with Sideloadly (Windows/macOS) or AltStore, signed with an Apple ID. The tool's original instructions used Cydia Impactor; any IPA installer works",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "On the device: Settings > General > Device Management (iOS 15+: VPN & Device Management) > trust the developer certificate",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Open Coalfire and tap 'Jailbreak'. Keep the screen on and the device on power until it resprings or reboots",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Leave the app running afterwards (closing it causes code-signing problems)",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "After every reboot, open Coalfire and run it again (semi-untethered). A free Apple ID signature expires after 7 days: re-sideload before then",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 4,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/repos/Coalfire-Research_iOS-11.1.2-15B202-Jailbreak/README.md",
+     "quote": "If you don't have this *exact* version it won't work for you"
+    },
+    {
+     "file": "toolbox/recipes/sources/repos/Coalfire-Research_iOS-11.1.2-15B202-Jailbreak/README.md",
+     "quote": "It is recommended to sideload the app, and leave it running"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://github.com/Coalfire-Research/iOS-11.1.2-15B202-Jailbreak",
+   "latest_version": "0.3c",
+   "appledb_notes": null
   },
   {
    "id": "jb-daibutsu-installing-daibutsu",
@@ -3720,20 +4217,75 @@
    "kind": "jailbreak",
    "tool": "doubleh3lix",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://doubleh3lix.tihmstar.net/",
-   "latest_version": "RC8",
-   "appledb_notes": "Present within TotallyNotSpyware",
-   "guide_name": "Using doubleh3lix (Sideloaded)",
+   "status": "authored_from_doc",
+   "status_reason": "64-bit iOS 10.x (h3lix family by tihmstar); sideloaded IPA.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "post_install_package_manager": "cydia",
-   "status": "needs_authoring",
-   "status_reason": "Guide /using-doubleh3lix-ipa not found in ios.cfw.guide en_US",
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "IPA sideload",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get the doubleH3lix IPA from the vault (manifest.json) or its archived official link, and check its SHA-256",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Sideload the IPA with Sideloadly (Windows/macOS) or AltStore, signed with an Apple ID. The tool's original instructions used Cydia Impactor; any IPA installer works",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "On the device: Settings > General > Device Management (iOS 15+: VPN & Device Management) > trust the developer certificate",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Open doubleH3lix and tap 'Jailbreak'. Keep the screen on and the device on power until it resprings or reboots",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "After every reboot, open doubleH3lix and run it again (semi-untethered). A free Apple ID signature expires after 7 days: re-sideload before then",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 3,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/G0blin.wiki",
+     "quote": "due to the release of the more stable doubleH3lix"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://doubleh3lix.tihmstar.net/",
+   "latest_version": "RC8",
+   "appledb_notes": "Present within TotallyNotSpyware"
   },
   {
    "id": "jb-electra-installing-electra",
@@ -4568,54 +5120,236 @@
    "kind": "jailbreak",
    "tool": "extra_recipe",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://yalu.qwertyoruiop.com/",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "extra_recipe+yaluX for iPhone 7/7 Plus on iOS 10.0-10.1.1 (IPA from qwertyoruiop's site).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "IPA sideload",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get the extra_recipe IPA from the vault (manifest.json) or its archived official link, and check its SHA-256",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Sideload the IPA with Sideloadly (Windows/macOS) or AltStore, signed with an Apple ID. The tool's original instructions used Cydia Impactor; any IPA installer works",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "On the device: Settings > General > Device Management (iOS 15+: VPN & Device Management) > trust the developer certificate",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Open extra_recipe and tap 'go'. Keep the screen on and the device on power until it resprings or reboots",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "After every reboot, open extra_recipe and run it again (semi-untethered). A free Apple ID signature expires after 7 days: re-sideload before then",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 3,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Yalu.wiki",
+     "quote": "extra_recipe (10.0-10.1.1 for iPhone 7)"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://yalu.qwertyoruiop.com/",
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-fugu",
    "kind": "jailbreak",
    "tool": "Fugu",
    "jailbreak_type": "semi-tethered",
-   "via_safari": false,
-   "website": "https://github.com/LinusHenze/Fugu",
-   "latest_version": "0.4",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Linus Henze's open-source checkm8 tool: A10/A10X on iOS 13.0-13.5.1, macOS. Run `Fugu iStrap` in DFU; may need several tries (re-enter DFU after 4 failures). Developer-oriented.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "macOS",
+     "host_os": [
+      "macos"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get Fugu ONLY from github.com/LinusHenze/Fugu (prebuilt release or build with Xcode + brew llvm binutils)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Put the device in DFU mode",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Run `Fugu iStrap` in Terminal; repeat if needed, re-entering DFU after the 4th failure",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Sileo, SSH and Substitute install automatically. Semi-tethered: repeat from step 2 after every reboot",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 1,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/repos/LinusHenze_Fugu/README.md",
+     "quote": "Currently, the iPad Pro (2017, every size) and iPhone 7 are the only officially supported devices (on iOS 13 - 13.5.1)"
+    },
+    {
+     "file": "toolbox/recipes/sources/repos/LinusHenze_Fugu/README.md",
+     "quote": "Fugu iStrap"
+    },
+    {
+     "file": "toolbox/recipes/sources/repos/LinusHenze_Fugu/README.md",
+     "quote": "If it won't work after the 4th try, enter DFU mode again"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://github.com/LinusHenze/Fugu",
+   "latest_version": "0.4",
+   "appledb_notes": null
   },
   {
    "id": "jb-g0blin",
    "kind": "jailbreak",
    "tool": "g0blin",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "RC2",
-   "appledb_notes": "Abandoned and superceded by doubleh3lix",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "64-bit A7-A9 on iOS 10.3.x; sideloaded IPA; superseded by doubleH3lix.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "IPA sideload",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get the g0blin RC2 IPA from the vault (manifest.json) or its archived official link, and check its SHA-256",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Sideload the IPA with Sideloadly (Windows/macOS) or AltStore, signed with an Apple ID. The tool's original instructions used Cydia Impactor; any IPA installer works",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "On the device: Settings > General > Device Management (iOS 15+: VPN & Device Management) > trust the developer certificate",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Open g0blin RC2 and tap 'go'. Keep the screen on and the device on power until it resprings or reboots",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "After every reboot, open g0blin RC2 and run it again (semi-untethered). A free Apple ID signature expires after 7 days: re-sideload before then",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 3,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "doubleH3lix is the more stable choice for the same devices."
+    }
+   ],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/G0blin.wiki",
+     "quote": "semi-untethered jailbreak for 64-bit A7-A9 devices running iOS 10.3.x"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/G0blin.wiki",
+     "quote": "g0blin works by sideloading an IPA using tools like Cydia Impactor"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": "RC2",
+   "appledb_notes": "Abandoned and superceded by doubleh3lix"
   },
   {
    "id": "jb-g1lbertjb-installing-g1lbertjb",
@@ -4753,54 +5487,233 @@
    "kind": "jailbreak",
    "tool": "Geeksn0w",
    "jailbreak_type": "semi-tethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "2.9.1",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "iPhone 4 only on iOS 7.1.x (limera1n, A4). Windows only; needs 32-bit Java (JDK) and .NET; does NOT need iTunes.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Install 32-bit JDK and .NET Framework",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Get Geeksn0w for Windows from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Close iTunes/Finder sync. Launch Geeksn0w (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Put the device in DFU mode when the tool asks: device off and plugged in, hold Power 3 s, then Power+Home 10 s, release Power and keep holding Home until the tool sees DFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Click 'Jailbreak' and leave the device connected until Geeksn0w reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "Semi-tethered: after a reboot, run Geeksn0w's boot option again to boot jailbroken",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 4,
+      "device_user": 1,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Geeksn0w.wiki",
+     "quote": "Geeksn0w is a semi-tethered jailbreak for the iPhone 4 on iOS 7.1.x"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Geeksn0w.wiki",
+     "quote": "Geeksn0w requires Java Development Kit for 32-bit PCs and .NET Framework"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Geeksn0w.wiki",
+     "quote": "Geeksn0w does not need iTunes to be installed"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": "2.9.1",
+   "appledb_notes": null
   },
   {
    "id": "jb-greeng0blin",
    "kind": "jailbreak",
    "tool": "greeng0blin",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "1.1",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "tvOS 10.2.2 (Apple TV 4/HD).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "IPA sideload (tvOS)",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get the greeng0blin IPA",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Sideload to the Apple TV with Xcode (wireless pairing) or Sideloadly with a developer account",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Open greeng0blin on the Apple TV and run it; re-run after reboots",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Greeng0blin.wiki",
+     "quote": "supporting tvOS 10.2.2"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": "1.1",
+   "appledb_notes": null
   },
   {
    "id": "jb-greengr4ss",
    "kind": "jailbreak",
    "tool": "greengr4ss",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "http://web.archive.org/web/20090314040717/http://www.ipodtouchfans.com/forums/showthread.php?t=155813",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "CLI for iPod touch 2G on 2.2.1, using 24kPwn + ARM7 Go via a specific DFU image, based on redsn0w Lite.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows or Mac OS X",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get greengr4ss and the iPod touch 2G 2.2.1 IPSW (firmware_links.json)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Put the device in DFU mode when the tool asks: device off and plugged in, hold Power 3 s, then Power+Home 10 s, release Power and keep holding Home until the tool sees DFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Run greengr4ss from a terminal and follow its prompts; it uploads the DFU image and restores",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Device reboots untethered (old bootrom iPod touch 2G only: 24kPwn)",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 1,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "24kPwn only exists on old-bootrom iPod touch 2G (ModelNumber not 'MC')."
+    }
+   ],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Greengr4ss.wiki",
+     "quote": "specifically for the iPod touch (2nd generation), packaged as a command-line utility"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Greengr4ss.wiki",
+     "quote": "It makes use of the 24kPwn exploit and the ARM7 Go exploit"
+    }
+   ],
+   "via_safari": false,
+   "website": "http://web.archive.org/web/20090314040717/http://www.ipodtouchfans.com/forums/showthread.php?t=155813",
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-greenpois0n-installing-greenpois0n",
@@ -5617,108 +6530,502 @@
    "kind": "jailbreak",
    "tool": "iBrickr",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://theapplewiki.com/wiki/IBrickr",
-   "latest_version": "v0.91",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "iPhone OS 1.0.x via Restore Mode; talks AFC and prompts 'Free your iPhone' if AFC2 isn't present.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
-   "requirements": [],
-   "notices": []
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
+   "requirements": [
+    {
+     "text": "iPhone (1st generation) on 1.0.x (iBrickr 0.9 also guides a 1.1.1 -> 1.0.2 downgrade)",
+     "links": []
+    }
+   ],
+   "variants": [
+    {
+     "name": "Windows",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get iBrickr for Windows from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch iBrickr (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable (iTunes 7.x installed for its device driver)",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Free your iPhone' and leave the device connected until iBrickr reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "iBrickr puts the device in Restore Mode, patches it and reboots it",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "Use the Applications tab afterwards to install PXL packages",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 2
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/IBrickr.wiki",
+     "quote": "was a jailbreak for iPhone OS 1.0.x, which utilized Restore Mode"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/IBrickr.wiki",
+     "quote": "iBrickr will prompt the user to \"Free your iPhone.\""
+    }
+   ],
+   "via_safari": false,
+   "website": "https://theapplewiki.com/wiki/IBrickr",
+   "latest_version": "v0.91",
+   "appledb_notes": null
   },
   {
    "id": "jb-idemocracy",
    "kind": "jailbreak",
    "tool": "iDemocracy",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://code.google.com/archive/p/idemocracy/",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "iPhone OS 1.1.1-1.1.4 Ramdisk Hack via iPHUC; installs Installer.app.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows or macOS",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get iDemocracy for Windows/Mac OS X from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch iDemocracy (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak' and leave the device connected until iDemocracy reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Wait for the Ramdisk Hack to run and the device to reboot",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "Confirm Installer.app on the home screen",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 2
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/IDemocracy.wiki",
+     "quote": "is an untethered jailbreak for iPhone OS 1.1.1-1.1.4"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/IDemocracy.wiki",
+     "quote": "It installed Installer.app onto the device"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://code.google.com/archive/p/idemocracy/",
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-ijailbreak",
    "kind": "jailbreak",
    "tool": "iJailbreak",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://code.google.com/archive/p/ijailbreak/",
-   "latest_version": "0.5.4",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Mac, iPhone/iPod touch 1st gen on 1.1.1-1.1.4; enables SSH through iPHUC.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Mac OS X",
+     "host_os": [
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get iJailbreak for Mac OS X from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch iJailbreak (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak' and leave the device connected until iJailbreak reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Wait for it to finish and reboot the device",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "Connect over SSH (root / alpine on iPhone OS 1) to confirm",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 2
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/IJailbreak.wiki",
+     "quote": "on iPhone OS 1.1.1-1.1.4"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/IJailbreak.wiki",
+     "quote": "It interfaces with iPHUC to enable SSH on the device"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://code.google.com/archive/p/ijailbreak/",
+   "latest_version": "0.5.4",
+   "appledb_notes": null
   },
   {
    "id": "jb-iliberty",
    "kind": "jailbreak",
    "tool": "iLiberty+",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "1.3.0.113 (Windows)\n1.6_RC3 (OS X)",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Script-driven GUI for firmware 1.1.4 and earlier (iLibertyX on Mac); downloads payloads itself.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows (iLiberty+) or Mac OS X (iLibertyX)",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get iLiberty+ for Windows / Mac OS X (iLibertyX) from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch iLiberty+ (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak (choose Installer and/or Cydia payloads)' and leave the device connected until iLiberty+ reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Let it download any missing payloads",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "Wait for the device to reboot",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 2
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/ILiberty+.wiki",
+     "quote": "is a universal GUI tool to jailbreak, activate and as unlock firmwares 1.1.4 and earlier"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/ILiberty+.wiki",
+     "quote": "Directly download missing payloads in GUI"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": "1.3.0.113 (Windows)\n1.6_RC3 (OS X)",
+   "appledb_notes": null
   },
   {
    "id": "jb-independence",
    "kind": "jailbreak",
    "tool": "iNdependence",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://code.google.com/archive/p/independence/",
-   "latest_version": "1.4",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Cocoa app for iPhone OS 1.x: jailbreak, activation, SSH, ringtones/apps.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Mac OS X",
+     "host_os": [
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get iNdependence for Mac OS X from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch iNdependence (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak' and leave the device connected until iNdependence reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Use the SSH tab to install SSH if you need shell access",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/INdependence.wiki",
+     "quote": "is a Cocoa-based application for Mac OS X which provides an easy-to-use interface for jailbreaking"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://code.google.com/archive/p/independence/",
+   "latest_version": "1.4",
+   "appledb_notes": null
   },
   {
    "id": "jb-iplus",
    "kind": "jailbreak",
    "tool": "iPlus",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://web.archive.org/web/20080308130917/http://www.hackint0sh.org/forum/showthread.php?t=32926",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Command-line jailbreak for the 8GB iPhone on 1.1.4 (later folded into iLiberty+, which is the GUI way to run it).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows or Mac OS X",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Prefer iLiberty+ (it bundles iPlus with a GUI); otherwise get the iPlus CLI from the vault",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable (iPhone 1st gen 8GB on 1.1.4)",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Run iPlus from a terminal and follow its prompts until the device reboots",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/IPlus.wiki",
+     "quote": "command-line untethered jailbreak for the 8GB iPhone on iPhone OS 1.1.4"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/IPlus.wiki",
+     "quote": "This tool was later integrated into iLiberty+"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://web.archive.org/web/20080308130917/http://www.hackint0sh.org/forum/showthread.php?t=32926",
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-jailbreakme-2-0-using-jailbreakme-star",
@@ -6131,36 +7438,99 @@
    "kind": "jailbreak",
    "tool": "JailbreakMe AppSnapp",
    "jailbreak_type": "untethered",
-   "via_safari": true,
-   "website": null,
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Safari jailbreak for iPhone OS 1.1.1: a libTiff TIFF exploit that also installs Installer.app and patches the hole. Needs the archived page served to the device.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Safari on the device",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Serve the archived AppSnapp page and TIFF from a computer on the same Wi-Fi over plain HTTP (iPhone OS 1 Safari can't use modern HTTPS)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "On the device, open Safari to the hosted page and tap 'Install AppSnapp'",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Wait while Safari closes and the device installs Installer.app",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 2,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "Page assets are not in the vault yet."
+    }
+   ],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/AppSnapp.wiki",
+     "quote": "for iPhone OS 1.1.1"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/AppSnapp.wiki",
+     "quote": "an \"Install AppSnapp\" button appears"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/AppSnapp.wiki",
+     "quote": "loads a TIFF file that exploits a libTiff vulnerability"
+    }
+   ],
+   "via_safari": true,
+   "website": null,
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-jbme",
    "kind": "jailbreak",
    "tool": "JBMe",
    "jailbreak_type": "semi-untethered",
-   "via_safari": true,
-   "website": "https://jbme.qwertyoruiop.com/",
-   "latest_version": null,
-   "appledb_notes": "Can only rejailbreak already jailbroken devices jailbroken with Pangu933 or kok3shi",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "research_only",
+   "status_reason": "qwertyoruiop's jbme.qwertyoruiop.com web front for yalu-era jailbreaks; no archived page or binary documented. Use yalu102/Meridian/h3lix for the same versions.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [],
+   "notices": [],
+   "facts": [],
+   "via_safari": true,
+   "website": "https://jbme.qwertyoruiop.com/",
+   "latest_version": null,
+   "appledb_notes": "Can only rejailbreak already jailbroken devices jailbroken with Pangu933 or kok3shi"
   },
   {
    "id": "jb-kok3shi9-installing-kok3shi9",
@@ -6503,18 +7873,85 @@
    "kind": "jailbreak",
    "tool": "LiberiOS",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "http://newosxbook.com/liberios/",
-   "latest_version": "11.0.3",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "iOS 11.0-11.1.2, QiLin; 'dev' jailbreak: no Cydia, Levin's binaries in /jb; use /jb/makeMeAtHome.sh to set paths.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "IPA sideload",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get the LiberiOS IPA from the vault (manifest.json) or its archived official link, and check its SHA-256",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Sideload the IPA with Sideloadly (Windows/macOS) or AltStore, signed with an Apple ID. The tool's original instructions used Cydia Impactor; any IPA installer works",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "On the device: Settings > General > Device Management (iOS 15+: VPN & Device Management) > trust the developer certificate",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Open LiberiOS and tap 'Jailbreak'. Keep the screen on and the device on power until it resprings or reboots",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Connect over SSH and run /jb/makeMeAtHome.sh to put the /jb tools on your PATH",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "After every reboot, open LiberiOS and run it again (semi-untethered). A free Apple ID signature expires after 7 days: re-sideload before then",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 4,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/LiberiOS.wiki",
+     "quote": "for devices running iOS 11.0 - 11.1.2"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/LiberiOS.wiki",
+     "quote": "use <code>/jb/makeMeAtHome.sh</code>"
+    }
+   ],
+   "via_safari": false,
+   "website": "http://newosxbook.com/liberios/",
+   "latest_version": "11.0.3",
+   "appledb_notes": null
   },
   {
    "id": "jb-libertv-installing-libertv",
@@ -6860,18 +8297,75 @@
    "kind": "jailbreak",
    "tool": "mach_portal",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://yalu.qwertyoruiop.com/",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Ian Beer's mach_portal + yalu for iOS 10.1-10.1.1 (yalu beta IPA).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "IPA sideload",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get the mach_portal+yalu IPA from the vault (manifest.json) or its archived official link, and check its SHA-256",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Sideload the IPA with Sideloadly (Windows/macOS) or AltStore, signed with an Apple ID. The tool's original instructions used Cydia Impactor; any IPA installer works",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "On the device: Settings > General > Device Management (iOS 15+: VPN & Device Management) > trust the developer certificate",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Open mach_portal+yalu and tap 'go'. Keep the screen on and the device on power until it resprings or reboots",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "After every reboot, open mach_portal+yalu and run it again (semi-untethered). A free Apple ID signature expires after 7 days: re-sideload before then",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 3,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Yalu.wiki",
+     "quote": "supporting some devices running iOS 10.1-10.1.1"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://yalu.qwertyoruiop.com/",
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-meridian-using-tns",
@@ -7000,38 +8494,186 @@
    "kind": "jailbreak",
    "tool": "Meridian",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://meridian.sparkes.zone/",
-   "latest_version": "0.9-007",
-   "appledb_notes": "Redirects to TotallyNotSpyware when pressing the jailbreak button on the Meridian website. Present within TotallyNotSpyware.",
-   "guide_name": "Using Meridian (Sideloaded)",
+   "status": "authored_from_doc",
+   "status_reason": "All 64-bit iOS 10.0-10.3.3; IPA sideload or TotallyNotSpyware in Safari. If Cydia/bootstrap breaks, use LukeZGD's MeridianFix.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "post_install_package_manager": "cydia",
-   "status": "needs_authoring",
-   "status_reason": "Guide /using-meridian-ipa not found in ios.cfw.guide en_US",
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "IPA sideload",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get the Meridian IPA from the vault (manifest.json) or its archived official link, and check its SHA-256",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Sideload the IPA with Sideloadly (Windows/macOS) or AltStore, signed with an Apple ID. The tool's original instructions used Cydia Impactor; any IPA installer works",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "On the device: Settings > General > Device Management (iOS 15+: VPN & Device Management) > trust the developer certificate",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Open Meridian and tap 'go'. Keep the screen on and the device on power until it resprings or reboots",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "After every reboot, open Meridian and run it again (semi-untethered). A free Apple ID signature expires after 7 days: re-sideload before then",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 3,
+      "either": 0
+     }
+    },
+    {
+     "name": "Safari (TotallyNotSpyware)",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Serve the archived TotallyNotSpyware site (toolbox/web-jailbreaks) on the LAN over HTTP, or open the live site if it still works",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "On the device open it in Safari, choose Meridian, and follow the prompts",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Meridian.wiki",
+     "quote": "semi-untethered jailbreak for all 64-bit devices running iOS 10.0-10.3.3"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Meridian.wiki",
+     "quote": "Meridian works by sideloading an IPA using Cydia Impactor or using TotallyNotSpyware through Safari"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Meridian.wiki",
+     "quote": "LukeZGD created the MeridianFix fork"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://meridian.sparkes.zone/",
+   "latest_version": "0.9-007",
+   "appledb_notes": "Redirects to TotallyNotSpyware when pressing the jailbreak button on the Meridian website. Present within TotallyNotSpyware."
   },
   {
    "id": "jb-mineekjb",
    "kind": "jailbreak",
    "tool": "mineekJB",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://mineek.github.io/mineekJB/",
-   "latest_version": "1.0",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "iPad mini 2, iPad Air or iPhone 5s on iOS 10.3.3.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "IPA sideload",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get the mineekJB IPA from the vault (manifest.json) or its archived official link, and check its SHA-256",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Sideload the IPA with Sideloadly (Windows/macOS) or AltStore, signed with an Apple ID. The tool's original instructions used Cydia Impactor; any IPA installer works",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "On the device: Settings > General > Device Management (iOS 15+: VPN & Device Management) > trust the developer certificate",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Open mineekJB and tap 'Jailbreak'. Keep the screen on and the device on power until it resprings or reboots",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "After every reboot, open mineekJB and run it again (semi-untethered). A free Apple ID signature expires after 7 days: re-sideload before then",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 3,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/MineekJB.wiki",
+     "quote": "[[iPhone 5s]] running iOS 10.3.3"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://mineek.github.io/mineekJB/",
+   "latest_version": "1.0",
+   "appledb_notes": null
   },
   {
    "id": "jb-odyssey-installing-odyssey",
@@ -7404,36 +9046,151 @@
    "kind": "jailbreak",
    "tool": "orangesn0w",
    "jailbreak_type": "tethered",
-   "via_safari": false,
-   "website": "https://sites.google.com/site/iostechhelping/ios/downloads",
-   "latest_version": null,
-   "appledb_notes": "iPhone 4 only",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "iPhone 4 on iOS 7.1 beta 1 only.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get orangesn0w for Windows from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch orangesn0w (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Put the device in DFU mode when the tool asks: device off and plugged in, hold Power 3 s, then Power+Home 10 s, release Power and keep holding Home until the tool sees DFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak' and leave the device connected until orangesn0w reports it's done",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Orangesn0w.wiki",
+     "quote": "is a tethered jailbreak for iOS 7.1 beta 1 on the iPhone 4"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://sites.google.com/site/iostechhelping/ios/downloads",
+   "latest_version": null,
+   "appledb_notes": "iPhone 4 only"
   },
   {
    "id": "jb-p0insettia",
    "kind": "jailbreak",
    "tool": "p0insettia",
-   "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://dora2ios.web.app/p0insettia.html",
-   "latest_version": "1.0 beta 1",
-   "appledb_notes": "iPhone 5 only",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "jailbreak_type": "semi-tethered",
+   "status": "authored_from_doc",
+   "status_reason": "iPhone 5 on iOS 10.3.4 via checkm8 (macOS 10.13+ Intel); semi-untethered reloader IPA after a first semi-tethered jailbreak. Package from https://dora2ios.github.io/repo.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "macOS (Intel, 10.13+)",
+     "host_os": [
+      "macos"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Build or get p0insettia (git clone --recursive, ./build.sh all) on an Intel Mac",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Put the iPhone 5 in DFU and run the semi-tethered boot from build/",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Optional semi-untethered: sideload the p0insettia reloader IPA and run it after reboots",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Add https://dora2ios.github.io/repo in Cydia for the jailbreak package",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 2,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "For an untethered iOS 10 on iPhone 5 with iOS 7.1.x blobs, Legacy iOS Kit points to p0insettia plus."
+    }
+   ],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/repos/dora2-iOS_p0insettia/README.md",
+     "quote": "iPhone 5 (N41/N42) - iOS 10.3.4"
+    },
+    {
+     "file": "toolbox/recipes/sources/repos/dora2-iOS_p0insettia/README.md",
+     "quote": "macOS 10.13 (or later?) (intel/x86_64)"
+    },
+    {
+     "file": "toolbox/recipes/sources/repos/dora2-iOS_p0insettia/README.md",
+     "quote": "you need to jailbreak your device with \"semi-tethered jailbreak\" first"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://dora2ios.web.app/p0insettia.html",
+   "latest_version": "1.0 beta 1",
+   "appledb_notes": "iPhone 5 only"
   },
   {
    "id": "jb-p0laris-installing-p0laris",
@@ -8360,18 +10117,74 @@
    "kind": "jailbreak",
    "tool": "Pangu8",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "1.2.1 (Windows)\n1.0.0 (macOS)",
-   "appledb_notes": "Not Functional (Dead Servers)",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "All devices on iOS 8.0-8.1 except Apple TV; 1.1.0+ installs Cydia by default.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows or macOS",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get Pangu8 (latest 1.2.x) for Windows/macOS from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch Pangu8 (latest 1.2.x) (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable; turn off Find My iPhone and set Airplane Mode",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Start Jailbreak' and leave the device connected until Pangu8 (latest 1.2.x) reports it's done",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Pangu8.wiki",
+     "quote": "is an untethered jailbreak for all devices on iOS 8.0 through 8.1, except the Apple TV"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Pangu8.wiki",
+     "quote": "version 1.1.0 was released to fix the remaining bugs and include Cydia by default"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": "1.2.1 (Windows)\n1.0.0 (macOS)",
+   "appledb_notes": "Not Functional (Dead Servers)"
   },
   {
    "id": "jb-pangu9-installing-pangu9",
@@ -9105,54 +10918,227 @@
    "kind": "jailbreak",
    "tool": "PPJailbreak",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": null,
-   "appledb_notes": "Not Functional on OTA updated devices",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "iOS 8.0-8.4 all devices (not Apple TV/Watch); a later release repackages yalu for 10.0.1-10.2 (64-bit except iPhone 7).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows or macOS",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get PPJailbreak for Windows/macOS from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch PPJailbreak (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable; Find My iPhone off, passcode off",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Start' and leave the device connected until PPJailbreak reports it's done",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/PPJailbreak.wiki",
+     "quote": "is an untethered jailbreak for all devices on iOS 8.0-8.4"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/PPJailbreak.wiki",
+     "quote": "For iOS 10.0.1-10.2, all 64-bit devices are supported except iPhone 7"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": null,
+   "appledb_notes": "Not Functional on OTA updated devices"
   },
   {
    "id": "jb-purplera1n",
    "kind": "jailbreak",
    "tool": "purplera1n",
-   "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "RC2a",
-   "appledb_notes": "Only supports iPhone 3GS",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "jailbreak_type": "tethered",
+   "status": "authored_from_doc",
+   "status_reason": "One-click for iPhone, 3GS, iPod touch 1/2 on iPhone OS 3.0 only (iBoot env var overflow). Tethered on 3GS.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows or Mac OS X",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get purplera1n for the host from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch purplera1n (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable; purplera1n puts it into Recovery Mode itself",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'make it ra1n' and leave the device connected until purplera1n reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Tap the purplera1n icon on the device to install Cydia",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Purplera1n.wiki",
+     "quote": "on iPhone OS 3.0 only (not 3.0.1 or later)"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Purplera1n.wiki",
+     "quote": "purplera1n sends the enter recovery commands using MobileDevice Framework"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": "RC2a",
+   "appledb_notes": "Only supports iPhone 3GS"
   },
   {
    "id": "jb-pusher",
    "kind": "jailbreak",
    "tool": "Pusher",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://web.archive.org/web/20090204000703/http://ripdev.com/pusher/",
-   "latest_version": "1.1",
-   "appledb_notes": "Only supports iPhone and iPhone 3G",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "RiPDev macOS jailbreak for iPhone/iPhone 3G on 2.0.2-2.2.1.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Mac OS X",
+     "host_os": [
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get Pusher for Mac OS X from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch Pusher (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Put the device in DFU mode when the tool asks: device off and plugged in, hold Power 3 s, then Power+Home 10 s, release Power and keep holding Home until the tool sees DFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak' and leave the device connected until Pusher reports it's done",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Pusher.wiki",
+     "quote": "Pusher was an iPhone OS 2.0.2-2.2.1 jailbreak for iPhone and iPhone 3G"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://web.archive.org/web/20090204000703/http://ripdev.com/pusher/",
+   "latest_version": "1.1",
+   "appledb_notes": "Only supports iPhone and iPhone 3G"
   },
   {
    "id": "jb-pwnagetool-installing-pwnagetool",
@@ -9327,144 +11313,600 @@
    "kind": "jailbreak",
    "tool": "QuickFreedom",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://web.archive.org/web/20090314040712/http://ipodtouchfans.com/forums/showthread.php?t=155875",
-   "latest_version": "200Beta",
-   "appledb_notes": "Only supports iPod touch (2nd generation)",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Windows (XP/Vista), iPod touch 2G on 2.2.1/3.0 via 24kpwn; 5-step process with DFU guide; installs Cydia/Icy/Installer.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows XP/Vista",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get QuickFreedom for Windows from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch QuickFreedom (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Put the device in DFU mode when the tool asks: device off and plugged in, hold Power 3 s, then Power+Home 10 s, release Power and keep holding Home until the tool sees DFU (QuickFreedom shows full DFU instructions)",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Start' and leave the device connected until QuickFreedom reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Choose Cydia/Icy/Installer when asked",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "Wait for the custom restore and reboot",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 2
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/QuickFreedom.wiki",
+     "quote": "the first untethered jailbreak for the iPod touch (2nd generation) on iPhone OS 2.2.1 and iPhone OS 3.0, using the 24kpwn exploit"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/QuickFreedom.wiki",
+     "quote": "Easy to use 5-step process"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://web.archive.org/web/20090314040712/http://ipodtouchfans.com/forums/showthread.php?t=155875",
+   "latest_version": "200Beta",
+   "appledb_notes": "Only supports iPod touch (2nd generation)"
   },
   {
    "id": "jb-quickpwn",
    "kind": "jailbreak",
    "tool": "QuickPwn",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "3.0 Beta 3",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "iPhone Dev Team tool for 2.0-2.2.1 (Windows, later Mac GUI); replaced by redsn0w.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows or Mac OS X",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get QuickPwn for the host from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch QuickPwn (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Put the device in DFU mode when the tool asks: device off and plugged in, hold Power 3 s, then Power+Home 10 s, release Power and keep holding Home until the tool sees DFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Next (select the device's IPSW when asked)' and leave the device connected until QuickPwn reports it's done",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "redsn0w covers the same devices/versions and is the better choice."
+    }
+   ],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/QuickPwn.wiki",
+     "quote": "allowed people to quickly jailbreak their iPhoneOS 2.0 - 2.2.1 devices"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/QuickPwn.wiki",
+     "quote": "replaced_by            = redsn0w"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": "3.0 Beta 3",
+   "appledb_notes": null
   },
   {
    "id": "jb-ragebreak",
    "kind": "jailbreak",
    "tool": "RageBreak",
    "jailbreak_type": "tethered",
-   "via_safari": false,
-   "website": "https://web.archive.org/web/20140216122014/http://ragemasta.com/jb.html",
-   "latest_version": "121",
-   "appledb_notes": "Only supports iPhone 4",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "iPhone 4 on iOS 7.0-7.0.5, Windows; deprecated by its author in favor of geeksn0w.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get RageBreak for Windows from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch RageBreak (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Put the device in DFU mode when the tool asks: device off and plugged in, hold Power 3 s, then Power+Home 10 s, release Power and keep holding Home until the tool sees DFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak' and leave the device connected until RageBreak reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Tethered: boot it with the computer after every reboot",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/RageBreak.wiki",
+     "quote": "for the iPhone 4 on iOS 7.0-7.0.5"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://web.archive.org/web/20140216122014/http://ragemasta.com/jb.html",
+   "latest_version": "121",
+   "appledb_notes": "Only supports iPhone 4"
   },
   {
    "id": "jb-redsn0w-lite",
    "kind": "jailbreak",
    "tool": "redsn0w Lite",
    "jailbreak_type": "tethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": null,
-   "appledb_notes": "Only supports iPod touch (2nd generation)",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "research_only",
+   "status_reason": "A payload, not a standalone tool: the Dev Team's ARM7 Go payload for iPod touch 2G 2.2.1, meant to be used inside a PwnageTool custom IPSW.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Redsn0w_Lite.wiki",
+     "quote": "It is meant to be used with PwnageTool to create a custom IPSW"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": null,
+   "appledb_notes": "Only supports iPod touch (2nd generation)"
   },
   {
    "id": "jb-redtool",
    "kind": "jailbreak",
    "tool": "redTool",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://web.archive.org/web/20090310150001/http://www.ipodtouchfans.com/forums/showthread.php?t=152387",
-   "latest_version": "1.0",
-   "appledb_notes": "Only supports iPod touch (2nd generation)",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Windows C# tool, iPod touch 2G (MB) on 2.2.1, untethered.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get redTool 1.01 for Windows from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch redTool 1.01 (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Put the device in DFU mode when the tool asks: device off and plugged in, hold Power 3 s, then Power+Home 10 s, release Power and keep holding Home until the tool sees DFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak' and leave the device connected until redTool 1.01 reports it's done",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/RedTool.wiki",
+     "quote": "redTool gives users an untethered jailbreak on the iPod touch (2nd generation MB) on 2.2.1"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://web.archive.org/web/20090310150001/http://www.ipodtouchfans.com/forums/showthread.php?t=152387",
+   "latest_version": "1.0",
+   "appledb_notes": "Only supports iPod touch (2nd generation)"
   },
   {
    "id": "jb-rootlessjb4",
    "kind": "jailbreak",
    "tool": "rootlessJB4",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://github.com/BrandonPlank/rootlessJB4",
-   "latest_version": "2.1",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "A7-A11 on iOS 12.0-12.4.8; rootless (no system-partition writes); pairs with the SailySandBoxed package manager IPA; binaries in /var/containers/Bundle/iosbinpack64.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "IPA sideload",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get the rootlessJB4 IPA from the vault (manifest.json) or its archived official link, and check its SHA-256",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Sideload the IPA with Sideloadly (Windows/macOS) or AltStore, signed with an Apple ID. The tool's original instructions used Cydia Impactor; any IPA installer works",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "On the device: Settings > General > Device Management (iOS 15+: VPN & Device Management) > trust the developer certificate",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Open rootlessJB4 and tap 'Jailbreak'. Keep the screen on and the device on power until it resprings or reboots",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Also sideload SailySandBoxed.ipa (its package manager)",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "After every reboot, open rootlessJB4 and run it again (semi-untethered). A free Apple ID signature expires after 7 days: re-sideload before then",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 4,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/repos/BrandonPlank_rootlessJB4/README.md",
+     "quote": "All A7-A11 devices"
+    },
+    {
+     "file": "toolbox/recipes/sources/repos/BrandonPlank_rootlessJB4/README.md",
+     "quote": "iOS 12.0 - 12.4.8"
+    },
+    {
+     "file": "toolbox/recipes/sources/repos/BrandonPlank_rootlessJB4/README.md",
+     "quote": "The SailySandBoxed.ipa should be installed as well as rootlessJB4.ipa"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://github.com/BrandonPlank/rootlessJB4",
+   "latest_version": "2.1",
+   "appledb_notes": null
   },
   {
    "id": "jb-sa-gon",
    "kind": "jailbreak",
    "tool": "Saïgon",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://web.archive.org/web/20180708221035/https://iabem97.github.io/saigon_website/",
-   "latest_version": "Beta 3",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Select 64-bit devices on iOS 10.2.1; sideloaded IPA (v0rtex since beta 3). Hold 'jailbreak' then tap again to reinstall Cydia.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "IPA sideload",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get the Saïgon IPA from the vault (manifest.json) or its archived official link, and check its SHA-256",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Sideload the IPA with Sideloadly (Windows/macOS) or AltStore, signed with an Apple ID. The tool's original instructions used Cydia Impactor; any IPA installer works",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "On the device: Settings > General > Device Management (iOS 15+: VPN & Device Management) > trust the developer certificate",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Open Saïgon and tap 'jailbreak'. Keep the screen on and the device on power until it resprings or reboots",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "After every reboot, open Saïgon and run it again (semi-untethered). A free Apple ID signature expires after 7 days: re-sideload before then",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 3,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Sa_gon.wiki",
+     "quote": "developed by cheesecakeufo"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Sa_gon.wiki",
+     "quote": "Saïgon works by sideloading an IPA using [[Cydia Impactor]]"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Sa_gon.wiki",
+     "quote": "Option to reinstall [[Cydia]] by holding 'jailbreak' button then tapping it again"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://web.archive.org/web/20180708221035/https://iabem97.github.io/saigon_website/",
+   "latest_version": "Beta 3",
+   "appledb_notes": null
   },
   {
    "id": "jb-sn0wbreeze",
    "kind": "jailbreak",
    "tool": "sn0wbreeze",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "2.9.14",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Windows custom-IPSW builder (XPwn GUI). Restoring custom firmware needs iTunes BEFORE 11.1 (11.1+ rehashes the firmware).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Install an iTunes older than 11.1 (custom IPSW restores fail on 11.1+)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Get sn0wbreeze and the device's stock IPSW; build a custom IPSW (Simple or Expert mode)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Put the device in pwned DFU with sn0wbreeze's iREB/DFU helper",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "In iTunes, Shift+click Restore and pick the custom IPSW",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Tethered builds only: boot with sn0wbreeze's tethered boot each time",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "Legacy iOS Kit's custom IPSW route replaces this on current hosts."
+    }
+   ],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Sn0wbreeze.wiki",
+     "quote": "is a tool used to create custom IPSWs to restore, similar to PwnageTool"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Sn0wbreeze.wiki",
+     "quote": "you will need a version of iTunes BEFORE 11.1"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": "2.9.14",
+   "appledb_notes": null
   },
   {
    "id": "jb-socket-installing-socket",
@@ -9812,72 +12254,273 @@
    "kind": "jailbreak",
    "tool": "Soft Upgrade",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "research_only",
+   "status_reason": "A method, not a tool: replacing system files from a jailbroken older firmware to 'upgrade' while staying jailbroken (used by the first 1.1.3 jailbreak, e.g. via iBrickr). Superseded by the Ramdisk Hack.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Soft_Upgrade.wiki",
+     "quote": "It was not strictly a jailbreak or exploit per se"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-spirit",
    "kind": "jailbreak",
    "tool": "Spirit",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "1.0",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Userland jailbreak for iOS 3.1.2-3.2 (Mac/Windows/Linux); needs iTunes 9.0+ and an activated device. Windows c0000005 error: run in Windows 98 compatibility mode.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows, Mac OS X or Linux",
+     "host_os": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Install iTunes 9.0 or newer (Windows/Mac)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Get Spirit for the host from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Close iTunes/Finder sync. Launch Spirit (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable; device must be activated",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Click 'Jailbreak' and leave the device connected until Spirit reports it's done",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "Windows error c0000005: set spirit.exe to Windows 98 compatibility mode and retry",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 4,
+      "device_user": 1,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Spirit.wiki",
+     "quote": "jailbreaks all devices running iOS 3.1.2 through 3.2"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Spirit.wiki",
+     "quote": "Spirit also requires iTunes 9.0 or greater"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Spirit.wiki",
+     "quote": "Since MobileBackup requires activation to be used, Spirit requires activation"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Spirit.wiki",
+     "quote": "Running Spirit in Compatibility Mode as Windows 98 will get around this"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": "1.0",
+   "appledb_notes": null
   },
   {
    "id": "jb-spiritnet",
    "kind": "jailbreak",
    "tool": "SpiritNET",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://invoxiplaygames.uk/projects/spiritnet/",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Spirit derivative that runs on modern Windows; same device/version scope as Spirit (3.1.2-3.2).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows 10/11",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get SpiritNET for Windows from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch SpiritNET (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable; device must be activated",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak' and leave the device connected until SpiritNET reports it's done",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/SpiritNET.wiki",
+     "quote": "SpiritNET is a derivative of the Spirit jailbreak designed to run on modern Windows versions"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://invoxiplaygames.uk/projects/spiritnet/",
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-taig",
    "kind": "jailbreak",
    "tool": "TaiG",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": null,
-   "appledb_notes": "Not Functional (Dead Servers)",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "All devices on iOS 8.0-8.4 (no Apple TV/Watch). Its downloads are dead and the app contacts TaiG's servers, which are gone: likely unrunnable.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows or macOS",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get TaiG for Windows/macOS from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch TaiG (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable; Find My iPhone off, passcode off",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Start' and leave the device connected until TaiG reports it's done",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "Expected to fail: TaiG phones home to servers that no longer exist. Prefer PPJailbreak 2.0 or EverPwnage/Home Depot depending on device."
+    }
+   ],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/TaiG.wiki",
+     "quote": "is an untethered jailbreak for all devices on iOS 8.0-8.4"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/TaiG.wiki",
+     "quote": "the application will still try to access TaiG server which is no longer running"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": null,
+   "appledb_notes": "Not Functional (Dead Servers)"
   },
   {
    "id": "jb-taurine-installing-taurine",
@@ -10141,37 +12784,52 @@
    "id": "jb-tetherbootx32",
    "kind": "jailbreak",
    "tool": "tetherbootX32",
-   "jailbreak_type": "semi-tethered",
-   "via_safari": false,
-   "website": "https://web.archive.org/web/20210322151359/https://dora2ios.web.app/tetherbootx32/",
-   "latest_version": null,
-   "appledb_notes": "Only supports iPhone 5",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "jailbreak_type": "tethered",
+   "status": "research_only",
+   "status_reason": "dora2ios tethered-boot tool for 32-bit devices; no archived README or binary in this archive.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [],
+   "notices": [],
+   "facts": [],
+   "via_safari": false,
+   "website": "https://web.archive.org/web/20210322151359/https://dora2ios.web.app/tetherbootx32/",
+   "latest_version": null,
+   "appledb_notes": "Only supports iPhone 5"
   },
   {
    "id": "jb-to-panga",
    "kind": "jailbreak",
    "tool": "to.panga",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://web.archive.org/web/20180321001836/https://github.com/iabem97/topanga",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "research_only",
+   "status_reason": "Developer jailbreak for iOS 11; no user build or docs archived.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/To.panga.wiki",
+     "quote": "to.panga was a developer jailbreak for iOS 11"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://web.archive.org/web/20180321001836/https://github.com/iabem97/topanga",
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-totallynotspyware-using-tns",
@@ -10300,36 +12958,89 @@
    "kind": "jailbreak",
    "tool": "touchFree",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "First automated iPod touch jailbreak; used together with OktoPrep for 1.1.2.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows or Mac OS X",
+     "host_os": [
+      "windows",
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "On the iPod touch while still on 1.1.1: install OktoPrep (as its release notes direct), then update to 1.1.2 in iTunes",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Get touchFree from the vault and run it with the iPod connected",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Wait for touchFree to finish and the iPod to reboot",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 1,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/TouchFree.wiki",
+     "quote": "It is used in conjunction with OktoPrep to jailbreak iPhone OS 1.1.2"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-unc0ver-dark",
    "kind": "jailbreak",
    "tool": "unc0ver dark",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://dark.diatr.us/",
-   "latest_version": "1.2.3",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "research_only",
+   "status_reason": "Third-party reskin at dark.diatr.us; not an official unc0ver build. Use official unc0ver (archived 8.0.2).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [],
+   "notices": [],
+   "facts": [],
+   "via_safari": false,
+   "website": "https://dark.diatr.us/",
+   "latest_version": "1.2.3",
+   "appledb_notes": null
   },
   {
    "id": "jb-unc0ver-installing-unc0ver",
@@ -11610,108 +14321,447 @@
    "kind": "jailbreak",
    "tool": "unofficialsn0w",
    "jailbreak_type": "tethered",
-   "via_safari": false,
-   "website": "https://web.archive.org/web/20090303040858/http://ipodtouchfans.com/forums/showthread.php?t=138578",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Windows, iPod touch 2G 2.2.1: ARM7 Go via a patched DFU image, then restore a custom IPSW.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get unofficialsn0w and the 2.2.1 iPod touch 2G IPSW",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Put the device in DFU mode when the tool asks: device off and plugged in, hold Power 3 s, then Power+Home 10 s, release Power and keep holding Home until the tool sees DFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Run unofficialsn0w: it uploads the patched DFU image and builds/restores the custom IPSW",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Tethered: boot it with a computer every time (redsn0w 'Just boot' works)",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 1,
+      "either": 1
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Unofficialsn0w.wiki",
+     "quote": "It makes use of the ARM7 Go exploit (uploaded via a patched DFU image), which then allows the user to restore the device with a custom IPSW"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://web.archive.org/web/20090303040858/http://ipodtouchfans.com/forums/showthread.php?t=138578",
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-untetherizer",
    "kind": "jailbreak",
    "tool": "Untetherizer",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://web.archive.org/web/20090519061823/http://www.ipodtouchfans.com/forums/showthread.php?t=157735",
-   "latest_version": "1.1",
-   "appledb_notes": "Only supports iPod touch (2nd generation)",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "macOS counterpart to QuickFreedom for iPod touch 2G (24kpwn), based on redsn0w Lite/ARM7 Go.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Mac OS X",
+     "host_os": [
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get Untetherizer for Mac OS X from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch Untetherizer (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Put the device in DFU mode when the tool asks: device off and plugged in, hold Power 3 s, then Power+Home 10 s, release Power and keep holding Home until the tool sees DFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak' and leave the device connected until Untetherizer reports it's done",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Untetherizer.wiki",
+     "quote": "as a macOS counterpart to QuickFreedom"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://web.archive.org/web/20090519061823/http://www.ipodtouchfans.com/forums/showthread.php?t=157735",
+   "latest_version": "1.1",
+   "appledb_notes": "Only supports iPod touch (2nd generation)"
   },
   {
    "id": "jb-unthredera1n",
    "kind": "jailbreak",
    "tool": "unthredera1n",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "1.0",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Untethered for iPod touch 3, iPhone 3GS and A4 (not Apple TV 2) on 4.3.4-4.3.5 and 5.0-5.1.1; Linux x86_64 and macOS. unthredeh4il extends it (incl. Apple TV 2).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Linux x86_64 or macOS",
+     "host_os": [
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get unthredera1n for Linux x86_64 / macOS from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch unthredera1n (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Put the device in DFU mode when the tool asks: device off and plugged in, hold Power 3 s, then Power+Home 10 s, release Power and keep holding Home until the tool sees DFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'the jailbreak command (run from a terminal; sudo on Linux)' and leave the device connected until unthredera1n reports it's done",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Unthredera1n.wiki",
+     "quote": "running iOS 4.3.4 - 4.3.5 and 5.0 - 5.1.1"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Unthredera1n.wiki",
+     "quote": "It is currently available for Linux (x86_64) and macOS"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": "1.0",
+   "appledb_notes": null
   },
   {
    "id": "jb-whitera1n",
    "kind": "jailbreak",
    "tool": "Whitera1n",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://web.archive.org/web/20190412022345/http://whitera1n.com/",
-   "latest_version": "5.3.9",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "CLI for iPhone OS 1 Ramdisk Hack jailbreak, downgrade and dual-boot (1.1-1.1.5 on iPhone 4/8GB, iPod touch 8/16GB).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get Whitera1n from the vault; install iTunes 7.x for the device driver",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Run whitera1n from an elevated command prompt with the jailbreak (or dual-boot) option and follow its prompts",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Dual-boot only: switch systems on the device with /bin/oldos and /bin/newos",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 2,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Whitera1n.wiki",
+     "quote": "It uses the Ramdisk Hack to jailbreak iPhone OS 1 devices"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Whitera1n.wiki",
+     "quote": "the user can switch between the two systems by running <code>/bin/oldos</code>"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://web.archive.org/web/20190412022345/http://whitera1n.com/",
+   "latest_version": "5.3.9",
+   "appledb_notes": null
   },
   {
    "id": "jb-winpwn",
    "kind": "jailbreak",
    "tool": "WinPwn",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Windows custom-IPSW builder (PwnageTool alternative) for 1.1.4 and 2.0-2.0.2; replaced by sn0wbreeze.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get WinPwn 2.0.0.4 and the target stock IPSW",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Build a custom IPSW in WinPwn (drag the IPSW in, keep Cydia/Installer ticked)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Put the device in DFU (WinPwn's DFU helper pwns it)",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "In iTunes 7/8, Shift+click Restore and pick the custom IPSW",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/WinPwn.wiki",
+     "quote": "This program is a Windows alternative to PwnageTool"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/WinPwn.wiki",
+     "quote": "This program could jailbreak 1.1.4, and 2.0.0 to 2.0.2"
+    }
+   ],
+   "via_safari": false,
+   "website": null,
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-winstaller",
    "kind": "jailbreak",
    "tool": "wiNstaller",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://code.google.com/archive/p/winstaller/",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Windows one-click for iPhone OS 1.0.2: jailbreak/activate/install apps; needs iTunes 7.3.x or 7.4.x and .NET 2.0 (GUI).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Install iTunes 7.3.x or 7.4.x (wiNstaller needs its iTunesMobileDevice.dll) and .NET Framework 2.0",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Get wiNstaller for Windows from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Close iTunes/Finder sync. Launch wiNstaller (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Connect the device booted normally (unlocked, passcode off) with a USB-A cable",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Click 'Jailbreak' and leave the device connected until wiNstaller reports it's done",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 4,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/WiNstaller.wiki",
+     "quote": "untethered jailbreak for the iPhone on iPhone OS 1.0.2"
+    },
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/WiNstaller.wiki",
+     "quote": "iTunes 7.3.x or 7.4.x installed"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://code.google.com/archive/p/winstaller/",
+   "latest_version": null,
+   "appledb_notes": null
   },
   {
    "id": "jb-wtfis-installing-wtfis",
@@ -11868,36 +14918,152 @@
    "kind": "jailbreak",
    "tool": "Yalu",
    "jailbreak_type": "semi-untethered",
-   "via_safari": false,
-   "website": "https://yalu.qwertyoruiop.com/",
-   "latest_version": "yalu102",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "yalu102: 64-bit (not iPhone 7) iOS 10.0-10.2 IPA; mach_portal/extra_recipe variants for 10.1-10.1.1 and iPhone 7.",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "IPA sideload",
+     "host_os": [
+      "any"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get the yalu102 IPA from the vault (manifest.json) or its archived official link, and check its SHA-256",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Sideload the IPA with Sideloadly (Windows/macOS) or AltStore, signed with an Apple ID. The tool's original instructions used Cydia Impactor; any IPA installer works",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "On the device: Settings > General > Device Management (iOS 15+: VPN & Device Management) > trust the developer certificate",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Open yalu102 and tap 'go'. Keep the screen on and the device on power until it resprings or reboots",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "After every reboot, open yalu102 and run it again (semi-untethered). A free Apple ID signature expires after 7 days: re-sideload before then",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 3,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/Yalu.wiki",
+     "quote": "Later, another version was released supporting iOS 10.0-10.2"
+    },
+    {
+     "file": "toolbox/recipes/sources/repos/kpwn_yalu102/README.md",
+     "quote": "Run the project"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://yalu.qwertyoruiop.com/",
+   "latest_version": "yalu102",
+   "appledb_notes": null
   },
   {
    "id": "jb-ziphone",
    "kind": "jailbreak",
    "tool": "ZiPhone",
    "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://mega.nz/folder/k4FAXCIB#Fk7pxs6ikYzL3YBvAGX5ig/folder/I8lRwKAS",
-   "latest_version": "3.6",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
+   "status": "authored_from_doc",
+   "status_reason": "Windows/Mac/Linux all-in-one for iPhone OS 1.x (jailbreak, activate, unlock).",
    "applies_to": {
     "scope": "tool_compatibility"
    },
-   "variants": [],
+   "source": {
+    "url": null,
+    "origin": "authored from the tool's docs (see facts)"
+   },
    "requirements": [],
-   "notices": []
+   "variants": [
+    {
+     "name": "Windows, Mac OS X or Linux",
+     "host_os": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Get ZiPhone for the host from the vault (manifest.json) or its archived official link, and check its hash",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Close iTunes/Finder sync. Launch ZiPhone (Windows: Run as administrator; macOS: right-click > Open)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Connect the device; ZiPhone puts it into Recovery Mode itself",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click 'Jailbreak (do NOT tick unlock/activate options you don't need)' and leave the device connected until ZiPhone reports it's done",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 0
+     }
+    }
+   ],
+   "notices": [],
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/theapplewiki/ZiPhone.wiki",
+     "quote": "ZiPhone"
+    }
+   ],
+   "via_safari": false,
+   "website": "https://mega.nz/folder/k4FAXCIB#Fk7pxs6ikYzL3YBvAGX5ig/folder/I8lRwKAS",
+   "latest_version": "3.6",
+   "appledb_notes": null
   },
   {
    "id": "jb-meowbrek2-installing-meowbrek2",
@@ -14380,25 +17546,120 @@
    "id": "route-ota-downgrade-ota-downgrade",
    "kind": "restore",
    "route": "ota_downgrade",
-   "status": "guide_has_no_numbered_steps",
+   "status": "authored_from_doc",
+   "status_reason": "Steps from Legacy iOS Kit's own usage pages (the route page itself has no numbered list)",
    "applies_to": {
     "scope": "route_rules",
     "see": "matrix/paths_by_device.json"
    },
-   "title": "OTA-Downgrade.md",
    "source": {
-    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/OTA-Downgrade",
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki",
     "origin": "Legacy iOS Kit wiki"
    },
-   "package_manager": null,
    "requirements": [],
+   "variants": [
+    {
+     "name": "A7 to iOS 10.3.3",
+     "host_os": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Connect the device to the PC/Mac",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Start Legacy iOS Kit: run restore.sh",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Main menu: Restore/Downgrade -> iOS 10.3.3",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Select your options when prompted and follow the instructions to put the device in pwnDFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Wait for the restore to finish; the device boots iOS 10.3.3",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 2,
+      "either": 1
+     }
+    },
+    {
+     "name": "32-bit to iOS 8.4.1 / 6.1.3",
+     "host_os": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Plug in the device and put it in DFU mode (or kDFU from a jailbroken device, see the 32-bit restore route)",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Run restore.sh; Main menu: Restore/Downgrade -> iOS 8.4.1 or 6.1.3",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Select options when prompted; follow the instructions to reach pwnDFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Wait for the restore to finish",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 2,
+      "either": 1
+     }
+    }
+   ],
    "notices": [],
-   "host_env_page": {
-    "flags": [
-     "needs_32bit_or_old_os"
-    ]
-   },
-   "variants": []
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/likwiki/OTA-Downgrade.md",
+     "quote": "The three versions that are \"OTA signed\" are iOS 6.1.3, 8.4.1, and 10.3.3"
+    },
+    {
+     "file": "toolbox/recipes/sources/likwiki/Restore-A7-Device-to-iOS-10.3.3.md",
+     "quote": "select Restore/Downgrade -> iOS 10.3.3"
+    }
+   ]
   },
   {
    "id": "route-ota-downgrade-restore-32-bit-device",
@@ -14831,38 +18092,88 @@
    "id": "route-powdersn0w-powdersn0w",
    "kind": "restore",
    "route": "powdersn0w",
-   "status": "guide_has_no_numbered_steps",
+   "status": "authored_from_doc",
+   "status_reason": "Steps from Legacy iOS Kit's own usage pages (the route page itself has no numbered list)",
    "applies_to": {
     "scope": "route_rules",
     "see": "matrix/paths_by_device.json"
    },
-   "title": "powdersn0w.md",
    "source": {
-    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/powdersn0w",
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki",
     "origin": "Legacy iOS Kit wiki"
    },
-   "package_manager": null,
-   "requirements": [
+   "requirements": [],
+   "variants": [
     {
-     "text": "iOS 5.1 for iPad 1 and iPod touch 3",
-     "links": []
-    },
-    {
-     "text": "iOS 7.1.1 for iPhone 4",
-     "links": []
-    },
-    {
-     "text": "iOS 9.3.5 for other supported A5/A6(X) devices",
-     "links": []
+     "name": "Legacy iOS Kit",
+     "host_os": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Have iOS 7 SHSH blobs for the device (not needed for iPad 1, iPod touch 3, iPhone 4)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Connect the device; run restore.sh",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Main menu: Restore/Downgrade -> powdersn0w",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Select the Base IPSW, then the Target IPSW (the version you want)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Select options when prompted and follow the instructions to reach kDFU/pwnDFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "After the restore: if the target is below iOS 9, run Useful Utilities -> Clear NVRAM so it boots",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 5,
+      "device_user": 1,
+      "either": 0
+     }
     }
    ],
    "notices": [],
-   "host_env_page": {
-    "flags": [
-     "needs_32bit_or_old_os"
-    ]
-   },
-   "variants": []
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/likwiki/powdersn0w.md",
+     "quote": "To use the powdersn0w feature, iOS 7 SHSH blobs are generally required"
+    },
+    {
+     "file": "toolbox/recipes/sources/likwiki/powdersn0w.md",
+     "quote": "Restoring back to iOS 5.1.1, 7.1.2, or any below iOS 9 requires performing the Clear NVRAM procedure"
+    },
+    {
+     "file": "toolbox/recipes/sources/likwiki/Restore-iPhone-4-and-older.md",
+     "quote": "select Restore/Downgrade -> powdersn0w"
+    }
+   ]
   },
   {
    "id": "route-powdersn0w-restore-iphone-4-and-older",
@@ -15217,50 +18528,82 @@
    "id": "route-dra-v6-dra-v6",
    "kind": "restore",
    "route": "dra_v6",
-   "status": "guide_has_no_numbered_steps",
+   "status": "authored_from_doc",
+   "status_reason": "Steps from Legacy iOS Kit's own usage pages (the route page itself has no numbered list)",
    "applies_to": {
     "scope": "route_rules",
     "see": "matrix/paths_by_device.json"
    },
-   "title": "DRA-v6.md",
    "source": {
-    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/DRA-v6",
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki",
     "origin": "Legacy iOS Kit wiki"
    },
-   "package_manager": null,
-   "requirements": [
+   "requirements": [],
+   "variants": [
     {
-     "text": "iPad 2 (all models except iPad2,4)",
-     "links": []
-    },
-    {
-     "text": "iPad 2 cellular support is experimental and may have very low success rates booting",
-     "links": []
-    },
-    {
-     "text": "iPhone 4S",
-     "links": []
-    },
-    {
-     "text": "iPod touch 4",
-     "links": []
-    },
-    {
-     "text": "iOS 6.1.5 for iPod touch 4",
-     "links": []
-    },
-    {
-     "text": "iOS 9.3.5 for iPad 2 and iPhone 4S",
-     "links": []
+     "name": "Legacy iOS Kit",
+     "host_os": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Connect the device (iPad 2 except iPad2,4, iPhone 4S, iPod touch 4); run restore.sh",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Main menu: Restore/Downgrade -> pick the DRA v6 target version (the script saves the iOS 6 blobs itself)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Select options when prompted and follow the instructions to reach kDFU/pwnDFU",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "iPhone 4S: if the restore hangs at 'Waiting for NAND', this unit can't use DRA v6",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "After the restore: below iOS 9, run Useful Utilities -> Clear NVRAM so it boots",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 1,
+      "either": 1
+     }
     }
    ],
    "notices": [],
-   "host_env_page": {
-    "flags": [
-     "needs_32bit_or_old_os"
-    ]
-   },
-   "variants": []
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/likwiki/DRA-v6.md",
+     "quote": "since iOS 6 is signed for the supported devices, no existing blobs are required"
+    },
+    {
+     "file": "toolbox/recipes/sources/likwiki/DRA-v6.md",
+     "quote": "Restoring back to iOS 6.1.6 or any iOS below iOS 9 requires performing the Clear NVRAM procedure"
+    },
+    {
+     "file": "toolbox/recipes/sources/likwiki/DRA-v6.md",
+     "quote": "If the restore hangs at `Waiting for NAND`, your device is not compatible"
+    }
+   ]
   },
   {
    "id": "route-dra-v6-restore-32-bit-device",
@@ -15688,25 +19031,166 @@
    "id": "route-tethered-32bit-restore-downgrade",
    "kind": "restore",
    "route": "tethered_32bit",
-   "status": "guide_has_no_numbered_steps",
+   "status": "authored_from_doc",
+   "status_reason": "Steps from Legacy iOS Kit's own usage pages (the route page itself has no numbered list)",
    "applies_to": {
     "scope": "route_rules",
     "see": "matrix/paths_by_device.json"
    },
-   "title": "Restore-Downgrade.md",
    "source": {
-    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Restore-Downgrade",
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki",
     "origin": "Legacy iOS Kit wiki"
    },
-   "package_manager": null,
    "requirements": [],
+   "variants": [
+    {
+     "name": "kDFU from a jailbroken device (iOS 9 and below)",
+     "host_os": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "On the device: open Cydia, let sources refresh, install OpenSSH",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Plug in and run restore.sh",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Main menu: Restore/Downgrade -> your option/iOS version; download/select the IPSW(s)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Select Start Restore; choose options and follow the on-screen kDFU/pwnDFU instructions",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Wait for the restore to finish",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 1,
+      "either": 2
+     }
+    },
+    {
+     "name": "kDFU from a jailbroken device (iOS 10)",
+     "host_os": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "On the device: open Zebra, add https://lukezgd.github.io/repo/, install Dropbear",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Plug in and run restore.sh",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Main menu: Restore/Downgrade -> your option/iOS version; download/select the IPSW(s); Start Restore",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Follow the kDFU/pwnDFU instructions; wait for the restore",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 1,
+      "either": 1
+     }
+    },
+    {
+     "name": "DFU (not jailbroken)",
+     "host_os": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Plug in the device and put it in DFU mode",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Run restore.sh; Main menu: Restore/Downgrade",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Select options and follow the instructions to reach pwnDFU (A5 devices need kDFU or a checkm8-a5 Pi Pico)",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Tethered targets only: boot with Main Menu -> Just Boot every time",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 1,
+      "either": 2
+     }
+    }
+   ],
    "notices": [],
-   "host_env_page": {
-    "flags": [
-     "needs_32bit_or_old_os"
-    ]
-   },
-   "variants": []
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/likwiki/Restore-Downgrade.md",
+     "quote": "This option is for tethered downgrades, meaning the device requires a computer in order to boot"
+    },
+    {
+     "file": "toolbox/recipes/sources/likwiki/Restore-Downgrade.md",
+     "quote": "To boot up a tethered downgrade, go to: Main Menu -> Just Boot"
+    },
+    {
+     "file": "toolbox/recipes/sources/likwiki/Restore-32-bit-Device.md",
+     "quote": "Search for \"OpenSSH\" and install it."
+    }
+   ]
   },
   {
    "id": "route-tethered-32bit-checkm8-a5",
@@ -16038,25 +19522,96 @@
    "id": "route-blobs-32bit-saving-shsh-blobs",
    "kind": "restore",
    "route": "blobs_32bit",
-   "status": "guide_has_no_numbered_steps",
+   "status": "authored_from_doc",
+   "status_reason": "Steps from Legacy iOS Kit's own usage pages (the route page itself has no numbered list)",
    "applies_to": {
     "scope": "route_rules",
     "see": "matrix/paths_by_device.json"
    },
-   "title": "Saving-SHSH-blobs.md",
    "source": {
-    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Saving-SHSH-blobs",
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki",
     "origin": "Legacy iOS Kit wiki"
    },
-   "package_manager": null,
    "requirements": [],
+   "variants": [
+    {
+     "name": "Onboard blobs of the current iOS",
+     "host_os": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Run restore.sh; select Save SHSH Blobs -> Onboard Blobs",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "32-bit only: enter the build ID of the current iOS (e.g. 8.4.1 = 12H321)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Follow the instructions; store the saved .shsh in the hub's blob store keyed by ECID",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 0,
+      "either": 1
+     }
+    },
+    {
+     "name": "Blobs from Cydia's servers (32-bit, jailbroken before)",
+     "host_os": [
+      "windows",
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Run restore.sh; select Save SHSH Blobs -> Cydia Blobs",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Store whatever it finds, keyed by ECID",
+       "actor": "computer",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 0,
+      "either": 0
+     }
+    }
+   ],
    "notices": [],
-   "host_env_page": {
-    "flags": [
-     "needs_32bit_or_old_os"
-    ]
-   },
-   "variants": []
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/likwiki/Saving-onboard-SHSH-blobs-of-current-iOS-version.md",
+     "quote": "Start the script and select Save SHSH Blobs -> Onboard Blobs"
+    },
+    {
+     "file": "toolbox/recipes/sources/likwiki/Saving-SHSH-blobs.md",
+     "quote": "For 32-bit devices that have been jailbroken before, there may be saved SHSH blobs in Cydia servers"
+    }
+   ]
   },
   {
    "id": "route-futurerestore-futurerestore",
@@ -17782,30 +21337,61 @@
    "id": "route-a12a13-tethered-a12-a13-tethered",
    "kind": "restore",
    "route": "a12a13_tethered",
-   "status": "guide_has_no_numbered_steps",
+   "status": "authored_from_doc",
+   "status_reason": "Steps from Legacy iOS Kit's own usage pages (the route page itself has no numbered list)",
    "applies_to": {
     "scope": "route_rules",
     "see": "matrix/paths_by_device.json"
    },
-   "title": "A12-A13-Tethered.md",
    "source": {
-    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/A12-A13-Tethered",
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki",
     "origin": "Legacy iOS Kit wiki"
    },
-   "package_manager": null,
-   "requirements": [
+   "requirements": [],
+   "variants": [
     {
-     "text": "This is a tethered restore/downgrade. You will need a PC/Mac and a usbliter8-compatible board to pwn the device and boot iOS after every reboot or power-off.",
-     "links": []
+     "name": "Legacy iOS Kit + usbliter8 hardware",
+     "host_os": [
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": []
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Read toolbox/recipes (route a12a13_tethered) and Legacy iOS Kit's A12-A13-Tethered wiki page for the supported devices/versions and the RP2350 board",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Run restore.sh and pick the tethered A12/A13 restore; follow its board/DFU instructions",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "After restore, boot with Legacy iOS Kit every time (tethered), then jailbreak per the matrix pick (Dopamine pwnerblu fork / Taurine 1.1.3 / Amethyst)",
+       "actor": "either",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 0,
+      "either": 2
+     }
     }
    ],
    "notices": [],
-   "host_env_page": {
-    "flags": [
-     "trollstore"
-    ]
-   },
-   "variants": []
+   "facts": [
+    {
+     "file": "toolbox/recipes/sources/likwiki/A12-A13-Tethered.md",
+     "quote": "## Tethered Restore/Downgrade"
+    }
+   ]
   },
   {
    "id": "route-a12a13-tethered-usbliter8",

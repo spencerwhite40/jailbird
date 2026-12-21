@@ -1,0 +1,47 @@
+Source: https://theapplewiki.com/wiki/Unthredera1n
+Revision: 341611 (2026-07-23T08:33:24Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+[[Image:Unthredera1n Logo.png|200px|right|unthredera1n]]
+'''unthredera1n''' is an [[untethered jailbreak]] for [[iPod touch (3rd generation)]], [[iPhone 3GS]] and [[A4]] devices except [[Apple TV (2nd generation)]] running iOS 4.3.4 - 4.3.5 and 5.0 - 5.1.1. It is released by [[UnthreadedJB]]. It is currently available for [[Linux]] (x86_64) and [[macOS]].
+
+== unthredeh4il ==
+[[unthredera1n|unthredeh4il]] is an improved version of [[unthredera1n]] for [[iPod touch (3rd generation)]], [[iPhone 3GS]] and [[A4]] devices including [[Apple TV (2nd generation)]] running iOS 4.2.6, 4.2.7, 4.2.8, 4.2.9, 4.2.10, 4.3, 4.3.1, 4.3.2, 4.3.3, 4.3.4, 4.3.5, 5.0, 5.0.1, 5.1 and 5.1.1 including Apple TV OS versions: 4.2, 4.2.1, 4.3 (all versions), 4.4, 4.4.1, 4.4.2, 4.4.3, 4.4.4, 5.0, and 5.0.1. This is still an [[untethered jailbreak]].
+
+Experimental testing has shown it does not support 4.2.9 and 4.2.10.
+
+== Controversy ==
+On Reddit, where [http://www.reddit.com/r/jailbreak/comments/1j4u02/we_hav_releese_isounthreadedjb_redy_4_dl/cbbapvp planetbeing and saurik discussed unthredera1n], saurik said:
+
+<blockquote>
+The program is custom; it is using the Rocky Racoon packet filter kernel exploit, but the evasi0n amfid bypass. I verified this somewhat by glancing at the binary (opens /dev/pf, etc.), but they also say this explicitly in some strings inside of the binary (which might be output when it runs or something) and in a hidden readme file.
+From .REAL_USAGE:
+<blockquote>Thanks to @Chronic-Dev/@planetbeing/@posixninja for the original [[Rocky Racoon|rocky-raccon]] pf kernel exploit. Thanks to @evad3rs for their awesome MobileBackup2 stuff. It worked really well on this.</blockquote>
+From jb binary:
+<blockquote>WE R NOT #FAKR, UNTHREADEDJB IS REEL tanks 2 @planetbeing n @posixninja n @chronicdev for #explot code in rkcy raccon :) :) :) krnl patchs from #opensn0w ))</blockquote>
+</blockquote>
+
+== Exploits ==
+*MobileBackup2
+*[[AMFID code signing evasion|AMFI.dylib]]
+*[[launchd.conf Untether|launchd.conf]]
+
+==External Links==
+* [https://web.archive.org/web/20130824115639/http://pastie.org/8255242 unthredeh4il supported firmwares/devices]
+* [https://github.com/Malvix/isounthreadedjb GitHub source code mirror]
+* [http://www.reddit.com/r/jailbreak/comments/1kjddw/we_r_relees_ful_src_code_of_unthreaddra1n_clasic/cbplh58 Comments from planetbeing and Saurik]
+* [https://web.archive.org/web/20130806002203/http://unthreadedjb.com/unthreadera1n-classic.tar.bz2 unthreadera1n Classic]
+* [https://web.archive.org/web/20130825093659/http://unthreadedjb.com/unthredeh4il.tar.xz unthredeh4il]
+
+{{stub|jailbreaking}}
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 4]]
+[[Category:Jailbreaks for iOS 5]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Linux Software]]

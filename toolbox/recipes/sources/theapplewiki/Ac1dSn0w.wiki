@@ -1,0 +1,38 @@
+Source: https://theapplewiki.com/wiki/Ac1dSn0w
+Revision: 187830 (2023-10-12T13:52:54Z)
+Retrieved: 2026-12-21T05:55:09.565Z
+
+{{Infobox software
+| name                   = Ac1dSn0w
+| title                  = Ac1dSn0w
+| screenshot             = [[File:Ac1dSn0w.JPG]]
+| caption                = Ac1dSn0w Beta 2 on OS X
+| author                 = Pwn Dev Team
+| developer              = Pwn Dev Team
+| released               = {{Start date|2011|11|27|df=yes}}
+| discontinued           = yes
+| latest release version = Beta 2
+| latest release date    = {{Start date and age|2011|12|05|df=yes}}
+| operating system       = [[macOS]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| license                = [[wikipedia:Freeware|Freeware]]
+}}
+
+'''Ac1dSn0w''' is a [[tethered jailbreak]] from the Pwn Dev Team for iOS 5.0 and 5.0.1 on the [[iPad]], [[iPhone 3GS]], [[iPhone 4]] and [[iPod touch (4th generation)]]. It was initially released as a beta on {{date|2011|11|27}}, but was immediately found to contain [[#Controversy|copyrighted code]]. Beta 2 was released on {{date|2011|12|05}} to fix the copyright issues. 
+
+On {{date|2012|01|10}}, imRel0ad, a member of Pwn Dev Team [https://twitter.com/imrel0ad/status/156704851923959808 stated on Twitter] that [[pod2g]] was going to allow the team to update Ac1dSn0w to support A5 devices, and perform an [[untethered jailbreak]]. However, this never happened. 
+
+== Controversy ==
+After Ac1dSn0w was released, [[MuscleNerd]] stated on the ModMyi forums that Ac1dSn0w contains copyrighted code. He wrote: "Unfortunately they achieve [not needing an IPSW for every boot] by directly embedding Apple code in their program (15 times!). That's the kind of copyright infringement we stay away from. Hosting this app can lead to DMCA takedowns, etc."
+
+Many blogs decided to pull their download links and mirrors for Beta 1 after this was announced.
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 5]]
+[[Category:Tethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]

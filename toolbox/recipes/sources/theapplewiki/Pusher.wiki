@@ -1,0 +1,36 @@
+Source: https://theapplewiki.com/wiki/Pusher
+Revision: 349799 (2026-10-30T20:14:30Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+| name                   = Pusher
+| title                  = Pusher
+| logo                   = Pusher Icon.png
+| screenshot             = 
+| caption                = 
+| author                 = RiPDev
+| developer              = RiPDev
+| released               = {{Start date|2008|11|23|df=yes}}
+| discontinued           = yes
+| latest release version = 2.2.1
+| latest release date    = {{Start date and age|2009|01|28|df=yes}}
+| operating system       = [[macOS]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = [https://web.archive.org/web/20230127220116/https://ripdev.org/pusher Archived website]
+}}
+
+{{stub|jailbreaking}}
+
+Pusher was an [[iPhone OS]] 2.0.2-2.2.1 jailbreak for [[iPhone]] and [[iPhone 3G]] created by [[RiPDev]].
+
+== External Links ==
+
+* [https://web.archive.org/web/20230127220227/https://ripdev.org/pusher-22-jailbreak.html Archived release post]
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 2]]
+[[Category:Untethered Jailbreaks]]

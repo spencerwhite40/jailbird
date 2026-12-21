@@ -1,0 +1,43 @@
+Source: https://theapplewiki.com/wiki/Fugu15
+Revision: 343410 (2026-08-08T01:28:24Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+| name = Fugu15
+| title = Fugu15
+| logo = [[File:Fugu15 icon.png|85px]]
+| developer = [https://twitter.com/LinusHenze Linus Henze]
+| released = 0.0.1 / {{Start date and age|2022|10|31|df=yes}}
+| repo = [https://github.com/pinauten/Fugu15 github.com/pinauten/Fugu15]
+| operating system = iOS
+| language = English
+| genre = Jailbreaking
+| license = [[wikipedia:MIT License|MIT License]]
+| discontinued = yes
+}}
+
+'''Fugu15''' is a [[semi-untethered jailbreak]] for iOS 15 (up to 15.4.1 or 15.5 beta 2<ref>https://appledb.dev/jailbreak/Fugu15.html</ref>). Like [[Fugu14]], it only supports arm64e devices out of the box. It does not support tweak injection due to the fact that, at the time of the initial release, there was not a proper tweak injection system for iOS 15 that supported a rootless bootstrap. Fugu15 is an incomplete developer jailbreak and, in its current form, does not provide much to a normal user.
+
+It utilizes 4 different exploits in order to perform the jailbreak, as jailbreaking on iOS 15.2+ now requires a PAC/PPL bypass, or both. The [[oobPCI]] exploit ({{cve|2022-26763}}) is the kernel exploit used to gain kernel read/write. The [[CoreTrust Root Certificate Validation Vulnerability]] vulnerability ({{cve|2022-26766}}) is used to bypass codesigning and obtain arbitrary entitlements. The [[badRecovery]] exploit ({{cve|2022-26765}}) is the exploit used to bypass [[Pointer Authentication Codes]] (PAC). Finally, the [[tlbFail]] exploit ({{cve|2022-26764}}) is used to bypass Page Protection Layer (PPL).
+
+It has been tested to work on the [[iPhone XS Max]], [[iPhone 11]], [[iPhone 12]], [[iPhone 12 Pro Max]], and [[iPhone 13]].
+
+Currently, opa334's fork, [[Dopamine]], is the only known project to build a working jailbreak off of Fugu15.
+
+== References ==
+<references/>
+
+== External links ==
+* [https://www.youtube.com/watch?v=rPTifU1lG7Q Fugu15 - The Journey to Jailbreaking iOS 15.4.1], presented by Linus Henze at OBTS 5.0
+** [https://objectivebythesea.org/v5/talks/OBTS_v5_lHenze.pdf Slides]
+
+{{stub|software}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 15]]
+[[Category:Semi-untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:iOS Software]]

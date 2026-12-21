@@ -1,0 +1,31 @@
+Source: https://theapplewiki.com/wiki/4039
+Revision: 324703 (2026-01-18T01:20:47Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+| name                   = 4039
+| title                  = 4039
+| screenshot             = 
+| caption                = 
+| author                 = iPhone 1337 Team
+| developer              = 
+| released               = {{Start date|2018|10|02|df=yes}}
+| discontinued           =
+| latest release version = 
+| latest release date    = 
+| operating system       = [[Windows]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = https://pastebin.com/cJMVL3Ce
+}}
+
+4039 (AKA 4039jb) is a tethered [[iOS|iPhoneOS 1.1]] jailbreak for the [[iPod1,1|iPod touch]] made by the iPhone 1337 Team (u/randomninja64, u/random_user_online, and u/electimon). The name comes from how many days passed between the release of iPhone OS 1.1 and the day the firmware was jailbroken. As 1.1.1 Springboard patches do not work on 1.1, the only way to launch 3rd-party apps on it is via SSH.
+
+{{stub|software}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Tethered Jailbreaks]]

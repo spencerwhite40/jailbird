@@ -1,0 +1,278 @@
+Source: https://theapplewiki.com/wiki/ZiPhone
+Revision: 344417 (2026-08-23T15:36:28Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+| name = ZiPhone
+| title = ZiPhone
+| logo = [[File:ZiPhoneGUI Logo.png|thumb|center|alt=Logo of ZiPhoneGUI]]
+| screenshot = [[Image:ZiPhone.png|thumb|center|350px]]
+| caption = ZiPhone 3
+| author = [[User:Zibri|Zibri]]
+| developer = [[User:Zibri|Zibri]], lex
+| released = {{start date and age|2008|02|11}}
+| discontinued = yes
+| latest release version = 3.6
+| latest release date = {{start date and age|2019|09|12}}
+| repo = https://github.com/Zibri/ZiPhone
+| operating system       = {{plainlist|
+* [[Windows]]
+* [[Mac OS X]]
+* [[Linux]]
+}}
+| size = 
+| language = 
+| genre = Jailbreaking
+| license = 
+| website = https://ziphone.zibri.org
+}}
+
+[[User:Zibri|Zibri]]'s tool to [[unlock]], [[jailbreak]], and [[Activation|activate]] the [[iPhone]] and [[iPod touch]] on [[iPhone OS]] 1.0-1.1.5 and 2.0 betas 2-3. It was found at ziphone.org, but the domain was sold off by Zibri.
+
+ZiPhone makes use of the [[Ramdisk Hack]] and uses [[User:Geohot|geohot]]'s [[Minus 0x20000 with Back Extend Erase|BL4.6 exploit]] to downgrade the [[Baseband Bootloader|baseband bootloader]] and subsequently [[unlock]] the [[Baseband Device|baseband]].
+
+== Structure ==
+
+[[File:ZiPhone Installation Message.png|thumb|right|alt=ZiPhone screen, shown after ramdisk hack, picturing an original iPhone and text, saying "Installing base apps..." |ZiPhone Installation Screen]]
+
+ZiPhone automatically puts the connected device into recovery mode. 
+
+It then performs the [[Ramdisk Hack]] by:
+* Uploading its ramdisk (<code>zibri.dat</code> - a renamed <code>.img</code> file) onto the device at <code>0x09CC2000</code> 
+* Uploading the [[iPhone OS]] 1.1.4 (<code>igor.dat</code>) and [[iPhone OS]] 1.1 (<code>victor.dat</code>) kernelcaches at <code>0x09000000</code>
+* Booting using <code>bootx</code> and <code>fsboot</code>.
+
+Upon booting the ramdisk, the ramdisk handles several pieces of infrastructure. It supports unlocking, jailbreaking, and activating the original [[iPhone]] and [[iPod touch]] on the supported firmwares.
+
+ZiPhone's jailbreak works by modifying <code>/etc/fstab</code> to mount the root filesystem as read-write. After that, ZiPhone bootstraps the device with BSD tools and adds an [[AFC#AFC2|Apple File Conduit "2"]] patch. Additionally, it copies over <code>Inga.dat</code>, which is a zip archive containing [[Installer.app]], a "Terminal.app" application, and a "UIctl.app" application, along with sshd.
+
+Later versions of ZiPhone also install the <code>PXLdaemon</code> to add support for [[PXL File Format|PXL packages]].
+
+ZiPhone has tooling to [[Hacktivation|hacktivate]] the connected device by applying patches to [[lockdownd]].
+
+There is also a file called <code>dfu.dat</code>, used to put the device into [[DFU Mode]] without user interaction.
+
+== Release History ==
+ZiPhone was actively developed by [[User:Zibri|Zibri]] in 2008, supporting [[iPhone OS]] 1.1.3-1.1.5. The last version released by Zibri was version 2.6. In 2019, a developer by the name of lex<ref>https://web.archive.org/web/20191123070717/http://lexploit.com</ref> worked on ZiPhone, adding [[iPhone OS]] 1.0-1.1.2 and [[iPhone OS]] 2.0 beta 2 and beta 3 support. Their contributions are visible in the changelog in the GitHub repository for ZiPhone.
+
+{| class="wikitable"
+! Version
+! Date
+! Status
+! Changes
+|-
+! 2.4
+| {{date|2008|02|17|23|28||+01:00}}
+| Released
+|
+* Provides a simple all-in-one interface or a separate advanced interface for experts or for people who needs more control over the jailbreak process. 
+* Users with AT&T or other "legitimate" iPhone carrier SIMs may wish to use the advanced interface in order to retain their own real activation tokens.
+|-
+! 2.5
+| {{date|2008|02|29|05|08||+01:00}}
+| Released
+|
+* Version 2.5 Supports Firmware version 1.1.4.
+|-
+! 2.5b
+| {{date|2008|03|01|10|39||+01:00}}
+| Released
+|
+* Corrected a bug in 2.5 that prevented baseband erasing.
+|-
+! 2.5c
+| {{date|2008|03|02|17|56||+01:00}}
+| Released
+|
+* Corrected a bug in 2.5b that prevented bootloader downgrade.
+|-
+! 2.6
+| {{date|2008|03|14|02|07||+01:00}}
+| Released
+|
+* Added iPod Touch compatibility for firmware 1.1.4 ONLY. (restore to 1.1.4 then run <code>ziphone -Z I</code>)
+|-
+! 2.6d
+| {{date|2008|03|14|14|16||+01:00}}
+| Released
+|
+* Added FIX NVRAM option. (<code>-Z F</code>) to solve some people problems.
+|-
+! 2.7
+| Unknown
+| Unreleased
+|
+* Debug version (a few minor bugs were found and killed)
+* Cleaned up code and ziphone main functions.
+|-
+! 2.8
+| Unknown
+| Unreleased
+|
+* Removed FIX NVRAM. Now automatic.
+|-
+! 2.9
+| Unknown
+| Unreleased
+|
+* Added WiFi FIX workaround.
+* People with a healthy baseband but corrupted seczone will have their wifi back. But it's not permanent. 
+|-
+! 3.0
+| {{date|2008|03|30}}
+| Released
+|
+* Added automatic installation of BSD subsystem, SSH and Installer (now working immediately after ziphone)
+* Added PLUGIN system.
+* Please read <code>PLUGIN_HOWTO.txt</code> to know how to manage plugins.
+* Cleaned up code and ziphone main functions.
+* Added (surprise)
+|-
+! 3.1
+| {{date|2019|02|20}}
+| Released
+|
+* This new version is an update by lex, that is supported by the original creator of Ziphone, Zibri. 
+* Added Bootloader version detection. ZiPhone will only flash BL3.9 if you have an iPhone with BL4.6. 
+* Updated firmware 1.1.4 secpack to firmware 2.0 secpack.
+* ZiPhone can now erase/downgrade/unlock any iPhone that has previously been on iPhone OS 2.0-3.1.3. 
+* Added iPod Touch firmware 1.1.2 support, also enabled 3rd party applications on iPhone/iPod Touch firmware 1.1.2. 
+* Updated Installer.app to include Community Sources v2.0 (http://whitera1n.com/apptapp/repo.xml and http://simplysmp.net/installer/repo.xml). 
+* Installer will install when ran directly from Recovery Mode.
+* The installation of BSD Subsystem/SSH from v3.0 is not included in this release.
+|-
+! 3.2
+| {{date|2019|02|25}}
+| Released
+|
+* Another update by lex.
+* Firmware 1.1-1.1.1 3rd party app support has been added. 
+* Proper MD5 checksum.
+|-
+! 3.2b
+| {{date|2019|02|28}}
+| Released
+|
+* Add support for jailbreaking and hactivating firmware 2.0 beta 2.
+
+* To jailbreak an iPhone or iPod Touch on firmware 2.0 beta 2, use <code>ziphone -Z I</code>. 
+* The command <code>ziphone -Z I</code> will now: jailbreak an iPod Touch on firmware 1.1-1.1.5 and 2.0 beta 2; jailbreak an iPhone on firmware 2.0 beta 2.
+
+* The jailbreak allows you to connect to AFC2 with iPHUC. It will also hactivate so you can use the beta. 
+|-
+! 3.2c
+| {{date|2019|03|14}}
+| Released
+|
+* New linux version of ZiPhone.
+* The Mac GUI is back.
+* Building from source has never been easier. 
+* To run the ZiPhone linux binary make sure the package libusb is installed. Then <code>cd</code> into the ZiPhone directory and execute <code>./ziphone</code>.
+* Further changes in v3.2c include better compatibility with firmware 2.0 beta 2.
+* All features for iPhone users will now work on 2.0 beta 2 (except unlock, that only works on 1.1.4 iPhone firmware).
+* Lastly, <code>./ziphone -j</code> has been updated. It now jailbreaks everything, not just iPhones.  <code>./ziphone -j</code> will jailbreak iPhone or iPod 1.0-1.1.5 and 2.0 beta 2.
+|-
+! 3.3
+| {{date|2019|03|31}}
+| Released
+|
+* Really fixed all SpringBoard patching issues. 
+* Added AFC2 for firmware 1.0-1.1.5 jailbreaks.
+* Improved efficiency of <code>prof.sh</code>.
+* ZiPhone now stashes apps, ringtones, and fonts for more root partition space.
+* ZiPhone only activates YouTube for 1.1-1.1.5 firmwares (and not on 1.0.x since the activation certs were never compatible).
+|-
+! 3.4
+| {{date|2019|05|14}}
+| Released
+|
+* ZiPhone Windows is back.
+* ZiPhone Mac OS X has a new kill iTunes method that works correctly, replacing the older one that could sometimes fail and cause ZiPhone to hang.
+* ZiPhone installs reboot into the proper place, Apple removed <code>/usr/sbin/reboot</code> in iPhone firmware 1.1.4 and some other versions.
+* The new open source Installer.app v3.13 beta is installed as part of the jailbreak for 1.0-1.1.5.
+* The Z icon has been fixed and works on 1.1.3+.
+* Rewrite of ZiPhone Linux is compatible with all distributions that have lib-usb version 1.0 or newer.
+* Improved ramdisk and Mac GUI. 
+* Localization fixed for Mac GUI.
+|-
+! 3.4a
+| {{date|2019|05|16}}
+| Released
+|
+* Debug boot (<code>ziphone -v</code>) from the original ZiPhone versions is back.
+* Unlock upgraded, <code>ziphone -u</code> will now unlock any 1.1.2 BL4.6, and any BL3.9 or 4.6 1.1.3- 1.1.4 iPhone.
+* FTL failure check (never done before!). 2.0 beta 2 can now be jailbroken automatically, just run ziphone -j like normal. It will enter Recovery Mode, wait 2 minutes for FTL (which always fails on 2.0 beta 2 when entering Recovery Mode) and activate + add AFC2! 
+* Redesigned activation for 2.0 beta 2.
+|-
+! 3.4b
+| {{date|2019|05|18}}
+| Released
+|
+* 2.0 beta 3 support has been added. 2.0 beta support has also been rewritten to work like other versions.
+* 1.1-1.1.5 iPod Touch activation support. No more "upgrade to iTunes 10 or greater" messages in iTunes.
+* Fixed some decade old bugs in that Mac OS X GUI.
+* Rewrote some options and added more information in the Mac OS X GUI.
+* Using <code>ziphone -j</code> just jailbreaks 1.0-1.1.5 or 2.0 beta 2-3 iPhones or iPod touches. 
+* Using <code>ziphone -a</code> just activates a 1.0-1.1.5 or 2.0 beta 2-3 iPhone or iPod Touch the 2.0 betas are activated with an original patch by lex and ParrotGeek.
+* Using <code>ziphone -e</code> now will enter Recovery Mode automatically, so you can immediately restore 1.0.1-1.1.4 in iTunes to flash a baseband.
+* Unlock detection and FTL failure checks improved.
+|-
+! 3.4d
+| {{date|2019|05|22}}
+| Released
+|
+* Updated links to http://lexploit.com 
+* Updated Mac OS X GUI link to http://ziphone.zibri.org.
+|-
+! 3.4e
+| {{date|2019|05|29}}
+| Released
+|
+* Fixed an issue where SummerBoard would theme the iPhone dock on iPod Touch 1.1 and 1.1.1 firmware.
+|-
+! 3.4f
+| {{date|2019|06|12}}
+| Released
+|
+* Fixed a ZiPhone hang if user attempts to downgrade bootloader/unlock an iPod touch on 2.0 beta.
+* Added a new safety check, ZiPhone will only continue jailbreaking if it successfully mounted disks and performed operations correctly.
+* (Not yet available in the linux version) Added <code>ziphone -m</code>, the WiFi MAC address changer option.
+* (Not yet availble in the linux version) Added <code>ziphone -r</code>, the WiFi MAC address reset option.
+|-
+! 3.5
+| {{date|2019|06|29}}
+| Released
+|
+* Add support for installing a package manager for firmware 2.0 beta 2 and 3. 
+* The PXL project has been revived, and is now installed when using the jailbreak option on firmware 2.0 beta 2-3.
+* iBrickr on Windows and Breezy on Mac work on the above firmwares right after using <code>ziphone -j</code>, however the old PXL packages compiled for firmware 1.0-1.1.5 will not run on 2.0 beta 2-3 (although they do install still).
+|-
+! 3.5a
+| {{date|2019|06|30}}
+| Released
+|
+* Updated to the latest PXL version.
+* Added PXL support for 1.0-1.1.5 firmware jailbreak.
+|-
+! 3.6
+| {{date|2019|09|12}}
+| Released
+|
+* Complete rewrite using libusb for many platforms.
+* Added <code>ziphone -sc</code> (send command). Send your own Recovery Mode commands.
+|-
+|}
+
+==External Links==
+* [https://github.com/Zibri/ZiPhone Source code and changelogs for ZiPhone]
+* [https://web.archive.org/web/20080217150137/http://www.ziphone.org/2008/02/ziphone.html Post on Zibri's blog mentioning the release of ZiPhone]
+* [https://web.archive.org/web/20080319012009/http://ipluspwns.com/files/ZiPhoneOSX-2.6.tbz ZiPhone 2.6 for Mac OSX]
+
+[[Category:Hacking Software]]
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Jailbreaks for iPhone OS 2]]

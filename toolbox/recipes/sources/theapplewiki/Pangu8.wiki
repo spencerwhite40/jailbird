@@ -1,0 +1,118 @@
+Source: https://theapplewiki.com/wiki/Pangu8
+Revision: 188443 (2023-10-25T07:55:19Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{about|untethered jailbreak for iOS 8.0-8.1|untethered jailbreak for iOS 7.1.x|Pangu}}
+{{Infobox software
+| name                   = Pangu8
+| title                  = Pangu8
+| screenshot             = [[File:Pangu8.png|355px]]
+| caption                = Pangu8 v1.1.0 on Windows
+| author                 = Pangu Team
+| developer              = Pangu Team
+| released               = {{Start date|2014|10|22|df=yes}}
+| discontinued           = 
+| latest release version = Windows: 1.2.1 / {{Start date and age|2014|11|06|df=yes}}<br />macOS: 1.0.0 / {{Start date and age|2014|11|09|df=yes}}
+| latest release date    = 
+| latest preview version = 
+| latest preview date    = 
+| programming language   = [[wikipedia:C (programming language)|C]]
+| operating system       = {{plainlist|
+* [[macOS]]
+* [[Windows]]
+}}
+| size                   = 
+| language               = [[wikipedia:Chinese language|Chinese]], [[wikipedia:English language|English]]
+| genre                  = Jailbreaking
+| license                = [[wikipedia:Freeware|Freeware]]
+| website                = [http://en.8.pangu.io en.8.pangu.io] (English)
+}}
+
+'''Pangu8''' is an [[untethered jailbreak]] for all devices on iOS 8.0 through 8.1, except the [[List of Apple TVs|Apple TV]]. It was initially released on {{date|2014|10|22}} as a SSH version only, because [[Cydia|Cydia.app]] and [[Cydia Substrate]] hadn't been updated for iOS 8. [[Cydia|Cydia.app]] was updated later that day for iOS 8 support. [[Cydia Substrate]] has since<!-- {{date|2014|10|24}} --> been updated. On {{date|2014|10|31}}, version 1.1.0 was released to fix the remaining bugs and include Cydia by default. Version 1.2.0 was released on {{date|2014|11|04}}, to further address bug fixes. On {{date|2014|11|09}}, 1.0.0 was released for macOS. Pangu8 was patched in iOS 8.1.1 beta and later.
+
+== Supported Devices ==
+All devices capable of running [[iOS]] 8.0-8.1, except the [[List of Apple TVs|Apple TV]] family, are supported.
+
+== Download ==
+=== Windows ===
+{| class="wikitable"
+! Version
+! SHA-1 Hash
+! colspan="2" | Download
+! Changes
+|-
+| 1.0.0
+| <code>83e1452fc354eeb2356f0da1a88efd760d94abcb</code>
+| [http://dl.pangu.25pp.com/jb/Pangu8_v1.0.0.exe 25PP] {{webarchive|url=https://web.archive.org/web/20141109064410/http://dl.pangu.25pp.com/jb/Pangu8_v1.0.0.exe |date=1415515450 }}
+| rowspan="2" {{n/a}}
+| 
+* First version of Pangu8 which supports all devices except Apple TV with iOS 8.0 - 8.1.
+|-
+| 1.0.1
+| <code>a18013b2a55656af4126e00e34bc22a4011b1bab</code>
+| [http://dl.pangu.25pp.com/jb/Pangu8_v1.0.1.exe 25PP] {{webarchive|url=https://web.archive.org/web/20141022125953/http://dl.pangu.25pp.com/jb/Pangu8_v1.0.1.exe |date=1413982793 }}
+| 
+* Fix an issue may cause lost of photos.
+|-
+| 1.1.0
+| <code>6c2dbe785f32deaa12bc18f3680e1ecc045c0e08</code>
+| [http://dl.pangu.25pp.com/jb/Pangu8_v1.1.0.exe 25PP] {{webarchive|url=https://web.archive.org/web/20141031204314/http://dl.pangu.25pp.com/jb/Pangu8_v1.1.0.exe |date=1414788194 }}
+| [https://mega.co.nz/#!PE1iWDbC!I5AuPbmRJE9gHFtrhcEkF61W0Ibz7ucwNbtJvCpEYjE MEGA]
+| 
+* Bundle latest Cydia for iOS8.
+* Optimize jailbreak process.
+* Fix an issue that may cause MobileSafari to crash on 64bit devices.
+* Fix an issue that causes iMessage/SMS to fail to send images.
+* Respring is not required anymore to make Substrate working.
+* Pangu APP now with some useful functions.
+* Add English support
+|-
+| 1.2.0
+| <code>35b8ebe4c08d0947136ee7c7c19766dc55c4f955</code>
+| [http://dl.pangu.25pp.com/jb/Pangu8_v1.2.0.exe 25PP] {{webarchive|url=https://web.archive.org/web/20150204232512/http://dl.pangu.25pp.com/jb/Pangu8_v1.2.0.exe |date=1423092312 }}
+| [https://mega.co.nz/#!CM9UDSCQ!DvTM3y3HtoMwehNJWBoLLfCXOtgLkuQwdKYJ4_t_P_E MEGA]
+|
+* Fix the issue that launchd may drain cpu on 32bit devices.
+* Fix Safari reloading bug and occasionally crash problem.
+* Optimize jailbreak process.
+* Restore function now support iPad Air2/iPad Mini3.
+|-
+| 1.2.1
+| <code>f3c1ca4ddca197eae8d2105650eca16fabf8362f</code>
+| [http://dl.pangu.25pp.com/jb/Pangu8_v1.2.1.exe 25PP] {{webarchive|url=https://web.archive.org/web/20141111133953/http://dl.pangu.25pp.com/jb/Pangu8_v1.2.1.exe |date=1415713193 }}
+| [https://mega.co.nz/#!XF0BnKwK!IiHLOL9aWNDF1gBRf2czHd1rPW9qan-FtNUcULTGm7Q MEGA]
+|
+* Integrate with Cydia 1.1.16 (Cydia fixed boot issue when using "Restore from Backup" feature)
+|}
+
+=== macOS ===
+{| class="wikitable"
+! Version
+! SHA-1 Hash
+! colspan="2" | Download
+! Changes
+|-
+| 1.0.0
+| <code>c5fb35bc0aba820ebac53f5e9aa880b7038e5d2d</code>
+| [http://dl.pangu.25pp.com/jb/Pangu8_v1.0.0.dmg 25PP] {{webarchive|url=https://web.archive.org/web/20141111130449/http://dl.pangu.25pp.com/jb/Pangu8_v1.0.0.dmg |date=1415711089 }}
+| [https://mega.co.nz/#!eYkmgLJY!UenKFPq4Js_wESug7r3lzX4XZ3fWnGWM7rMB_Phe624 MEGA]
+|
+* First Mac version of Pangu8.
+|}
+
+== Name ==
+"[[wikipedia:Pangu|Pangu]]" is the name of the "the first living being and the creator of all in some versions of Chinese mythology".
+
+The 8.0-8.1 untether is nicknamed "[[wikipedia:Xuan-Yuan Sword|Xuan-Yuan Sword]]", which refers to a powerful weapon in a series of video games based on Chinese mythology.
+
+This follows in the theme of the nickname of [[Pangu|Pangu's 7.1-7.1.2 untether]], which was "Pangu Axe", the powerful weapon used by the mythological Pangu to separate the earth and the sky.
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 8]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Windows Software]]

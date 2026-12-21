@@ -435,6 +435,37 @@ for r in recipes:
 
 meta = {"sources": {"ios.cfw.guide": git_rev(CFW), "Legacy-iOS-Kit.wiki": git_rev(LIKWIKI), "appledb": git_rev(APPLEDB)},
         "schema": "recipe.schema.json"}
+# ---------- authored recipes for tools/routes with no numbered guide (legacy_authored.py) ----------
+import importlib.util as _ilu, os as _os, re as _re
+_spec = _ilu.spec_from_file_location("legacy_authored", _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "legacy_authored.py"))
+_LA = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_LA)
+_ROOT = _os.path.abspath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", ".."))
+_bad = []
+for _r in _LA.RECIPES + _LA.ROUTE_RECIPES:
+    for _f in _r.get("facts", []):
+        _p = _os.path.join(_ROOT, _f["file"])
+        _raw = open(_p, encoding="utf-8", errors="replace").read() if _os.path.exists(_p) else ""
+        _ren = _re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", _raw).replace("'''", "").replace("''", "")
+        _ren = _re.sub(r"<ref[^>]*>.*?</ref>|<ref[^>]*/>", "", _ren, flags=_re.S)
+        _ren = _re.sub(r"\[https?://\S+ ([^\]]*)\]", r"\1", _ren).replace("\xa0", " ")
+        if _f["quote"] not in _raw and _f["quote"] not in _ren:
+            _bad.append((_r["id"], _f["file"], _f["quote"][:60]))
+if _bad:
+    for _b in _bad: print("FACT FAILED:", *_b)
+    raise SystemExit(1)
+for _r in _LA.RECIPES + _LA.ROUTE_RECIPES:
+    for _v in _r["variants"]:
+        _v["step_actors"] = {a: sum(1 for x in _v["steps"] if x["actor"] == a) for a in ("computer", "device_user", "either")}
+_byid = {r["id"]: r for r in recipes}
+_unmatched = []
+for _r in _LA.RECIPES + _LA.ROUTE_RECIPES:
+    _old = _byid.get(_r["id"])
+    if _old is None:
+        _unmatched.append(_r["id"]); continue
+    _keep = {k: _old[k] for k in ("via_safari", "website", "latest_version", "appledb_notes", "applies_to", "route") if k in _old}
+    _old.clear(); _old.update(_r); _old.update(_keep)
+if _unmatched: print("authored recipes with no matrix entry:", _unmatched)
+
 with open(os.path.join(OUT, "recipes.json"), "w", encoding="utf-8") as f:
     json.dump({"meta": meta, "recipes": recipes}, f, ensure_ascii=False, indent=1)
 

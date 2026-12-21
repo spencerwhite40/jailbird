@@ -1,0 +1,95 @@
+Source: https://theapplewiki.com/wiki/Breezy
+Revision: 343451 (2026-08-10T03:24:42Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+| name                   = Breezy
+| title                  = Breezy
+| logo                   = File:Breezy Icon.png
+| screenshot             = File:Breezy Install File.png
+| caption                = 
+| author                 = Riverdark
+| developer              = 
+| released               = {{Start date and age|2007|07|23}}
+| discontinued           = yes
+| latest release version = 1.1.4
+| latest release date    = {{Start date and age|2007|08|02}}
+| operating system       = [[macOS]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| repo                   = https://code.google.com/archive/p/pxl/
+}}
+
+Breezy was one of the first jailbreaks for [[iPhone OS]] 1.0.x. It was developed by Riverdark as a macOS counterpart to [[iBrickr]], and was eventually superseded by [[AppTapp Installer]]. It can be downloaded from the [https://mega.nz/folder/k4FAXCIB#Fk7pxs6ikYzL3YBvAGX5ig/folder/l48nhCLC r/LegacyJailbreak Archives]. The software became open source with the release of v1.1.1.
+
+== Release History ==
+{| class="wikitable"
+! Version
+! Date
+! Changes
+|-
+! 1.0
+| {{date|2007|07|23}}
+|
+* Initial release for [[Mac OS X|Mac]] (universal binary, but jailbreak crashes on [[PowerPC|PPC]])
+|-
+! 1.0.1
+| {{date|2007|07|24}}
+|
+* Made jailbreak 'cleaner' by getting rid of restore boot output
+* Got rid of some debugging output
+|-
+! 1.0.2
+| {{date|2007|07|24}}
+|
+* Added credits for [[iPhone Dev Team|iPhoneDev team]]
+|-
+! 1.0.3
+| {{date|2007|07|24}}
+|
+* Switched PEM files to be the same ones that iASign uses
+|-
+! 1.1
+| {{date|2007|07|26}}
+|
+* Jailbreak works on [[PowerPC|PPC Macs]] now! Big thanks to ixtli for this
+* Made alert messages more consistent
+* Refactored phone interaction code out into a <code>dylib</code>
+|-
+! 1.1.1
+| {{date|2007|07|28}}
+|
+* Added fix for problem where jailbroken phone would appear to have only a small amount of storage space in [[iTunes]] (thanks to iZsh)
+* Made it so that the firmware path is only required when doing a jailbreak (rather than each time it starts up)
+* Changed the way device sessions are opened/closed
+* Put preliminary Win32 support in
+* First open source release
+|-
+! 1.1.2
+| {{date|2007|07|30}}
+|
+* Added "Backup Activation" button/menu item which allows users to back up the activation file on their phone
+* Some code cleanup and header commenting in <code>libPhoneInteraction</code>
+|-
+! 1.1.3
+| {{date|2007|08|01}}
+|
+* Changed the way the [[AFC]] service is used in <code>libPhoneInteraction</code>, which makes file I/O much more stable
+* Added support for [[iPhone OS|iPhone firmware]] version 1.0.1
+|-
+! 1.1.4
+| {{date|2007|08|02}}
+|
+* Added backwards compatibility with older jailbreak method. This allows [[iActivator]] to properly detect phones which have been jailbroken using [[iFuntastic]] instead of iActivator
+* Removed <code>-p</code> option from afc2 service for compatibility with [[iPHUC]]
+* Got rid of custom <code>MobileDevice.h</code> header file so that stock version on Wiki can be used (and I don't have to distribute it with the source code)
+* Fixed a bug in the Windows code (still not working 100% yet though)
+|-
+|}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Untethered Jailbreaks]]

@@ -1,0 +1,144 @@
+Source: https://theapplewiki.com/wiki/Geeksn0w
+Revision: 352790 (2026-12-01T01:30:33Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{about|the semi-tethered jailbreak for iOS 7.1.x|the untethered jailbreak for iOS 7.1.x|Pangu}}
+{{Infobox software
+| title                  = Geeksn0w
+| logo                   = [[File:Geeksn0w.png|75px]]
+| screenshot             = File:Geeksn0w 2.8.2.png
+| caption                = Geeksn0w 2.8.2 on Windows 7
+| author                 = [http://twitter.com/blackgeektuto BlackGeek]
+| developer              = [http://twitter.com/blackgeektuto BlackGeek]
+| released               = 
+| discontinued           = 
+| latest release version = 2.9.1
+| latest release date    = {{Start date and age|2014|6|13|df=yes}}
+| latest preview version = 1.0 beta (CLI)
+| latest preview date    = {{Start date and age|2014|5|1|df=yes}}
+| programming language   = [[wikipedia:Visual Basic .NET|Visual Basic .NET]]
+| operating system       = {{plainlist|
+* [[macOS]]
+* [[Windows]]
+}}
+| size                   = 
+| platform               = 
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| license                = [[wikipedia:Freeware|Freeware]]
+| website                = [http://geeksn0w.it geeksn0w.it]
+}}
+
+'''Geeksn0w''' is a [[semi-tethered jailbreak]] for the [[iPhone 4]] on iOS 7.1.x.
+
+== Supported Devices and Requirements==
+The only supported devices are those of the [[iPhone 4]]. This is because Geeksn0w uses the [[A4]]-dependent [[limera1n exploit]] and the [[iPhone 4]] is the only A4 device running [[iOS]] 7. Geeksn0w currently only supports Windows (unless you use BootCamp or another VM on your Mac to install Windows). Geeksn0w requires [http://www.oracle.com/technetwork/java/javase/downloads/jdk7-downloads-1880260.html Java Development Kit for 32-bit PCs] and [http://www.microsoft.com/net .NET Framework] installed on your computer to be able to run. Unlike other jailbreak tools (such as [[evasi0n7]]), Geeksn0w does not need [[iTunes]] to be installed.
+
+==Versions and Updates==
+Geeksn0w originally performed a [[tethered jailbreak]] on [[iOS]] 7.0 on the [[iPhone 4]] until [[evasi0n7]] was released. BlackGeek then updated Geeksn0w to use the same exploits as [[evasi0n7]] for all devices. Versions 2.5 and above perform a tethered jailbreak on iOS 7.1 for the iPhone 4. Version 2.9 performs a [[semi-tethered jailbreak]] on iOS 7.1, 7.1.1 and 7.1.2.
+On {{date|2014|05|01}}, BlackGeek released the Mac beta cli for OS X.
+
+===Download===
+{| class="wikitable" style="text-align:center;"
+! Version
+! OS
+! Download
+! Changelog
+|-
+! 2.5
+| rowspan="8" | [[Windows]]
+| [https://www.mega.co.nz/#!cA0nRQZA!khTx3YZ-Q5nZq2nYaB0dJtLrp16OLaTmi-TUEaBjk0s MEGA] {{webarchive|url=https://web.archive.org/web/20140503010646/https://mega.co.nz/#!cA0nRQZA!khTx3YZ-Q5nZq2nYaB0dJtLrp16OLaTmi-TUEaBjk0s |date=1399079206 }}
+| First release that jailbreaks iOS 7.1
+|-
+! 2.6
+| [https://www.mega.co.nz/#!YBcCmKTL!ViKwyAzB8k30nly_LBTVnzlH_KK7LUyvTgQMcBOENXs MEGA] {{webarchive|url=https://web.archive.org/web/20231012041834/https://mega.co.nz/#!YBcCmKTL!ViKwyAzB8k30nly_LBTVnzlH_KK7LUyvTgQMcBOENXs |date=1697084314 }}
+| Bug fixes
+|-
+! 2.7
+| [https://www.mediafire.com/download/1j4q76u9bm24wc0/geeksn0w_win_2.7_ea343bc6ca7b07ad662e2c4b3e0cefa.zip MediaFire]
+| 
+* Added official Cydia 1.1.9 build
+* Fixed Mail, Safari, Calculator and Weather crash after doing a tethered boot (SandBox fix)
+* Added auto-Hacktivation for locked iPhones
+* Fixed a bug in the Progress Bar
+* Added iDevice arch finder: now GeekSn0w can auto-detect your iPhone model
+* Improved speed of root_fs mount
+* Fixed mount.sh error
+* Reduced the .exe size
+* Speeded up the Jailbreak process
+* Added AFC2 protocol (iFunBox, iExplorer)
+|-
+! 2.8
+| [http://www.geeksn0w.it/GeekSn0w/Releases/Windows/geeksn0w_win_2.8_7c148dc55660b4466dade25aa19bb.zip geeksn0w.it] {{webarchive|url=https://web.archive.org/web/20230322105323/http://www.geeksn0w.it/GeekSn0w/Releases/Windows/geeksn0w_win_2.8_7c148dc55660b4466dade25aa19bb.zip |date=1679482403 }}
+| 
+* Fixed a huge bug of GeekSn0w's dfuarch extension
+|-
+! 2.8.1
+| [http://www.geeksn0w.it/GeekSn0w/Releases/Windows/geeksn0w_win_2.8.1_0b65917a7fd23e279ac97763338ecf.zip geeksn0w.it] {{webarchive|url=https://web.archive.org/web/20230322105321/http://www.geeksn0w.it/GeekSn0w/Releases/Windows/geeksn0w_win_2.8.1_0b65917a7fd23e279ac97763338ecf.zip |date=1679482401 }}
+| 
+* Removed "dfuarch", now GeekSn0w uses iRecovery to identify the iPhone model
+* Fixed "New Curses" installation error
+|-
+! 2.8.2
+| [http://www.geeksn0w.it/GeekSn0w/Releases/Windows/geeksn0w_2.8.2_win_c7e3b8f62934143a93e69042c9de96f.zip geeksn0w.it] {{webarchive|url=https://web.archive.org/web/20230322105317/http://www.geeksn0w.it/GeekSn0w/Releases/Windows/geeksn0w_2.8.2_win_c7e3b8f62934143a93e69042c9de96f.zip |date=1679482397 }}
+| 
+* Fixed an issue with iPhone 3,2 and 3,3 Jailbreak's process
+|-
+! 2.8.3
+| [http://www.geeksn0w.it/GeekSn0w/Releases/Windows/geeksn0w_win_2.8.3_3f17cffb2b38bc34a5d3dae91da8c2b.zip geeksn0w.it] {{webarchive|url=https://web.archive.org/web/20140625211756/http://www.geeksn0w.it/GeekSn0w/Releases/Windows/geeksn0w_win_2.8.3_3f17cffb2b38bc34a5d3dae91da8c2b.zip |date=1403731076 }}
+| 
+* Fixed an issue with New Curses installation
+|-
+! 2.9
+| [http://www.geeksn0w.it/GeekSn0w/Releases/Windows/geeksn0w_win_2.9_6322a7e8d3b4bfefe9f585beb7d6d4a5.zip geeksn0w.it] {{webarchive|url=https://web.archive.org/web/20140530065600/http://www.geeksn0w.it/GeekSn0w/Releases/Windows/geeksn0w_win_2.9_6322a7e8d3b4bfefe9f585beb7d6d4a5.zip |date=1401432960 }}
+|
+* Updated Jailbreak payload: GeekSn0w now executes a [[Tethered jailbreak|Semi-Tethered Jailbreak]]
+* Updated .NET Framework version of some resources
+* Removed Respring after any reboot: now all the hack stuff is executed during Apple Logo stage
+* Supports iOS 7.1.1
+|-
+! 1.0 beta (cli)
+| [[macOS]]
+| [http://www.geeksn0w.it/GeekSn0w/Releases/Mac_cli/geeksn0w_cli_mac_1.0_d4bdaea1f30d353297d3d4293491f741.zip geeksn0w.it] {{webarchive|url=https://web.archive.org/web/20140723143812/http://www.geeksn0w.it/GeekSn0w/Releases/Mac_cli/geeksn0w_cli_mac_1.0_d4bdaea1f30d353297d3d4293491f741.zip |date=1406126292 }}
+| 
+* First version for OS X.
+|-
+! 2.9.1
+| Windows
+| [http://www.geeksn0w.it/GeekSn0w/Releases/Windows/geeksn0w_win_2.9.1_c2d308ebe982521ba066a7299598372e.zip geeksn0w.it] {{webarchive|url=https://web.archive.org/web/20140626151021/http://www.geeksn0w.it/GeekSn0w/Releases/Windows/geeksn0w_win_2.9.1_c2d308ebe982521ba066a7299598372e.zip |date=1403795421 }}
+|
+* Bundled with Cydia 1.1.12.
+* Minor bug fixes
+|}
+
+==How it works==
+Geeksn0w uses msftguy and DevBug's [[SSH Ramdisk]] tool which uses [[geohot]]'s [[limera1n exploit]] to obtain root access. It then installs Cydia and mounts the root filesystem. It then uses [[opensn0w]] to boot the [[iPhone 4]] tethered. Geeksn0w is technically a GUI of [[opensn0w]] and [[SSH Ramdisk|ssh_rd]].
+
+===The Semi-Tether===
+When the device is booted, it uses a LaunchDaemon to start a script in /gfix that reinstalls MobileSubstrate and PreferenceLoader from a local package and then kills the springboard and remounts the system partition as r/w. At installation time it sets the 'nvram' variable boot-args to true, which prevents [[Recovery Mode]]. However, it reinstalls MobileSubstrate and PreferenceLoader from a local package, which prevents [[saurik]] from updating it. It also kills the [[SpringBoard]] which adds additional boot time, and it remounts the fs after the first [[SpringBoard]]  launch, which may cause other LaunchDaemons that needs r/w at boot time to fail. This is why many people have made their own SemiTether packages that use the 'dirhelper' which is being executed during the boot, to remount the fs and looping through /etc/rc.d and execute every binary there, just like [[evasi0n7]] does, which directly injects MobileSubstrate. They then use 'auto-boot' to prevent [[Recovery Mode]]. This resulting package boots faster and is far more efficient than the way it is currently used by. The reason that Geeksn0w is not an [[untethered jailbreak]], is that there is no kernel exploit
+
+==The Semi-Tether==
+On {{date|2014|04|21}}, BlackGeek announced on Twitter that he had achieved a [[semi-tethered jailbreak]] on the iPhone 4 on 7.1<ref>https://twitter.com/blackgeektuto/status/458283310100541441</ref>. On {{date|2014|04|25}}, BlackGeek updated Geeksn0w to version 2.9 which achieved a semi-tethered jailbreak for 7.1 or 7.1.1. He also added the semi-tether package to his repo (http://geekrepo.beiphone.it) for people who had already jailbroken tethered on 7.1 and wanted to upgrade to semi-tethered.
+
+==Exploits==
+*[[geohot]]'s [[limera1n exploit]] - Tethered
+
+==See Also==
+*[[Semi-tethered jailbreak]]
+*[[limera1n exploit]]
+*[[opensn0w]]
+*[http://twitter.com/blackgeektuto BlackGeek] on Twitter
+
+==References==
+<references/>
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 7]]
+[[Category:Semi-tethered Jailbreaks]]
+[[Category:Jailbreaks using limera1n (exploit)]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Windows Software]]

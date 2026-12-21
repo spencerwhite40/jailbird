@@ -1,0 +1,33 @@
+Source: https://theapplewiki.com/wiki/IPlus
+Revision: 293318 (2025-05-10T23:14:01Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+
+{{Infobox software
+| name                   = iPlus
+| title                  = iPlus
+| screenshot             = 
+| caption                = 
+| author                 = Aviegas
+| developer              = 
+| released               = {{Start date|2008|03|05|df=yes}}
+| discontinued           = yes
+| latest release version = 2.0
+| latest release date    = {{Start date and age|2008|03|10|df=yes}}
+| operating system       = [[Windows]], [[macOS]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = [https://web.archive.org/web/20080308130917/http://www.hackint0sh.org/forum/showthread.php?t=32926 Archived release thread]
+}}
+
+iPlus was a command-line [[untethered jailbreak]] for the 8GB [[iPhone]] on iPhone OS 1.1.4. This tool was later integrated into [[iLiberty+]].
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Untethered Jailbreaks]]

@@ -1,0 +1,86 @@
+Source: https://theapplewiki.com/wiki/Blackra1n
+Revision: 352728 (2026-12-01T01:11:25Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+
+{{Infobox software
+| name                   = Blackra1n
+| title                  = Blackra1n
+| screenshot             = 
+| caption                = 
+| author                 = geohot
+| developer              = 
+| released               = {{Start date|2009|10|11|df=yes}}
+| discontinued           =
+| latest release version = RC3
+| latest release date    = {{Start date and age|2009|11|03|df=yes}}
+| operating system       = [[Windows]], [[macOS]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = https://blackra1n.com/
+}}
+
+This is geohot's [[jailbreak]] utility. It is an updated version of [[purplera1n]] but now uses geohot's implementation of the [[usb_control_msg(0x21, 2) Exploit]].
+It has been released for Windows and Mac. It jailbreaks all devices on 3.1, 3.1.1 and 3.1.2.
+It even jailbreaks OTB [[iPhone 3GS]] and [[iPod touch (3rd generation)]], but it is a [[tethered jailbreak]] on some devices.
+
+As of {{date|2009|11|03}}, blackra1n also unlocks and hacktivates the iPhone 3G and 3GS running baseband 05.11.07 (pushed out with the 3.1 release). After installation, opening the 'Blackra1n' app on your iPhone will reveal a [[blacksn0w]] option for unlocking your iPhone.
+
+As of [[iOS|iPhone OS]] 3.1.3, blackra1n became obsolete being replaced with [[Spirit]].
+
+== Credit ==
+[[User:geohot|geohot]]
+
+== Usage ==
+All you have to do is head to the [http://www.blackra1n.com/ blackra1n website] and download the application on to your computer. Then, plug in your iDevice and press "Make it ra1n". Then you wait. As this is a [[tethered jailbreak]], the iDevice may not boot. If is does not boot, just press "make it ra1n" again. This should only happen with newer iDevices, though. These are the updated (after week 40, 2009) [[iPod touch (2nd generation)]] (MC Model), [[iPhone 3GS]] and the [[iPod touch (3rd generation)]]. These devices have updated [[bootrom|bootroms]] that are not vulnerable to [[24Kpwn]].
+
+== Installing Package Managers ==
+The Blackra1n procedure installs an App on to the device, aptly named "Blackra1n" that handles the package manager installation. With it you can install Cydia or Rock. After installation, the device will respring and the package manager of your desire will be on your SpringBoard. After installing, you may remove the Blackra1n App using the "uninstall" button within it. Don't worry - this does not remove the Jailbreak, just the App to install Package Managers if you no longer need it
+
+== Integration with Blacksn0w Unlock ==
+On the [[iPhone 3G]] and [[iPhone 3GS]], there is an additional section called 'Sn0w'. If you install this, it will unlock your 05.11.07 [[Baseband Device|baseband]] after which it will restart your [[CommCenter]] - no reboot required. This unlock is detailed on the [[Blacksn0w]] page. If you need an unlock on the [[iPhone]], use [[BootNeuter]] as it will always work with every firmware.
+
+== blackra1n.app ==
+[[File:limera1n Icon@2x.png|thumb|right|Icon used for the [[limera1n]] version of the app]]
+After a device has been jailbroken by blackra1n or [[limera1n]], the blackra1n or limera1n "loader" app is found on the home screen. This provides the choice to install a package manager.
+
+=== Children ===
+==== Folders ====
+(none)
+
+==== Files ====
+* '''[[Filesystem:/Applications/blackra1n.app/appList2.plist|appList2.plist]]'''
+* '''banner.png''' - This banner displays in the app at the top.
+* '''BgBig.png''' - This image is the background of the [[blackra1n]] and [[limera1n]] app.
+* '''blackra1nApp''' - This is the actual binary.
+* '''blackra1nApp_''' - This app does something along with blackra1nApp.
+* '''blackra1nAppExtractor'''
+* '''checkmark.png''' - The checkmark that appears when you select [[Cydia.app|Cydia]] or [[Icy]]/[[Rock]] (not included in limera1n) to install on your device
+* '''Default.png''' - App splash screen
+* '''Icon.png'''/'''Icon@2x.png''' - App icon (@2x variant only included in limera1n)
+* '''IconPlaceholder.png''' - This image is used while loading the icon for the installer (Icons: [http://limera1n.com/cydia.png Cydia], [http://blackra1n.com/rock.png Rock], [http://blackra1n.com/icy.png Icy])
+* '''[[Filesystem:/Applications/blackra1n.app/Info.plist|Info.plist]]'''
+* '''status.png'''
+
+== See Also ==
+* [[limera1n]]
+* Alternatives:
+** [[PwnageTool]]
+** [[redsn0w]]
+
+== External Links ==
+* [http://www.blackra1n.com/ Official blackra1n website]
+* [http://iphonejtag.blogspot.com/ Geohot's blog (private)] {{webarchive|url=https://web.archive.org/web/20091103002351/http://iphonejtag.blogspot.com/ |date=1257207831 }}
+
+[[Category:Hacking Software]]
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 3]]
+[[Category:Tethered Jailbreaks]]
+[[Category:Jailbreaks using usb_control_msg(0x21, 2) Exploit]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Windows Software]]

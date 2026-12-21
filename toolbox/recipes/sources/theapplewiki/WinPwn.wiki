@@ -1,0 +1,48 @@
+Source: https://theapplewiki.com/wiki/WinPwn
+Revision: 336473 (2026-05-13T13:17:07Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+| name = WinPwn
+| title = WinPwn
+| screenshot = File:Winpwn_screen.PNG
+| caption = WinPwn 2.0.0.3 RC1, running on Windows XP
+| author = [[cmw]], et al.
+| released = {{Start date|2008|04|16|df=yes}} (winpwn-0.99.1.8BETA)
+| latest release version = 2.5.0.2
+| latest release date = {{Start date and age|2008|08|31|df=yes}}
+| discontinued = yes
+| repo =
+| operating system = [[Windows]]
+| size = 
+| language =
+| genre = Jailbreaking
+| license = 
+| website = {{URL|https://web.archive.org/web/20080905022338/http://winpwn.com/index.php/Main_Page}}
+}}
+
+
+This program is a Windows alternative to [[PwnageTool]], by [[cmw]]. This program could jailbreak 1.1.4<ref>https://web.archive.org/web/20080421051335/http://www.winpwn.com:80/index.php/Main_Page</ref>, and 2.0.0 to 2.0.2.
+
+WinPwn, [[QuickPwn]], [[XPwn]] and [[PwnageTool]] are currently the only programs capable of [[jailbreak|jailbreaking]] 2.0 firmware. 
+
+This software is now discontinued.
+
+==External Links==
+* [http://www.afterdawn.com/software/general/download.cfm/winpwn?mirror_id=0&version_id=12783&software_id=1795 WinPwn 2.5 beta 2]
+* [http://www.afterdawn.com/software/general/download.cfm/winpwn?mirror_id=0&version_id=12182&software_id=1795 WinPwn 2.0.0.4 stable]
+
+See [[sn0wbreeze]] for a WinPwn replacement. 
+
+==References==
+
+{{reflist}}
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 2]]
+[[Category:Untethered Jailbreaks]]

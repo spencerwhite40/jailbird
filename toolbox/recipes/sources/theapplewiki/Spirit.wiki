@@ -1,0 +1,35 @@
+Source: https://theapplewiki.com/wiki/Spirit
+Revision: 188104 (2023-10-17T16:17:16Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+[[File:Spirit Logo.jpg|200px|right|Spirit]]
+'''Spirit''' is an [[untethered jailbreak]] by [[User:Comex|comex]] (et al.) for Mac OS X, Windows, and Linux that [[jailbreak]]s all devices running iOS 3.1.2 through 3.2. Spirit also requires [[iTunes]] 9.0 or greater to be installed. It is a [[userland]] exploit, unique in that it does not rely on an [[iBoot]]/[[bootrom]] exploit. Since MobileBackup requires activation to be used, Spirit requires [[activation]]. It appears to copy a dylib to the "/var/mobile/Media/spirit" folder and adds a startup daemon that seemingly allows the jailbreak to work untethered.
+==Exploits==
+*[[MobileBackup Copy Exploit]]
+*[[Incomplete Codesign Exploit]]
+*[[BPF_STX Kernel Write Exploit]]
+
+== See also ==
+* [[Jailbreak (S5L8920+)]]
+* [http://spiritjb.com/spirit-source-n-stuff.tar.bz2 Spirit source code] {{webarchive|url=https://web.archive.org/web/20130625030323/http://spiritjb.com/spirit-source-n-stuff.tar.bz2 |date=1372129403 }} or on [http://github.com/comex/spirit GitHub]
+
+==Notes==
+* Windows may report error c0000005. Running Spirit in Compatibility Mode as Windows 98 will get around this - should be fixed with the updated version.
+* On [[Timeline#May_11|{{date|2010|05|03}}]], an updated version has been released to fix some problems. One problem was that some pictures could get deleted.
+* File size of the Windows exe is 4570608 bytes (both versions)
+* Many users have problems because they forgot to remove previous jailbreaks or because they don't know to what provider it is locked, so they cannot activate it after removing the previous jailbreak.
+* To switch to Spirit from a previous [[tethered jailbreak]], the previous jailbreak needs to be removed, which can be done by an [[iTunes]] restore. However, a regular iTunes restore also updates the [[Baseband Device|baseband]].
+* Spirit does not work with iTunes 9.2 and later, though there is a version out there that comes with the files it needs in order to work without iTunes 9.2.
+
+==External Links==
+* [http://www.spiritjb.com Official Spirit website] {{webarchive|url=https://web.archive.org/web/20130614131459/http://spiritjb.com/ }}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 3]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Windows Software]]

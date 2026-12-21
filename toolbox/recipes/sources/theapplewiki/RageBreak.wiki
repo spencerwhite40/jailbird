@@ -1,0 +1,31 @@
+Source: https://theapplewiki.com/wiki/RageBreak
+Revision: 213301 (2024-03-23T21:09:43Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+| name                   = RageBreak
+| title                  = RageBreak
+| screenshot             = 
+| caption                = 
+| author                 = ragemasta
+| developer              = 
+| released               = {{date|2013|10}}
+| discontinued           = yes
+| latest release version = 
+| latest release date    = 
+| operating system       = [[Windows]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = [https://web.archive.org/web/20140216122014/http://ragemasta.com/jb.html Archived official website]
+}}
+
+{{stub|jailbreaking}}
+
+RageBreak was an early jailbreak, released before [[evasi0n7]], for the [[iPhone 4]] on iOS 7.0-7.0.5, later deprecated by its author in favor of [[geeksn0w]] (which notably does not jailbreak 7.0.x).
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 7]]
+[[Category:Tethered Jailbreaks]]

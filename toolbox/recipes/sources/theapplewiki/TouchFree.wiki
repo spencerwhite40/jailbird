@@ -1,0 +1,21 @@
+Source: https://theapplewiki.com/wiki/TouchFree
+Revision: 312482 (2025-09-23T23:10:44Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+'''touchFree''' was the first automated jailbreak for the [[iPod touch]]. It is used in conjunction with [[OktoPrep]] to jailbreak iPhone OS 1.1.2. It was released by [[User:planetbeing|planetbeing]] on [[Timeline#October_13|{{date|2007|10|12}}]]. 
+
+== Exploits Used ==
+* [[LibTiff]]
+
+== Links ==
+*[https://forums.macrumors.com/threads/367947 planetbeing's release thread] on [http://www.macrumors.com MacRumors]
+*[https://forums.macrumors.com/threads/377126 stable release thread] (original thread is deprecated)
+*[http://code.google.com/p/touchfree/ Google Code]
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Untethered Jailbreaks]]

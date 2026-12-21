@@ -1,0 +1,80 @@
+Source: https://theapplewiki.com/wiki/Purplera1n
+Revision: 352738 (2026-12-01T01:12:47Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+
+{{Infobox software
+| name = Purplera1n
+| title = Purplera1n
+| logo = [[File:Purplera1n Logo.png|200px|right|purplera1n]]
+| author = [[User:geohot|geohot]]
+| released = 
+| latest release version = 
+| latest release date = {{Start date and age|2009|07|06|df=yes}}
+| repo = 
+| operating system = Windows, Mac OS X
+| size = 
+| language = 
+| genre = Jailbreaking
+| license = [[wikipedia:MIT License|MIT License]]
+| website = {{URL|https://web.archive.org/web/20090706205620/http://www.purplera1n.com/}}
+}}
+
+'''purplera1n''' is a one-click jailbreak tool on Windows and Mac OS X for the [[iPhone]], [[iPhone 3GS]], [[iPod touch]] and [[iPod touch (2nd generation)]] on iPhone OS 3.0 only (not 3.0.1 or later), utilizing the [[iBoot Environment Variable Overflow]].
+
+== Credit ==
+* '''Vulnerability, Exploit, and Windows client''': [[User:geohot|geohot]]
+* '''Mac OS X client''': AriX and westbaer
+
+== Signature Grabber ==
+
+Allowed anyone with an [[iPhone 3GS]] to generate a file that contains:
+* The [[ECID]] for your device.
+* The new [[SHSH]] for a 3.0 [[iPhone 3GS]] [[iBSS]] that includes your [[ECID]].
+
+It has since been discontinued, however.
+
+This was done so you would have a backup that could be used to allow you to boot an older [[iBSS]]. However, no tool was ever created to utilize this backup.
+
+== How purplera1n Works ==
+===Exploitation===
+# purplera1n sends the enter recovery commands using [[MobileDevice Framework]]
+# once in [[Recovery Mode]] ([[iBoot]]), it sends the [[iBoot Environment Variable Overflow]] exploit
+# the exploit adds a "geohot" command to the phone which runs the payload
+# the "geohot" command is run, control is now transferred from [[iBoot]] to the payload
+# the purplera1n client is done
+
+===Payload===
+# the payload restores the default environment variable ring buffer and saves the environment to nvram (sets auto-boot to true)
+# it patches [[iBoot]] to load unsigned [[IMG3 File Format|IMG3]]s and not care about the tags
+# it loads the purplera1n picture (sent with payload)
+# the [[NOR]] patcher starts
+# [[LLB]] is decrypted, patched, and increased in size to 0x24200. this is the resident [[24Kpwn]] exploit
+# a little loader code is put @ 0x20000 in the [[LLB]] to load it and fix the stack
+# [[iBoot]] is decrypted, patched
+# everything else is read as is
+# [[NOR]] is written back, nor patcher is done
+# [[kernel]] is loaded, decrypted, and patched
+# ramdisk is loaded (sent with payload) and moved to ramdisk region at 0x44000000, patched kernel is tacked on to the end
+# patched kernel is booted
+# control is now transferred from payload to ramdisk
+
+===Ramdisk===
+# launchd is run, all stuff happens here
+# /dev/disk0s1 is mounted
+# [[Filesystem:/private/etc/fstab|/private/etc/fstab]] and services are overwritten here to allow disk0s1 writes and [[AFC#AFC2|AFC2]] respectively
+# [[Freeze]] is transferred and Freeze loader has SUID bit set
+# patched kernel is read from end of ramdisk block device and written to filesystem
+# ramdisk is done, rebooting...
+# Reboots as jailbroken phone
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 3]]
+[[Category:Tethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Windows Software]]

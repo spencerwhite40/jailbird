@@ -1,0 +1,49 @@
+Source: https://theapplewiki.com/wiki/WiNstaller
+Revision: 343471 (2026-08-10T07:48:10Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+
+{{Infobox software
+| name                   = wiNstaller
+| title                  = wiNstaller
+| screenshot             = File:WiNstaller screenshot.png
+| caption                = wiNstaller running on [[Windows]] XP
+| author                 = winstaller@klassmaster.com
+| developer              = 
+| released               = {{Start date and age|2007|09|12}}
+| discontinued           = yes
+| latest release version =
+| latest release date    = 
+| operating system       = [[Windows]]
+| license                = [[wikipedia:GNU_General_Public_License#Version_2|GPL v2]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| repo                   = https://code.google.com/archive/p/winstaller/
+}}
+
+'''wiNstaller''' was an untethered jailbreak for the [[iPhone]] on [[iPhone OS]] 1.0.2.
+
+wiNstaller is intended to be a one-click solution for some simple [[iPhone]] needs on [[Windows]].
+
+It can perform the following actions:
+
+* Install Application (automatically jailbreaks and activates if necessary)
+* Activate (automatically jailbreaks if necessary)
+* Deactivate
+* Reactivate (automatically deactivates and jailbreaks if necessary)
+* Jailbreak
+* Return to Jail
+
+Requires:
+* [[iTunes]] 7.3.x or 7.4.x installed. It needs it to find the <code>iTunesMobileDevice.dll</code>.
+* .NET Framework (2.0?) - (GUI only, command line application does not need it)
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Untethered Jailbreaks]]

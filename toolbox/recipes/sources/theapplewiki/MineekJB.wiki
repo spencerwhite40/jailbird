@@ -1,0 +1,28 @@
+Source: https://theapplewiki.com/wiki/MineekJB
+Revision: 213695 (2024-04-10T12:15:28Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+{{Infobox software
+ | name                   = mineekJB
+ | title                  = mineekJB
+ | developer              = [https://twitter.com/mineekdev Mineek]
+ | released               = {{Start date and age|2023|02|20|df=yes}}
+ | discontinued           = yes
+ | operating system       = iOS 
+ | language               = English
+ | genre                  = Jailbreaking
+ | website                = [https://mineek.github.io/mineekJB/ mineek.github.io/mineekJB] {{webarchive|url=https://web.archive.org/web/20230812135123/https://mineek.github.io/mineekJB/|date=2023-08-12}}
+}}
+'''mineekJB''' was a [[semi-untethered jailbreak]] for [[iPad mini 2]], [[iPad Air]] or [[iPhone 5s]] running iOS 10.3.3.
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 10]]
+[[Category:Semi-untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:iOS Software]]

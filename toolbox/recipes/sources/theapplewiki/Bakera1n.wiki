@@ -1,0 +1,163 @@
+Source: https://theapplewiki.com/wiki/Bakera1n
+Revision: 352793 (2026-12-01T01:31:37Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+{{Infobox software
+| name = bakera1n
+| title = bakera1n
+| logo = Bakera1n logo.png
+| developer = [https://twitter.com/dora2ios dora2ios]
+| released = {{Start date and age|2022|12|27|df=yes}}
+| latest release version = 3.0.0-131d74d8
+| latest release date = {{Start date and age|2023|11|13|df=yes}}
+| repo = {{URL|https://github.com/dora2-iOS/bakera1n}}
+| operating system = {{plainlist|
+* [[macOS]]
+* [[Linux]]
+}}
+| language = English
+| genre = Jailbreaking
+| website = {{URL|https://kok3shidoll.web.app/bakera1n.html}}
+}}
+
+'''bakera1n''' is a [[semi-tethered jailbreak]] for devices vulnerable to the [[checkm8]] running iOS/iPadOS 15.0-17.2. Newer versions of this jailbreak only support rootless mode.
+
+Similar to [[palera1n]], bakera1n also utilizes [[checkra1n]]'s 0.1337.x builds to boot into pongoOS - using it's own components (such as binpack, overlay, kpf, fork of pongoOS) to boot into the jailbreak state. This tool is only intended for use by developers. 
+
+== Supported devices ==
+* [[iPad (5th generation)]]
+* [[iPad (6th generation)]]
+* [[iPad (7th generation)]]
+* [[iPad Pro (12.9-inch)]]
+* [[iPad Pro (9.7-inch)]]
+* [[iPad Pro (12.9-inch) (2nd generation)]]
+* [[iPad Pro (10.5-inch)]]
+* [[iPad mini 4]]
+* [[iPad Air 2]]
+* [[iPhone 6s]]
+* [[iPhone 6s Plus]]
+* [[iPhone SE (1st generation)]]
+* [[iPhone 7]]
+* [[iPhone 7 Plus]]
+* [[iPhone 8]]
+* [[iPhone 8 Plus]]
+* [[iPhone X]]
+* [[iPod touch (7th generation)]]
+'''Note:''' On [[A10]][[A10X|(X)]] and [[A11]] devices, the passcode must be disabled while in a jailbroken state. On iOS 16, those SOCs require erasing the device before use.
+
+==Release History==
+{| class="wikitable"
+|-
+! Version
+! Date
+!Changes
+|-
+| 1.0.2
+| {{date|2022|12|27}}
+|No changes documented.
+|-
+| 1.1.1
+| {{date|2023|01|01}}
+|No changes documented.
+|-
+| 2.0.1
+| {{date|2023|01|11}}
+|No changes documented.
+|-
+| 2.0.2
+| {{date|2023|01|12}}
+|No changes documented.
+|-
+| 2.0.3
+| {{date|2023|01|13}}
+|No changes documented.
+|-
+| 2.0.4
+| {{date|2023|01|14}}
+|No changes documented.
+|-
+| 2.0.6
+| {{date|2023|01|17}}
+|No changes documented.
+|-
+| 2.2.1
+| {{date|2023|02|05}}
+|
+* Added support for iOS 16.2-16.3.
+* Support for automatic startup of substitute. They will run automatically when not in safe mode.
+|-
+| 2.2.2
+| {{date|2023|02|08}}
+|
+* fixed symbol error on older macos
+|-
+| 2.3.0
+| rowspan="2" | {{date|2023|02|13}}
+|No changes documented.
+|-
+| 2.4.0
+|No changes documented.
+|-
+|2.6.0-61e8d114
+|rowspan="2" | {{date|2023|4|25}}
+|
+* Change rootless path to random.
+* Use cfprefsd hook. (thanks opa334 and evelyneee!)
+|-
+|2.6.1-e4701ca1
+|
+* Fixed KPF bug that kaslr was not considered
+* 
+|-
+|2.6.2-72566394
+|{{date|2023|05|02}}
+|
+* Added icon for loader
+* Improved uicache timing
+|-
+|2.6.3-250cc20e
+|{{date|2023|05|06}}
+|
+* Fix cfprefsd hook
+* Support yoloDFU mode
+|-
+|2.6.4-7684edfa
+|{{date|2023|05|19}}
+| 
+* Fixed loader to display correctly for iPad
+* Make sure binaries under /var/jb/etc/rc.d/ other than ellekit be re-run with userspace reboot
+|-
+|2.7.0-0776feed
+|
+|
+* Beta supported for iOS 17.0 beta
+|-
+|2.7.0-3362c0fc
+|
+| No changes documented.
+|-
+|3.0.0-d319f847
+|{{date|2023|11|12}}
+|
+* Beta support for 17.1 or later
+* Change the mount point of the ramdisk
+|-
+|3.0.0-131d74d8
+|{{date|2023|11|13}}
+|
+* Supported meowbreked devices
+|}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 15]]
+[[Category:Jailbreaks for iOS 16]]
+[[Category:Jailbreaks for iOS 17]]
+[[Category:Jailbreaks using checkm8]]
+[[Category:Semi-tethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Linux Software]]

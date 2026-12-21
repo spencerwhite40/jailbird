@@ -1,0 +1,324 @@
+Source: https://theapplewiki.com/wiki/TaiG
+Revision: 223119 (2024-09-03T22:48:38Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{about|the untethered jailbreaks for iOS 8.0-8.1.2 Windows and 8.1.3-8.4 for Windows and Mac|an alternative for macOS|PPJailbreak}}
+{{Infobox software
+| name                   = TaiG
+| title                  = TaiG
+| logo                   = [[File:TaiG Icon.jpg|128px]]
+| author                 = TaiG
+| developer              = TaiG
+| released               = {{Start date and age|2014|11|29|df=yes}}
+| discontinued           = yes
+| latest release version = {{plainlist|
+* For iOS 8.0 - 8.1.2: 1.2.1 / {{Start date and age|2015|2|12|df=yes}}
+* Windows: 2.4.5 / {{Start date and age|2015|12|25|df=yes}}
+* macOS: 1.1.0 / {{Start date and age|2015|8|2|df=yes}}
+}}
+| latest release date = 
+| programming language   = 
+| operating system       = {{plainlist|
+* [[Windows]]
+* [[macOS]]
+}}
+| size                   = 
+| language               = [[wikipedia:Chinese language|Chinese]], [[wikipedia:English language|English]]
+| genre                  = Jailbreaking
+| license                = [[wikipedia:Freeware|Freeware]]
+| website                = [http://www.taig.com/en/ taig.com/en] (English)<br />[http://taig.com taig.com] (Chinese)
+}}
+
+'''TaiG''' ('''Taiji''' in Chinese) (<span class="ipa">[[wikipedia:Help:IPA for English|/taɪ dʒi/]]</span> or <span class="ipa">/taɪ tʃi/</span>) is an [[untethered jailbreak]] for all devices on iOS 8.0-8.4, except the [[List of Apple TVs|Apple TV]] and [[Apple Watch]]. It was initially released on {{date|2014|11|29}} for 8.0 - 8.1.2 but since updated to support 8.1.3 - 8.4.
+
+'''At some point of time, all TaiG download links have been made not working, rendering this jailbreak method unavailable.''' Even you can get one from a mirror, the application will still try to access TaiG server which is no longer running.
+
+== Supported Devices ==
+All devices capable of running [[iOS]] 8.0-8.4 (except the [[List of Apple TVs|Apple TV]] family and [[Apple Watch]]) are supported.
+
+=== iOS 8.2 Beta ===
+<!-- should be reworded to mention that it was possibly there since the first day; the "signature" on the announcement is dated {{date|2014|12|02}} -->
+TaiG's website originally claimed as early as [https://web.archive.org/web/20150104165652/http://taig.com/en/ {{date|2014|12|04}}]that "support of iOS 8.2 has been completed by TaiG, [but] as 8.2 is still at beta stage, we have disabled support for 8.2 in [the] current public release." This claim remained through [http://web.archive.org/web/20141231032106/http://www.taig.com/ {{date|2014|12|31}}], but was removed sometime before.
+
+On {{date|2015|02|23}}, version 1.3 was released to jailbreak iOS 8.2 beta and beta 2.
+
+== Download ==
+=== Windows ===
+{| class="wikitable"
+! Version
+! Language
+! Download
+! SHA-1
+! Changes
+|-
+| 1.0.0
+| rowspan="3" | English
+| [http://apt.taig.com/installer/TaiG_1006.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150911221149/http://apt.taig.com/installer/TaiG_1006.zip |date=1442009509 }}
+| <code>2538d85d3b42a2a65ec33aec86245c39047449d3</code>
+| First version of TaiG which supports all devices with iOS 8.0 - 8.1.1 except Apple TV's.
+|-
+| 1.0.1
+| [http://apt.taig.com/installer/TaiGJBreak_1010.zip TaiG] {{webarchive|url=https://web.archive.org/web/20160213004410/http://apt.taig.com/installer/TaiGJBreak_1010.zip |date=1455324250 }}
+| <code>7346849bb3ff3dd1e21530ae1bb7ee27f02f453a</code>
+| 
+* Improve JB speed
+* Improve stability
+|-
+| 1.0.2
+| [http://apt.taig.com/installer/TaiGJBreak_1021.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150919042332/http://apt.taig.com/installer/TaiGJBreak_1021.zip |date=1442636612 }}
+| <code>4edab617f9b951419eca4c32ddc6a5f8a2e94226</code>
+| 
+* Able to remove 3K-Assistant via Cydia
+|-
+| rowspan="2" | 1.1.0
+| Chinese
+| [http://apt.taig.com/installer/channel/1205/TaiGJBreak_1101.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150911095052/http://apt.taig.com/installer/channel/1205/TaiGJBreak_1101.zip |date=1441965052 }}
+| <code>2181179badac74cced2eb9ad5639b0f57be66f95</code>
+| rowspan="2" | 
+* Avoid sandbox generate redundant info.
+* Officially built TaiG source(apt.taig.com), users who Jailbroke with TaiG before V1.1.0, can fix this problem by install TaiG 8.0-8.1.1 Untether.
+|-
+| English
+| [http://apt.taig.com/installer/channel/1205/TaiGJBreak_EN_1101.zip TaiG] {{webarchive|url=https://web.archive.org/web/20160211201445/http://apt.taig.com/installer/channel/1205/TaiGJBreak_EN_1101.zip |date=1455221685 }}
+| class="rborderplz" | <code>d3b40bbbd6f9cf652ece4476b96dafae858f1bb0</code>
+|-
+| rowspan="2" | 1.2.0
+| Chinese
+| [http://apt.taig.com/installer/TaiGJBreak_1201.zip TaiG] {{webarchive|url=https://web.archive.org/web/20160127043720/http://apt.taig.com/installer/TaiGJBreak_1201.zip |date=1453869440 }}
+| <code>42848662a637234ef14d67448e4cf8e427906b52</code>
+| rowspan="2" | 
+* Add support for iOS 8.1.2
+|-
+| English
+| [http://apt.taig.com/installer/en/TaiGJBreak_EN_1201.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150918174001/http://apt.taig.com/installer/en/TaiGJBreak_EN_1201.zip |date=1442598001 }}
+| class="rborderplz" | <code>5c6e2939359e36622ca2b4ca71d0def628dbbaf3</code>
+|-
+| 1.2.1
+| Chinese
+| [http://apt.taig.com/installer/TaiGJBreak_1210.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150911111444/http://apt.taig.com/installer/TaiGJBreak_1210.zip |date=1441970084 }}
+| <code>95df3a271473b5dbed29c950f5441aecd231b47a</code>
+|
+* TaiG can support iTunes12.1 now(By download new driver from a post in 3K BBS)
+|-
+| rowspan="2" | 1.3.0
+| Chinese
+| [http://apt.taig.com/installer/TaiGJBreak_1300.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150908064427/http://apt.taig.com/installer/TaiGJBreak_1300.zip |date=1441694667 }}
+| <code>ca9364cd01ed89cd7b287d99bc061eca1b5d3870</code>
+| rowspan="2" | 
+* TaiG can support all device with iOS8.2 Beta1&2 now
+|-
+| English
+| [http://apt.taig.com/installer/en/TaiGJBreak_EN_1300.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150911220317/http://apt.taig.com/installer/en/TaiGJBreak_EN_1300.zip |date=1442008997 }}
+| <code>54687293aa915da0660cd34dfdd538df832d9236</code>
+|-
+| rowspan="2" | 2.0.0
+| Chinese
+| [http://apt.taig.com/installer/TaiGJBreak_2000.zip TaiG] {{webarchive|url=https://web.archive.org/web/20170227084823/http://apt.taig.com/installer/TaiGJBreak_2000.zip |date=1488185303 }}
+| <code>B38B98C99D789CCB664A4EEAFF49976D9D38B260</code>
+| rowspan="2" | 
+* Officially released TaiG Jailbreak Tool V2.0.0, which support all device with iOS8.1.3-8.3.
+|-
+| English
+| [http://apt.taig.com/installer/en/TaiGJBreak_EN_2000.zip TaiG] {{webarchive|url=https://web.archive.org/web/20151003204837/http://apt.taig.com/installer/en/TaiGJBreak_EN_2000.zip |date=1443905317 }}
+| <code>40FB5687A4452F9A556AFEAF6C28D00C7A62A9D4</code>
+|-
+| rowspan="2" | 2.1.2
+| Chinese
+| [http://apt.taig.com/installer/TaiGJBreak_2120.zip TaiG] {{webarchive|url=https://web.archive.org/web/20151117083358/http://apt.taig.com/installer/TaiGJBreak_2120.zip |date=1447749238 }}
+| <code>16F5B1C1775B3A28244CB8EF6D966B7A102F0EF2</code>
+| rowspan="2" | 
+* Fixes problems of getting stuck at 20% and 60%, and adaptate for latest iTunes.
+* Compatible with Cydia Substrate(Mobile Substrate).
+* Corrects the blank Settings problem while matching Apple Watch with iDevice.
+* Fix issues of UIcache.
+|-
+| English
+| [http://apt.taig.com/installer/en/TaiGJBreak_EN_2120.zip TaiG] {{webarchive|url=https://web.archive.org/web/20160625180046/http://apt.taig.com/installer/en/TaiGJBreak_EN_2120.zip |date=1466877646 }}
+| <code>65F55468216B0D584E4B48E1B910E4C87ECF6B00</code>
+|-
+| rowspan="2" | 2.1.3
+| Chinese
+| [http://apt.taig.com/installer/TaiGJBreak_2130.zip TaiG] {{webarchive|url=https://web.archive.org/web/20170227090620/http://apt.taig.com/installer/TaiGJBreak_2130.zip |date=1488186380 }}
+| <code>B2CDDF98017DA7195E85236C5DCE33EFE9A84B74</code>
+| rowspan="2" | 
+* Fix the issue of getting stuck at 20% while jailbreaking.
+* Update the latest Cydia 1.1.18 and UIKitTools 1.1.1.0; fix the issue of icon missing after jailbreak.
+* Fix long startup time of iPhone 4s after jailbreak.
+* Fix the issue that TaiG Jailbreak Tool doesn't work on the virtual machine.
+|-
+| English
+| [http://apt.taig.com/installer/en/TaiGJBreak_EN_2130.zip TaiG] {{webarchive|url=https://web.archive.org/web/20160512193522/http://apt.taig.com/installer/en/TaiGJBreak_EN_2130.zip |date=1463081722 }}
+| <code>60278237BA0435108A98F001FA7315B3EC365F87</code>
+|-
+| rowspan="2" | 2.2.0
+| Chinese
+| [http://apt.taig.com/installer/TaiGJBreak_2200.zip TaiG] {{webarchive|url=https://web.archive.org/web/20170227072620/http://apt.taig.com/installer/TaiGJBreak_2200.zip |date=1488180380 }}
+| <code>FF95A038071FF6BDF241DA5987B0848A0D558511</code>
+| rowspan="2" | 
+* TaiG released the original jailbreak tool V2.2.0. It supports all iDevices running iOS 8.1.3-8.4.
+|-
+| English
+| [http://apt.taig.com/installer/en/TaiGJBreak_EN_2200.zip TaiG] {{webarchive|url=https://web.archive.org/web/20151017115908/http://apt.taig.com/installer/en/TaiGJBreak_EN_2200.zip |date=1445083148 }}
+| <code>6F2FD18267D3F7F68C63E988A91A95066F5E6BB1</code>
+|-
+| rowspan="2" | 2.2.1
+| Chinese
+| [http://apt.taig.com/installer/TaiGJBreak_2210.zip TaiG] {{webarchive|url=https://web.archive.org/web/20170107215838/http://apt.taig.com/installer/TaiGJBreak_2210.zip |date=1483826318 }}
+| <code>53763BE89E12AE03D2B6BC44DE4CDFCAD8DF10A0</code>
+| rowspan="2" | 
+* Fixes setreuid patch to prevent applications from obtaining to root privileges through setreuid.
+* Increases stability.
+|-
+| English
+| [http://apt.taig.com/installer/en/TaiGJBreak_EN_2210.zip TaiG] {{webarchive|url=https://web.archive.org/web/20161014152042/http://apt.taig.com/installer/en/TaiGJBreak_EN_2210.zip |date=1476458442 }}
+| <code>2E12A2ACEF206FFC276A4DAE3112197150C4F66C</code>
+|-
+| rowspan="2" | 2.3.0
+| Chinese
+| [http://apt.taig.com/installer/TaiGJBreak_2300.zip TaiG] {{webarchive|url=https://web.archive.org/web/20160513071109/http://apt.taig.com/installer/TaiGJBreak_2300.zip |date=1463123469 }}
+| <code>F5D6D7BDE790828395FD1D994F35EB63EEBF7FD5</code>
+| rowspan="2" | 
+* Integrates Cydia 1.1.19, which is perfectly compatible of iOS 8.3-8.4; removes setreuid patch.
+|-
+| English
+| [http://apt.taig.com/installer/en/TaiGJBreak_EN_2300.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150911112149/http://apt.taig.com/installer/en/TaiGJBreak_EN_2300.zip |date=1441970509 }}
+| <code>0CECE9B60C51AEE1C833703098279121CE23664C</code>
+|-
+| rowspan="2" | 2.3.1
+| Chinese
+| [http://apt.taig.com/installer/TaiGJBreak_2310.zip TaiG] {{webarchive|url=https://web.archive.org/web/20170107205840/http://apt.taig.com/installer/TaiGJBreak_2310.zip |date=1483822720 }}
+| <code>A35F4F73B8194984FB726D155A0AF4FA16FAB5FF</code>
+| rowspan="2" | 
+* Integrate the latest Cydia 1.1.20.
+|-
+| English
+| [http://apt.taig.com/installer/en/TaiGJBreak_EN_2310.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150922054832/http://apt.taig.com/installer/en/TaiGJBreak_EN_2310.zip |date=1442900912 }}
+| <code>A35F4F73B8194984FB726D155A0AF4FA16FAB5FF</code>
+|-
+| rowspan="2" | 2.4.1
+| Chinese
+| [http://res.taig.com/installer/TaiGJBreak_2410.zip TaiG] {{webarchive|url=https://web.archive.org/web/20170108011252/http://res.taig.com/installer/TaiGJBreak_2410.zip |date=1483837972 }}
+| <code>BE569D71A0EA413150D7E3064A0F561CD1FBA7E8</code>
+| rowspan="2" | 
+* Fix the issue of getting stuck at 60% based on users' feedback.
+* Optimize the process of jailbreak; improve the process's stability.
+|-
+| English
+| [http://res.taig.com/installer/en/TaiGJBreak_EN_2410.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150711100015/http://res.taig.com/installer/en/TaiGJBreak_EN_2410.zip |date=1436608815 }}
+| <code>A8F3E920A082972A4ABB474FBC868969545FA83F</code>
+|-
+| rowspan="2" | 2.4.2 beta
+| Chinese
+| [http://res.taig.com/installer/TaiGJBreak_2420.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150713174618/http://res.taig.com/installer/TaiGJBreak_2420.zip |date=1436809578 }}
+| <code> 60C9457043DDF0C7EED4E1C041CC52DCA8FA0471</code>
+| rowspan="2" | 
+* Integrate the latest Cydia 1.1.23.
+* Fix issues of getting stuck at 30% and 40%.
+|-
+| English
+| [http://res.taig.com/installer/en/TaiGJBreak_EN_2420.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150812030457/http://res.taig.com/installer/en/TaiGJBreak_EN_2420.zip |date=1439348697 }}
+| <code>FEF99FD48CE2CD0B83533E6275217FAB149BDB68</code>
+|-
+| rowspan="2" | 2.4.3
+| Chinese
+| [http://res.taig.com/installer/TaiGJBreak_2430.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150808183454/http://res.taig.com/installer/TaiGJBreak_2430.zip |date=1439058894 }}
+| <code>F585EE445328D15113E0A65D6D006C95FA0E8218</code>
+| rowspan="2" | 
+* Optimize the process of jailbreak.
+* Fix issues of getting stuck at 30% and 40%.
+|-
+| English
+| [http://res.taig.com/installer/en/TaiGJBreak_EN_2430.zip TaiG] {{webarchive|url=https://web.archive.org/web/20150801085558/http://res.taig.com/installer/en/TaiGJBreak_EN_2430.zip |date=1438419358 }}
+| <code>4B3D8F1D3BDC0FB9FF489043C7F662D23A314D78</code>
+|-
+| rowspan="2" | 2.4.4
+| Chinese
+| [http://res.taig.com/installer/TaiGJBreak_244_5174_v.exe TaiG] {{webarchive|url=https://web.archive.org/web/20170319011329/http://res.taig.com/installer/TaiGJBreak_244_5174_v.exe |date=1489886009 }}
+| <code>215544cecb5ed1badc31313b261c34896a550cab</code>
+| rowspan="2" | 
+* TaiG Windows V2.4.4 adds the function of downloading the latest version of 3K Assistant.
+|-
+| English
+| [http://res.taig.com/installer/TaiGJBreak_EN_224_5174_v.exe TaiG] {{Webarchive|url=https://web.archive.org/web/20160128044846/http://res.taig.com/installer/TaiGJBreak_EN_224_5174_v.exe |date=2016-01-28 }}
+| <code>7fea392b126bb6d80308d39c6ab7041853c53330</code>
+|-
+| rowspan="2" | 2.4.5
+| Chinese
+| [http://res.taig.com/installer/TaiGJBreak_v245_5266.exe TaiG] {{webarchive|url=https://web.archive.org/web/20160115035853/http://res.taig.com/installer/TaiGJBreak_v245_5266.exe |date=1452830333 }}
+| <code>c166a86b00b1d6290627501512617dbd14864b82</code>
+| rowspan="2" | 
+* Optimize the process of jailbreak, improve the process's stability.
+|-
+| English
+| [http://res.taig.com/installer/en/TaiGJBreak_EN_v245_5266.exe TaiG] {{webarchive|url=https://web.archive.org/web/20160123223439/http://res.taig.com/installer/en/TaiGJBreak_EN_v245_5266.exe |date=1453588479 }}
+| <code>e802a2925e30e55feed607d98b7b3717a32ced9e</code>
+|}
+
+=== Mac ===
+{| class="wikitable"
+! Version
+! Language
+! Download
+! SHA-1
+! Changes
+|-
+| 1.0.0
+| rowspan="2" | English
+| [http://res.taig.com/installer/mac/TaiGjailbreak_V100.dmg TaiG] {{webarchive|url=https://web.archive.org/web/20150911094731/http://res.taig.com/installer/mac/TaiGjailbreak_V100.dmg |date=1441964851 }}
+| <code>45194B96957EC60F6D62812AC8449C1C52F53BA1</code>
+| Officially released TaiG Jailbreak Tool for Mac V1.0.0, which support all device with iOS8.1.3-8.4.
+|-
+| 1.1.0
+| [http://res.taig.com/installer/mac/TaiGjailbreak_V110.dmg TaiG] {{webarchive|url=https://web.archive.org/web/20150907172047/http://res.taig.com/installer/mac/TaiGjailbreak_V110.dmg |date=1441646447 }}
+| <code>4E4573C71C641BAEBD0AC5AC16038E7F3BBF7DB1</code>
+| TaiG for Mac V1.1.0 fixes the blank screen on OS X 10.9.
+|}
+
+== Installed Packages ==
+* APR (/usr/lib) (1.3.3-2; <code>apr-lib</code>)
+* APT 0.7 (apt-key) (0.7.25.3-3; <code>apt7-key</code>)
+* APT 0.7 Strict (lib) (0.7.25.3-13; <code>apt7-lib</code>)
+* Base Structure (1-4; <code>base</code>)
+* Big Boss Icon Set (1.0; <code>org.thebigboss.repo.icons</code>)
+* Bourne-Again SHell (4.0.44-15; <code>bash</code>)
+* bzip2 (1.0.5-7; <code>bzip2</code>)
+* Core Utilities (/bin) (8.12-7p; <code>coreutils-bin</code>)
+* Cydia Installer (1.1.19; <code>cydia</code>)
+* Cydia Translations (1.1.12; <code>cydia-lproj</code>)
+* Darwin Tools (1-4; <code>darwintools</code>)
+* Debian Packager (1.14.25-9; <code>dpkg</code>)
+* Debian Utilities (3.3.3ubuntu1-1p; <code>debianutils</code>)
+* Diff Utilities (2.8.1-6; <code>diffutils</code>)
+* Find Utilities (4.2.33-6; <code>findutils</code>)
+* GNU Privacy Guard (1.4.8-4; <code>gnupg</code>)
+* grep (2.5.4-3; <code>grep</code>)
+* gzip (1.6-7; <code>gzip</code>)
+* LZMA Utils (4.32.7-4; <code>lzma</code>)
+* New Curses (5.7-13; <code>ncurses</code>)
+* PAM (Apple) (32.1-3; <code>pam</code>)
+* PAM Modules (36.1-4; <code>pam-modules</code>)
+* pcre (8.30-5p; <code>pcre</code>)
+* Profile Directory (0-2; <code>profile.d</code>)
+* readline (6.0-7; <code>readline</code>)
+* sed (4.1.5-7; <code>sed</code>)
+* shell-cmds (118-6; <code>shell-cmds</code>)
+* system-cmds (433.4-12; <code>system-cmds</code>)
+* TaiG 8.1.3-8.X Untether (2.3.0;<code>taiguntether83x</code>)
+* Tape Archive (1.19-8; <code>tar</code>)
+* UIKit Tools (1.1.10; <code>uikittools</code>)
+
+== Exploits and analysis ==
+* [http://newosxbook.com/articles/TaiG.html "The Annotated (informal) guide to TaiG - Part I"], and [http://newosxbook.com/articles/TaiG2.html "Part II"] by Jonathan Levin (iOS 8.0 - 8.1.2)
+* [https://www.exploit-db.com/docs/persian/38257-%5bpersian%5d-jailbreak-payloads-from-star-to-taig.pdf "Jailbreak Payloads From Star to TaiG"] in Persian,  by Mahyar Rezghi (iOS 8.0 - 8.1.2)
+* [http://newosxbook.com/articles/28DaysLater.html?tiw "28 Days Later - The Annotated (informal) guide to TaiG returns - Part I"],  by Jonathan Levin (iOS 8.3 - iOS 8.4)
+* [http://newosxbook.com/articles/HIDeAndSeek.html?tiw "HIDden Treasures" (TaiG 2 - Part II)],  by Jonathan Levin (iOS 8.3 - iOS 8.4)
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 8]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Windows Software]]

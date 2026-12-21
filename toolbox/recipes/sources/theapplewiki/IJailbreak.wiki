@@ -1,0 +1,36 @@
+Source: https://theapplewiki.com/wiki/IJailbreak
+Revision: 343462 (2026-08-10T04:41:16Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+
+{{Infobox software
+| name                   = iJailbreak
+| title                  = iJailbreak
+| logo                   = [[File:IJailbreak Icon.png|alt=The icon of the iJailbreak tool used to jailbreak certain versions of iPhone OS 1.]]
+| screenshot             = [[File:IJailbreak.png|thumb|center|alt=iJailbreak running on Mac OS X 10.4. ]]
+| caption                = iJailbreak running on [[Mac OS X]] 
+| author                 = [[User:AriX|AriX]]
+| developer              = 
+| released               = {{Start date|2007|10|14|df=yes}}
+| discontinued           = yes
+| latest release version = 0.5.4
+| latest release date    = {{Start date and age|2008|02|29|df=yes}}
+| operating system       = [[macOS]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| repo                   = https://code.google.com/archive/p/ijailbreak/
+}}
+
+iJailbreak was the first automated [[iPod touch]] jailbreak for the [[Mac OS X|Mac]]. It jailbreaks [[iPhone (1st generation)]] and [[iPod touch (1st generation)]] on [[iPhone OS]] 1.1.1-1.1.4.
+
+It interfaces with [[iPHUC]] to enable SSH on the device.
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Untethered Jailbreaks]]

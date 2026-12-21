@@ -5,15 +5,18 @@ Extracted from the guide text (heuristic). `Verified` lines were checked by hand
 Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Legacy iOS Kit wiki @ bc6f6cca78a6d0dda6b256135197d84cd54d519e 2026-12-14.
 
 ## 4039  `jb-4039`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (SSH-only tethered jailbreak for iPhoneOS 1.1 on iPod touch; no app launching (1.1.1 SpringBoard patches don't work on 1.1). Distribution was a pastebin; no archived binary in the vault.)
+- Source: None
 
 ## Absinthe  `jb-absinthe-installing-absinthe`
 - Status: parsed_from_guide
 - Source: https://ios.cfw.guide/installing-absinthe
 - Variant **default**: macos names: Catalina; macos versions: 10.12; windows versions: 8.1, XP; flags: needs_32bit_or_old_os, wine_unsupported, safari_on_device; steps: 2 computer / 3 at device / 3 either
 
-## Ac1dsn0w  `jb-ac1dsn0w`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+## Ac1dSn0w  `jb-ac1dsn0w`
+- Status: authored_from_doc (Pwn Dev Team macOS tool, tethered iOS 5.0/5.0.1 on iPad, iPhone 3GS, iPhone 4, iPod touch 4. Boots without an IPSW because it embeds Apple code, which led to DMCA pulls: no archived binary in the vault.)
+- Source: None
+- Variant **Mac OS X**: host: macos; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 1 either
 
 ## Amethyst  `jb-amethyst-installing-amethyst`
 - Status: parsed_from_guide
@@ -28,7 +31,11 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **Windows**: host: windows; steps: 2 computer / 1 at device / 8 either
 
 ## AppTapp Installer  `jb-apptapp-installer`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iPhone OS 1.0.0-1.0.2. The tool downloads the firmware, patches the restore ramdisk and kernelcache and uploads them; steps follow that flow.)
+- Source: None
+- Variant **Windows or Mac OS X**: host: windows/macos; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 2 either
+  - Requirement: iPhone (1st generation) or iPod touch on iPhone OS 1.0.0-1.0.2
+  - Requirement: Windows XP-era or PPC/Intel Mac OS X 10.4 host
 
 ## Aquila  `jb-aquila-installing-aquila`
 - Status: parsed_from_guide
@@ -36,7 +43,8 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: host: macos/windows; flags: needs_32bit_or_old_os; steps: 0 computer / 0 at device / 2 either
 
 ## ayakurume  `jb-ayakurume`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (WIP developer-only iOS 15 checkm8 jailbreak; tested only on iPhone 6s 15.7.1 and driven by SSHRD_Script + manual bootstrap.)
+- Source: None
 
 ## backr00m  `jb-backr00m-installing-backr00m`
 - Status: parsed_from_guide
@@ -44,7 +52,8 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: flags: sideloader; steps: 2 computer / 1 at device / 5 either
 
 ## bakera1n  `jb-bakera1n`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (Developer-only checkm8 jailbreak (iOS 15.0-17.2) built on checkra1n 0.1337.x; newer versions rootless-only. palera1n is the user-facing equivalent.)
+- Source: None
 
 ## Blackb0x  `jb-blackb0x-installing-blackb0x`
 - Status: parsed_from_guide
@@ -56,10 +65,16 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: A non-Siri enabled Apple TV aluminum remote:
 
 ## blackra1n  `jb-blackra1n`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (geohot one-click for all devices on 3.1-3.1.2; tethered on new-bootrom devices. Press 'make it ra1n' again if it doesn't boot.)
+- Source: None
+- Variant **Windows or Mac OS X**: host: windows/macos; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 2 either
 
 ## Breezy  `jb-breezy`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Mac counterpart to iBrickr for iPhone OS 1.0.x; needs the firmware file path for the jailbreak.)
+- Source: None
+- Variant **Mac OS X (PPC or Intel)**: host: macos; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 2 either
+  - Requirement: iPhone (1st generation) on iPhone OS 1.0.x
+  - Requirement: Mac OS X 10.4-era (Breezy 1.1+ also runs on PPC)
 
 ## Carbon  `jb-carbon-using-carbon`
 - Status: parsed_from_guide
@@ -105,10 +120,14 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: flags: sideloader; steps: 2 computer / 2 at device / 6 either
 
 ## cinject  `jb-cinject`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iPhone Dev Team CLI that installs the Rocky Racoon untether on iOS 5.1.1 (for Windows users, since Absinthe was macOS-only at the time).)
+- Source: None
+- Variant **Windows or Mac OS X**: host: windows/macos; flags: needs_32bit_or_old_os; steps: 1 computer / 1 at device / 1 either
 
 ## Coalfire  `jb-coalfire`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iOS 11.1.2 (15B202) EXACTLY; sideload and leave the app running.)
+- Source: None
+- Variant **IPA sideload**: host: any; steps: 2 computer / 4 at device / 0 either
 
 ## daibutsu  `jb-daibutsu-installing-daibutsu`
 - Status: parsed_from_guide
@@ -151,7 +170,9 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: Device restored with Legacy iOS Kit's A12/A13 tethered restore; usbliter8 board; macOS or Linux
 
 ## doubleh3lix  `jb-doubleh3lix-using-doubleh3lix-ipa`
-- Status: needs_authoring (Guide /using-doubleh3lix-ipa not found in ios.cfw.guide en_US)
+- Status: authored_from_doc (64-bit iOS 10.x (h3lix family by tihmstar); sideloaded IPA.)
+- Source: None
+- Variant **IPA sideload**: host: any; steps: 2 computer / 3 at device / 0 either
 
 ## doubleh3lix  `jb-doubleh3lix-using-tns`
 - Status: parsed_from_guide
@@ -195,10 +216,14 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: flags: needs_32bit_or_old_os, sideloader; steps: 2 computer / 4 at device / 3 either
 
 ## extra_recipe  `jb-extra-recipe`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (extra_recipe+yaluX for iPhone 7/7 Plus on iOS 10.0-10.1.1 (IPA from qwertyoruiop's site).)
+- Source: None
+- Variant **IPA sideload**: host: any; steps: 2 computer / 3 at device / 0 either
 
 ## Fugu  `jb-fugu`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Linus Henze's open-source checkm8 tool: A10/A10X on iOS 13.0-13.5.1, macOS. Run `Fugu iStrap` in DFU; may need several tries (re-enter DFU after 4 failures). Developer-oriented.)
+- Source: None
+- Variant **macOS**: host: macos; steps: 2 computer / 1 at device / 1 either
 
 ## Fugu14  `jb-fugu14-installing-unc0ver-fugu14`
 - Status: parsed_from_guide
@@ -206,10 +231,13 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: flags: needs_32bit_or_old_os, sideloader, trollstore; steps: 5 computer / 11 at device / 7 either
 
 ## Fugu15  `jb-fugu15`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (Developer jailbreak for arm64e iOS 15-15.4.1: requires Xcode 14.1, a DRM'd App Store IPA and a self-hosted HTTPS server, and has no tweak injection. Dopamine (its successor) is the user route.)
+- Source: None
 
 ## g0blin  `jb-g0blin`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (64-bit A7-A9 on iOS 10.3.x; sideloaded IPA; superseded by doubleH3lix.)
+- Source: None
+- Variant **IPA sideload**: host: any; steps: 2 computer / 3 at device / 0 either
 
 ## g1lbertJB  `jb-g1lbertjb-installing-g1lbertjb`
 - Status: parsed_from_guide
@@ -217,13 +245,19 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: host: macos/windows; macos versions: 10.11; windows versions: 10; flags: needs_32bit_or_old_os, safari_on_device; steps: 1 computer / 4 at device / 3 either
 
 ## Geeksn0w  `jb-geeksn0w`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iPhone 4 only on iOS 7.1.x (limera1n, A4). Windows only; needs 32-bit Java (JDK) and .NET; does NOT need iTunes.)
+- Source: None
+- Variant **Windows**: host: windows; steps: 4 computer / 1 at device / 1 either
 
 ## greeng0blin  `jb-greeng0blin`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (tvOS 10.2.2 (Apple TV 4/HD).)
+- Source: None
+- Variant **IPA sideload (tvOS)**: host: any; steps: 2 computer / 1 at device / 0 either
 
 ## greengr4ss  `jb-greengr4ss`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (CLI for iPod touch 2G on 2.2.1, using 24kPwn + ARM7 Go via a specific DFU image, based on redsn0w Lite.)
+- Source: None
+- Variant **Windows or Mac OS X**: host: windows/macos; flags: needs_32bit_or_old_os; steps: 2 computer / 1 at device / 1 either
 
 ## greenpois0n  `jb-greenpois0n-installing-greenpois0n`
 - Status: parsed_from_guide
@@ -245,22 +279,35 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: Note that the HomeDepot jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
 
 ## iBrickr  `jb-ibrickr`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iPhone OS 1.0.x via Restore Mode; talks AFC and prompts 'Free your iPhone' if AFC2 isn't present.)
+- Source: None
+- Variant **Windows**: host: windows; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 2 either
+  - Requirement: iPhone (1st generation) on 1.0.x (iBrickr 0.9 also guides a 1.1.1 -> 1.0.2 downgrade)
 
 ## iDemocracy  `jb-idemocracy`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iPhone OS 1.1.1-1.1.4 Ramdisk Hack via iPHUC; installs Installer.app.)
+- Source: None
+- Variant **Windows or macOS**: host: windows/macos; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 2 either
 
 ## iJailbreak  `jb-ijailbreak`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Mac, iPhone/iPod touch 1st gen on 1.1.1-1.1.4; enables SSH through iPHUC.)
+- Source: None
+- Variant **Mac OS X**: host: macos; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 2 either
 
 ## iLiberty+  `jb-iliberty`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Script-driven GUI for firmware 1.1.4 and earlier (iLibertyX on Mac); downloads payloads itself.)
+- Source: None
+- Variant **Windows (iLiberty+) or Mac OS X (iLibertyX)**: host: windows/macos; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 2 either
 
 ## iNdependence  `jb-independence`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Cocoa app for iPhone OS 1.x: jailbreak, activation, SSH, ringtones/apps.)
+- Source: None
+- Variant **Mac OS X**: host: macos; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 1 either
 
 ## iPlus  `jb-iplus`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Command-line jailbreak for the 8GB iPhone on 1.1.4 (later folded into iLiberty+, which is the GUI way to run it).)
+- Source: None
+- Variant **Windows or Mac OS X**: host: windows/macos; flags: needs_32bit_or_old_os; steps: 2 computer / 1 at device / 0 either
 
 ## JailbreakMe 2.0  `jb-jailbreakme-2-0-using-jailbreakme-star`
 - Status: parsed_from_guide
@@ -278,16 +325,20 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: host: device_only; flags: needs_32bit_or_old_os, safari_on_device; steps: 0 computer / 5 at device / 2 either
 
 ## JailbreakMe AppSnapp  `jb-jailbreakme-appsnapp`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Safari jailbreak for iPhone OS 1.1.1: a libTiff TIFF exploit that also installs Installer.app and patches the hole. Needs the archived page served to the device.)
+- Source: None
+- Variant **Safari on the device**: host: any; steps: 1 computer / 2 at device / 0 either
 
 ## JBMe  `jb-jbme`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (qwertyoruiop's jbme.qwertyoruiop.com web front for yalu-era jailbreaks; no archived page or binary documented. Use yalu102/Meridian/h3lix for the same versions.)
+- Source: None
 
 ## jelbrekTime  `jb-jelbrektime`
 - Status: research_only (Proof-of-concept for early watchOS; no usable public jailbreak. Catalogued for completeness; the hub must not attempt it.)
 
 ## kfund  `jb-kfund`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (Post-exploitation toolkit on kfd (iOS/iPadOS 16.0-16.6.1): resolution/supervise tweaks, not a jailbreak with a bootstrap.)
+- Source: None
 
 ## kok3shi9  `jb-kok3shi9-installing-kok3shi9`
 - Status: parsed_from_guide
@@ -311,7 +362,9 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: steps: 2 computer / 2 at device / 9 either
 
 ## LiberiOS  `jb-liberios`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iOS 11.0-11.1.2, QiLin; 'dev' jailbreak: no Cydia, Levin's binaries in /jb; use /jb/makeMeAtHome.sh to set paths.)
+- Source: None
+- Variant **IPA sideload**: host: any; steps: 2 computer / 4 at device / 0 either
 
 ## LiberTV  `jb-libertv-installing-libertv`
 - Status: parsed_from_guide
@@ -329,7 +382,9 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: flags: needs_32bit_or_old_os, safari_on_device; steps: 0 computer / 2 at device / 1 either
 
 ## mach_portal  `jb-mach-portal`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Ian Beer's mach_portal + yalu for iOS 10.1-10.1.1 (yalu beta IPA).)
+- Source: None
+- Variant **IPA sideload**: host: any; steps: 2 computer / 3 at device / 0 either
 
 ## meowbrek2  `jb-meowbrek2-installing-meowbrek2`
 - Status: parsed_from_guide
@@ -345,7 +400,10 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: The latest version of [AltServer](http://altstore.io/)
 
 ## Meridian  `jb-meridian-using-meridian-ipa`
-- Status: needs_authoring (Guide /using-meridian-ipa not found in ios.cfw.guide en_US)
+- Status: authored_from_doc (All 64-bit iOS 10.0-10.3.3; IPA sideload or TotallyNotSpyware in Safari. If Cydia/bootstrap breaks, use LukeZGD's MeridianFix.)
+- Source: None
+- Variant **IPA sideload**: host: any; steps: 2 computer / 3 at device / 0 either
+- Variant **Safari (TotallyNotSpyware)**: host: any; steps: 1 computer / 1 at device / 0 either
 
 ## Meridian  `jb-meridian-using-tns`
 - Status: parsed_from_guide
@@ -354,7 +412,9 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: Note that the TotallyNotSpyware jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
 
 ## mineekJB  `jb-mineekjb`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iPad mini 2, iPad Air or iPhone 5s on iOS 10.3.3.)
+- Source: None
+- Variant **IPA sideload**: host: any; steps: 2 computer / 3 at device / 0 either
 
 ## nathanlr  `jb-nathanlr-installing-nathanlr`
 - Status: parsed_from_guide
@@ -386,13 +446,17 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: steps: 1 computer / 8 at device / 31 either
 
 ## orangesn0w  `jb-orangesn0w`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iPhone 4 on iOS 7.1 beta 1 only.)
+- Source: None
+- Variant **Windows**: host: windows; steps: 3 computer / 1 at device / 0 either
 
 ## OverCl0ck  `jb-overcl0ck`
 - Status: research_only (Proof-of-concept for early watchOS; no usable public jailbreak. Catalogued for completeness; the hub must not attempt it.)
 
 ## p0insettia  `jb-p0insettia`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iPhone 5 on iOS 10.3.4 via checkm8 (macOS 10.13+ Intel); semi-untethered reloader IPA after a first semi-tethered jailbreak. Package from https://dora2ios.github.io/repo.)
+- Source: None
+- Variant **macOS (Intel, 10.13+)**: host: macos; steps: 1 computer / 2 at device / 1 either
 
 ## p0laris  `jb-p0laris-installing-p0laris`
 - Status: parsed_from_guide
@@ -438,7 +502,9 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: You will need a computer running Windows XP and newer or a Mac running Mac OS X 10.9 Mavericks to macOS 10.14 Mojave and the appropriate Pangu.
 
 ## Pangu8  `jb-pangu8`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (All devices on iOS 8.0-8.1 except Apple TV; 1.1.0+ installs Cydia by default.)
+- Source: None
+- Variant **Windows or macOS**: host: windows/macos; steps: 3 computer / 1 at device / 0 either
 
 ## Pangu9  `jb-pangu9-installing-pangu9`
 - Status: parsed_from_guide
@@ -467,13 +533,19 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: Note that the Phœnix jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
 
 ## PPJailbreak  `jb-ppjailbreak`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iOS 8.0-8.4 all devices (not Apple TV/Watch); a later release repackages yalu for 10.0.1-10.2 (64-bit except iPhone 7).)
+- Source: None
+- Variant **Windows or macOS**: host: windows/macos; steps: 3 computer / 1 at device / 0 either
 
 ## purplera1n  `jb-purplera1n`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (One-click for iPhone, 3GS, iPod touch 1/2 on iPhone OS 3.0 only (iBoot env var overflow). Tethered on 3GS.)
+- Source: None
+- Variant **Windows or Mac OS X**: host: windows/macos; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 1 either
 
 ## Pusher  `jb-pusher`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (RiPDev macOS jailbreak for iPhone/iPhone 3G on 2.0.2-2.2.1.)
+- Source: None
+- Variant **Mac OS X**: host: macos; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 0 either
 
 ## PwnageTool  `jb-pwnagetool-installing-pwnagetool`
 - Status: parsed_from_guide
@@ -481,13 +553,19 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: host: macos; macos names: Mavericks; flags: needs_32bit_or_old_os; steps: 2 computer / 2 at device / 14 either
 
 ## QuickFreedom  `jb-quickfreedom`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Windows (XP/Vista), iPod touch 2G on 2.2.1/3.0 via 24kpwn; 5-step process with DFU guide; installs Cydia/Icy/Installer.)
+- Source: None
+- Variant **Windows XP/Vista**: host: windows; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 2 either
 
 ## QuickPwn  `jb-quickpwn`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iPhone Dev Team tool for 2.0-2.2.1 (Windows, later Mac GUI); replaced by redsn0w.)
+- Source: None
+- Variant **Windows or Mac OS X**: host: windows/macos; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 0 either
 
 ## RageBreak  `jb-ragebreak`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (iPhone 4 on iOS 7.0-7.0.5, Windows; deprecated by its author in favor of geeksn0w.)
+- Source: None
+- Variant **Windows**: host: windows; steps: 3 computer / 1 at device / 1 either
 
 ## redsn0w  `jb-redsn0w`
 - Status: authored_unverified (No step-by-step guide exists anymore. Steps written from the tool's own flow; confirm on the first real run before the hub automates it.)
@@ -499,16 +577,23 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Verified: On this project's hardware, Windows failed to catch an iPhone 3G in DFU where the MacBook Air (10.12.6) did. (observed, Dec 17-18 2026)
 
 ## redsn0w Lite  `jb-redsn0w-lite`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (A payload, not a standalone tool: the Dev Team's ARM7 Go payload for iPod touch 2G 2.2.1, meant to be used inside a PwnageTool custom IPSW.)
+- Source: None
 
 ## redTool  `jb-redtool`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Windows C# tool, iPod touch 2G (MB) on 2.2.1, untethered.)
+- Source: None
+- Variant **Windows**: host: windows; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 0 either
 
 ## rootlessJB4  `jb-rootlessjb4`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (A7-A11 on iOS 12.0-12.4.8; rootless (no system-partition writes); pairs with the SailySandBoxed package manager IPA; binaries in /var/containers/Bundle/iosbinpack64.)
+- Source: None
+- Variant **IPA sideload**: host: any; steps: 2 computer / 4 at device / 0 either
 
 ## Saïgon  `jb-sa-gon`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Select 64-bit devices on iOS 10.2.1; sideloaded IPA (v0rtex since beta 3). Hold 'jailbreak' then tap again to reinstall Cydia.)
+- Source: None
+- Variant **IPA sideload**: host: any; steps: 2 computer / 3 at device / 0 either
 
 ## Seas0nPass  `jb-seas0npass-apple-tv-2-and-3`
 - Status: parsed_from_guide
@@ -516,7 +601,9 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: steps: 1 computer / 8 at device / 31 either
 
 ## sn0wbreeze  `jb-sn0wbreeze`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Windows custom-IPSW builder (XPwn GUI). Restoring custom firmware needs iTunes BEFORE 11.1 (11.1+ rehashes the firmware).)
+- Source: None
+- Variant **Windows**: host: windows; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 1 either
 
 ## Socket  `jb-socket-installing-socket`
 - Status: parsed_from_guide
@@ -530,16 +617,23 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: Note that the sockH3lix jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
 
 ## Soft Upgrade  `jb-soft-upgrade`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (A method, not a tool: replacing system files from a jailbroken older firmware to 'upgrade' while staying jailbroken (used by the first 1.1.3 jailbreak, e.g. via iBrickr). Superseded by the Ramdisk Hack.)
+- Source: None
 
 ## Spirit  `jb-spirit`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Userland jailbreak for iOS 3.1.2-3.2 (Mac/Windows/Linux); needs iTunes 9.0+ and an activated device. Windows c0000005 error: run in Windows 98 compatibility mode.)
+- Source: None
+- Variant **Windows, Mac OS X or Linux**: host: windows/macos/linux; flags: needs_32bit_or_old_os; steps: 4 computer / 1 at device / 1 either
 
 ## SpiritNET  `jb-spiritnet`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Spirit derivative that runs on modern Windows; same device/version scope as Spirit (3.1.2-3.2).)
+- Source: None
+- Variant **Windows 10/11**: host: windows; steps: 3 computer / 1 at device / 0 either
 
 ## TaiG  `jb-taig`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (All devices on iOS 8.0-8.4 (no Apple TV/Watch). Its downloads are dead and the app contacts TaiG's servers, which are gone: likely unrunnable.)
+- Source: None
+- Variant **Windows or macOS**: host: windows/macos; steps: 3 computer / 1 at device / 0 either
 
 ## Taurine  `jb-taurine-installing-taurine`
 - Status: parsed_from_guide
@@ -557,10 +651,12 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: Device restored with Legacy iOS Kit's A12/A13 tethered restore; usbliter8 board; macOS or Linux
 
 ## tetherbootX32  `jb-tetherbootx32`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (dora2ios tethered-boot tool for 32-bit devices; no archived README or binary in this archive.)
+- Source: None
 
 ## to.panga  `jb-to-panga`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (Developer jailbreak for iOS 11; no user build or docs archived.)
+- Source: None
 
 ## TotallyNotSpyware  `jb-totallynotspyware-using-tns`
 - Status: parsed_from_guide
@@ -569,7 +665,9 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: Note that the TotallyNotSpyware jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
 
 ## touchFree  `jb-touchfree`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (First automated iPod touch jailbreak; used together with OktoPrep for 1.1.2.)
+- Source: None
+- Variant **Windows or Mac OS X**: host: windows/macos; flags: needs_32bit_or_old_os; steps: 1 computer / 1 at device / 1 either
 
 ## unc0ver  `jb-unc0ver-installing-unc0ver`
 - Status: parsed_from_guide
@@ -600,7 +698,8 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: The latest version of [TrollInstallerX](https://github.com/alfiecg24/TrollInstallerX/releases/latest/download/TrollInstallerX.ipa)
 
 ## unc0ver dark  `jb-unc0ver-dark`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (Third-party reskin at dark.diatr.us; not an official unc0ver build. Use official unc0ver (archived 8.0.2).)
+- Source: None
 
 ## unc0verTV  `jb-unc0vertv-installing-unc0vertv`
 - Status: parsed_from_guide
@@ -608,10 +707,14 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: flags: sideloader; steps: 2 computer / 2 at device / 6 either
 
 ## unofficialsn0w  `jb-unofficialsn0w`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Windows, iPod touch 2G 2.2.1: ARM7 Go via a patched DFU image, then restore a custom IPSW.)
+- Source: None
+- Variant **Windows**: host: windows; flags: needs_32bit_or_old_os; steps: 2 computer / 1 at device / 1 either
 
 ## Untetherizer  `jb-untetherizer`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (macOS counterpart to QuickFreedom for iPod touch 2G (24kpwn), based on redsn0w Lite/ARM7 Go.)
+- Source: None
+- Variant **Mac OS X**: host: macos; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 0 either
 
 ## unthredeh4il  `jb-unthredeh4il-apple-tv-2-and-3`
 - Status: parsed_from_guide
@@ -619,16 +722,24 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: steps: 1 computer / 8 at device / 31 either
 
 ## unthredera1n  `jb-unthredera1n`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Untethered for iPod touch 3, iPhone 3GS and A4 (not Apple TV 2) on 4.3.4-4.3.5 and 5.0-5.1.1; Linux x86_64 and macOS. unthredeh4il extends it (incl. Apple TV 2).)
+- Source: None
+- Variant **Linux x86_64 or macOS**: host: macos/linux; steps: 3 computer / 1 at device / 0 either
 
 ## Whitera1n  `jb-whitera1n`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (CLI for iPhone OS 1 Ramdisk Hack jailbreak, downgrade and dual-boot (1.1-1.1.5 on iPhone 4/8GB, iPod touch 8/16GB).)
+- Source: None
+- Variant **Windows**: host: windows; flags: needs_32bit_or_old_os; steps: 2 computer / 2 at device / 0 either
 
 ## WinPwn  `jb-winpwn`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Windows custom-IPSW builder (PwnageTool alternative) for 1.1.4 and 2.0-2.0.2; replaced by sn0wbreeze.)
+- Source: None
+- Variant **Windows**: host: windows; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 0 either
 
 ## wiNstaller  `jb-winstaller`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Windows one-click for iPhone OS 1.0.2: jailbreak/activate/install apps; needs iTunes 7.3.x or 7.4.x and .NET 2.0 (GUI).)
+- Source: None
+- Variant **Windows**: host: windows; flags: needs_32bit_or_old_os; steps: 4 computer / 1 at device / 0 either
 
 ## wtfis  `jb-wtfis-installing-wtfis`
 - Status: parsed_from_guide
@@ -641,15 +752,19 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: flags: trollstore, safari_on_device; steps: 0 computer / 13 at device / 6 either
 
 ## Yalu  `jb-yalu`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (yalu102: 64-bit (not iPhone 7) iOS 10.0-10.2 IPA; mach_portal/extra_recipe variants for 10.1-10.1.1 and iPhone 7.)
+- Source: None
+- Variant **IPA sideload**: host: any; steps: 2 computer / 3 at device / 0 either
 
 ## ZiPhone  `jb-ziphone`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_from_doc (Windows/Mac/Linux all-in-one for iPhone OS 1.x (jailbreak, activate, unlock).)
+- Source: None
+- Variant **Windows, Mac OS X or Linux**: host: windows/macos/linux; flags: needs_32bit_or_old_os; steps: 3 computer / 1 at device / 0 either
 
 ## a12a13_tethered  `route-a12a13-tethered-a12-a13-tethered`
-- Status: guide_has_no_numbered_steps
-- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/A12-A13-Tethered
-  - Requirement: This is a tethered restore/downgrade. You will need a PC/Mac and a usbliter8-compatible board to pwn the device and boot iOS after every reboot or power-off.
+- Status: authored_from_doc (Steps from Legacy iOS Kit's own usage pages (the route page itself has no numbered list))
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki
+- Variant **Legacy iOS Kit + usbliter8 hardware**: host: macos/linux; steps: 1 computer / 0 at device / 2 either
 
 ## a12a13_tethered  `route-a12a13-tethered-usbliter8`
 - Status: parsed_from_guide
@@ -667,18 +782,15 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: host: macos; flags: needs_32bit_or_old_os; steps: 2 computer / 7 at device / 16 either
 
 ## blobs_32bit  `route-blobs-32bit-saving-shsh-blobs`
-- Status: guide_has_no_numbered_steps
-- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Saving-SHSH-blobs
+- Status: authored_from_doc (Steps from Legacy iOS Kit's own usage pages (the route page itself has no numbered list))
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki
+- Variant **Onboard blobs of the current iOS**: host: windows/macos/linux; steps: 2 computer / 0 at device / 1 either
+- Variant **Blobs from Cydia's servers (32-bit, jailbroken before)**: host: windows/macos/linux; steps: 2 computer / 0 at device / 0 either
 
 ## dra_v6  `route-dra-v6-dra-v6`
-- Status: guide_has_no_numbered_steps
-- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/DRA-v6
-  - Requirement: iPad 2 (all models except iPad2,4)
-  - Requirement: iPad 2 cellular support is experimental and may have very low success rates booting
-  - Requirement: iPhone 4S
-  - Requirement: iPod touch 4
-  - Requirement: iOS 6.1.5 for iPod touch 4
-  - Requirement: iOS 9.3.5 for iPad 2 and iPhone 4S
+- Status: authored_from_doc (Steps from Legacy iOS Kit's own usage pages (the route page itself has no numbered list))
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki
+- Variant **Legacy iOS Kit**: host: windows/macos/linux; steps: 3 computer / 1 at device / 1 either
 
 ## dra_v6  `route-dra-v6-restore-32-bit-device`
 - Status: parsed_from_guide
@@ -703,8 +815,10 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: - There is also the option to set the nonce generator of your device manually. You will need to do this if you want to restore with the "Pwned Restore Option" disabled.
 
 ## ota_downgrade  `route-ota-downgrade-ota-downgrade`
-- Status: guide_has_no_numbered_steps
-- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/OTA-Downgrade
+- Status: authored_from_doc (Steps from Legacy iOS Kit's own usage pages (the route page itself has no numbered list))
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki
+- Variant **A7 to iOS 10.3.3**: host: windows/macos/linux; steps: 2 computer / 2 at device / 1 either
+- Variant **32-bit to iOS 8.4.1 / 6.1.3**: host: windows/macos/linux; steps: 1 computer / 2 at device / 1 either
 
 ## ota_downgrade  `route-ota-downgrade-restore-32-bit-device`
 - Status: parsed_from_guide
@@ -717,11 +831,9 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: host: macos; steps: 0 computer / 1 at device / 4 either
 
 ## powdersn0w  `route-powdersn0w-powdersn0w`
-- Status: guide_has_no_numbered_steps
-- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/powdersn0w
-  - Requirement: iOS 5.1 for iPad 1 and iPod touch 3
-  - Requirement: iOS 7.1.1 for iPhone 4
-  - Requirement: iOS 9.3.5 for other supported A5/A6(X) devices
+- Status: authored_from_doc (Steps from Legacy iOS Kit's own usage pages (the route page itself has no numbered list))
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki
+- Variant **Legacy iOS Kit**: host: windows/macos/linux; steps: 5 computer / 1 at device / 0 either
 
 ## powdersn0w  `route-powdersn0w-restore-32-bit-device`
 - Status: parsed_from_guide
@@ -748,8 +860,11 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: 1. You will need a "Micro USB 2 in 1 OTG Y cable", one that has the following ports:
 
 ## tethered_32bit  `route-tethered-32bit-restore-downgrade`
-- Status: guide_has_no_numbered_steps
-- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Restore-Downgrade
+- Status: authored_from_doc (Steps from Legacy iOS Kit's own usage pages (the route page itself has no numbered list))
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki
+- Variant **kDFU from a jailbroken device (iOS 9 and below)**: host: windows/macos/linux; steps: 2 computer / 1 at device / 2 either
+- Variant **kDFU from a jailbroken device (iOS 10)**: host: windows/macos/linux; steps: 2 computer / 1 at device / 1 either
+- Variant **DFU (not jailbroken)**: host: windows/macos/linux; steps: 1 computer / 1 at device / 2 either
 
 ## touch3_ipad1_ios6_7  `route-touch3-ipad1-ios6-7-touch3-ios6`
 - Status: parsed_from_guide

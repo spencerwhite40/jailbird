@@ -1,0 +1,37 @@
+Source: https://theapplewiki.com/wiki/Whitera1n
+Revision: 343879 (2026-08-12T07:02:31Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+| name                   = Whitera1n
+| title                  = Whitera1n
+| screenshot             = 
+| caption                = 
+| author                 = lex
+| developer              = 
+| released               = {{Start date|2018|12|28|df=yes}}
+| discontinued           = yes
+| latest release version = 5.3.9
+| latest release date    = {{Start date and age|2019|04|09|df=yes}}
+| operating system       = [[Windows]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = [https://web.archive.org/web/20190412022345/http://whitera1n.com/ Archived website]
+}}
+
+Whitera1n was an [[untethered jailbreak]], downgrade, and dual-boot command line utility for the [[iPhone]] and [[iPod touch (1st generation)]] on [[iPhone OS]] 1.
+
+It uses the [[Ramdisk Hack]] to jailbreak [[iPhone OS]] 1 devices.
+
+Whitera1n is capable of dual-booting [[iPhone OS]] 1.1-1.1.5 on the 4GB and 8GB variants of the original [[iPhone]] and 8GB and 16GB variants of the original [[iPod touch]]. When dual-booted, the user can switch between the two systems by running <code>/bin/oldos</code> and <code>/bin/newos</code>, and mount the filesystems by running <code>mountoldos</code> and <code>mountnewos</code> respectively.
+
+=== External Links ===
+* [https://web.archive.org/web/20190228192547/http://whitera1n.com/ramdiskhackwriteup/ Archive of lex's writeup on the Ramdisk Hack along with a code snippet of Whitera1n's ramdisk profile]
+* [https://web.archive.org/web/20190412022424/http://whitera1n.com/dualbootwriteup/ Archive of lex's writeup on the dual boot implementation in Whitera1n]
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Untethered Jailbreaks]]

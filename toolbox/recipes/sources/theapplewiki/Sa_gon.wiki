@@ -1,0 +1,79 @@
+Source: https://theapplewiki.com/wiki/Saïgon
+Revision: 312654 (2025-09-24T13:07:53Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+ | name                   = Saïgon
+ | title                  = Saïgon
+ | logo                   = [[File:Saïgon Logo.png|128px]]
+ | developer              = [https://twitter.com/cheesecakeufo Abraham Masri (@cheesecakeufo)]
+ | released               = {{Start date and age|2017|10|15|df=yes}}
+ | latest release version = beta 3
+ | latest release date    = {{Start date and age|2017|12|10|df=yes}}
+ | discontinued           = yes
+ | operating system       = iOS
+ | language               = English
+ | genre                  = Jailbreaking
+ | website                = [https://web.archive.org/web/20180708221035/https://iabem97.github.io/saigon_website/ Archived official website]
+}}
+'''Saïgon''' is a [[semi-untethered jailbreak]] for certain 64-bit devices, running iOS 10.2.1, developed by cheesecakeufo. Saïgon works by sideloading an IPA using [[Cydia Impactor]]. The first beta was released on {{date|2017|10|15}}. It was announced that support for [[iPhone 6s]] on iOS 10.3.1 would come in the future.
+
+Originally based on Adam Donenfeld’s ziVA exploit, Saïgon has been based on Siguza’s [[v0rtex]] exploit since beta 3.
+
+cheesecakeufo no longer provides updates for Saïgon, and has open-sourced the jailbreak on GitHub<ref>https://twitter.com/cheesecakeufo/status/948752448654635008</ref>.
+
+== Version Change Log ==
+{| class="wikitable"
+|-
+! Version
+! Date
+! Changes
+|-
+| beta 1
+| {{date|2017|10|15}}
+|
+*Initial release with support for the following devices:
+**[[iPhone 6]]
+**[[iPhone 6 Plus]] (10.2.1)
+**[[iPhone SE (1st generation)]] (10.2.1) (not tested)
+**[[iPhone 6s]] (10.2.1) (not tested)
+**[[iPad Air 2|iPad Air 2 (Wi-Fi)]] (10.2.1) (not tested)
+|-
+| beta 2
+| rowspan="2" | {{date|2017|10|21}}
+|
+*Fix for camera not working after jailbreaking
+*Support for [[iPhone 6s Plus]]/[[iPad mini 4]]/[[iPad Air 2]]
+*Minor bug fixes and changes
+*Slightly better at escaping sandbox
+*Option to reinstall [[Cydia]] by holding 'jailbreak' button then tapping it again
+*Display device model and version
+|-
+| beta 2 revision 1
+|
+*Disables Cydia stashing
+*Add support for [[iPod touch (6th generation)]]
+|-
+| beta 3
+| {{date|2017|12|10}}
+|
+*Significantly better success rate using new exploit (v0rtex)
+*Support for more devices (not tested)
+*Complete re-write of the application
+|}
+
+== See also ==
+* [[doubleH3lix]] a 64-bit counterpart
+* [[Meridian]] 
+* [[v0rtex]]
+* [https://github.com/iabem97/saigon Source code on GitHub]{{Dead link}} (archive at [https://mega.nz/folder/k4FAXCIB#Fk7pxs6ikYzL3YBvAGX5ig/folder/As10kZaL The Legacy Archives])
+<references />
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 10]]
+[[Category:Semi-untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:iOS Software]]

@@ -1,0 +1,32 @@
+Source: https://theapplewiki.com/wiki/To.panga
+Revision: 294179 (2025-05-21T15:13:22Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{lowercase}}
+{{Infobox software
+| name                   = to.panga
+| title                  = to.panga
+| screenshot             = 
+| caption                = 
+| author                 = iabem97
+| developer              = 
+| released               = {{Start date|2017|12|16|df=yes}}
+| discontinued           = yes
+| latest release version = 
+| latest release date    = {{Start date|2018|02|07|df=yes}}
+| operating system       = [[iOS]]
+| language               = [[wikipedia:English|English]]
+| genre                  = Jailbreaking
+| website                = [https://web.archive.org/web/20180321001836/https://github.com/iabem97/topanga Archived GitHub]
+}}
+
+to.panga was a developer jailbreak for iOS 11.
+
+{{stub|jailbreaking}}
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 11]]
+[[Category:Semi-untethered Jailbreaks]]

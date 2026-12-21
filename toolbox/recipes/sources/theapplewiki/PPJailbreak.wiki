@@ -1,0 +1,102 @@
+Source: https://theapplewiki.com/wiki/PPJailbreak
+Revision: 188490 (2023-10-25T07:57:08Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{about|the untethered jailbreak for iOS 8.0-8.4 on Mac|the untethered jailbreak for iOS 8.0-8.4 on Windows|TaiG}}
+{{Infobox software
+| name                   = PPJailbreak
+| title                  = PPJailbreak
+| logo                   = [[File:PPJailbreak Logo.jpg|128px]]
+| author                 = 25PP
+| developer              = 25PP
+| released               = {{Start date|2015|01|18|df=yes}}
+| discontinued           = 
+| latest release version = 2.5.1
+| latest release date    = {{Start date and age|2017|02|16|df=yes}}
+| latest preview version = 
+| latest preview date    = 
+| programming language   = ?
+| operating system       = [[Windows]] / [[macOS]]
+| size                   = 
+| language               = [[wikipedia:Chinese language|Chinese]]
+| genre                  = Jailbreaking
+| license                = [[wikipedia:Freeware|Freeware]]
+| website                = [http://pro.25pp.com/ppghost_mac 25PP] (Chinese)
+}}
+
+'''PPJailbreak''' is an [[untethered jailbreak]] for all devices on iOS 8.0-8.4, except the [[List of Apple TVs|Apple TV]] and [[Apple Watch]]. It was initially released on {{date|2015|01|18}} initially supporting 8.0-8.1.2. An updated version supporting 8.0-8.2 beta 2 was released on {{date|2015|02|23}}. As of {{date|2015|02|25}}, it seems support was removed for the 8.2 betas. On {{date|2015|07|13}}, the tool was updated to version 2.0.0 to support 8.1.3-8.4.
+
+On {{date|2017|02|16}}, a new version was released as a repackage of [[yalu#yalu102|yalu]] to jailbreak iOS 10.0.1-10.2 [[semi-untethered jailbreak|semi-untethered]].
+
+== Supported Devices ==
+All devices capable of running [[iOS]] 8.0-8.4 except the [[List of Apple TVs|Apple TV]] and [[Apple Watch]] family, are supported.
+
+For iOS 10.0.1-10.2, all 64-bit devices are supported except [[iPhone 7]].
+
+==Controversy==
+[https://twitter.com/taig_jailbreak/status/616030331573944321 TaiG proved] that 25PP stole their entire exploit chain and merely "rewrote" their whole jailbreak for iOS 8.0 to 8.4.
+They repeated their actions with qwertyoruiop's [[yalu102]] jailbreak, as they rebranded the code and made a Windows tool to install it.
+ 
+== Download ==
+{| class="wikitable"
+! Version
+! Download
+! Changes
+|-
+| 1.0
+| [http://ghost.25pp.com/soft/ppjailbreak.dmg 25PP] {{webarchive|url=https://web.archive.org/web/20150103003223/http://ghost.25pp.com/soft/ppjailbreak.dmg |date=1420245143 }}
+| First version of PPJailbreak. Supports all devices with iOS 8.0 - 8.1.2 except [[Apple TV (3rd generation)]].
+|-
+| 2.0.0
+| [http://ghost.25pp.com/soft/ppjailbreak2.dmg 25PP] {{webarchive|url=https://web.archive.org/web/20150801065145/http://ghost.25pp.com/soft/ppjailbreak2.dmg |date=1438411905 }}
+| Supports 8.1.3 - 8.4.
+|-
+| 2.5.1
+| [http://ghost.25pp.com/soft/pppc_setup/pphelper_5.1.5.2142_ios10_course_pc5_1487824936_Setup.exe 25PP]{{Dead link}}
+| Windows-only; supports iOS 10.0.1-10.2.
+|}
+
+== Installed Packages ==
+This list is from the ''first'' 1.0 release.
+* APR (/usr/lib) (1.3.3-2; <code>apr-lib</code>)
+* APT 0.7 (apt-key) (0.7.25.3-3; <code>apt7-key</code>)
+* APT 0.7 Strict (lib) (0.7.25.3-13; <code>apt7-lib</code>)
+* Base Structure (1-4; <code>base</code>)
+* Big Boss Icon Set (1.0; <code>org.thebigboss.repo.icons</code>)
+* Bourne-Again SHell (4.0.44-15; <code>bash</code>)
+* bzip2 (1.0.5-7; <code>bzip2</code>)
+* Core Utilities (/bin) (8.12-7p; <code>coreutils-bin</code>)
+* Cydia Installer (1.1.16; <code>cydia</code>)
+* Cydia Translations (1.1.12; <code>cydia-lproj</code>)
+* Darwin Tools (1-4; <code>darwintools</code>)
+* Debian Packager (1.14.25-9; <code>dpkg</code>)
+* Debian Utilities (3.3.3ubuntu1-1p; <code>debianutils</code>)
+* Diff Utilities (2.8.1-6; <code>diffutils</code>)
+* Find Utilities (4.2.33-6; <code>findutils</code>)
+* GNU Privacy Guard (1.4.8-4; <code>gnupg</code>)
+* grep (2.5.4-3; <code>grep</code>)
+* gzip (1.6-7; <code>gzip</code>)
+* LZMA Utils (4.32.7-4; <code>lzma</code>)
+* New Curses (5.7-13; <code>ncurses</code>)
+* PAM (Apple) (32.1-3; <code>pam</code>)
+* PAM Modules (36.1-4; <code>pam-modules</code>)
+* pcre (8.30-5p; <code>pcre</code>)
+* PP 8.0-8.1.X Untether (2.0; <code>com.pphelper.untether8</code>)
+* Profile Directory (0-2; <code>profile.d</code>)
+* readline (6.0-7; <code>readline</code>)
+* sed (4.1.5-7; <code>sed</code>)
+* shell-cmds (118-6; <code>shell-cmds</code>)
+* system-cmds (433.4-12; <code>system-cmds</code>)
+* Tape Archive (1.19-8; <code>tar</code>)
+* UIKit Tools (1.1.9; <code>uikittools</code>)
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 8]]
+[[Category:Jailbreaks for iOS 10]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Windows Software]]

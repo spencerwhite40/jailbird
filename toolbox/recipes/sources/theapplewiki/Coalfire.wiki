@@ -1,0 +1,25 @@
+Source: https://theapplewiki.com/wiki/Coalfire
+Revision: 213259 (2024-03-23T12:51:42Z)
+Retrieved: 2026-12-21T05:45:54.641Z
+
+{{Infobox software
+ | name                   = Coalfire
+ | title                  = Coalfire
+ | logo                   = 
+ | developer              = brycebearchell
+ | released               = {{Start date and age|2018|02|01|df=yes}}
+ | discontinued           = yes
+ | latest release version = 0.3c
+ | latest release date    = {{Start date and age|2018|02|09|df=yes}}
+ | operating system       = [[macOS]], [[Windows]]
+ | language               = English
+ | genre                  = Jailbreaking
+ | repo                   = https://github.com/Coalfire-Research/iOS-11.1.2-15B202-Jailbreak
+}}
+
+Coalfire was a semi-untethered jailbreak for iOS 11.1.2. As it was released slightly after both [[LiberiOS]] and [[Electra]], it's most notable for the detailed analyses by the author of how the jailbreak was developed and works on the repo.
+
+{{Navbox Jailbreak}}
+
+[[Category:Semi-untethered Jailbreaks]]
+[[Category:Jailbreaks for iOS 11]]
