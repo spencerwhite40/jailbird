@@ -88,3 +88,16 @@ iPhone 11 Pro 18.x and 26.0.1 → Dopamine; iPhone 16 Pro → none.
  The matrix answers "best jailbreak on the version
   you're on"; a second layer should answer "best reachable version + jailbreak."
 - **Which files each recipe needs** (ties into `manifest.json` / the toolbox itself).
+
+## What the hub must detect before trusting a plan
+
+The matrix keys on device identifier + firmware build. These facts change the right
+answer and are NOT in the data, so the hub has to read them from the device (or ask):
+
+- **Exact identifier and build**, not marketing name or version string (iPad2,1 vs iPad2,4 changes routes; same version can ship as different builds).
+- **Bootrom / hardware revision:** iPhone 3GS and iPod touch 2 old vs new bootrom (decides untethered vs tethered); A5 chip variant 8940 vs 8942 (which checkm8-a5 firmware); some late units can't restore very old iOS ("Unable to find AppleNANDFTL"); some iPhone 4S units can't run iOS 6 (breaks DRA v6).
+- **Saved SHSH blobs** (and Cryptex1 ticket for iOS 16+): decides whether any `blobs` route exists.
+- **Live signing status** from Apple's TSS server. The matrix's signing data is a snapshot.
+- **Storage size and passcode state** (palera1n semi-tethered needs 5-10GB free; A10/A11 on iOS 16 can't have ever set a passcode).
+- **Host computer OS:** Legacy iOS Kit, palera1n, turdus merula run on macOS/Linux only; Sideloadly on Windows/macOS.
+- **Available hardware:** checkm8-a5 board (Raspberry Pi Pico RP2040) for A5 tethered work; usbliter8 board (Waveshare RP2350 USB-A) for A12/A13 tethered.
