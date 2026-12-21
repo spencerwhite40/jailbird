@@ -339,6 +339,53 @@ def tunnel_list() -> list[dict[str, Any]]:
     return [{k: t[k] for k in ("udid", "device_port", "local_port")} for t in _TUNNELS.values()]
 
 
+# --- backups (catalog: device.backup) ---------------------------------------------------------------------------
+_BACKUPS: dict[str, dict[str, Any]] = {}
+
+
+def backup_start(dest: str, udid: str | None = None, full: bool = True) -> dict[str, Any]:
+    """Local iTunes-format backup (mobilebackup2) into dest/<udid>/, in a background thread. If the device has
+    backup encryption on, the backup is encrypted with the password set on the device; this tool never takes one."""
+    import os
+    import time
+    import uuid
+    from pymobiledevice3.services.mobilebackup2 import Mobilebackup2Service
+    os.makedirs(dest, exist_ok=True)
+    job = {"id": uuid.uuid4().hex[:12], "udid": udid, "dest": dest, "full": full, "state": "running",
+           "percent": 0.0, "error": None, "started": time.time()}
+    _BACKUPS[job["id"]] = job
+
+    def run():
+        async def go():
+            ld = await _lockdown(udid)
+            try:
+                async with Mobilebackup2Service(ld) as mb:
+                    await mb.backup(full=full, backup_directory=dest,
+                                    progress_callback=lambda p: job.__setitem__("percent", round(float(p), 1)))
+            finally:
+                await ld.close()
+        try:
+            asyncio.run(go())
+            job.update(state="done", percent=100.0, finished=time.time())
+        except Exception as e:  # noqa: BLE001 - reported on the job
+            job.update(state="failed", error=f"{type(e).__name__}: {e}"[:500], finished=time.time())
+    _threading.Thread(target=run, name=f"backup-{job['id']}", daemon=True).start()
+    return {k: v for k, v in job.items()}
+
+
+def backup_jobs() -> list[dict[str, Any]]:
+    return sorted((dict(j) for j in _BACKUPS.values()), key=lambda j: -j["started"])
+
+
+async def pair_status(udid: str | None = None) -> dict[str, Any]:
+    ld = await _lockdown(udid)
+    try:
+        ok = await ld.validate_pairing() if asyncio.iscoroutinefunction(ld.validate_pairing) else ld.validate_pairing()
+        return {"paired": bool(ok), "udid": getattr(ld, "udid", udid)}
+    finally:
+        await ld.close()
+
+
 def checkin_payload(identity: dict, batt: dict | None) -> dict:
     """Shape a USB reading like a device check-in, for the fleet registry's health history."""
     b = batt or {}

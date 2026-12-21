@@ -125,3 +125,24 @@ def test_usb_tunnel(monkeypatch):
     assert mcp_server.device_usb_tunnel("list")[0]["local_port"] == port
     assert mcp_server.device_usb_tunnel("stop", local_port=port)["stopped"]
     assert mcp_server.device_usb_tunnel("list") == []
+
+
+def test_backup_job(fake_usb, monkeypatch, tmp_path):  # noqa: F811
+    import time
+    from pymobiledevice3.services import mobilebackup2
+
+    class MB(Svc):
+        async def backup(self, full=True, backup_directory=".", progress_callback=None):
+            for p in (10, 55, 100):
+                progress_callback(p)
+            (tmp_path / "bk" / "Manifest.db").write_bytes(b"x")
+    monkeypatch.setattr(mobilebackup2, "Mobilebackup2Service", MB)
+    job = mcp_server.device_backup("start", str(tmp_path / "bk"))
+    for _ in range(100):
+        j = [x for x in mcp_server.device_backup("list") if x["id"] == job["id"]][0]
+        if j["state"] != "running":
+            break
+        time.sleep(0.02)
+    assert j["state"] == "done" and j["percent"] == 100.0 and (tmp_path / "bk" / "Manifest.db").exists()
+    with pytest.raises(RuntimeError):
+        mcp_server.device_backup("start")

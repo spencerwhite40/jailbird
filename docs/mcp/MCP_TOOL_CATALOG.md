@@ -50,7 +50,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | --- | --- | --- |
 | `device.detect` | What's plugged in and in which mode (normal/recovery/DFU/pwned DFU) (built for normal mode: `device_list`) | read |
 | `device.info` | All lockdown domains: identity, iOS, baseband, region, activation state, storage (built: `device_info`) | read |
-| `device.pair` / `device.unpair` / `device.trust_status` | Pairing and trust records | change |
+| `device.pair` / `device.unpair` / `device.trust_status` | Trust status built (`device_trust_status`); pairing happens through autopair on first USB call. | change |
 | `device.reboot` / `device.shutdown` | Power control (built: `device_power`, confirm required: a reboot ends tethered/semi-tethered jailbreaks) | destructive |
 | `device.enter_recovery` / `device.exit_recovery` | Recovery mode by software (enter built: `device_power recovery`, confirm required) | change |
 | `device.dfu_coach` | Live button-timing coach for DFU entry, confirms the mode by polling (the one physical step) | read |
@@ -58,7 +58,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `device.apps` | **Built** (`device_apps` list, `device_app_install` .ipa/.tipa over USB with sha256, `device_app_remove` confirm-gated). | change |
 | `device.profiles` | List built (`device_profiles`); install/remove later. | change |
 | `device.files` | **Media partition built** (`device_files_list`, `device_files_pull` over AFC, sha256 returned); app containers later. | read/change |
-| `device.backup` / `device.backup_restore` | Full encrypted/unencrypted local backups; restore user data | read / destructive |
+| `device.backup` / `device.backup_restore` | **Backup built** (`device_backup`: background mobilebackup2 job with progress; encryption stays the device's own). Restore later. | read / destructive |
 | `device.backup_extract` | Pull photos, messages, notes and other data out of a backup (data recovery) | read |
 | `device.syslog` | **Built** (`device_syslog`: bounded live capture with a filter). | read |
 | `device.wifi_connection` | Enable Wi-Fi sync/pairing so later calls work without the cable | change |

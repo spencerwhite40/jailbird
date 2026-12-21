@@ -618,6 +618,26 @@ def device_usb_tunnel(action: str = "list", udid: str | None = None, device_port
         raise RuntimeError(str(e)) from None
 
 
+@mcp.tool(annotations=CHANGE)
+def device_backup(action: str = "list", dest: str | None = None, udid: str | None = None,
+                  full: bool = True) -> Any:
+    """Local backup of a connected device (iTunes/Finder format, mobilebackup2) into dest on this machine, before
+    anything risky (restore, jailbreak, removal). action: start (needs dest) | list (jobs with percent/state).
+    Runs in the background. If backup encryption is on, the device encrypts with its own password; this tool
+    never takes or stores one."""
+    if action == "start":
+        if not dest:
+            raise RuntimeError("start needs dest (a folder on this machine)")
+        return usbdev.backup_start(dest, udid, full)
+    return usbdev.backup_jobs()
+
+
+@mcp.tool(annotations=READ_ONLY)
+def device_trust_status(udid: str | None = None) -> dict[str, Any]:
+    """Is this machine paired (trusted) with the connected device. If not, unlock the device and tap Trust."""
+    return _usb(usbdev.pair_status(udid))
+
+
 @mcp.tool(annotations=DESTRUCTIVE)
 def device_power(action: str, udid: str | None = None, confirm: bool = False) -> dict[str, Any]:
     """Reboot, shut down or put a connected device into recovery mode. action: reboot | shutdown | recovery.
