@@ -9,7 +9,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 
 - **Transport.** One MCP server (stdio) on the machine running Claude Code, registered in the repo's
   `.mcp.json`. It reaches targets through: USB (libimobiledevice / irecovery), SSH (jailbroken iOS,
-  Mac, Linux, Windows OpenSSH), the Mac's Screen Sharing (VNC) for GUI-only tools, the backend API,
+  any Mac, Linux or Windows machine via OpenSSH), Screen Sharing (VNC) on Macs for GUI-only tools, the backend API,
   and small host agents where SSH alone can't do the job (USB passthrough into VMs, GUI automation
   on Windows).
 - **Addressing.** Every target is a fleet-registry record (`device:<name>`, `host:<name>`). Tools take
@@ -142,7 +142,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `mac`, `host`, `vm` — the computers around the fleet
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `mac.exec` / `mac.applescript` | Shell and AppleScript on the MacBook Air | varies |
+| `mac.exec` / `mac.applescript` | Shell and AppleScript on any Mac | varies |
 | `mac.apps` | Open/quit apps, list running apps | change |
 | `mac.screen` / `mac.click` / `mac.type` | Screen capture and GUI control over Screen Sharing (for PwnageTool, old iTunes, etc.) | change |
 | `mac.settings` | System settings via `defaults`/`systemsetup` (sharing, energy, Gatekeeper) | change |
