@@ -1,0 +1,21 @@
+{
+  "_comment": "Staged toolbox catalog. See /toolbox/README.md. One entry per archived jailbreak tool.",
+  "tools": [
+    {
+      "id": "p0sixspwn-1.0.8",
+      "device": "iPod Touch 4th gen",
+      "chip": "A4",
+      "ios_range": "6.1.3-6.1.6",
+      "tool": "p0sixspwn",
+      "version": "1.0.8",
+      "platform": "mac",
+      "filename": "toolbox/ipod-touch-4-ios6/p0sixspwn-v1.0.8-mac.zip",
+      "sha256": "3bd463c5d437657ffbaa4ab14a15e43027945f1b4785f56481d6b23acdbbfb5e",
+      "size_bytes": 7661074,
+      "source_url": "http://p0sixspwn.com/ (original site status unverified — archive before it disappears)",
+      "archived_date": "2026-12-20",
+      "untethered": true,
+      "notes": "Untethered jailbreak for A4 devices on iOS 6.1.3-6.1.6. Sideloaded/run directly, not via Cydia Impactor. No known install pitfalls recorded yet for this device."
+    }
+  ]
+}

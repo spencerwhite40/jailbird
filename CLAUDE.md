@@ -13,6 +13,20 @@ Read it before starting any phase past Phase 1 — this file only carries what m
 - **Repo format is boring on purpose.** Standard APT `Packages`+`Release` layout, read identically by Cydia/Sileo/Zebra. The leverage is in what's in front of it (Hub, Desktop Command Center), not the repo format itself.
 - **Hosting:** Spencer's existing Hostinger/Render infrastructure, not GitHub Pages — this is a branded product, not a hobby repo page.
 
+## `/toolbox` — archival, not phased
+
+`/toolbox` and `/manifest.json` hold small (<~20MB), checksum-verified jailbreak
+tool binaries — the actual executables/installers, not firmware or the full
+software vault. This is archival preservation (these tools' original hosts can
+disappear permanently), so it's not gated by the Build Phases table like
+everything else in this file: it's fine for it to exist, and grow, independent
+of whatever phase is active. Do not delete files under `/toolbox` for being
+"out of phase," and do not treat `/manifest.json`'s presence as a signal to
+start building the playbook/ingestion system early — that system (Phase 6+)
+consumes this catalog later; it doesn't need to exist for the catalog to be
+worth keeping now. See `/toolbox/README.md` for what belongs here vs. what
+belongs in blob storage instead.
+
 ## Current phase: Phase 1 — backend skeleton
 
 Per the spec's Build Phases table, Phase 1 has no gate — it can be built now, independent of device work.
