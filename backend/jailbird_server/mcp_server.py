@@ -245,7 +245,8 @@ def fw_blobs_list(device: str) -> dict[str, Any]:
 @mcp.tool(annotations=CHANGE)
 def schedule_add(kind: str, every_minutes: int = 1440, select: str = "all") -> dict[str, Any]:
     """Add a recurring backend job. kind: blobs (save SHSH blobs for every signed version not yet saved, for
-    matching devices with an ECID on record), signing (signing snapshot; changes are recorded in the audit log as
+    matching devices with an ECID on record), routes (re-plan devices; a better jailbreak route is recorded and
+    notified), signing (signing snapshot; changes are recorded in the audit log as
     schedule.signing_changed), alerts (critical fleet alerts recorded as schedule.alert). Runs inside
     `jailbird serve`, at most every 15 minutes, paused while the kill switch is on."""
     return backend.post("/v1/admin/schedules", json={"kind": kind, "every_minutes": every_minutes, "select": select})
@@ -275,6 +276,14 @@ def notify_send(title: str, message: str = "", level: str = "info") -> dict[str,
     (needs hands on a device: DFU buttons, cable) | critical. Always recorded in the audit log; delivered to his
     phone only if a channel is set (settings.json `notify`: ntfy or webhook). Works during a kill-switch stop."""
     return backend.post("/v1/admin/notify", json={"title": title, "message": message, "level": level})
+
+
+@mcp.tool(annotations=CHANGE)
+def jb_update_watch(select: str = "all", host: str = "generic-windows-amd-desktop") -> dict[str, Any]:
+    """Re-plan every matching device through the toolbox's decision path and compare with its last snapshot:
+    reports devices whose best route changed (stay/restore, recipe, untethered vs semi, requirements,
+    alternatives) after a toolbox update or an iOS change. Stores the new snapshot on each device."""
+    return backend.post(f"/v1/admin/jb/update-watch?select={select}&host={host}")
 
 
 @mcp.tool(annotations=READ_ONLY)

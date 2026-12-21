@@ -91,7 +91,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `jb.untether_check` | Confirm a device survives reboot without help | change |
 | `jb.safe_mode` / `jb.disable_tweaks` | Recover from a tweak crash loop | change |
 | `jb.remove` | Remove the jailbreak (rootless removal / restore-rootfs) | irreversible |
-| `jb.update_watch` | Flag devices whose best route improved (new tool or exploit) | read |
+| `jb.update_watch` | **Built** (`jb_update_watch`, schedule kind `routes`: re-plans devices, snapshots the route on each, reports and notifies changes). | read |
 
 ### `fw` — firmware, blobs, restores
 | Tool | What it does | Risk |

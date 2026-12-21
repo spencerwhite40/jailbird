@@ -8,6 +8,8 @@ Kinds
 - signing  fleet signing snapshot; when what Apple signs for a model changes, it is recorded as a
            `schedule.signing_changed` audit event with what opened and what closed
 - alerts   fleet alerts; critical ones are recorded as a `schedule.alert` audit event
+- routes   re-plan every matching device; a changed best route (new tool/exploit in the toolbox) is recorded
+           as `jb.route_changed` and notified
 """
 from __future__ import annotations
 
@@ -22,7 +24,7 @@ from .config import Settings
 from .db import session
 from .models import AuditEvent, Device, Schedule, utcnow
 
-KINDS = ("blobs", "signing", "alerts")
+KINDS = ("blobs", "signing", "alerts", "routes")
 
 
 def _devices(s, sel: str) -> list[Device]:
@@ -81,6 +83,25 @@ def run_job(settings: Settings, firmware, sch: Schedule) -> dict[str, Any]:
                 s.add(AuditEvent(actor="scheduler", action="fw.blobs_save", detail={"saved": saved}))
                 s.commit()
         return {"saved": saved, "skipped": skipped}
+    if sch.kind == "routes":
+        from . import routes
+        rows = routes.check(devs)
+        with session(settings) as s:
+            for r in rows:
+                if "route" in r:
+                    d = s.get(Device, r["device_id"])
+                    d.extra = {**(d.extra or {}), "route_snapshot": r["route"]}
+                    s.add(d)
+            changed = [r for r in rows if r.get("changed")]
+            if changed:
+                s.add(AuditEvent(actor="scheduler", action="jb.route_changed",
+                                 detail={"devices": [{"name": r["name"], "changed": r["changed"]} for r in changed]}))
+            s.commit()
+        if changed:
+            _notify(settings, "ARK: better jailbreak route", "\n".join(
+                f"{r['name']}: " + "; ".join(f"{k} {v['was']} -> {v['now']}" for k, v in r["changed"].items())
+                for r in changed), "decision")
+        return {"checked": len(rows), "changed": [r["name"] for r in changed]}
     raise ValueError(f"unknown kind {sch.kind}")
 
 

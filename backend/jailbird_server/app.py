@@ -84,7 +84,7 @@ class BlobsIn(BaseModel):
 
 
 class ScheduleIn(BaseModel):
-    kind: str = Field(pattern="^(blobs|signing|alerts)$")
+    kind: str = Field(pattern="^(blobs|signing|alerts|routes)$")
     every_minutes: int = Field(default=1440, ge=15, le=60 * 24 * 30)
     select: str = Field(default="all", min_length=1, max_length=500)
 
@@ -845,6 +845,29 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
                   delivered=out["delivered"], channel=out["channel"])
             s.commit()
         return out
+
+    @app.post("/v1/admin/jb/update-watch")
+    def jb_update_watch(select_: str = Query(default="all", alias="select"),
+                        host: str = "generic-windows-amd-desktop", actor: str = Depends(admin)):
+        """Recompute each device's best route and compare with its last snapshot (stored on the device)."""
+        from . import routes
+        try:
+            terms = selectors.parse(select_)
+        except selectors.SelectorError as e:
+            raise HTTPException(400, str(e))
+        with session(settings) as s:
+            devs = [d for d in s.exec(select(Device).where(Device.revoked == False)) if selectors.matches(d, terms)]  # noqa: E712
+            rows = routes.check(devs, host)
+            for r in rows:
+                if "route" in r:
+                    d = s.get(Device, r["device_id"])
+                    d.extra = {**(d.extra or {}), "route_snapshot": r["route"]}
+                    s.add(d)
+            changed = [r for r in rows if r.get("changed")]
+            if changed:
+                audit(s, actor, "jb.route_changed", None, devices=[{"name": r["name"], "changed": r["changed"]} for r in changed])
+            s.commit()
+        return {"count": len(rows), "changed": len(changed), "devices": rows}
 
     @app.get("/v1/admin/control")
     def control_status(actor: str = Depends(admin)):
