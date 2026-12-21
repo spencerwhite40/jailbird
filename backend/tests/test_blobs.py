@@ -1,8 +1,10 @@
 """SHSH blobs: parameters come from the device's USB read, tsschecker is run per version, results are listed."""
+import os
 import plistlib
 import stat
 import sys
 
+import pytest
 from fastapi.testclient import TestClient
 
 from jailbird_server import blobs
@@ -23,6 +25,7 @@ print("Saved shsh blobs!")
 """
 
 
+@pytest.mark.skipif(os.name == "nt", reason="fake tsschecker is a shebang script")
 def test_save_and_list(settings, tmp_path, monkeypatch):
     fake = tmp_path / "tsschecker"
     fake.write_text(FAKE.format(py=sys.executable))

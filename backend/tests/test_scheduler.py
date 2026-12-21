@@ -1,8 +1,10 @@
 """Recurring jobs: blobs saved once per signed version, signing changes recorded, alerts logged, kill switch pauses."""
+import os
 import stat
 import sys
 from datetime import timedelta
 
+import pytest
 import httpx
 from fastapi.testclient import TestClient
 
@@ -37,6 +39,7 @@ def setup(settings, tmp_path, monkeypatch, api=tf.api):
     return app, c, h
 
 
+@pytest.mark.skipif(os.name == "nt", reason="fake tsschecker is a shebang script")
 def test_blobs_once_and_pause(settings, tmp_path, monkeypatch):
     app, c, h = setup(settings, tmp_path, monkeypatch)
     sch = c.post("/v1/admin/schedules", headers=h, json={"kind": "blobs", "every_minutes": 60}).json()

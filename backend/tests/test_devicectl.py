@@ -4,6 +4,7 @@ Command builders and parsers are tested on the real output formats of dpkg-query
 the API path runs against an in-process SSH server (the same stand-in as test_phase5_ssh) that answers like a
 rootless Procursus device."""
 import asyncio
+import shutil
 import subprocess
 
 import pytest
@@ -81,6 +82,7 @@ def test_parse_verify():
     assert not stock["jailbroken"] and stock["package_scheme"] is None and not stock["root"]
 
 
+@pytest.mark.skipif(shutil.which("sh") is None, reason="needs a POSIX sh")
 def test_verify_script_is_valid_sh_and_safe_on_stock_systems():
     out = subprocess.run(["sh", "-n", "-c", dc.verify_command()], capture_output=True, text=True)
     assert out.returncode == 0, out.stderr
@@ -208,6 +210,7 @@ def test_agent_commands(settings, lab):
     assert c.get("/v1/admin/audit", headers=h, params={"action": "agent."}).json()[0]["action"] == "agent.safemode"
 
 
+@pytest.mark.skipif(shutil.which("sh") is None, reason="needs a POSIX sh")
 def test_source_command():
     add = dc.source_command("add", "iphoneos-arm64", "home", "https://192.168.1.10:8443/repo")
     assert "/var/jb/etc/apt/sources.list.d/ark-home.list" in add and "'deb https://192.168.1.10:8443/repo/ ./'" in add
