@@ -49,7 +49,7 @@ def ensure_certs(settings: Settings, regenerate_server: bool = False) -> tuple[s
 
     if not ca_crt.exists():
         k = ec.generate_private_key(ec.SECP256R1())
-        name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "Jailbird Home CA")])
+        name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "ARK Project Home CA")])
         cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(k.public_key())
                 .serial_number(x509.random_serial_number()).not_valid_before(now - timedelta(days=1))
                 .not_valid_after(now + timedelta(days=3650))
@@ -69,8 +69,9 @@ def ensure_certs(settings: Settings, regenerate_server: bool = False) -> tuple[s
         ca_c = x509.load_pem_x509_certificate(ca_crt.read_bytes())
         k = ec.generate_private_key(ec.SECP256R1())
         host = socket.gethostname()
-        sans: list[x509.GeneralName] = [x509.DNSName("localhost"), x509.DNSName(host),
-                                        x509.DNSName(f"{host}.local")]
+        sans: list[x509.GeneralName] = [x509.DNSName("localhost")]
+        if host and host != "localhost":
+            sans += [x509.DNSName(host)] + ([x509.DNSName(f"{host}.local")] if not host.endswith(".local") else [])
         for ip in local_ips():
             try:
                 sans.append(x509.IPAddress(ipaddress.ip_address(ip)))
@@ -78,7 +79,9 @@ def ensure_certs(settings: Settings, regenerate_server: bool = False) -> tuple[s
                 pass
         # 825 days: the longest lifetime Apple platforms accept for a TLS server certificate.
         cert = (x509.CertificateBuilder()
-                .subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, host)]))
+                # CommonName is capped at 64 chars (X.509); long hostnames (seen on macOS) live in the SANs only.
+                .subject_name(x509.Name([x509.NameAttribute(NameOID.COMMON_NAME,
+                                                            host if 0 < len(host) <= 64 else "ARK Project server")]))
                 .issuer_name(ca_c.subject).public_key(k.public_key())
                 .serial_number(x509.random_serial_number()).not_valid_before(now - timedelta(days=1))
                 .not_valid_after(now + timedelta(days=825))

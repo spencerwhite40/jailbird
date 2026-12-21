@@ -40,6 +40,18 @@ def enroll(c, code, nonce="ab" * 16, **facts):
     return c.post("/v1/enroll", json={"nonce": nonce, "proof": pairing.proof(code, nonce), **facts})
 
 
+def test_long_hostname_cert(settings, monkeypatch):
+    """CI on macOS: hostnames longer than 64 chars broke certificate creation (CommonName limit)."""
+    import socket as _s
+    from cryptography import x509
+    long = "Mac-" + "x" * 70 + ".local"
+    monkeypatch.setattr(_s, "gethostname", lambda: long)
+    _, crt, _ = ensure_certs(settings)
+    cert = x509.load_pem_x509_certificate(crt.read_bytes())
+    sans = cert.extensions.get_extension_for_class(x509.SubjectAlternativeName).value.get_values_for_type(x509.DNSName)
+    assert long in sans and f"{long}.local" not in sans
+
+
 def test_code_format():
     c = pairing.new_code()
     assert len(c) == 14 and c.count("-") == 2 and not set(c.replace("-", "")) - set(pairing.ALPHABET)
@@ -153,7 +165,8 @@ def _free_port():
     return port
 
 
-@pytest.mark.skipif(not all(shutil.which(t) for t in ("dash", "curl", "openssl")), reason="needs dash, curl, openssl")
+@pytest.mark.skipif(not all(shutil.which(t) for t in ("dash", "curl", "openssl")) or os.name == "nt",
+                    reason="needs dash, curl, openssl on a POSIX host (the agent runs on iOS, never Windows)")
 def test_shell_agent_end_to_end(settings, token, tmp_path):
     """The real `ark` script (rootful build, run under dash) pairs over the legacy listener and checks in on both
     transports: plain HTTP as an iOS 6 device, HTTPS pinned to the delivered home CA as an iOS 18 device."""
