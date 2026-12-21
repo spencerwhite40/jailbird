@@ -639,12 +639,106 @@
       "source_url": "https://github.com/alfiecg24/TrollInstallerX/releases/download/1.0.3/TrollInstallerX-20D50.ipa",
       "archived_date": "2026-12-20",
       "verification": "exact size match to GitHub release metadata; SHA-256 identical on Spencer's PC (after Defender exclusion) and after transfer"
+    },
+    {
+      "id": "taurine-1.1.3-taurine-1.1.3.ipa",
+      "tool": "Taurine 1.1.3",
+      "version": "1.1.3",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/taurine-1.1.3/Taurine-1.1.3.ipa",
+      "sha256": "28d50a79a376e839f13fa6d90cd082e91d2e2abf95451bdd6d5abb0aa2441e45",
+      "size_bytes": 32965554,
+      "source_url": "https://github.com/Odyssey-Team/Taurine/releases/download/1.1.3/Taurine-1.1.3.ipa",
+      "archived_date": "2026-12-21",
+      "verification": "SHA-256 matches GitHub's published asset digest"
+    },
+    {
+      "id": "socket-socket-v1.3.ipa",
+      "tool": "Socket 1.3",
+      "version": "v1.3",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/socket/socket-v1.3.ipa",
+      "sha256": "10a291182941a2623cb6e1e0dc7ada5c81087bf06cfae55270482b5a09ea66f1",
+      "size_bytes": 17505661,
+      "source_url": "https://github.com/staturnzz/socket/releases/download/v1.3/socket.ipa",
+      "archived_date": "2026-12-21",
+      "verification": "SHA-256 matches GitHub's published asset digest"
+    },
+    {
+      "id": "rufus-rufus-4.16.exe",
+      "tool": "Rufus 4.16",
+      "version": "v4.16",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/rufus/rufus-4.16.exe",
+      "sha256": "8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc",
+      "size_bytes": 1985016,
+      "source_url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16.exe",
+      "archived_date": "2026-12-21",
+      "verification": "SHA-256 matches GitHub's published asset digest"
+    },
+    {
+      "id": "zadig-zadig-2.9.exe",
+      "tool": "Zadig 2.9",
+      "version": "v1.5.1 (libwdi)",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/zadig/zadig-2.9.exe",
+      "sha256": "4ecaa95df3da3621486a043aef8b3050b8bafe7c901402871e816229ef82039b",
+      "size_bytes": 5334088,
+      "source_url": "https://github.com/pbatard/libwdi/releases/download/v1.5.1/zadig-2.9.exe",
+      "archived_date": "2026-12-21",
+      "verification": "fetched from the publisher's GitHub; SHA-256 recorded at archive time"
+    },
+    {
+      "id": "electra-electra1141-2.0.ipa",
+      "tool": "Electra 1.4.1 (2.0 build)",
+      "version": "master",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/electra/Electra1141-2.0.ipa",
+      "sha256": "24d52a79b4d13f50dc990df2ec2316d2f54c437d0f2e37ecde117bdca96aeda0",
+      "size_bytes": 52200691,
+      "source_url": "https://github.com/coolstar/electra-ipas/raw/master/Electra1141-2.0.ipa",
+      "archived_date": "2026-12-21",
+      "verification": "fetched from the publisher's GitHub; SHA-256 recorded at archive time"
+    },
+    {
+      "id": "electra-electra1141-1.3.2.ipa",
+      "tool": "Electra 1.3.2",
+      "version": "master",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/electra/Electra1141-1.3.2.ipa",
+      "sha256": "c812096c682339c2b2018f6d35520b25b9e887a6be7226816ed8fd09a28583b9",
+      "size_bytes": 25438487,
+      "source_url": "https://github.com/coolstar/electra-ipas/raw/master/Electra1141-1.3.2.ipa",
+      "archived_date": "2026-12-21",
+      "verification": "fetched from the publisher's GitHub; SHA-256 recorded at archive time"
+    },
+    {
+      "id": "electra-electra1141-1.3.2-a8xtest2.ipa",
+      "tool": "Electra 1.3.2 A8X test 2",
+      "version": "master",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/electra/Electra1141-1.3.2-A8Xtest2.ipa",
+      "sha256": "e56d2b58d128fa9e26464b81a6eff15b8ef1339e292e70e9ac64a71028803dd0",
+      "size_bytes": 25445056,
+      "source_url": "https://github.com/coolstar/electra-ipas/raw/master/Electra1141-1.3.2-A8Xtest2.ipa",
+      "archived_date": "2026-12-21",
+      "verification": "fetched from the publisher's GitHub; SHA-256 recorded at archive time"
     }
   ],
   "pending": [
     {
       "file": "amethyst/Amethyst.ipa",
       "status": "Downloaded to Spencer's PC (C:\\Users\\sw980\\Downloads\\jailbird-toolbox); 116 MB exceeds GitHub's 100 MB limit, needs blob storage or Git LFS"
+    },
+    {
+      "file": "electra/ElectraTV-1.3.2.ipa",
+      "source_url": "https://raw.githubusercontent.com/coolstar/electra-ipas/master/ElectraTV-1.3.2.ipa",
+      "reason": "86.6 MB: over the ~60 MB repo guideline; needs blob storage"
+    },
+    {
+      "file": "odysseyn1x/odysseyn1x-v2.16-amd64.iso",
+      "source_url": "https://github.com/raspberryenvoie/odysseyn1x/releases/download/v2.16/odysseyn1x-v2.16-amd64.iso",
+      "reason": "221 MB, on Spencer's PC (Downloads/jailbird-toolbox/g2); needs blob storage"
     }
   ]
 }
