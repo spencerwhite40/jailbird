@@ -124,6 +124,12 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: For Apple Silicon Macs, this will be `TrollRestore_macOS_arm64.zip`
   - Requirement: For Intel-based Macs, this will be `TrollRestore_macOS_amd64.zip`
 
+## Dopamine (pwnerblu fork)  `jb-dopamine-pwnerblu-fork-a12-a13-tethered`
+- Status: authored_from_doc
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/A12-A13-Tethered
+- Variant **macOS/Linux (Legacy iOS Kit)**: host: macos/linux; flags: trollstore; steps: 3 computer / 2 at device / 1 either
+  - Requirement: Device restored with Legacy iOS Kit's A12/A13 tethered restore; usbliter8 board; macOS or Linux
+
 ## doubleh3lix  `jb-doubleh3lix-using-doubleh3lix-ipa`
 - Status: needs_authoring (Guide /using-doubleh3lix-ipa not found in ios.cfw.guide en_US)
 
@@ -172,8 +178,10 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 ## Fugu  `jb-fugu`
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
 
-## Fugu14  `jb-fugu14`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+## Fugu14  `jb-fugu14-installing-unc0ver-fugu14`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-unc0ver-fugu14
+- Variant **default**: flags: needs_32bit_or_old_os, sideloader, trollstore; steps: 5 computer / 11 at device / 7 either
 
 ## Fugu15  `jb-fugu15`
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
@@ -270,8 +278,15 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: flags: needs_32bit_or_old_os, sideloader; steps: 2 computer / 4 at device / 3 either
   - Requirement: Note that the kok3shiX jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
 
-## Legacy iOS Kit  `jb-legacy-ios-kit`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+## Legacy iOS Kit  `jb-legacy-ios-kit-jailbreaking-with-legacy-ios-kit`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Jailbreaking-with-Legacy-iOS-Kit
+- Variant **default**: flags: needs_32bit_or_old_os; steps: 0 computer / 0 at device / 5 either
+
+## Legacy iOS Kit (custom IPSW jailbreak)  `jb-legacy-ios-kit-custom-ipsw-jailbreak-touch4-ios7`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/touch4-ios7
+- Variant **default**: steps: 2 computer / 2 at device / 9 either
 
 ## LiberiOS  `jb-liberios`
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
@@ -449,7 +464,13 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
 
 ## redsn0w  `jb-redsn0w`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: authored_unverified (No step-by-step guide exists anymore. Steps written from the tool's own flow; confirm on the first real run before the hub automates it.)
+- Source: https://theapplewiki.com/wiki/Redsn0w
+- Variant **macOS (Intel, 10.4.4 to 10.14)**: host: macos; macos versions: 10.4.4, 10.14; flags: needs_32bit_or_old_os; steps: 5 computer / 2 at device / 1 either
+- Variant **Windows (XP or later)**: host: windows; windows versions: XP, 7, 10; steps: 5 computer / 2 at device / 1 either
+  - Requirement: redsn0w 0.9.15b3; Windows XP or later, or Mac OS X 10.4.4+ on an Intel Mac below 10.15
+- Verified: 32-bit Intel binary: will not run on macOS 10.15 Catalina or later. USB issues may occur on macOS 10.11+ and Windows 10+. (The Apple Wiki, Redsn0w page)
+- Verified: On this project's hardware, Windows failed to catch an iPhone 3G in DFU where the MacBook Air (10.12.6) did. (observed, Dec 17-18 2026)
 
 ## redsn0w Lite  `jb-redsn0w-lite`
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
@@ -500,6 +521,12 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: The latest version of [PlumeImpactor](https://github.com/khcrysalis/PlumeImpactor/releases/latest)
   - Requirement: The latest version of [iTunes](https://www.apple.com/itunes/download/win64) if on Windows.
   - Requirement: The latest version of [TrollInstallerX](https://github.com/alfiecg24/TrollInstallerX/releases/latest/download/TrollInstallerX.ipa)
+
+## Taurine 1.1.3  `jb-taurine-1-1-3-a12-a13-tethered`
+- Status: authored_from_doc
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/A12-A13-Tethered
+- Variant **macOS/Linux (Legacy iOS Kit)**: host: macos/linux; flags: trollstore; steps: 3 computer / 2 at device / 1 either
+  - Requirement: Device restored with Legacy iOS Kit's A12/A13 tethered restore; usbliter8 board; macOS or Linux
 
 ## tetherbootX32  `jb-tetherbootx32`
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)

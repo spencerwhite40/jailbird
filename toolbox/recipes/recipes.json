@@ -4746,24 +4746,6 @@
    "notices": []
   },
   {
-   "id": "jb-fugu14",
-   "kind": "jailbreak",
-   "tool": "Fugu14",
-   "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://github.com/LinusHenze/Fugu14",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
-   "applies_to": {
-    "scope": "tool_compatibility"
-   },
-   "variants": [],
-   "requirements": [],
-   "notices": []
-  },
-  {
    "id": "jb-g0blin",
    "kind": "jailbreak",
    "tool": "g0blin",
@@ -6679,24 +6661,6 @@
      }
     }
    ]
-  },
-  {
-   "id": "jb-legacy-ios-kit",
-   "kind": "jailbreak",
-   "tool": "Legacy iOS Kit",
-   "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "25.08.07",
-   "appledb_notes": "Supports all 32-bit devices on 3.1.3 to 9.3.4, and the 3GS on all versions. Jailbreak is untethered except on 4.2.9, 4.2.10, and iPad 2 4.3.x where it is semi-tethered. An Arduino with USB Host Shield or Raspberry Pi Pico is required for A5(X) devices not on iOS 5.0-6.1.2.",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
-   "applies_to": {
-    "scope": "tool_compatibility"
-   },
-   "variants": [],
-   "requirements": [],
-   "notices": []
   },
   {
    "id": "jb-liberios",
@@ -9621,24 +9585,6 @@
    "website": null,
    "latest_version": null,
    "appledb_notes": "Only supports iPod touch (2nd generation)",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
-   "applies_to": {
-    "scope": "tool_compatibility"
-   },
-   "variants": [],
-   "requirements": [],
-   "notices": []
-  },
-  {
-   "id": "jb-redsn0w",
-   "kind": "jailbreak",
-   "tool": "redsn0w",
-   "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "0.9.15b3",
-   "appledb_notes": null,
    "status": "needs_authoring",
    "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
    "applies_to": {
@@ -18178,6 +18124,765 @@
       "device_user": 4,
       "either": 5
      }
+    }
+   ]
+  },
+  {
+   "id": "jb-fugu14-installing-unc0ver-fugu14",
+   "kind": "jailbreak",
+   "tool": "Fugu14",
+   "alias_note": "Fugu14 is installed as an untether alongside unc0ver (arm64e, iOS 14.3-14.5.1).",
+   "status": "parsed_from_guide",
+   "applies_to": {
+    "scope": "tool_compatibility"
+   },
+   "title": "Installing unc0ver (Fugu14)",
+   "source": {
+    "url": "https://ios.cfw.guide/installing-unc0ver-fugu14",
+    "origin": "ios.cfw.guide"
+   },
+   "package_manager": "cydia",
+   "requirements": [],
+   "notices": [
+    {
+     "level": "danger",
+     "text": "Recovery if the untether bootloops (Fugu14 README): boot to Recovery, `irecovery -s`, then `setenv boot-args no_untether`, `saveenv`, `reboot`. If still stuck: `setenv boot-args untether_force_restore`, `saveenv`, `reboot`. Never enable the 'fast untether'."
+    },
+    {
+     "level": "danger",
+     "text": "This guide is **no longer functional** as it is currently written due to various changes to the tools and services this method relies on, and only exists as an archive to how this method previously worked. While it may still be technically possible to use this method with substantially more steps, those steps require a high amount of technical knowledge, and far easier methods are available. Generally speaking, if you were considering following this guide, you should follow Installing Taurine instead, which is the currently recommended jailbreak for all devices on iOS/iPadOS 14 (including those which supported jailbreaking with this method). *Alternatively*, if you are on iOS/iPadOS 14.3 specifically (**not** 14.4 to 14.5.1) and you want to use unc0ver specifically, you can follow Installing unc0ver (TrollStore) instead."
+    },
+    {
+     "level": "warning",
+     "text": "The Fugu14 method of unc0ver does not support beta versions of iOS. If you're on a beta version of iOS 14.3, 14.4, or 14.5, follow Installing Taurine instead."
+    },
+    {
+     "level": "tip",
+     "text": "If the app or your device crashes/restarts unexpectedly and the jailbreak isn't installed, simply try rebooting and running the exploit again until it does work."
+    },
+    {
+     "level": "warning",
+     "text": "If you receive the error `rootFS already mounted, delete the OTA update`, read the Troubleshooting page"
+    },
+    {
+     "level": "tip",
+     "text": "If you wish to use a more modern package manager, continue to Installing Sileo"
+    }
+   ],
+   "host_env_page": {
+    "flags": [
+     "needs_32bit_or_old_os",
+     "sideloader",
+     "trollstore"
+    ]
+   },
+   "variants": [
+    {
+     "name": "default",
+     "host_os": [],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os",
+       "sideloader",
+       "trollstore"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Download AltStore for your respective operating system",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 2,
+       "text": "Launch AltStore/AltServer",
+       "details": [
+        "On macOS, open the Mail app and open `Mail` -> `Preferences` in the menu bar",
+        "Click on the `General` tab, the `Manage Plug-ins`, check `AltPlugin` and apply"
+       ],
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "Connect your iOS Device to your Mac or PC via USB",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 4,
+       "text": "Click AltStore/AltServer in the Menu Bar/System Tray",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 5,
+       "text": "Click Install AltStore",
+       "details": [
+        "Follow all onscreen prompts"
+       ],
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 6,
+       "text": "Open Settings and navigate to `General` -> `Device Management` and verify AltStore",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 7,
+       "text": "Download [unc0ver](https://unc0ver.dev) on your iOS Device and open the `.ipa` in AltStore",
+       "details": [
+        "Make sure your iOS Device and Mac or PC are connected to the same WiFi network"
+       ],
+       "links": [
+        {
+         "label": "unc0ver",
+         "url": "https://unc0ver.dev"
+        }
+       ],
+       "actor": "either"
+      },
+      {
+       "n": 8,
+       "text": "Once the `.ipa` installs, you should see a prompt that the jailbreak requires untethering, tap `Install Untethered Jailbreak`",
+       "details": [
+        "If you don't see this prompt after installing the `.ipa`, your device/version combination is incompatible, and you should return to Get Started."
+       ],
+       "links": [
+        {
+         "label": "Get Started",
+         "url": "https://ios.cfw.guide/get-started"
+        }
+       ],
+       "actor": "device_user"
+      },
+      {
+       "n": 9,
+       "text": "AltStore will install a placeholder application, once this completes, tap `Open Placeholder`",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 10,
+       "text": "Tap `Setup Fugu14`, then once the process completes, tap `OK`",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 11,
+       "text": "Re-open AltStore",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 12,
+       "text": "AltStore will then patch said placeholder application, once this completes, tap `Open Placeholder` once again",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 13,
+       "text": "Tap `Install Untether`",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 14,
+       "text": "Once the untether is finished installing, tap `Reboot Now` and allow the device to reboot",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 15,
+       "text": "Re-open AltStore",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 16,
+       "text": "Tap `Install unc0ver` and allow unc0ver to be installed.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 17,
+       "text": "Tap `Open unc0ver`",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 18,
+       "text": "Open the settings menu and disable the `Disable Auto Updates` toggle",
+       "details": [
+        "unc0ver disables Over-The-Air updates by default, however it's recommended to toggle this as it can cause issues when updating manually if not disabled"
+       ],
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 19,
+       "text": "Tap \"Done\"",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 20,
+       "text": "Tap \"Jailbreak\"",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 21,
+       "text": "Reboot your phone when prompted",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 22,
+       "text": "Open the unc0ver application from your home screen immediately after rebooting",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 23,
+       "text": "Tap \"Jailbreak\"",
+       "links": [],
+       "actor": "device_user"
+      }
+     ],
+     "step_actors": {
+      "computer": 5,
+      "device_user": 11,
+      "either": 7
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-legacy-ios-kit-jailbreaking-with-legacy-ios-kit",
+   "kind": "jailbreak",
+   "tool": "Legacy iOS Kit",
+   "alias_note": "Ramdisk method, no restore needed. Untethered. A5(X) needs checkm8-a5 except iOS 5.0-6.1.2 (g1lbertJB).",
+   "status": "parsed_from_guide",
+   "applies_to": {
+    "scope": "tool_compatibility"
+   },
+   "title": "Jailbreaking-with-Legacy-iOS-Kit.md",
+   "source": {
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Jailbreaking-with-Legacy-iOS-Kit",
+    "origin": "Legacy iOS Kit wiki"
+   },
+   "package_manager": null,
+   "requirements": [],
+   "notices": [],
+   "host_env_page": {
+    "flags": [
+     "needs_32bit_or_old_os"
+    ]
+   },
+   "variants": [
+    {
+     "name": "default",
+     "host_os": [],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Connect your iOS device to your PC/Mac.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 2,
+       "text": "Start the script by running `restore.sh`",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "When the main menu shows up, select Jailbreak Device.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 4,
+       "text": "When prompted, select your options and follow the given instructions.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 5,
+       "text": "After the installation process, your device should be successfully jailbroken.",
+       "links": [],
+       "actor": "either"
+      }
+     ],
+     "step_actors": {
+      "computer": 0,
+      "device_user": 0,
+      "either": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-legacy-ios-kit-custom-ipsw-jailbreak-touch4-ios7",
+   "kind": "jailbreak",
+   "tool": "Legacy iOS Kit (custom IPSW jailbreak)",
+   "alias_note": "Jailbreak is built into the custom IPSW for iPod touch 4 on iOS 7.",
+   "status": "parsed_from_guide",
+   "applies_to": {
+    "scope": "tool_compatibility"
+   },
+   "title": "touch4-ios7.md",
+   "source": {
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/touch4-ios7",
+    "origin": "Legacy iOS Kit wiki"
+   },
+   "package_manager": null,
+   "requirements": [],
+   "notices": [],
+   "host_env_page": {},
+   "variants": [
+    {
+     "name": "default",
+     "host_os": [],
+     "host_env": {},
+     "steps": [
+      {
+       "n": 1,
+       "text": "Connect your device to your PC/Mac.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 2,
+       "text": "Start the script by running `restore.sh`",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "Select Restore/Downgrade -> iOS 7",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 4,
+       "text": "Download/select the target IPSW for iPhone3,3 - iOS 7.",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 5,
+       "text": "Download/select the base IPSW for iPod4,1 - iOS 6.1.6.",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 6,
+       "text": "Start the restore.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 7,
+       "text": "Enter kDFU/pwnDFU mode when prompted.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 8,
+       "text": "When the restore is done, the device should boot to iOS 7.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 9,
+       "text": "Connect your device to your PC/Mac.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 10,
+       "text": "Start the script by running `restore.sh`",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 11,
+       "text": "Select Just Boot -> iOS 7",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 12,
+       "text": "Enter kDFU/pwnDFU mode when prompted.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 13,
+       "text": "The device should now boot.",
+       "links": [],
+       "actor": "either"
+      }
+     ],
+     "step_actors": {
+      "computer": 2,
+      "device_user": 2,
+      "either": 9
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-dopamine-pwnerblu-fork-a12-a13-tethered",
+   "kind": "jailbreak",
+   "tool": "Dopamine (pwnerblu fork)",
+   "jailbreak_type": "semi-untethered",
+   "status": "authored_from_doc",
+   "applies_to": {
+    "scope": "route_rules",
+    "see": "paths_by_device.json a12a13_tethered"
+   },
+   "source": {
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/A12-A13-Tethered",
+    "origin": "Legacy iOS Kit wiki (documented; structured by hand)"
+   },
+   "requirements": [
+    {
+     "text": "Device restored with Legacy iOS Kit's A12/A13 tethered restore; usbliter8 board; macOS or Linux",
+     "links": []
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "Tethered restore: passcode and Face/Touch ID can't be set up (BPR); haptic Home button may not work."
+    }
+   ],
+   "variants": [
+    {
+     "name": "macOS/Linux (Legacy iOS Kit)",
+     "host_os": [
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": [
+       "trollstore"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Pwn the device with the usbliter8 board (Waveshare RP2350 USB-A): device in DFU into the board's USB-A port, wait for steady green LED",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Move the device to the computer and run `./restore.sh --just-boot --build-id=<target build>` (Legacy iOS Kit 'Just Boot'); needed after every reboot",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "iOS 14-15: install TrollStore with the TrollHelperOTA method (ios.cfw.guide/installing-trollstore-trollhelperota). iOS 16: Legacy iOS Kit main menu > Install TrollStore (TrollRestore). iOS 13: no TrollStore, sideload instead",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Download the pwnerblu Dopamine fork IPA from github.com/pwnerblu/Dopamine/releases (NOT regular Dopamine: it crashes on these restores)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Install the IPA through TrollStore, open it, tap Jailbreak",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 2,
+      "either": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-taurine-1-1-3-a12-a13-tethered",
+   "kind": "jailbreak",
+   "tool": "Taurine 1.1.3",
+   "jailbreak_type": "semi-untethered",
+   "status": "authored_from_doc",
+   "applies_to": {
+    "scope": "route_rules",
+    "see": "paths_by_device.json a12a13_tethered"
+   },
+   "source": {
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/A12-A13-Tethered",
+    "origin": "Legacy iOS Kit wiki (documented; structured by hand)"
+   },
+   "requirements": [
+    {
+     "text": "Device restored with Legacy iOS Kit's A12/A13 tethered restore; usbliter8 board; macOS or Linux",
+     "links": []
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "Tethered restore: passcode and Face/Touch ID can't be set up (BPR); haptic Home button may not work."
+    }
+   ],
+   "variants": [
+    {
+     "name": "macOS/Linux (Legacy iOS Kit)",
+     "host_os": [
+      "macos",
+      "linux"
+     ],
+     "host_env": {
+      "flags": [
+       "trollstore"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Pwn the device with the usbliter8 board (Waveshare RP2350 USB-A): device in DFU into the board's USB-A port, wait for steady green LED",
+       "actor": "device_user",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Move the device to the computer and run `./restore.sh --just-boot --build-id=<target build>` (Legacy iOS Kit 'Just Boot'); needed after every reboot",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "iOS 14-15: install TrollStore with the TrollHelperOTA method (ios.cfw.guide/installing-trollstore-trollhelperota). iOS 16: Legacy iOS Kit main menu > Install TrollStore (TrollRestore). iOS 13: no TrollStore, sideload instead",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Download Taurine 1.1.3 only: github.com/Odyssey-Team/Taurine/releases/download/1.1.3/Taurine-1.1.3.ipa (works on 14.0-14.3 only; newer versions hang at 'waiting for amfidebilitate')",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Install through TrollStore, open, tap Jailbreak; on ERR_JAILBREAK force-close and retry (don't switch Taurine versions)",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 2,
+      "either": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-redsn0w",
+   "kind": "jailbreak",
+   "tool": "redsn0w",
+   "jailbreak_type": "untethered",
+   "status": "authored_unverified",
+   "status_reason": "No step-by-step guide exists anymore. Steps written from the tool's own flow; confirm on the first real run before the hub automates it.",
+   "applies_to": {
+    "scope": "tool_compatibility"
+   },
+   "source": {
+    "url": "https://theapplewiki.com/wiki/Redsn0w",
+    "origin": "The Apple Wiki (host facts, versions) + authored steps"
+   },
+   "requirements": [
+    {
+     "text": "redsn0w 0.9.15b3; Windows XP or later, or Mac OS X 10.4.4+ on an Intel Mac below 10.15",
+     "links": []
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "Untethered on old-bootrom units only for many versions (e.g. iPhone 3GS old bootrom); new-bootrom units are tethered. Read bootrom_revision with device_probe.sh first."
+    },
+    {
+     "level": "warning",
+     "text": "redsn0w can't jailbreak A5 (S5L8940) or newer devices."
+    }
+   ],
+   "variants": [
+    {
+     "name": "macOS (Intel, 10.4.4 to 10.14)",
+     "host_os": [
+      "macos"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os"
+      ],
+      "macos_versions": [
+       "10.4.4",
+       "10.14"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Download redsn0w 0.9.15b3 for this host (the final release) and verify it against manifest.json",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Download the IPSW for the device's exact iOS version from firmware_links.json (needed for older iOS and for tethered 'Just boot')",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Close iTunes/Finder sync. Launch redsn0w (macOS: right-click > Open; Windows: Run as administrator)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click Jailbreak (for iOS 3.x and some 4.x: Extras > Select IPSW first and point it at the IPSW)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Tick 'Install Cydia' (optionally 'Install SSH' for file access), then Next",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "Follow redsn0w's DFU wizard: device off and plugged in, hold Power 3s, then Power+Home 10s, release Power and keep Home ~15s until redsn0w sees DFU",
+       "actor": "device_user",
+       "links": [],
+       "details": [
+        "Windows DFU detection is unreliable for some devices: switch to the Mac if it never catches (observed on iPhone 3G)"
+       ]
+      },
+      {
+       "n": 7,
+       "text": "Wait while redsn0w uploads the RAM disk and kernel; the device reboots on its own",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 8,
+       "text": "Confirm Cydia on the home screen and reboot once: if it no longer boots jailbroken, it's tethered on this unit (new bootrom) - use Extras > Just boot after every reboot",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 5,
+      "device_user": 2,
+      "either": 1
+     }
+    },
+    {
+     "name": "Windows (XP or later)",
+     "host_os": [
+      "windows"
+     ],
+     "host_env": {
+      "windows_versions": [
+       "XP",
+       "7",
+       "10"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Download redsn0w 0.9.15b3 for this host (the final release) and verify it against manifest.json",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 2,
+       "text": "Download the IPSW for the device's exact iOS version from firmware_links.json (needed for older iOS and for tethered 'Just boot')",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 3,
+       "text": "Close iTunes/Finder sync. Launch redsn0w (macOS: right-click > Open; Windows: Run as administrator)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 4,
+       "text": "Click Jailbreak (for iOS 3.x and some 4.x: Extras > Select IPSW first and point it at the IPSW)",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 5,
+       "text": "Tick 'Install Cydia' (optionally 'Install SSH' for file access), then Next",
+       "actor": "computer",
+       "links": []
+      },
+      {
+       "n": 6,
+       "text": "Follow redsn0w's DFU wizard: device off and plugged in, hold Power 3s, then Power+Home 10s, release Power and keep Home ~15s until redsn0w sees DFU",
+       "actor": "device_user",
+       "links": [],
+       "details": [
+        "Windows DFU detection is unreliable for some devices: switch to the Mac if it never catches (observed on iPhone 3G)"
+       ]
+      },
+      {
+       "n": 7,
+       "text": "Wait while redsn0w uploads the RAM disk and kernel; the device reboots on its own",
+       "actor": "either",
+       "links": []
+      },
+      {
+       "n": 8,
+       "text": "Confirm Cydia on the home screen and reboot once: if it no longer boots jailbroken, it's tethered on this unit (new bootrom) - use Extras > Just boot after every reboot",
+       "actor": "device_user",
+       "links": []
+      }
+     ],
+     "step_actors": {
+      "computer": 5,
+      "device_user": 2,
+      "either": 1
+     }
+    }
+   ],
+   "host_facts_verified": [
+    {
+     "fact": "32-bit Intel binary: will not run on macOS 10.15 Catalina or later. USB issues may occur on macOS 10.11+ and Windows 10+.",
+     "verified": "The Apple Wiki, Redsn0w page"
+    },
+    {
+     "fact": "On this project's hardware, Windows failed to catch an iPhone 3G in DFU where the MacBook Air (10.12.6) did.",
+     "verified": "observed, Dec 17-18 2026"
     }
    ]
   }

@@ -145,7 +145,7 @@ def recipe_traits(r, variants=None):
         "sideload": "sideloader" in flags or bool(re.search(r"\.ipa\b|Sideloadly|AltStore", text)),
         "trollstore": "trollstore" in flags,
         "safari": r.get("via_safari") or "safari_on_device" in flags and not re.search(r"Sideloadly", text),
-        "i386_mac": tool in {"p0sixspwn"},  # verified by binary inspection; extend as more binaries are inspected
+        "i386_mac": tool in {"p0sixspwn", "redsn0w"},  # p0sixspwn: binary inspected; redsn0w: The Apple Wiki
         "status": r.get("status"),
     }
 
@@ -163,7 +163,7 @@ def resolve(host, recipe, device):
     apple_si = hos == "macos" and host.get("arch") == "arm64"
     blockers, setup, ladder, device_steps = [], [], [], []
 
-    if T["status"] == "needs_authoring":
+    if T["status"] in ("needs_authoring", "guide_has_no_numbered_steps"):
         blockers.append(item("No machine-readable steps for this recipe yet (no guide). Author it before the hub can run it.",
                              "recipes.json status", "documented"))
 
@@ -184,7 +184,7 @@ def resolve(host, recipe, device):
                            "ios.cfw.guide", "documented", rung="variant_switch"))
         ladder.append(item("Or run the Windows variant on a Windows PC.", "ios.cfw.guide", "documented", rung="host_switch"))
     if T["i386_mac"] and hos == "macos" and host.get("can_run_i386_mac_apps"):
-        setup.append(item("This Mac can run the 32-bit build. Use the 'macOS Sierra or older' variant.", OBS + " (MacBook Air 10.12.6)", "observed"))
+        setup.append(item("This Mac can run the 32-bit build (Intel, macOS 10.14 or older). Use the guide's older-macOS variant.", OBS + " (MacBook Air 10.12.6)", "observed"))
 
     # 3. old iTunes on Windows
     if hos == "windows" and T["itunes_versions"]:
@@ -262,6 +262,13 @@ def resolve(host, recipe, device):
     if T["safari"]:
         setup.append(item("Safari-based: the device must reach the exploit page. For devices kept offline, host the page on the LAN and point the device at it (unverified: some pages fetch extra payloads from the internet).",
                           "ios.cfw.guide + our offline-fleet plan", "unverified"))
+
+    # 6b. facts verified for this specific tool
+    for hf in recipe.get("host_facts_verified", []):
+        setup.append(item(hf["fact"], hf["verified"], "observed" if hf["verified"].startswith("observed") else "documented"))
+    if recipe.get("status") == "authored_unverified":
+        setup.append(item("These steps were written without a source guide: run them attended and log the result before automating.",
+                          "recipes.json status", "documented"))
 
     # 7. always
     setup.append(item("Keep the device on USB power the whole run; old batteries die mid-run.", OBS + " (iPod touch 4 battery)", "observed"))

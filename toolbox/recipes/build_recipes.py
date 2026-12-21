@@ -30,6 +30,12 @@ def git_rev(p):
 
 # --- hand-verified host facts (override / add to what parsing finds) ----------------------
 HOST_FACTS = {
+    "redsn0w": [
+        {"fact": "32-bit Intel binary: will not run on macOS 10.15 Catalina or later. USB issues may occur on macOS 10.11+ and Windows 10+.",
+         "verified": "The Apple Wiki, Redsn0w page"},
+        {"fact": "On this project's hardware, Windows failed to catch an iPhone 3G in DFU where the MacBook Air (10.12.6) did.",
+         "verified": "observed, Dec 17-18 2026"},
+    ],
     "p0sixspwn": [
         {"fact": "The macOS app (p0sixspwn-v1.0.8-mac.zip) is a 32-bit Intel (Mach-O i386) binary only. "
                  "It cannot run on macOS 10.15 Catalina or later, or on any Apple Silicon Mac.",
@@ -304,6 +310,85 @@ for method, srcs in ROUTES.items():
         recipes.append({"id": rid("route", method, page), "kind": "restore", "route": method,
                         "status": "parsed_from_guide" if parsed["variants"] else "guide_has_no_numbered_steps",
                         "applies_to": {"scope": "route_rules", "see": "matrix/paths_by_device.json"}, **parsed})
+
+# --- tools the matrix picks whose steps live under another name, or nowhere --------------------
+def step(n, text, actor, details=None):
+    return {"n": n, "text": text, "actor": actor, "links": [], **({"details": details} if details else {})}
+
+ALIASES = {
+    # matrix tool name: (source page, origin, note)
+    "Fugu14": ("/installing-unc0ver-fugu14", "cfw",
+               "Fugu14 is installed as an untether alongside unc0ver (arm64e, iOS 14.3-14.5.1)."),
+    "Legacy iOS Kit": ("Jailbreaking-with-Legacy-iOS-Kit", "lik",
+                       "Ramdisk method, no restore needed. Untethered. A5(X) needs checkm8-a5 except iOS 5.0-6.1.2 (g1lbertJB)."),
+    "Dopamine (pwnerblu fork)": ("A12-A13-Tethered", "lik",
+                                 "Only for A12/A13 devices on Legacy iOS Kit tethered restores (iOS 15-16); regular Dopamine crashes there."),
+    "Taurine 1.1.3": ("A12-A13-Tethered", "lik", "Only Taurine 1.1.3 on A12/A13 tethered restores, iOS 14.0-14.3."),
+    "Legacy iOS Kit (custom IPSW jailbreak)": ("touch4-ios7", "lik", "Jailbreak is built into the custom IPSW for iPod touch 4 on iOS 7."),
+}
+EXTRA_NOTICES = {
+    "Fugu14": [{"level": "danger", "text": "Recovery if the untether bootloops (Fugu14 README): boot to Recovery, `irecovery -s`, then `setenv boot-args no_untether`, `saveenv`, `reboot`. If still stuck: `setenv boot-args untether_force_restore`, `saveenv`, `reboot`. Never enable the 'fast untether'."}],
+}
+recipes = [r for r in recipes if not (r.get("tool") in ALIASES and r["status"] == "needs_authoring")]
+for tool, (page, origin, note) in ALIASES.items():
+    path = cfw_pages.get(page) if origin == "cfw" else os.path.join(LIKWIKI, page + ".md")
+    url = (CFW_BASE + page) if origin == "cfw" else (LIK_BASE + page)
+    parsed = parse_page(path, url, "ios.cfw.guide" if origin == "cfw" else "Legacy iOS Kit wiki")
+    parsed["notices"] = EXTRA_NOTICES.get(tool, []) + parsed["notices"]
+    recipes.append({"id": rid("jb", tool, page), "kind": "jailbreak", "tool": tool, "alias_note": note,
+                    "status": "parsed_from_guide" if parsed["variants"] else "guide_has_no_numbered_steps",
+                    "applies_to": {"scope": "tool_compatibility"}, **parsed})
+
+# A12/A13 tethered jailbreaks: the Legacy iOS Kit page uses bullets, so its documented steps are structured here.
+A12_SRC = {"url": LIK_BASE + "A12-A13-Tethered", "origin": "Legacy iOS Kit wiki (documented; structured by hand)"}
+A12_BOOT = [step(1, "Pwn the device with the usbliter8 board (Waveshare RP2350 USB-A): device in DFU into the board's USB-A port, wait for steady green LED", "device_user"),
+            step(2, "Move the device to the computer and run `./restore.sh --just-boot --build-id=<target build>` (Legacy iOS Kit 'Just Boot'); needed after every reboot", "computer")]
+A12_TROLL = [step(3, "iOS 14-15: install TrollStore with the TrollHelperOTA method (ios.cfw.guide/installing-trollstore-trollhelperota). iOS 16: Legacy iOS Kit main menu > Install TrollStore (TrollRestore). iOS 13: no TrollStore, sideload instead", "either")]
+for tool, jb in (("Dopamine (pwnerblu fork)", [
+        step(4, "Download the pwnerblu Dopamine fork IPA from github.com/pwnerblu/Dopamine/releases (NOT regular Dopamine: it crashes on these restores)", "computer"),
+        step(5, "Install the IPA through TrollStore, open it, tap Jailbreak", "device_user")]),
+                 ("Taurine 1.1.3", [
+        step(4, "Download Taurine 1.1.3 only: github.com/Odyssey-Team/Taurine/releases/download/1.1.3/Taurine-1.1.3.ipa (works on 14.0-14.3 only; newer versions hang at 'waiting for amfidebilitate')", "computer"),
+        step(5, "Install through TrollStore, open, tap Jailbreak; on ERR_JAILBREAK force-close and retry (don't switch Taurine versions)", "device_user")])):
+    recipes = [r for r in recipes if r.get("tool") != tool]
+    recipes.append({"id": rid("jb", tool, "a12-a13-tethered"), "kind": "jailbreak", "tool": tool, "jailbreak_type": "semi-untethered",
+                    "status": "authored_from_doc", "applies_to": {"scope": "route_rules", "see": "paths_by_device.json a12a13_tethered"},
+                    "source": A12_SRC,
+                    "requirements": [{"text": "Device restored with Legacy iOS Kit's A12/A13 tethered restore; usbliter8 board; macOS or Linux", "links": []}],
+                    "notices": [{"level": "warning", "text": "Tethered restore: passcode and Face/Touch ID can't be set up (BPR); haptic Home button may not work."}],
+                    "variants": [{"name": "macOS/Linux (Legacy iOS Kit)", "host_os": ["macos", "linux"], "host_env": {"flags": ["trollstore"]},
+                                  "steps": A12_BOOT + A12_TROLL + jb,
+                                  "step_actors": {"computer": 3, "device_user": 2, "either": 1}}]})
+
+# redsn0w: no current guide anywhere. Steps authored from the tool's own flow; host facts from The Apple Wiki.
+recipes = [r for r in recipes if r.get("tool") != "redsn0w"]
+REDSN0W_STEPS = [
+    step(1, "Download redsn0w 0.9.15b3 for this host (the final release) and verify it against manifest.json", "computer"),
+    step(2, "Download the IPSW for the device's exact iOS version from firmware_links.json (needed for older iOS and for tethered 'Just boot')", "computer"),
+    step(3, "Close iTunes/Finder sync. Launch redsn0w (macOS: right-click > Open; Windows: Run as administrator)", "computer"),
+    step(4, "Click Jailbreak (for iOS 3.x and some 4.x: Extras > Select IPSW first and point it at the IPSW)", "computer"),
+    step(5, "Tick 'Install Cydia' (optionally 'Install SSH' for file access), then Next", "computer"),
+    step(6, "Follow redsn0w's DFU wizard: device off and plugged in, hold Power 3s, then Power+Home 10s, release Power and keep Home ~15s until redsn0w sees DFU", "device_user",
+         ["Windows DFU detection is unreliable for some devices: switch to the Mac if it never catches (observed on iPhone 3G)"]),
+    step(7, "Wait while redsn0w uploads the RAM disk and kernel; the device reboots on its own", "either"),
+    step(8, "Confirm Cydia on the home screen and reboot once: if it no longer boots jailbroken, it's tethered on this unit (new bootrom) - use Extras > Just boot after every reboot", "device_user"),
+]
+recipes.append({
+    "id": "jb-redsn0w", "kind": "jailbreak", "tool": "redsn0w", "jailbreak_type": "untethered",
+    "status": "authored_unverified",
+    "status_reason": "No step-by-step guide exists anymore. Steps written from the tool's own flow; confirm on the first real run before the hub automates it.",
+    "applies_to": {"scope": "tool_compatibility"},
+    "source": {"url": "https://theapplewiki.com/wiki/Redsn0w", "origin": "The Apple Wiki (host facts, versions) + authored steps"},
+    "requirements": [{"text": "redsn0w 0.9.15b3; Windows XP or later, or Mac OS X 10.4.4+ on an Intel Mac below 10.15", "links": []}],
+    "notices": [{"level": "warning", "text": "Untethered on old-bootrom units only for many versions (e.g. iPhone 3GS old bootrom); new-bootrom units are tethered. Read bootrom_revision with device_probe.sh first."},
+                {"level": "warning", "text": "redsn0w can't jailbreak A5 (S5L8940) or newer devices."}],
+    "variants": [
+        {"name": "macOS (Intel, 10.4.4 to 10.14)", "host_os": ["macos"], "host_env": {"flags": ["needs_32bit_or_old_os"], "macos_versions": ["10.4.4", "10.14"]},
+         "steps": REDSN0W_STEPS, "step_actors": {"computer": 5, "device_user": 2, "either": 1}},
+        {"name": "Windows (XP or later)", "host_os": ["windows"], "host_env": {"windows_versions": ["XP", "7", "10"]},
+         "steps": REDSN0W_STEPS, "step_actors": {"computer": 5, "device_user": 2, "either": 1}},
+    ],
+})
 
 # --- hand-verified facts ---------------------------------------------------------------------
 for r in recipes:
