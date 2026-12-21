@@ -269,6 +269,14 @@ def schedule_run(schedule_id: str) -> dict[str, Any]:
     return backend.post(f"/v1/admin/schedules/{schedule_id}/run")
 
 
+@mcp.tool(annotations=CHANGE)
+def notify_send(title: str, message: str = "", level: str = "info") -> dict[str, Any]:
+    """Tell Spencer something: level info | action (something finished) | decision (needs his call) | physical
+    (needs hands on a device: DFU buttons, cable) | critical. Always recorded in the audit log; delivered to his
+    phone only if a channel is set (settings.json `notify`: ntfy or webhook). Works during a kill-switch stop."""
+    return backend.post("/v1/admin/notify", json={"title": title, "message": message, "level": level})
+
+
 @mcp.tool(annotations=READ_ONLY)
 def fleet_alerts() -> dict[str, Any]:
     """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery

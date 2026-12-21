@@ -89,6 +89,12 @@ class ScheduleIn(BaseModel):
     select: str = Field(default="all", min_length=1, max_length=500)
 
 
+class NotifyIn(BaseModel):
+    title: str = Field(min_length=1, max_length=120)
+    message: str = Field(default="", max_length=2000)
+    level: str = Field(default="info", pattern="^(info|action|decision|physical|critical)$")
+
+
 class StopIn(BaseModel):
     reason: str = Field(default="", max_length=500)
 
@@ -226,7 +232,7 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
                 and not request.url.path.startswith(("/repo/", "/assets/")):
             return JSONResponse({"detail": "not available on the legacy listener"}, status_code=404)
         if request.method != "GET" and request.url.path.startswith("/v1/admin/") \
-                and not request.url.path.startswith("/v1/admin/control/") and control.stopped(settings):
+                and not request.url.path.startswith(("/v1/admin/control/", "/v1/admin/notify")) and control.stopped(settings):
             return JSONResponse({"detail": "stopped: every action is halted by the kill switch "
                                  "(control_status says why; the owner resumes with `jailbird control resume`)"},
                                 status_code=423)
@@ -829,6 +835,16 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
             if not s.get(Schedule, sid):
                 raise HTTPException(404, "no such schedule")
         return scheduler.run_now(settings, app.state.firmware, sid).model_dump(mode="json")
+
+    @app.post("/v1/admin/notify")
+    def notify_send(body: NotifyIn, actor: str = Depends(admin)):
+        from . import notify
+        out = notify.send(settings, body.title, body.message, body.level, getattr(app.state, "notify_client", None))
+        with session(settings) as s:
+            audit(s, actor, f"notify.{body.level}", None, title=body.title, message=body.message,
+                  delivered=out["delivered"], channel=out["channel"])
+            s.commit()
+        return out
 
     @app.get("/v1/admin/control")
     def control_status(actor: str = Depends(admin)):

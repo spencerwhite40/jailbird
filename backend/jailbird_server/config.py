@@ -36,6 +36,8 @@ class Settings:
     alerts: dict = field(default_factory=dict)
     # tsschecker binary for SHSH blobs; empty: JAILBIRD_TSSCHECKER or PATH.
     tsschecker: str = ""
+    # Notification delivery: {} = audit log only; {"kind": "ntfy"|"webhook", "url": "..."} (see notify.py).
+    notify: dict = field(default_factory=dict)
 
     @property
     def db_path(self) -> Path:

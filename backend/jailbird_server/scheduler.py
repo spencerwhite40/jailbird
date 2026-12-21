@@ -38,10 +38,12 @@ def run_job(settings: Settings, firmware, sch: Schedule) -> dict[str, Any]:
     if sch.kind == "alerts":
         with session(settings) as s:
             out = alerts.evaluate(s, settings.alerts)
-            for a in out["alerts"]:
-                if a["severity"] == "critical":
-                    s.add(AuditEvent(actor="scheduler", action="schedule.alert", target=a["device_id"], detail=a))
+            crit = [a for a in out["alerts"] if a["severity"] == "critical"]
+            for a in crit:
+                s.add(AuditEvent(actor="scheduler", action="schedule.alert", target=a["device_id"], detail=a))
             s.commit()
+        if crit:
+            _notify(settings, "ARK: critical fleet alert", "\n".join(f"{a['name']}: {a['message']}" for a in crit), "critical")
         return {"counts": out["counts"]}
     if sch.kind == "signing":
         snap = firmware.fleet_signing(devs)
@@ -53,6 +55,9 @@ def run_job(settings: Settings, firmware, sch: Schedule) -> dict[str, Any]:
                 changes.append({"identifier": ident, "opened": sorted(set(signed) - set(before[ident])),
                                 "closed": sorted(set(before[ident]) - set(signed))})
         if changes:
+            _notify(settings, "ARK: signing changed", "\n".join(
+                f"{c['identifier']}: closed {', '.join(c['closed']) or '-'}; opened {', '.join(c['opened']) or '-'}"
+                for c in changes), "decision")
             with session(settings) as s:
                 for c in changes:
                     s.add(AuditEvent(actor="scheduler", action="schedule.signing_changed", target=c["identifier"], detail=c))
@@ -77,6 +82,15 @@ def run_job(settings: Settings, firmware, sch: Schedule) -> dict[str, Any]:
                 s.commit()
         return {"saved": saved, "skipped": skipped}
     raise ValueError(f"unknown kind {sch.kind}")
+
+
+def _notify(settings: Settings, title: str, message: str, level: str) -> None:
+    from . import notify
+    out = notify.send(settings, title, message, level)
+    with session(settings) as s:
+        s.add(AuditEvent(actor="scheduler", action=f"notify.{level}", detail={"title": title, "message": message,
+                                                                             "delivered": out["delivered"]}))
+        s.commit()
 
 
 def tick(settings: Settings, firmware, now=None) -> list[str]:
