@@ -46,7 +46,7 @@ check-in, `ark status` on the device shows the theme; respring shows it.
 
 ## 6. Recurring jobs and host computers
 
-Once one device is paired, turn on the jobs that protect the fleet (MCP `schedule_add`, or the Command Center's
+Once one device is paired, turn on the jobs that protect the fleet with `jailbird schedules defaults` (or MCP `schedule_add`, or the Command Center's
 Claude pane):
 
 | Job | Interval | Why |

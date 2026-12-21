@@ -100,6 +100,9 @@ def main(argv: list[str] | None = None) -> int:
     cr = sub.add_parser("cert").add_subparsers(dest="ccmd", required=True)
     cr.add_parser("regen")
     sub.add_parser("alerts")
+    sc = sub.add_parser("schedules").add_subparsers(dest="scmd", required=True)
+    sc.add_parser("list")
+    sc.add_parser("defaults")
     ct = sub.add_parser("control").add_subparsers(dest="ccmd2", required=True)
     ct.add_parser("status")
     cs = ct.add_parser("stop")
@@ -182,6 +185,23 @@ def main(argv: list[str] | None = None) -> int:
                     if matches(d, terms):
                         print(f"{d.id}  {d.name:24} {d.product_type or '-':12} iOS {d.os_version or '-':8} "
                               f"last_seen={d.last_seen} revoked={d.revoked}")
+    elif a.cmd == "schedules":
+        from .models import Schedule
+        defaults = [("alerts", 15), ("signing", 60), ("blobs", 1440), ("routes", 1440)]
+        with session(settings) as s:
+            have = {x.kind for x in s.exec(select(Schedule).where(Schedule.enabled == True))}  # noqa: E712
+            if a.scmd == "defaults":
+                for kind, every in defaults:
+                    if kind not in have:
+                        s.add(Schedule(kind=kind, every_minutes=every))
+                        s.add(AuditEvent(actor="cli", action="schedule.add", detail={"kind": kind, "every_minutes": every}))
+                        print(f"added {kind} every {every} min")
+                    else:
+                        print(f"kept  {kind} (already scheduled)")
+                s.commit()
+            else:
+                for x in s.exec(select(Schedule).order_by(Schedule.created_at)):
+                    print(f"{x.id[:8]} {x.kind:8} every {x.every_minutes:>5} min  enabled={x.enabled}  last={x.last_run}")
     elif a.cmd == "control":
         from . import control
         if a.ccmd2 == "stop":
