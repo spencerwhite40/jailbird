@@ -198,6 +198,36 @@ def control_stop_all(reason: str) -> dict[str, Any]:
 
 
 @mcp.tool(annotations=READ_ONLY)
+def fw_list(identifier: str, fresh: bool = False) -> dict[str, Any]:
+    """Every IPSW for a device model (identifier like iPhone10,3 or iPod4,1): version, build, Apple's signing status
+    right now, size, published SHA-1/SHA-256, download URL, and whether it is already archived on the home server.
+    Also returns CPID/BDID and board configs. Signing status is cached 10 minutes; fresh=True re-checks."""
+    return backend.get(f"/v1/admin/fw/{identifier}", fresh=fresh or None)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def fw_signing_watch(select: str = "all") -> dict[str, Any]:
+    """For each device matching the fleet selector: is the iOS it runs still signed (so it could be restored to the
+    same version), what Apple signs for that model right now, and whether any signed version is older than what
+    it runs. Use it before any restore/upgrade decision and to spot signing windows about to matter."""
+    return backend.get("/v1/admin/fw/signing", select=select)
+
+
+@mcp.tool(annotations=CHANGE)
+def fw_fetch(identifier: str, buildid: str, dry_run: bool = True) -> dict[str, Any]:
+    """Download one IPSW into the home server's firmware archive (data/firmware/<identifier>/), verified against
+    the published SHA-1/SHA-256 before it is kept. Runs in the background: returns a job id, follow it with
+    fw_jobs. dry_run (default True) shows the URL, size and destination first. IPSWs are several GB."""
+    return backend.post("/v1/admin/fw/fetch", json={"identifier": identifier, "buildid": buildid, "dry_run": dry_run})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def fw_jobs() -> list[dict[str, Any]]:
+    """IPSW downloads on the home server: state (running/done/failed), bytes so far, hashes when done."""
+    return backend.get("/v1/admin/fw/jobs")
+
+
+@mcp.tool(annotations=READ_ONLY)
 def fleet_alerts() -> dict[str, Any]:
     """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery
     worn below the health threshold, held on charge at full for days (always-plugged nodes: swelling risk),

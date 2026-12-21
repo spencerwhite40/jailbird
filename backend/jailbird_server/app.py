@@ -72,6 +72,12 @@ class ProcIn(BaseModel):
     name: Optional[str] = Field(default=None, max_length=128)
 
 
+class FwFetchIn(BaseModel):
+    identifier: str = Field(min_length=3, max_length=32)
+    buildid: str = Field(min_length=3, max_length=16)
+    dry_run: bool = False
+
+
 class StopIn(BaseModel):
     reason: str = Field(default="", max_length=500)
 
@@ -197,6 +203,8 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
     app = FastAPI(title="Jailbird backend", version=__version__,
                   docs_url=None if legacy else "/docs", redoc_url=None, openapi_url=None if legacy else "/openapi.json")
     master = security.load_or_create_master_key(settings)
+    from .firmware import Firmware, FirmwareError
+    app.state.firmware = Firmware(settings)
 
     @app.middleware("http")
     async def home_network_only(request: Request, call_next):
@@ -695,6 +703,40 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         else:
             res["output"] = out["stdout"][-20000:] + out.get("stderr", "")[-4000:]
         return res
+
+    @app.get("/v1/admin/fw/signing")
+    def fw_signing(select_: str = Query(default="all", alias="select"), actor: str = Depends(admin)):
+        """For every device matching the selector: is its iOS still signed, and what's signed for its model now."""
+        try:
+            terms = selectors.parse(select_)
+        except selectors.SelectorError as e:
+            raise HTTPException(400, str(e))
+        with session(settings) as s:
+            devs = [d for d in s.exec(select(Device).where(Device.revoked == False)) if selectors.matches(d, terms)]  # noqa: E712
+        return app.state.firmware.fleet_signing(devs)
+
+    @app.get("/v1/admin/fw/jobs")
+    def fw_jobs(actor: str = Depends(admin)):
+        return app.state.firmware.list_jobs()
+
+    @app.get("/v1/admin/fw/{identifier}")
+    def fw_list(identifier: str, fresh: bool = False, actor: str = Depends(admin)):
+        try:
+            return app.state.firmware.device(identifier, fresh)
+        except FirmwareError as e:
+            raise HTTPException(404 if "unknown" in str(e) or "not a" in str(e) else 502, str(e))
+
+    @app.post("/v1/admin/fw/fetch")
+    def fw_fetch(body: FwFetchIn, actor: str = Depends(admin)):
+        try:
+            out = app.state.firmware.fetch(body.identifier, body.buildid, body.dry_run)
+        except FirmwareError as e:
+            raise HTTPException(400, str(e))
+        if not body.dry_run and out.get("job_id"):
+            with session(settings) as s:
+                audit(s, actor, "fw.fetch", body.identifier, buildid=body.buildid, job=out["job_id"], url=out["url"])
+                s.commit()
+        return out
 
     @app.get("/v1/admin/control")
     def control_status(actor: str = Depends(admin)):
