@@ -1,9 +1,9 @@
 name: backend
 on:
   push:
-    paths: ["backend/**", ".github/workflows/backend.yml"]
+    paths: ["backend/**", "hub/**", "themes/**", "brand/**", ".github/workflows/backend.yml"]
   pull_request:
-    paths: ["backend/**"]
+    paths: ["backend/**", "hub/**", "themes/**", "brand/**"]
   workflow_dispatch:
 jobs:
   test:
@@ -19,6 +19,9 @@ jobs:
           sparse-checkout: |
             backend
             docs
+            hub
+            themes
+            brand
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
@@ -38,6 +41,9 @@ jobs:
           sparse-checkout: |
             backend
             docs
+            hub
+            themes
+            brand
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -62,3 +68,45 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "legacy check-in failed" }
           & $jb device list
           Stop-Process -Id $p.Id
+
+  ark-repo:
+    # Builds the whole ARK repo (theme + agent, every scheme) the way the home server does, checks it with the
+    # real dpkg-deb and apt, and keeps it as a downloadable artifact.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            backend
+            hub
+            themes
+            brand
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build repo
+        working-directory: backend
+        env:
+          JAILBIRD_DATA: ${{ runner.temp }}/ark
+        run: |
+          pip install -e .
+          jailbird init
+          jailbird repo build ../themes/ark --publish
+          jailbird repo build ../hub/agent --publish
+          jailbird repo status
+      - name: Verify with dpkg and apt
+        env:
+          R: ${{ runner.temp }}/ark/repo
+        run: |
+          for f in "$R"/debs/*.deb; do dpkg-deb -I "$f" > /dev/null && dpkg-deb -c "$f" > /dev/null; done
+          A="$RUNNER_TEMP/apt"; mkdir -p "$A"/{lists/partial,cache/archives/partial,etc/preferences.d,etc/sources.list.d,state}
+          touch "$A/state/status"; echo "deb [trusted=yes] file:$R/ ./" > "$A/etc/sources.list"
+          for arch in iphoneos-arm iphoneos-arm64 iphoneos-arm64e; do
+            O="-oDir::Etc=$A/etc -oDir::State::Lists=$A/lists -oDir::Cache=$A/cache -oDir::State::status=$A/state/status -oAPT::Architecture=$arch -oAPT::Architectures=$arch -oDebug::NoLocking=1"
+            apt-get $O update > /dev/null
+            apt-cache $O show com.arkproject.theme com.arkproject.agent | grep -E "^(Package|Architecture):"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ark-repo
+          path: ${{ runner.temp }}/ark/repo

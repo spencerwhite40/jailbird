@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.arkproject.agent</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>@PREFIX@/usr/bin/ark</string>
+		<string>checkin</string>
+		<string>-q</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>900</integer>
+	<key>StandardErrorPath</key>
+	<string>/var/log/ark-agent.log</string>
+</dict>
+</plist>

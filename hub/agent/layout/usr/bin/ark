@@ -1,0 +1,178 @@
+#!@PREFIX@/bin/sh
+# ARK agent: enrolls this device with the ARK Project home backend and checks in on a schedule.
+# POSIX sh + curl + openssl + sed + coreutils, so the same script runs on every jailbreak era
+# (Telesphoreo/Cydia on iOS 2 through Procursus rootless/roothide). @PREFIX@ is filled in per package scheme.
+#
+#   ark enroll <server> <PAIRING-CODE> [name]   pair with the backend (code from `jailbird device pair`,
+#                                              the desktop app or the MCP tool fleet_register)
+#   ark checkin [-q]                           send a signed status report now (launchd runs this every 15 min)
+#   ark status                                 enrollment, transport, last result
+#   ark info                                   the facts this device reports (JSON)
+#   ark respring | ark safemode                restart SpringBoard (normally / into tweak safe mode)
+#   ark reboot --yes                           reboot the device
+#   ark forget --yes                           delete this device's enrollment (secret) from the device
+set -u
+PREFIX="@PREFIX@"
+CONF_DIR="${ARK_CONF_DIR:-$PREFIX/etc/ark}"
+CONF="$CONF_DIR/ark.conf"
+VERSION="1.0.0"
+PATH="$PREFIX/usr/local/bin:$PREFIX/usr/bin:$PREFIX/bin:$PREFIX/usr/sbin:$PREFIX/sbin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
+export PATH
+
+die() { echo "ark: $*" >&2; exit 1; }
+need() { command -v "$1" >/dev/null 2>&1 || die "missing '$1' (install the $2 package)"; }
+jstr() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/	/\\t/g' | tr -d '\r\n'; }
+hex_rand() { od -An -N"$1" -tx1 /dev/urandom | tr -d ' \n'; }
+sha256() { openssl dgst -sha256 | sed 's/^.*= *//'; }
+hmac() { printf '%s' "$2" | openssl dgst -sha256 -hmac "$1" | sed 's/^.*= *//'; }
+jget() { sed -n "s/.*\"$1\" *: *\"\\([^\"]*\\)\".*/\\1/p" "$2" | head -n 1; }
+conf_get() { [ -f "$CONF" ] && sed -n "s/^$1=//p" "$CONF" | head -n 1; }
+
+# ---------------- facts (as reported; nothing assumed) ----------------
+os_version() {
+  [ -n "${ARK_OS_VERSION:-}" ] && { echo "$ARK_OS_VERSION"; return; }
+  v=$(sw_vers -productVersion 2>/dev/null)
+  [ -z "$v" ] && v=$(sed -n '/ProductVersion/{n;s/.*<string>\(.*\)<\/string>.*/\1/p;}' /System/Library/CoreServices/SystemVersion.plist 2>/dev/null)
+  [ -z "$v" ] && v=$(plutil -key ProductVersion /System/Library/CoreServices/SystemVersion.plist 2>/dev/null)
+  echo "$v"
+}
+os_build() {
+  [ -n "${ARK_OS_BUILD:-}" ] && { echo "$ARK_OS_BUILD"; return; }
+  v=$(sw_vers -buildVersion 2>/dev/null)
+  [ -z "$v" ] && v=$(sed -n '/ProductBuildVersion/{n;s/.*<string>\(.*\)<\/string>.*/\1/p;}' /System/Library/CoreServices/SystemVersion.plist 2>/dev/null)
+  [ -z "$v" ] && v=$(plutil -key ProductBuildVersion /System/Library/CoreServices/SystemVersion.plist 2>/dev/null)
+  echo "$v"
+}
+product_type() { echo "${ARK_PRODUCT_TYPE:-$(sysctl -n hw.machine 2>/dev/null || uname -m)}"; }
+scheme() { echo "${ARK_PACKAGE_SCHEME:-$(dpkg --print-architecture 2>/dev/null)}"; }
+jailbreak() {
+  [ -n "${ARK_JAILBREAK:-}" ] && { echo "$ARK_JAILBREAK"; return; }
+  for pair in "/var/jb/.installed_dopamine:dopamine" "/.installed_dopamine:dopamine" "/var/jb/.installed_palera1n:palera1n" \
+              "/.palecursus_strapped:palera1n" "/.installed_unc0ver:unc0ver" "/.installed_taurine:taurine" \
+              "/.installed_odyssey:odyssey" "/.bootstrapped:electra-chimera" "/.installed_chimera:chimera" \
+              "/.procursus_strapped:procursus" "/var/jb/.procursus_strapped:procursus"; do
+    f=${pair%%:*}; [ -e "$f" ] && { echo "${pair#*:}"; return; }
+  done
+  [ -d /Applications/Cydia.app ] && { echo "cydia-era"; return; }
+  echo unknown
+}
+major() { echo "${1%%.*}"; }
+
+packages_json() {
+  # [{"name":"x","version":"y"},...] from dpkg; tabs separate fields, quotes escaped
+  dpkg-query -W -f='${Package}\t${Version}\t${Status}\n' 2>/dev/null | grep 'install ok installed$' \
+    | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/^\([^	]*\)	\([^	]*\)	.*$/{"name":"\1","version":"\2"}/' \
+    | tr '\n' ',' | sed -e 's/,$//' -e 's/^/[/' -e 's/$/]/'
+}
+
+theme_json() {
+  e=""
+  for pkg in winterboard com.anemonetheming.anemone com.anemonetheming.anemone3 com.spark.snowboard; do
+    dpkg-query -W -f='${Status}' "$pkg" 2>/dev/null | grep -q 'install ok installed' && e="$e\"$pkg\","
+  done
+  t=$(dpkg-query -W -f='${Version}' com.arkproject.theme 2>/dev/null)
+  printf '{"engines":[%s],"ark_theme_version":"%s"}' "${e%,}" "$(jstr "$t")"
+}
+
+info_json() {
+  printf '{"platform":"ios","product_type":"%s","os_version":"%s","os_build":"%s","package_scheme":"%s","jailbreak":"%s"' \
+    "$(jstr "$(product_type)")" "$(jstr "$(os_version)")" "$(jstr "$(os_build)")" "$(jstr "$(scheme)")" "$(jstr "$(jailbreak)")"
+  printf ',"extra":{"agent":"ark-sh","agent_version":"%s","theme":%s}}' "$VERSION" "$(theme_json)"
+}
+
+# ---------------- transport ----------------
+base_url() {
+  host=$(conf_get SERVER); v=$(os_version)
+  if [ -n "$v" ] && [ "$(major "$v")" -lt 10 ] 2>/dev/null || [ "$(conf_get TRANSPORT)" = http ]; then
+    echo "http://$host:$(conf_get HTTP_PORT)"            # iOS < 10 can't validate modern TLS (devplatform rule)
+  else
+    echo "https://$host:$(conf_get HTTPS_PORT)"
+  fi
+}
+curl_tls() { case "$1" in https:*) echo "--cacert $CONF_DIR/ca.crt";; *) echo "";; esac; }
+
+# ---------------- commands ----------------
+cmd_enroll() {
+  [ $# -ge 2 ] || die "usage: ark enroll <server-host-or-ip[:http-port]> <PAIRING-CODE> [name]"
+  need curl curl; need openssl openssl
+  server=$1; code=$(printf '%s' "$2" | tr 'a-z' 'A-Z' | tr -cd 'A-Z0-9'); name=${3:-}
+  host=${server%%:*}; port=8080; case "$server" in *:*) port=${server##*:};; esac
+  nonce=$(hex_rand 16)
+  proof=$(hmac "$code" "$(printf 'JBP1\nenroll\n%s' "$nonce")")
+  tmp=$(mktemp -d 2>/dev/null || echo "/tmp/ark.$$"); mkdir -p "$tmp"; chmod 700 "$tmp"
+  info=$(info_json)
+  printf '{"nonce":"%s","proof":"%s","name":"%s",%s' "$nonce" "$proof" "$(jstr "$name")" "${info#\{}" > "$tmp/req"
+  code_http=$(curl -s -o "$tmp/resp" -w '%{http_code}' --max-time 30 -H 'Content-Type: application/json' \
+              --data-binary @"$tmp/req" "http://$host:$port/v1/enroll") || { rm -rf "$tmp"; die "can't reach http://$host:$port"; }
+  [ "$code_http" = 200 ] || { cat "$tmp/resp" >&2; echo >&2; rm -rf "$tmp"; die "enrollment refused (HTTP $code_http)"; }
+  key=$(printf 'JBP1\nkey\n%s\n%s' "$code" "$nonce" | sha256)
+  iv=$(jget iv "$tmp/resp"); ct=$(jget ct "$tmp/resp"); mac=$(jget mac "$tmp/resp")
+  [ "$(hmac "$key" "$iv$ct")" = "$mac" ] || { rm -rf "$tmp"; die "response failed its MAC check (wrong server or tampered)"; }
+  printf '%s' "$ct" | openssl enc -d -aes-256-cbc -K "$key" -iv "$iv" -a -A > "$tmp/payload" 2>/dev/null \
+    || { rm -rf "$tmp"; die "could not decrypt the enrollment response"; }
+  get() { sed -n "s/^$1=//p" "$tmp/payload" | head -n 1; }
+  [ -n "$(get SECRET)" ] || { rm -rf "$tmp"; die "enrollment response had no secret"; }
+  mkdir -p "$CONF_DIR"; chmod 700 "$CONF_DIR"
+  umask 077
+  {
+    echo "SERVER=$host"; echo "HTTP_PORT=$(get HTTP_PORT)"; echo "HTTPS_PORT=$(get HTTPS_PORT)"
+    echo "DEVICE_ID=$(get DEVICE_ID)"; echo "NAME=$(get NAME)"; echo "SECRET=$(get SECRET)"
+  } > "$CONF"
+  ca=$(get CA_PEM_B64); [ -n "$ca" ] && printf '%s' "$ca" | openssl base64 -d -A > "$CONF_DIR/ca.crt"
+  rm -rf "$tmp"
+  echo "enrolled as $(conf_get NAME) ($(conf_get DEVICE_ID)); transport $(base_url)"
+  cmd_checkin
+}
+
+cmd_checkin() {
+  quiet=${1:-}
+  [ -f "$CONF" ] || die "not enrolled: run 'ark enroll <server> <PAIRING-CODE>'"
+  need curl curl; need openssl openssl
+  id=$(conf_get DEVICE_ID); secret=$(conf_get SECRET); url=$(base_url)
+  tmp=$(mktemp -d 2>/dev/null || echo "/tmp/ark.$$"); mkdir -p "$tmp"; chmod 700 "$tmp"
+  info=$(info_json)
+  printf '%s,"packages":%s}' "${info%\}}" "$(packages_json)" > "$tmp/body"
+  ts=$(date +%s); nonce=$(hex_rand 16); bh=$(sha256 < "$tmp/body")
+  sig=$(hmac "$secret" "$(printf 'JB1\nPOST\n/v1/checkin\n%s\n%s\n%s' "$ts" "$nonce" "$bh")")
+  # shellcheck disable=SC2046
+  code_http=$(curl -s -o "$tmp/resp" -w '%{http_code}' --max-time 30 $(curl_tls "$url") \
+      -H 'Content-Type: application/json' -H "X-Jailbird-Device: $id" -H "X-Jailbird-Timestamp: $ts" \
+      -H "X-Jailbird-Nonce: $nonce" -H "X-Jailbird-Signature: $sig" --data-binary @"$tmp/body" "$url/v1/checkin")
+  rc=$?
+  mkdir -p "$CONF_DIR"
+  if [ "$rc" = 0 ] && [ "$code_http" = 200 ]; then
+    echo "$(date +%s) ok $url" > "$CONF_DIR/last"
+    [ "$quiet" = -q ] || echo "checked in ($url)"
+    rm -rf "$tmp"; return 0
+  fi
+  echo "$(date +%s) fail rc=$rc http=$code_http $url" > "$CONF_DIR/last"
+  [ -f "$tmp/resp" ] && cat "$tmp/resp" >&2
+  rm -rf "$tmp"; die "check-in failed (curl $rc, HTTP $code_http)"
+}
+
+cmd_status() {
+  echo "ark agent $VERSION"
+  if [ -f "$CONF" ]; then
+    echo "device:    $(conf_get NAME) ($(conf_get DEVICE_ID))"; echo "backend:   $(base_url)"
+    [ -f "$CONF_DIR/last" ] && echo "last:      $(cat "$CONF_DIR/last")"
+  else echo "not enrolled"; fi
+}
+
+cmd_respring() {
+  if command -v sbreload >/dev/null 2>&1; then sbreload
+  elif command -v killall >/dev/null 2>&1; then killall -9 SpringBoard
+  else kill -9 "$(ps -ax -o pid= -o comm= | sed -n 's/^ *\([0-9]*\) .*SpringBoard$/\1/p' | head -n 1)"; fi
+}
+
+case "${1:-}" in
+  enroll) shift; cmd_enroll "$@";;
+  checkin) shift; cmd_checkin "${1:-}";;
+  status) cmd_status;;
+  info) info_json; echo;;
+  respring) cmd_respring;;
+  safemode) killall -SEGV SpringBoard 2>/dev/null || die "killall not found";;   # Substrate/ElleKit safe mode
+  reboot) [ "${2:-}" = --yes ] || die "this reboots the device: run 'ark reboot --yes'"; reboot;;
+  forget) [ "${2:-}" = --yes ] || die "this deletes the enrollment: run 'ark forget --yes'"; rm -rf "$CONF_DIR"; echo forgotten;;
+  version|--version) echo "$VERSION";;
+  *) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; [ -n "${1:-}" ] && exit 1;;
+esac

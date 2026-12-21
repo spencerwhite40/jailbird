@@ -5,6 +5,7 @@
   token create LABEL       new admin token (printed once, saved to the OS keychain for this user)
   token list | token revoke ID
   device enroll NAME [--udid U] [--platform ios]   enroll a device, print its secret once
+  device pair [--name N] [--ttl MIN]   one-time pairing code for `ark enroll` on a device (JBP1)
   device list [SELECTOR]
   repo status              published + staged packages
   repo build SOURCE [--scheme S ...] [--publish] [--dry-run]
@@ -58,6 +59,9 @@ def main(argv: list[str] | None = None) -> int:
     de.add_argument("name")
     de.add_argument("--udid")
     de.add_argument("--platform", default="ios", choices=["ios", "android"])
+    dp = dv.add_parser("pair")
+    dp.add_argument("--name")
+    dp.add_argument("--ttl", type=int, default=15, help="minutes the code stays valid (default 15)")
     dl = dv.add_parser("list")
     dl.add_argument("selector", nargs="?", default="all")
     rp = sub.add_parser("repo").add_subparsers(dest="rcmd", required=True)
@@ -128,7 +132,20 @@ def main(argv: list[str] | None = None) -> int:
                     print("revoked")
     elif a.cmd == "device":
         with session(settings) as s:
-            if a.dcmd == "enroll":
+            if a.dcmd == "pair":
+                from datetime import timedelta
+                from . import pairing
+                from .models import PairingCode, utcnow
+                code = pairing.new_code()
+                pc = PairingCode(code=pairing.normalize(code), name=a.name,
+                                 expires_at=utcnow() + timedelta(minutes=a.ttl))
+                s.add(pc)
+                s.add(AuditEvent(actor="cli", action="pairing.create", target=pc.id, detail={"name": a.name}))
+                s.commit()
+                ips = [ip for ip in local_ips() if not ip.startswith("127.")]
+                print(f"pairing code : {code}   (single use, {a.ttl} min)")
+                print(f"on the device: ark enroll {ips[0] if ips else '<this machine>'} {code}")
+            elif a.dcmd == "enroll":
                 d = Device(name=a.name, udid=a.udid, platform=a.platform)
                 s.add(d)
                 s.add(AuditEvent(actor="cli", action="device.enroll", target=d.id, detail={"name": a.name}))

@@ -117,6 +117,22 @@ def fleet_health_history(device: str, days: int = 30) -> dict[str, Any]:
     return backend.get(f"/v1/admin/devices/{device}/history", days=days)
 
 
+@mcp.tool(annotations=CHANGE)
+def fleet_register(name: str | None = None, ttl_minutes: int = 15) -> dict[str, Any]:
+    """Add a device to the fleet: creates a one-time pairing code (single use, expires after ttl_minutes).
+    On the device (with the ARK Agent package installed from the ARK repo) run: ark enroll <server> <code>.
+    The device proves the code without sending it and receives its secret sealed (JBP1), so this is safe
+    even over the plain-HTTP listener that iOS 2-9 devices use. name: what to call the device."""
+    return backend.post("/v1/admin/pairing", json={"name": name, "ttl_minutes": ttl_minutes})
+
+
+@mcp.tool(annotations=CHANGE)
+def fleet_retire(device: str) -> dict[str, Any]:
+    """Retire a device: revoke its secret so it can no longer check in (history is kept). Re-pair it with
+    fleet_register to bring it back. device: id or exact name."""
+    return backend.post(f"/v1/admin/devices/{device}/revoke")
+
+
 # ---------------- repo (Phase 2) ----------------
 @mcp.tool(annotations=READ_ONLY)
 def repo_list() -> dict[str, Any]:

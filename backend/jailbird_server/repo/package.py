@@ -9,6 +9,11 @@ Package source folder:
                  rootless builds move it under /var/jb automatically (rule TWEAK-ROOTLESS);
                  roothide keeps jbroot-relative paths (rule TWEAK-ROOTHIDE).
   scripts/       optional maintainer scripts (preinst, postinst, prerm, postrm; extrainst_ for old Cydia).
+  "templated": ["usr/bin/*", "Library/LaunchDaemons/*.plist"]   optional: files (globs, relative to layout/)
+                 in which @PREFIX@ becomes the scheme's install prefix ("" rootful/roothide, "/var/jb" rootless)
+                 and @ARCH@ the Debian architecture. Maintainer scripts are always templated. Needed for
+                 shebangs and launchd plists: rootless has no /bin/sh outside /var/jb, while roothide tools
+                 take jbroot-based paths written like rootful ones (roothide.md, "Interact with bootstrap").
 
 Compiled code is out of scope here: a Mach-O must be built for the device's ARCHS by the dev pipeline
 (toolbox/devplatform) before it is laid out; this builder packages files, it does not compile them.
@@ -16,6 +21,7 @@ Executable bits: files under bin/, sbin/, libexec/ or with a shebang get 0755.
 """
 from __future__ import annotations
 
+import fnmatch
 import json
 import re
 from pathlib import Path
@@ -64,6 +70,7 @@ def build_package(root: Path, schemes: list[str] | None = None, mtime: int = 0) 
     if not payload:
         raise PackageError("layout/ is empty")
     scripts = {p.name: p.read_text() for p in sorted((root / "scripts").glob("*"))} if (root / "scripts").is_dir() else {}
+    templated = m.get("templated") or []
     out = {}
     for name in wanted:
         if name not in m.get("schemes", list(SCHEMES)):
@@ -74,8 +81,11 @@ def build_package(root: Path, schemes: list[str] | None = None, mtime: int = 0) 
         dep = (m.get("depends_by_scheme") or {}).get(name)
         if dep is not None:
             control["Depends"] = dep
-        files = [DebFile(sch.path(rel), data, _mode(rel, data)) for rel, data in payload]
-        out[name] = build(DebSpec(control=control, files=files, scripts=scripts, mtime=mtime))
+        sub = lambda b: b.replace(b"@PREFIX@", sch.prefix.encode()).replace(b"@ARCH@", sch.arch.encode())  # noqa: E731
+        files = [DebFile(sch.path(rel), sub(data) if any(fnmatch.fnmatch(rel, g) for g in templated) else data,
+                         _mode(rel, data)) for rel, data in payload]
+        scr = {k: sub(v.encode()).decode() for k, v in scripts.items()}
+        out[name] = build(DebSpec(control=control, files=files, scripts=scr, mtime=mtime))
     return out
 
 

@@ -82,3 +82,16 @@ class AuditEvent(SQLModel, table=True):
     action: str
     target: Optional[str] = None
     detail: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+
+
+class PairingCode(SQLModel, table=True):
+    """One-time code an owner creates (admin API / MCP fleet_register / CLI) and types into a device's
+    `ark enroll`. Short-lived, single use; the plain code is kept only until used or expired, because the
+    server must recompute the device's HMAC proof (JBP1) from it."""
+    id: str = Field(default_factory=new_id, primary_key=True)
+    code: str = Field(index=True)
+    name: Optional[str] = None                     # name for the device that enrolls with it
+    created_at: datetime = Field(default_factory=utcnow)
+    expires_at: datetime
+    used_at: Optional[datetime] = None
+    device_id: Optional[str] = None

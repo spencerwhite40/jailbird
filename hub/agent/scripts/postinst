@@ -1,0 +1,8 @@
+#!@PREFIX@/bin/sh
+chmod 755 @PREFIX@/usr/bin/ark
+chown root:wheel @PREFIX@/Library/LaunchDaemons/com.arkproject.agent.plist 2>/dev/null
+chmod 644 @PREFIX@/Library/LaunchDaemons/com.arkproject.agent.plist
+launchctl unload @PREFIX@/Library/LaunchDaemons/com.arkproject.agent.plist >/dev/null 2>&1
+launchctl load @PREFIX@/Library/LaunchDaemons/com.arkproject.agent.plist >/dev/null 2>&1
+echo "ARK agent installed. Pair it: ark enroll <server> <PAIRING-CODE>"
+exit 0

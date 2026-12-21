@@ -1,10 +1,13 @@
 """HTTP API. Two listeners share this code:
   https       - everything (admin API for the desktop/MCP + device check-in)
-  http-legacy - only /v1/health, /v1/checkin and the APT repo (/repo/), for devices that can't validate modern TLS.
+  http-legacy - only /v1/health, /v1/checkin, /v1/enroll (JBP1, sealed) and the APT repo (/repo/), for devices
+                that can't validate modern TLS.
                 Admin tokens never travel over it.
 """
 from __future__ import annotations
 
+import base64
+import hmac
 import json
 from datetime import datetime, timezone
 from typing import Any, Optional
@@ -17,12 +20,34 @@ from sqlmodel import select
 from . import __version__, security, selectors
 from .config import Settings
 from .db import session
-from .models import AdminToken, AuditEvent, CheckIn, Device, Nonce, utcnow
+from . import pairing
+from .models import AdminToken, AuditEvent, CheckIn, Device, Nonce, PairingCode, utcnow
 from .netguard import is_allowed
 from .repo.service import BuildError, RepoService
 
 MAX_BODY = 1_000_000
 MAX_DEB = 200_000_000
+
+
+class PairingIn(BaseModel):
+    name: Optional[str] = Field(default=None, max_length=120, description="Name for the device that enrolls")
+    ttl_minutes: int = Field(default=15, ge=1, le=1440)
+
+
+class DeviceEnrollIn(BaseModel):
+    """Sent by `ark enroll` (or any client) with a JBP1 proof of the pairing code. Device facts are as reported."""
+    model_config = ConfigDict(extra="ignore")
+    nonce: str = Field(pattern="^[0-9a-fA-F]{32,64}$")
+    proof: str = Field(pattern="^[0-9a-fA-F]{64}$")
+    name: Optional[str] = Field(default=None, max_length=120)
+    platform: str = Field(default="ios", pattern="^(ios|android)$")
+    udid: Optional[str] = Field(default=None, max_length=100)
+    product_type: Optional[str] = Field(default=None, max_length=40)
+    chip: Optional[str] = Field(default=None, max_length=40)
+    os_version: Optional[str] = Field(default=None, max_length=20)
+    os_build: Optional[str] = Field(default=None, max_length=20)
+    package_scheme: Optional[str] = Field(default=None, max_length=30)
+    jailbreak: Optional[str] = Field(default=None, max_length=60)
 
 
 class BuildIn(BaseModel):
@@ -99,7 +124,8 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         host = request.client.host if request.client else None
         if not is_allowed(host, settings.extra_allowed_cidrs):
             return JSONResponse({"detail": "home network only"}, status_code=403)
-        if legacy and request.url.path not in ("/v1/health", "/v1/checkin") and not request.url.path.startswith("/repo/"):
+        if legacy and request.url.path not in ("/v1/health", "/v1/checkin", "/v1/enroll") \
+                and not request.url.path.startswith("/repo/"):
             return JSONResponse({"detail": "not available on the legacy listener"}, status_code=404)
         return await call_next(request)
 
@@ -187,7 +213,95 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
             s.commit()
             return {"ok": True, "device_id": dev.id, "server_time": now.isoformat()}
 
+    # ---------------- enrollment with a pairing code (JBP1; both listeners) ----------------
+    throttle = pairing.Throttle()
+
+    @app.post("/v1/enroll")
+    def enroll_device(body: DeviceEnrollIn, request: Request):
+        addr = request.client.host if request.client else "?"
+        if throttle.blocked(addr):
+            raise HTTPException(429, "too many failed enrollment attempts; wait and create a new code")
+        now = utcnow()
+        with session(settings) as s:
+            match = None
+            for pc in s.exec(select(PairingCode).where(PairingCode.used_at == None)):  # noqa: E711
+                exp = pc.expires_at if pc.expires_at.tzinfo else pc.expires_at.replace(tzinfo=timezone.utc)
+                if exp < now:
+                    s.delete(pc)
+                    continue
+                if hmac.compare_digest(pairing.proof(pc.code, body.nonce), body.proof.lower()):
+                    match = pc
+            if not match:
+                s.commit()
+                throttle.fail(addr)
+                raise HTTPException(401, "pairing code not recognized (wrong, used or expired)")
+            facts = body.model_dump(exclude={"nonce", "proof", "name"}, exclude_none=True)
+            dev = None
+            if body.udid:
+                dev = s.exec(select(Device).where(Device.udid == body.udid, Device.revoked == False)).first()  # noqa: E712
+            if dev:   # same device enrolling again (agent reinstalled, re-jailbroken): new secret, same record
+                dev.key_version += 1
+                action = "device.reenroll"
+            else:
+                dev = Device(name=match.name or body.name or body.product_type or "device", **facts)
+                action = "device.enroll"
+            for k, v in facts.items():
+                setattr(dev, k, v)
+            dev.last_seen, dev.last_transport = now, listener
+            s.add(dev)
+            code = match.code
+            match.used_at, match.device_id = now, dev.id
+            match.code = ""                        # the plain code is not kept once used
+            s.add(match)
+            audit(s, "pairing", action, dev.id, name=dev.name, transport=listener, addr=addr)
+            s.commit()
+            s.refresh(dev)
+            ca = settings.tls_dir / "ca.crt"
+            payload = {"SCHEME": security.SCHEME, "DEVICE_ID": dev.id, "NAME": dev.name.replace("\n", " "),
+                       "SECRET": security.device_secret(master, dev.id, dev.key_version),
+                       "HTTPS_PORT": str(settings.https_port), "HTTP_PORT": str(settings.http_port),
+                       "CA_PEM_B64": base64.b64encode(ca.read_bytes()).decode() if ca.exists() else ""}
+            return pairing.seal(code, body.nonce, payload)
+
     # ---------------- admin API (HTTPS only) ----------------
+    @app.post("/v1/admin/pairing")
+    def create_pairing(body: PairingIn, actor: str = Depends(admin)):
+        from datetime import timedelta
+        code = pairing.new_code()
+        with session(settings) as s:
+            pc = PairingCode(code=pairing.normalize(code), name=body.name,
+                             expires_at=utcnow() + timedelta(minutes=body.ttl_minutes))
+            s.add(pc)
+            audit(s, actor, "pairing.create", pc.id, name=body.name, ttl_minutes=body.ttl_minutes)
+            s.commit()
+            return {"code": code, "id": pc.id, "name": body.name, "expires_at": pc.expires_at.isoformat(),
+                    "on_device": f"ark enroll <server> {code}",
+                    "note": "Single use. The device proves the code without sending it (JBP1)."}
+
+    @app.get("/v1/admin/pairing")
+    def list_pairing(actor: str = Depends(admin)):
+        now = utcnow()
+        with session(settings) as s:
+            rows = s.exec(select(PairingCode).order_by(PairingCode.created_at.desc()).limit(100)).all()
+            out = []
+            for r in rows:
+                exp = r.expires_at if r.expires_at.tzinfo else r.expires_at.replace(tzinfo=timezone.utc)
+                state = "used" if r.used_at else ("expired" if exp < now else "active")
+                out.append({"id": r.id, "name": r.name, "state": state, "expires_at": exp.isoformat(),
+                            "device_id": r.device_id})
+            return out
+
+    @app.post("/v1/admin/pairing/{pairing_id}/cancel")
+    def cancel_pairing(pairing_id: str, actor: str = Depends(admin)):
+        with session(settings) as s:
+            pc = s.get(PairingCode, pairing_id)
+            if not pc or pc.used_at:
+                raise HTTPException(404, "no active pairing code with that id")
+            s.delete(pc)
+            audit(s, actor, "pairing.cancel", pairing_id)
+            s.commit()
+            return {"ok": True}
+
     @app.post("/v1/admin/devices")
     def enroll(body: EnrollIn, actor: str = Depends(admin)):
         with session(settings) as s:
