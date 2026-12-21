@@ -177,7 +177,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `backend`, `audit`, `control`, `notify`, `schedule`
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `backend.status` / `backend.deploy` / `backend.logs` | The project's own backend on Hostinger/Render | read / change |
+| `backend.status` / `backend.deploy` / `backend.logs` | The project's own home-hosted backend (start, stop, update, logs) | read / change |
 | `audit.query` / `audit.replay` | Search the action log; repeat a past action | read / per action |
 | `control.stop_all` / `control.autonomy` | Kill switch; set confirm/automatic per risk class and target | change |
 | `notify.send` | Push a message to Spencer (phone) — action done, decision needed, physical step needed | change |
