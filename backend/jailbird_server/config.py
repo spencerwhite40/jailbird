@@ -34,6 +34,8 @@ class Settings:
     log_runs_to_repo: bool = True
     # Fleet alert thresholds (alerts.DEFAULTS lists the keys); only the keys set here override.
     alerts: dict = field(default_factory=dict)
+    # tsschecker binary for SHSH blobs; empty: JAILBIRD_TSSCHECKER or PATH.
+    tsschecker: str = ""
 
     @property
     def db_path(self) -> Path:

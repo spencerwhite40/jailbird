@@ -78,6 +78,11 @@ class FwFetchIn(BaseModel):
     dry_run: bool = False
 
 
+class BlobsIn(BaseModel):
+    versions: list[str] = Field(default_factory=list, max_length=50)
+    dry_run: bool = False
+
+
 class StopIn(BaseModel):
     reason: str = Field(default="", max_length=500)
 
@@ -735,6 +740,44 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         if not body.dry_run and out.get("job_id"):
             with session(settings) as s:
                 audit(s, actor, "fw.fetch", body.identifier, buildid=body.buildid, job=out["job_id"], url=out["url"])
+                s.commit()
+        return out
+
+    @app.get("/v1/admin/devices/{device_id}/blobs")
+    def blobs_list(device_id: str, actor: str = Depends(admin)):
+        from . import blobs
+        with session(settings) as s:
+            d = _get(s, device_id)
+            try:
+                return blobs.listing(settings, d)
+            except blobs.BlobError as e:
+                raise HTTPException(409, str(e))
+
+    @app.post("/v1/admin/devices/{device_id}/blobs/save")
+    def blobs_save(device_id: str, body: BlobsIn, actor: str = Depends(admin)):
+        """Save SHSH blobs for the named versions, or for every version Apple signs for the model right now."""
+        from . import blobs
+        with session(settings) as s:
+            d = _get(s, device_id)
+            s.expunge(d)
+        versions = body.versions
+        if not versions:
+            if not d.product_type:
+                raise HTTPException(409, "model unknown: plug the device in and run diag_full once")
+            try:
+                info = app.state.firmware.device(d.product_type)
+            except FirmwareError as e:
+                raise HTTPException(502, str(e))
+            versions = sorted({f["version"] for f in info["firmwares"] if f["signed"]})
+            if not versions:
+                raise HTTPException(409, "Apple signs nothing for this model right now")
+        try:
+            out = blobs.save(settings, d, versions, body.dry_run)
+        except blobs.BlobError as e:
+            raise HTTPException(409, str(e))
+        if not body.dry_run:
+            with session(settings) as s:
+                audit(s, actor, "fw.blobs_save", d.id, versions=versions, new_files=out["new_files"])
                 s.commit()
         return out
 

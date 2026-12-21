@@ -227,6 +227,21 @@ def fw_jobs() -> list[dict[str, Any]]:
     return backend.get("/v1/admin/fw/jobs")
 
 
+@mcp.tool(annotations=CHANGE)
+def fw_blobs_save(device: str, versions: list[str] | None = None, dry_run: bool = False) -> dict[str, Any]:
+    """Save SHSH blobs (tsschecker) for a device, into the home server's data/blobs/<ECID>/. versions: e.g.
+    ['6.1.6']; none = every version Apple signs for its model right now (the usual case: save while you can).
+    Needs the device's ECID and board config from one USB read (diag_full). dry_run shows the commands."""
+    return backend.post(f"/v1/admin/devices/{device}/blobs/save", json={"versions": versions or [], "dry_run": dry_run})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def fw_blobs_list(device: str) -> dict[str, Any]:
+    """SHSH blobs saved for a device: file, version, build, ticket type (APTicket / img4), generator, sha256,
+    and whether the file is a well-formed ticket plist."""
+    return backend.get(f"/v1/admin/devices/{device}/blobs")
+
+
 @mcp.tool(annotations=READ_ONLY)
 def fleet_alerts() -> dict[str, Any]:
     """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery

@@ -99,7 +99,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `fw.list` | **Built** (`fw_list`: every IPSW with Apple signing status, hashes, URL, archived flag; CPID/BDID/boards). | read |
 | `fw.signing_watch` | **Built** (`fw_signing_watch`: per fleet device, is its iOS still signed and what is signed now). | read |
 | `fw.fetch` / `fw.verify` | **Built** (`fw_fetch` background download verified against published SHA-1/SHA-256 before it is kept, `fw_jobs`). | change / read |
-| `fw.blobs_save` / `fw.blobs_list` / `fw.blobs_verify` | Save and check SHSH blobs (tsschecker/blobsaver), store per ECID | change / read |
+| `fw.blobs_save` / `fw.blobs_list` / `fw.blobs_verify` | **Built** (`fw_blobs_save`: tsschecker per version, default every currently signed version, ECID/board from the USB read; `fw_blobs_list` with ticket type, generator and structure check). | change / read |
 | `fw.nonce` | Read/set the generator (jailbroken / pwned DFU) | irreversible |
 | `fw.restore` | Restore/upgrade/downgrade (idevicerestore, futurerestore, Legacy iOS Kit routes) | irreversible |
 | `fw.custom_ipsw` | Build a custom/pre-patched IPSW for routes that need one | change |
