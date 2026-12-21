@@ -121,6 +121,19 @@ def test_theme_build_every_scheme(theme_src):
     assert build_theme(theme_src) == debs  # deterministic
 
 
+def test_palette_colors_shrinks(theme_src):
+    full = build_theme(theme_src)["rootful"]
+    meta = json.loads((theme_src / "theme.json").read_text())
+    (theme_src / "theme.json").write_text(json.dumps({**meta, "palette_colors": 16}))
+    pal = build_theme(theme_src)["rootful"]
+    with tarfile.open(fileobj=io.BytesIO(members(pal)["data.tar.gz"])) as t:
+        icon = Image.open(io.BytesIO(t.extractfile("./Library/Themes/My Theme.theme/Icons/com.apple.mobilesafari@2x.png").read()))
+    assert icon.mode == "P" and icon.size == (114, 114) and len(pal) <= len(full)
+    (theme_src / "theme.json").write_text(json.dumps({**meta, "palette_colors": 999}))
+    with pytest.raises(ThemeError):
+        build_theme(theme_src)
+
+
 def test_theme_validation(theme_src):
     (theme_src / "icons" / "bad name!.png").write_bytes(b"x")
     with pytest.raises(ThemeError):

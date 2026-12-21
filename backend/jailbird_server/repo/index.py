@@ -31,11 +31,11 @@ SAFE = re.compile(r"[^A-Za-z0-9.+~-]")
 
 @dataclass
 class RepoMeta:
-    origin: str = "Jailbird"
-    label: str = "Jailbird"
-    description: str = "Jailbird Hub packages: themes, Hub and tools for every jailbreak era"
+    origin: str = "ARK Project"
+    label: str = "ARK Project"
+    description: str = "ARK Project: themes, the ARK Hub and tools for every jailbreak era"
     suite: str = "stable"
-    codename: str = "jailbird"
+    codename: str = "ark"
     version: str = "1.0"
 
 
@@ -51,6 +51,10 @@ class Repo:
 
     def ensure(self) -> "Repo":
         self.debs.mkdir(parents=True, exist_ok=True)
+        assets = Path(__file__).with_name("assets")
+        for icon in ("CydiaIcon.png", "CydiaIcon@2x.png"):   # repo icon shown by Cydia, Sileo and Zebra
+            if (assets / icon).exists() and not (self.root / icon).exists():
+                shutil.copyfile(assets / icon, self.root / icon)
         if not (self.root / "Release").exists():
             self.rebuild()
         return self

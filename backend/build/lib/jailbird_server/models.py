@@ -1,0 +1,84 @@
+"""Fleet registry schema. Device-agnostic: nothing here knows about particular hardware.
+`diagnostics` and `extra` are open JSON so later phases add fields without migrations."""
+from __future__ import annotations
+
+import uuid
+from datetime import datetime, timezone
+from typing import Any, Optional
+
+from sqlalchemy import JSON, Column
+from sqlmodel import Field, SQLModel
+
+
+def utcnow() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def new_id() -> str:
+    return uuid.uuid4().hex
+
+
+class Device(SQLModel, table=True):
+    id: str = Field(default_factory=new_id, primary_key=True)
+    name: str = Field(index=True)
+    platform: str = Field(default="ios", index=True)          # ios | android (CLAUDE.md: from day one)
+    udid: Optional[str] = Field(default=None, index=True)
+    product_type: Optional[str] = None                        # e.g. iPhone12,3 — as reported, never assumed
+    chip: Optional[str] = None                                # e.g. A13 / CPID
+    os_version: Optional[str] = None
+    os_build: Optional[str] = None
+    package_scheme: Optional[str] = None                      # iphoneos-arm | iphoneos-arm64 | iphoneos-arm64e
+    jailbreak: Optional[str] = None                           # as reported by the device/Hub
+    key_version: int = 1                                      # bump to rotate the device secret
+    revoked: bool = False
+    enrolled_at: datetime = Field(default_factory=utcnow)
+    last_seen: Optional[datetime] = None
+    last_transport: Optional[str] = None                      # https | http-legacy
+    battery_level: Optional[float] = None                     # 0-100
+    battery_health: Optional[float] = None                    # % of design capacity
+    battery_cycles: Optional[int] = None
+    packages: Optional[list[Any]] = Field(default=None, sa_column=Column(JSON))
+    diagnostics: Optional[dict[str, Any]] = Field(default=None, sa_column=Column(JSON))
+    extra: Optional[dict[str, Any]] = Field(default=None, sa_column=Column(JSON))
+
+
+class CheckIn(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    device_id: str = Field(foreign_key="device.id", index=True)
+    received_at: datetime = Field(default_factory=utcnow, index=True)
+    transport: str
+    remote_addr: Optional[str] = None
+    os_version: Optional[str] = None
+    os_build: Optional[str] = None
+    battery_level: Optional[float] = None
+    battery_health: Optional[float] = None
+    battery_cycles: Optional[int] = None
+    battery_temperature_c: Optional[float] = None
+    charging: Optional[bool] = None
+    payload: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+
+
+class Nonce(SQLModel, table=True):
+    """Seen request nonces, kept for the clock-skew window, so a signed request can't be replayed."""
+    device_id: str = Field(primary_key=True)
+    nonce: str = Field(primary_key=True)
+    seen_at: datetime = Field(default_factory=utcnow, index=True)
+
+
+class AdminToken(SQLModel, table=True):
+    id: str = Field(default_factory=new_id, primary_key=True)
+    label: str
+    token_sha256: str = Field(index=True, unique=True)       # only the hash is stored
+    created_at: datetime = Field(default_factory=utcnow)
+    revoked: bool = False
+    last_used: Optional[datetime] = None
+
+
+class AuditEvent(SQLModel, table=True):
+    """Every admin action and every enrollment/revocation (CLAUDE.md: every action is audited)."""
+    id: Optional[int] = Field(default=None, primary_key=True)
+    at: datetime = Field(default_factory=utcnow, index=True)
+    actor: str
+    action: str
+    target: Optional[str] = None
+    detail: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))

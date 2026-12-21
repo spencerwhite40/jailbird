@@ -1,0 +1,178 @@
+"""jailbird <command>
+
+  init                     create the data folder, master key, home CA + server cert, first admin token
+  serve [--no-legacy]      run the server (HTTPS :8443 + legacy HTTP :8080)
+  token create LABEL       new admin token (printed once, saved to the OS keychain for this user)
+  token list | token revoke ID
+  device enroll NAME [--udid U] [--platform ios]   enroll a device, print its secret once
+  device list [SELECTOR]
+  repo status              published + staged packages
+  repo build SOURCE [--scheme S ...] [--publish] [--dry-run]
+                           build a theme (theme.json) or package (package.json) folder for every scheme
+  repo add FILE.deb [--publish]    stage (and publish) a prebuilt .deb
+  repo publish [FILE ...]  publish staged packages and regenerate Packages/Release
+  repo remove PACKAGE [--version V] [--arch A]   move published .debs to trash/ and regenerate
+  cert regen               re-issue the server certificate (e.g. after the machine's IP changes)
+  where                    print the data folder
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+from sqlmodel import select
+
+from . import security
+from .config import Settings
+from .credentials import save_token
+from .db import session
+from .models import AdminToken, AuditEvent, Device
+from .tls import ensure_certs, local_ips
+
+
+def _new_token(settings: Settings, label: str) -> str:
+    tok = security.new_admin_token()
+    with session(settings) as s:
+        s.add(AdminToken(label=label, token_sha256=security.hash_token(tok)))
+        s.add(AuditEvent(actor="cli", action="token.create", target=label))
+        s.commit()
+    return tok
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="jailbird", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--data", help="data folder (default: %%APPDATA%%\\Jailbird or ~/.local/share/jailbird)")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("init")
+    sv = sub.add_parser("serve")
+    sv.add_argument("--no-legacy", action="store_true", help="don't open the plain-HTTP legacy listener")
+    tk = sub.add_parser("token").add_subparsers(dest="tcmd", required=True)
+    tc = tk.add_parser("create")
+    tc.add_argument("label")
+    tk.add_parser("list")
+    tr = tk.add_parser("revoke")
+    tr.add_argument("id")
+    dv = sub.add_parser("device").add_subparsers(dest="dcmd", required=True)
+    de = dv.add_parser("enroll")
+    de.add_argument("name")
+    de.add_argument("--udid")
+    de.add_argument("--platform", default="ios", choices=["ios", "android"])
+    dl = dv.add_parser("list")
+    dl.add_argument("selector", nargs="?", default="all")
+    rp = sub.add_parser("repo").add_subparsers(dest="rcmd", required=True)
+    rp.add_parser("status")
+    rb = rp.add_parser("build")
+    rb.add_argument("source")
+    rb.add_argument("--scheme", action="append", choices=["rootful", "rootless", "roothide"])
+    rb.add_argument("--publish", action="store_true")
+    rb.add_argument("--dry-run", action="store_true")
+    ra = rp.add_parser("add")
+    ra.add_argument("file")
+    ra.add_argument("--publish", action="store_true")
+    rpub = rp.add_parser("publish")
+    rpub.add_argument("files", nargs="*")
+    rr = rp.add_parser("remove")
+    rr.add_argument("package")
+    rr.add_argument("--version")
+    rr.add_argument("--arch")
+    cr = sub.add_parser("cert").add_subparsers(dest="ccmd", required=True)
+    cr.add_parser("regen")
+    sub.add_parser("where")
+    a = p.parse_args(argv)
+
+    settings = Settings.load(a.data)
+
+    if a.cmd == "where":
+        print(settings.data_dir)
+    elif a.cmd == "init":
+        settings.save()
+        security.load_or_create_master_key(settings)
+        ca, crt, _ = ensure_certs(settings)
+        with session(settings) as s:
+            has_token = s.exec(select(AdminToken).where(AdminToken.revoked == False)).first() is not None  # noqa: E712
+        print(f"data folder : {settings.data_dir}")
+        print(f"home CA     : {ca}")
+        print(f"listeners   : https://<this machine>:{settings.https_port}  (all)")
+        print(f"              http://<this machine>:{settings.http_port}   (legacy: check-in + APT repo only)")
+        print(f"APT repo    : https://<this machine>:{settings.https_port}/repo/  (Cydia on iOS 2-9: http://...:{settings.http_port}/repo/)")
+        print(f"addresses   : {', '.join(local_ips())}")
+        if not has_token:
+            tok = _new_token(settings, "owner")
+            where = save_token(settings, tok)
+            print(f"admin token : created and saved to {where} (used by the MCP server and CLI)")
+        else:
+            print("admin token : already exists")
+    elif a.cmd == "serve":
+        from .serve import run
+        run(settings, http_legacy=not a.no_legacy)
+    elif a.cmd == "token":
+        if a.tcmd == "create":
+            tok = _new_token(settings, a.label)
+            print(tok)
+            print("(shown once; store it somewhere safe)", file=sys.stderr)
+        else:
+            with session(settings) as s:
+                if a.tcmd == "list":
+                    for t in s.exec(select(AdminToken)):
+                        print(f"{t.id}  {t.label:20} revoked={t.revoked} last_used={t.last_used}")
+                else:
+                    t = s.get(AdminToken, a.id)
+                    if not t:
+                        print("no such token", file=sys.stderr)
+                        return 1
+                    t.revoked = True
+                    s.add(t)
+                    s.add(AuditEvent(actor="cli", action="token.revoke", target=t.label))
+                    s.commit()
+                    print("revoked")
+    elif a.cmd == "device":
+        with session(settings) as s:
+            if a.dcmd == "enroll":
+                d = Device(name=a.name, udid=a.udid, platform=a.platform)
+                s.add(d)
+                s.add(AuditEvent(actor="cli", action="device.enroll", target=d.id, detail={"name": a.name}))
+                s.commit()
+                key = security.load_or_create_master_key(settings)
+                print(json.dumps({"device_id": d.id, "secret": security.device_secret(key, d.id, d.key_version)}, indent=2))
+            else:
+                from .selectors import matches, parse
+                terms = parse(a.selector)
+                for d in s.exec(select(Device).order_by(Device.name)):
+                    if matches(d, terms):
+                        print(f"{d.id}  {d.name:24} {d.product_type or '-':12} iOS {d.os_version or '-':8} "
+                              f"last_seen={d.last_seen} revoked={d.revoked}")
+    elif a.cmd == "repo":
+        from pathlib import Path
+        from .repo.service import BuildError, RepoService
+        svc = RepoService(settings)
+        try:
+            if a.rcmd == "status":
+                out = svc.summary()
+            elif a.rcmd == "build":
+                out = svc.build(a.source, a.scheme, a.publish, a.dry_run)
+            elif a.rcmd == "add":
+                out = svc.stage_upload(Path(a.file).read_bytes())
+                if a.publish:
+                    out = {"staged": out, **svc.publish([out["file"]])}
+            elif a.rcmd == "publish":
+                out = svc.publish(a.files or None)
+            else:
+                out = svc.remove(a.package, a.version, a.arch)
+        except BuildError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        if a.rcmd != "status":
+            with session(settings) as s:
+                s.add(AuditEvent(actor="cli", action=f"repo.{a.rcmd}", target=getattr(a, "source", None)
+                                 or getattr(a, "package", None) or getattr(a, "file", None), detail={}))
+                s.commit()
+        print(json.dumps(out, indent=2))
+    elif a.cmd == "cert":
+        ensure_certs(settings, regenerate_server=True)
+        print("server certificate re-issued")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -119,8 +119,11 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `pkg.list` / `pkg.search` | Installed and available packages on a device, across its sources | read |
 | `pkg.install` / `pkg.remove` / `pkg.upgrade` | apt/dpkg on the device, dependency-resolved | change |
 | `pkg.sources` | Add/remove repos on a device | change |
-| `repo.build` | Build .debs for every package scheme (iphoneos-arm/arm64/arm64e) from source | change |
-| `repo.publish` | Regenerate Packages/Release and deploy to Spencer's hosting | change |
+| `repo.list` | Published and staged packages in the ARK repo (id, version, scheme, sha256) | read |
+| `repo.build` | Build .debs for every package scheme (iphoneos-arm/arm64/arm64e) from a theme.json or package.json source, into staging | change |
+| `repo.upload` | Stage a prebuilt .deb (dev pipeline output, mirrored package) | change |
+| `repo.publish` | Staged → live; regenerate Packages (plain/gz/bz2/xz) and Release on the home server | change |
+| `repo.remove` | Take a package off the repo; .debs go to trash/ (recoverable) | destructive |
 | `repo.mirror` | Mirror an external repo or package into the archive | change |
 
 ### `dev` — building things that run on devices
@@ -137,9 +140,9 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `theme` — Hub theming
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `theme.list` / `theme.preview` | Themes and a rendered preview per device era | read |
+| `theme.list` / `theme.preview` | Theme sources, what's published, and a rendered preview per device era | read |
 | `theme.apply` / `theme.rollback` | Apply to a device/group/fleet through the right engine, respring | change |
-| `theme.build` | Emit WinterBoard, Anemone and SnowBoard packages from one source set | change |
+| `theme.build` | Emit WinterBoard, Anemone and SnowBoard packages from one source set (built: `theme_build`) | change |
 
 ### `mac`, `host`, `vm` — the computers around the fleet
 | Tool | What it does | Risk |

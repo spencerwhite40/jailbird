@@ -1,0 +1,9 @@
+{
+  "id": "com.arkproject.theme",
+  "name": "ARK",
+  "version": "1.0.0",
+  "author": "ARK Project",
+  "maintainer": "ARK Project",
+  "palette_colors": 16,
+  "description": "ARK Project terminal theme: phosphor green on black. One source, every engine (WinterBoard, Anemone, SnowBoard) and every scheme (rootful, rootless, roothide)."
+}

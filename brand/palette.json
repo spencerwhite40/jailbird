@@ -1,0 +1,9 @@
+{
+  "name": "ARK Project",
+  "font": "monospace (DejaVu Sans Mono Bold / Menlo / Courier on old iOS)",
+  "black": "#050906",
+  "green": "#33FF66",
+  "green_highlight": "#B4FFC4",
+  "green_mid": "#1FBE4E",
+  "green_dim": "#125C28"
+}
