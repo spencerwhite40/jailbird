@@ -39,7 +39,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | --- | --- | --- |
 | `fleet.list` | Every device and host: status, connection (USB/Wi-Fi/SSH/DFU), last check-in, tier | read |
 | `fleet.get` | One record in full: identity, jailbreak state, installed packages, health history, notes | read |
-| `fleet.register` / `fleet.update` / `fleet.retire` | Add, edit or retire a record (incl. `platform`: ios/android) | change |
+| `fleet.register` / `fleet.update` / `fleet.retire` | Add, edit or retire a record (incl. `platform`: ios/android). Built: `fleet_register` (one-time pairing code → `ark enroll` on the device, JBP1-sealed), `fleet_retire` (revoke) | change |
 | `fleet.select` | Resolve a group selector to targets | read |
 | `fleet.health_history` | Battery/temperature/storage/crash trends over time | read |
 | `fleet.notes` | Per-device pitfalls and history (the playbook's memory), read/append | change |
@@ -79,7 +79,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `jb` — jailbreak planning and execution
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `jb.plan` | Best route for a device right now (matrix + recipes + host profiles + vault): stay, downgrade, upgrade, tethered fallbacks, with reasons | read |
+| `jb.plan` | Best route for a device right now (matrix + recipes + host profiles + vault): stay, downgrade, upgrade, tethered fallbacks, with reasons (built: `jb_plan`, runs `toolbox/hosts/plan_for_device.py`; takes a fleet device) | read |
 | `jb.recipe` | The full step list for a route, with environment setup and per-step checks | read |
 | `jb.prepare` | Fetch and hash-verify every file the recipe needs; prepare the host | change |
 | `jb.run_step` | Run one recipe step, verify its check, report | per step |
@@ -129,7 +129,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `dev` — building things that run on devices
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `dev.platform` | Device's dev profile: ARCHS, deployment target, Xcode window, frameworks, package scheme (from `toolbox/devplatform`) | read |
+| `dev.platform` | Device's dev profile: ARCHS, deployment target, Xcode window, frameworks, package scheme (from `toolbox/devplatform`; built: `dev_platform`, takes a fleet device too) | read |
 | `dev.build` | Theos/Xcode/clang builds on the right host for that profile | change |
 | `dev.sign` | ldid/codesign/ad-hoc or Apple ID signing (secret by name) | change |
 | `dev.sideload` | Install an IPA via Sideloadly/AltServer/TrollStore, track the 7-day free-cert expiry | change |
@@ -151,7 +151,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `mac.apps` | Open/quit apps, list running apps | change |
 | `mac.screen` / `mac.click` / `mac.type` | Screen capture and GUI control over Screen Sharing (for PwnageTool, old iTunes, etc.) | change |
 | `mac.settings` | System settings via `defaults`/`systemsetup` (sharing, energy, Gatekeeper) | change |
-| `host.list` / `host.profile` | Every computer with OS, arch, what it can run (feeds `jb.plan`) | read |
+| `host.list` / `host.profile` | Every computer with OS, arch, what it can run (feeds `jb.plan`; built: `host_profiles`) | read |
 | `host.setup` | Make a host ready for a recipe: right iTunes + Apple Mobile Device Support, drivers, libimobiledevice, Python/toolchains, AV exclusions | change |
 | `host.itunes_swap` | Install the exact iTunes build a tool needs, restore afterwards | change |
 | `host.usb` | List/reset USB devices and drivers (Windows libusbK/WinUSB, Linux udev) | change |
@@ -163,19 +163,19 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `vault` and `archive` — tools, dependencies, firmware
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `vault.search` | Search every tool, version and dependency (vault + Legacy Archives index + release index) | read |
+| `vault.search` | Search every tool, version and dependency (vault + Legacy Archives index + release index) (built) | read |
 | `vault.fetch` | Get any file on demand from wherever it lives, verify its hash | change |
 | `vault.verify` | Re-hash files against the manifest | read |
 | `vault.add` | Add a new tool/version with source, hash and environment_setup | change |
 | `vault.publish` | Upload to the vault's storage (GitHub release today, AI server later) | change |
-| `archive.status` | Completeness per layer (tools, dependencies, every IPSW, every version) | read |
+| `archive.status` | Completeness per layer (tools, dependencies, every IPSW, every version) (built) | read |
 | `archive.fill` | Run the next archive job (bulk IPSWs, all versions) when storage allows | change |
 
 ### `knowledge` — everything the project knows
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `knowledge.matrix` | Query the jailbreak matrix by device/iOS/tool | read |
-| `knowledge.recipes` / `knowledge.devplatform` / `knowledge.sources` | Recipes, dev-platform rules and the archived primary documents behind them | read |
+| `knowledge.matrix` | Query the jailbreak matrix by device/iOS/tool (built: `knowledge_matrix`) | read |
+| `knowledge.recipes` / `knowledge.devplatform` / `knowledge.sources` | Recipes, dev-platform rules and the archived primary documents behind them (built) | read |
 | `knowledge.web` | Fetch and cite a web page (The Apple Wiki, GitHub, developer sites) | read |
 | `knowledge.watch` | Monitor exploit/tool releases for chips in the fleet | read |
 

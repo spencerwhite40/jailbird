@@ -196,3 +196,29 @@ def test_mcp_fleet_register_retire(settings, token):
     assert mcp_server.fleet_get("ipad2")["id"] == out["DEVICE_ID"]
     assert mcp_server.fleet_retire("ipad2")["revoked"] is True
     assert mcp_server.fleet_list("revoked=true")["count"] == 1
+
+
+def test_mcp_knowledge_tools(settings, token):
+    import asyncio
+    from jailbird_server import mcp_server as m
+    names = {t.name for t in asyncio.run(m.mcp.list_tools())}
+    assert {"jb_plan", "knowledge_matrix", "dev_platform", "knowledge_recipes", "knowledge_devplatform",
+            "knowledge_sources", "vault_search", "archive_status", "host_profiles"} <= names
+    assert m.dev_platform("iPhone12,3", "18.7")["profile"]["build"]["IPHONEOS_DEPLOYMENT_TARGET"] == "18.7"
+    assert m.dev_platform("iPod4,1", "6.1.6")["profile"]["language"]["swift"].startswith("NO")
+    assert m.knowledge_matrix("iPod4,1", "6.1.6")["rows"][0]["jailbreakable"] is True
+    plan = m.jb_plan("iPhone8,4", "15.8.3", host="galaxybook-windows")
+    assert plan["plan"]["recipe"] and plan["steps"]
+    with pytest.raises(Exception):
+        m.jb_plan("iPhone SE", "15.8.3")             # ambiguous model name is an error, not a guess
+    # a fleet device: its reported model/iOS feed the plan
+    c = TestClient(create_app(settings, "https"), client=("127.0.0.1", 1))
+    c.headers["Authorization"] = f"Bearer {token}"
+    m.backend._client = c
+    p = m.fleet_register(name="se1")
+    enroll(c, p["code"], "ab" * 16, product_type="iPhone8,4", os_version="15.8.3")
+    assert m.dev_platform("se1")["identifier"] == "iPhone8,4"
+    assert m.vault_search("p0sixspwn")["counts"]["manifest"] >= 1
+    assert m.knowledge_sources("MEMO_PREFIX")["count"] >= 1
+    assert m.archive_status()["layers"]["1_tools"]["manifest_entries"] > 0
+    assert any(h["profile"] == "galaxybook-windows" for h in m.host_profiles())

@@ -1,7 +1,7 @@
 name: backend
 on:
   push:
-    paths: ["backend/**", "hub/**", "themes/**", "brand/**", ".github/workflows/backend.yml"]
+    paths: ["backend/**", "hub/**", "themes/**", "brand/**", "toolbox/**", "manifest.json", ".github/workflows/backend.yml"]
   pull_request:
     paths: ["backend/**", "hub/**", "themes/**", "brand/**"]
   workflow_dispatch:
@@ -22,6 +22,11 @@ jobs:
             hub
             themes
             brand
+            toolbox/matrix
+            toolbox/devplatform
+            toolbox/recipes
+            toolbox/hosts
+            toolbox/vault
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}

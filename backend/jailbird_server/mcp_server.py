@@ -18,6 +18,7 @@ import httpx
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
+from . import knowledge as kn
 from .config import Settings
 from .credentials import load_token
 
@@ -37,7 +38,10 @@ mcp = MCPServer(
         "repo_build (theme.json or package.json folder -> one .deb per scheme, staged), repo_upload, repo_publish "
         "(staged -> live, regenerates Packages/Release), repo_remove (to trash, recoverable). theme_list and "
         "theme_build cover themes (one source -> WinterBoard, Anemone and SnowBoard layouts). Every change tool "
-        "accepts dry_run and is written to the audit log."
+        "accepts dry_run and is written to the audit log. Knowledge (no device needed): jb_plan (best jailbreak route "
+        "for a device/iOS/host), knowledge_matrix, dev_platform (mandatory before building for a device), "
+        "knowledge_recipes, knowledge_devplatform, knowledge_sources, vault_search, archive_status, host_profiles. "
+        "Devices: fleet_register makes a pairing code for `ark enroll`; fleet_retire revokes a device."
     ),
 )
 
@@ -201,6 +205,95 @@ def theme_build(source: str, schemes: list[str] | None = None, publish: bool = F
     (IconBundles/, depends com.spark.snowboard). Same as repo_build on a theme.json folder."""
     return backend.post("/v1/admin/repo/build", json={"source": source, "schemes": schemes, "publish": publish,
                                                       "dry_run": dry_run, "kind": "theme"})
+
+
+# ---------------- knowledge, dev, jb, vault, host (local repo data; no device needed) ----------------
+def _device_facts(target: str, version: str | None, build: str | None) -> tuple[str, str | None, str | None]:
+    """A device identifier/name from the matrix, or an enrolled fleet device (its reported model and iOS)."""
+    try:
+        return kn.resolve_identifier(target), version, build
+    except kn.KnowledgeError as first:
+        try:
+            d = backend.get(f"/v1/admin/devices/{target}")
+        except RuntimeError:
+            raise first from None
+        if not d.get("product_type"):
+            raise RuntimeError(f"fleet device {target} hasn't reported its model yet") from None
+        return d["product_type"], version or d.get("os_version"), build or d.get("os_build")
+
+
+@mcp.tool(annotations=READ_ONLY)
+def jb_plan(target: str, version: str | None = None, build: str | None = None,
+            host: str = "generic-windows-amd-desktop", with_requirements: bool = False) -> dict[str, Any]:
+    """The best jailbreak route for a device on an iOS version, run through the toolbox's own decision path
+    (matrix -> stay or restore route -> exact recipe variant -> environment plan for the host computer).
+
+    target: an identifier (iPhone8,4), a model name ('iPod touch (4th generation)') or an enrolled fleet device
+      (its reported model and iOS are used). version/build: the iOS on the device (build is exact).
+    host: a host profile from host_profiles (which computer runs the tools). with_requirements: also consider
+      routes needing SHSH blobs or hardware (Pi Pico etc.)."""
+    ident, version, build = _device_facts(target, version, build)
+    return kn.jb_plan(ident, version, build, host, with_requirements)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def knowledge_matrix(target: str, version: str | None = None, build: str | None = None) -> dict[str, Any]:
+    """Jailbreak matrix rows for a device: per iOS build, whether it's jailbreakable, the best tool, its type
+    (untethered/semi-...), alternatives, the best plan and the IPSW link. Narrow with version or build."""
+    ident, version, build = _device_facts(target, version, build)
+    return kn.matrix(ident, version, build)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def dev_platform(target: str, version: str | None = None) -> dict[str, Any]:
+    """What anything built for this device + iOS must follow (toolbox/devplatform): ARCHS, deployment target,
+    Xcode window, languages (Swift allowed or not), frameworks, package scheme(s), theme engines, and whether it
+    can reach the backend over HTTPS. Mandatory before building, packaging or theming for a device."""
+    ident, version, _ = _device_facts(target, version, None)
+    if not version:
+        raise RuntimeError("give the iOS version")
+    return kn.dev_platform(ident, version)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def knowledge_recipes(query: str = "", recipe_id: str | None = None) -> dict[str, Any]:
+    """Jailbreak/restore recipes (toolbox/recipes): search by tool, kind or status, or get one in full by id
+    (steps per variant, requirements, notices, and quoted facts from the guides)."""
+    return kn.recipes(query, recipe_id)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def knowledge_devplatform(query: str = "") -> dict[str, Any]:
+    """Dev-platform rules (toolbox/devplatform/rules.json), each with the archived source it quotes.
+    Search words all must match, e.g. 'rootless', 'armv6 xcode', 'swift runtime'."""
+    return kn.devplatform_rules(query)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def knowledge_sources(query: str = "", path: str | None = None) -> dict[str, Any]:
+    """The archived primary documents behind every rule and recipe (Apple release notes, The Apple Wiki, Theos,
+    jailbreak READMEs and source). query: words that must all appear on a line -> path:line hits.
+    path: return that archived file's text."""
+    return kn.sources(query, path)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def vault_search(query: str) -> dict[str, Any]:
+    """Find a tool, version or dependency: checksum-verified files in manifest.json (with environment_setup),
+    the Legacy Archives (MEGA) index of 3,500+ files, and the matrix's index of every jailbreak tool."""
+    return kn.vault_search(query)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def archive_status() -> dict[str, Any]:
+    """Archive completeness by layer (tools, dependencies, every IPSW, every tool version)."""
+    return kn.archive_status()
+
+
+@mcp.tool(annotations=READ_ONLY)
+def host_profiles() -> list[dict[str, Any]]:
+    """Computers the jailbreak tooling can run on (toolbox/hosts/profiles), for jb_plan's host argument."""
+    return kn.host_profiles()
 
 
 def main() -> None:
