@@ -1,5 +1,7 @@
-# Jailbird backend: one-time setup on Windows (no admin needed except the optional firewall step).
-# Run from anywhere:  powershell -ExecutionPolicy Bypass -File <repo>\backend\scripts\setup-windows.ps1
+# ARK Project backend (jailbird): one-time setup on Windows (no admin needed except the optional firewall step).
+# Run from anywhere:  powershell -ExecutionPolicy Bypass -File <repo>\backend\scripts\setup-windows.ps1 [-Autostart]
+#   -Autostart  also start the backend at every logon (a Scheduled Task for this user, hidden window)
+param([switch]$Autostart)
 $ErrorActionPreference = 'Stop'
 $backend = Split-Path -Parent $PSScriptRoot
 Set-Location $backend
@@ -35,6 +37,15 @@ if ($LASTEXITCODE -ne 0) { throw 'Tests failed - not continuing.' }
 # 4. Data folder, master key, home CA, first admin token (saved to Windows Credential Manager)
 & (Join-Path $backend '.venv\Scripts\jailbird.exe') init
 
+# 4b. Publish the ARK theme and the ARK agent into the repo (idempotent: unchanged versions are kept as they are).
+#     The ARK app packages come from the CI artifact "ark-repo":  jailbird repo add <file.deb> --publish
+$repoRoot = Split-Path -Parent $backend
+$jb = Join-Path $backend '.venv\Scripts\jailbird.exe'
+foreach ($src in @('themes\ark', 'hub\agent')) {
+  $path = Join-Path $repoRoot $src
+  if (Test-Path $path) { & $jb repo build $path --publish | Out-Null; Write-Host "Repo: published $src" }
+}
+
 # 5. Register the MCP server with Claude Code for this project, if Claude Code is installed
 $mcp = Join-Path $backend '.venv\Scripts\jailbird-mcp.exe'
 if (Get-Command claude -ErrorAction SilentlyContinue) {
@@ -60,5 +71,14 @@ if ($isAdmin) {
   Write-Host "  New-NetFirewallRule -DisplayName '$rule' -Direction Inbound -Protocol TCP -LocalPort 8443,8080 -Profile Private -Action Allow"
   Write-Host '  (and make sure your home Wi-Fi is set to Private in Windows network settings)'
 }
+# 7. Optional: start at every logon
+if ($Autostart) {
+  $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -WindowStyle Hidden -Command `"& '$jb' serve`""
+  $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+  $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1) -ExecutionTimeLimit ([TimeSpan]::Zero)
+  Register-ScheduledTask -TaskName 'ARK Project backend' -Action $action -Trigger $trigger -Settings $settings -Force | Out-Null
+  Write-Host 'Autostart: the backend starts at every logon (Task Scheduler: "ARK Project backend").'
+}
 Write-Host ''
-Write-Host "Start the server:  $backend\.venv\Scripts\jailbird.exe serve"
+Write-Host "Start the server now:  $jb serve"
+Write-Host "Pair a device:          $jb device pair --name <name>   (then on the device: ark enroll <this PC> <code>)"

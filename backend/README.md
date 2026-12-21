@@ -6,7 +6,16 @@ same code on Windows and Linux. Design rules: repo `CLAUDE.md`; full spec: the l
 
 ## Run it
 
-**Windows** (one time): `powershell -ExecutionPolicy Bypass -File backend\scripts\setup-windows.ps1`
+**Windows** (one time): `powershell -ExecutionPolicy Bypass -File backend\scripts\setup-windows.ps1 [-Autostart]`
+**Linux / the AI server** (one time): `bash backend/scripts/setup-linux.sh [--service]`
+
+Both: Python venv, tests (must pass), `jailbird init`, publish the ARK theme and agent into the repo, register the
+MCP server with Claude Code, firewall guidance (home network only), and optionally start at logon / boot. Moving to
+the AI server later = copy the data folder (`jailbird where`) and run the Linux script there.
+
+**Pair a device:** `jailbird device pair --name ipad2` prints a one-time code; on the device (ARK Agent installed from
+the repo): `ark enroll <server> <code>`. The ARK app packages are in the CI artifact `ark-repo`:
+`jailbird repo add <file.deb> --publish`.
 installs Python if needed, runs the tests, creates the data folder, home CA and first admin token
 (Windows Credential Manager), and registers the MCP server with Claude Code. Then:
 `backend\.venv\Scripts\jailbird.exe serve`.
