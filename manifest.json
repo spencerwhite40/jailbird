@@ -771,6 +771,94 @@
       "source_url": "https://github.com/staturnzz/lyncis_site",
       "archived_date": "2026-12-21",
       "notes": "iOS 7.1.x 32-bit, Safari; host on LAN over HTTP"
+    },
+    {
+      "id": "libertv-libertv11.0.3.ipa",
+      "tool": "LiberTV 11.0.3",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/libertv/LiberTV11.0.3.ipa",
+      "sha256": "7d3024d682f6c6f98d904f131980a6785f1d99b91cbc35b7834c92a0da7e332e",
+      "size_bytes": 7351228,
+      "source_url": "https://newosxbook.com/libertv/LiberTV11.0.3.ipa",
+      "archived_date": "2026-12-21",
+      "verification": "no publisher hash available; SHA-256 recorded at archive time"
+    },
+    {
+      "id": "checkra1n-checkra1n-beta-0.12.4.dmg",
+      "tool": "checkra1n 0.12.4 (macOS)",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/checkra1n/checkra1n-beta-0.12.4.dmg",
+      "sha256": "754bb6ec4747b2e700f01307315da8c9c32c8b5816d0fe1e91d1bdfc298fe07b",
+      "size_bytes": 7408832,
+      "source_url": "https://assets.checkra.in/downloads/macos/754bb6ec4747b2e700f01307315da8c9c32c8b5816d0fe1e91d1bdfc298fe07b/checkra1n%20beta%200.12.4.dmg",
+      "archived_date": "2026-12-21",
+      "verification": "SHA256 matches the publisher's hash (in the official URL)"
+    },
+    {
+      "id": "checkra1n-checkra1n-0.12.4-linux-x86_64",
+      "tool": "checkra1n 0.12.4 (Linux x86_64 CLI)",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/checkra1n/checkra1n-0.12.4-linux-x86_64",
+      "sha256": "dac9968939ea6e6bfbdedeb41d7e2579c4711dc2c5083f91dced66ca397dc51d",
+      "size_bytes": 10360264,
+      "source_url": "https://assets.checkra.in/downloads/linux/cli/x86_64/dac9968939ea6e6bfbdedeb41d7e2579c4711dc2c5083f91dced66ca397dc51d/checkra1n",
+      "archived_date": "2026-12-21",
+      "verification": "SHA256 matches the publisher's hash (in the official URL)"
+    },
+    {
+      "id": "kok3shi9-kok3shi9_v5.0.3r.ipa.zst",
+      "tool": "kok3shi9 5.0.3r",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/kok3shi9/kok3shi9_v5.0.3r.ipa.zst",
+      "sha256": "0067ed3591b9709b37fd0304ccd2b1f19f1ec2992814637005aaab87110001c3",
+      "size_bytes": 8971185,
+      "source_url": "https://kok3shidoll.github.io/download/kokeshi/v5/32f42bd66ad9237eb7a75b350f91dd22ef28496dfd25ea18cacdb95133c1acd8d9ca9a8d8d483c3c443dbb42bd82fa5a/kok3shi9_v5.0.3r.ipa.zst",
+      "archived_date": "2026-12-21",
+      "verification": "no publisher hash available; SHA-256 recorded at archive time"
+    },
+    {
+      "id": "redsn0w-redsn0w_mac_0.9.15b3.zip",
+      "tool": "redsn0w 0.9.15b3 (macOS)",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/redsn0w/redsn0w_mac_0.9.15b3.zip",
+      "sha256": "ecfaea7bdc457a14beffce6e2dbe47813bce0b0ac57d2264bbef16d62b119065",
+      "size_bytes": 18013132,
+      "source_url": "https://web.archive.org/web/2013id_/https://iphone-dev.com/downloads/redsn0w_mac_0.9.15b3.zip (Wayback copy of the official iPhone Dev Team link)",
+      "archived_date": "2026-12-21",
+      "verification": "no publisher hash available; SHA-256 recorded at archive time"
+    },
+    {
+      "id": "pangu-pangu_v1.2.1.exe",
+      "tool": "Pangu 1.2.1 (iOS 7.1.x, Windows)",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/pangu/Pangu_v1.2.1.exe",
+      "sha256": "66ce4f1d296851a4b3cb98337304fe22dd0f8d80c48b21069b3e46b254b5bb5e",
+      "size_bytes": 35796928,
+      "source_url": "https://web.archive.org/web/20140814121656id_/http://dl.pangu.25pp.com/jb/Pangu_v1.2.1.exe",
+      "archived_date": "2026-12-21",
+      "verification": "SHA1 matches the publisher's hash (The Apple Wiki release table)"
+    },
+    {
+      "id": "unc0ver-unc0ver_release_8.0.2.ipa",
+      "tool": "unc0ver 8.0.2",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/unc0ver/unc0ver_Release_8.0.2.ipa",
+      "sha256": "d385c2be158c3106266b0b7795647fe2f873905bca94874b57ef35cce6cf50f6",
+      "size_bytes": 54489484,
+      "source_url": "https://unc0ver.dev/downloads/8.0.2/9e44edfbfd1905cadf23c3b9ad1d5bed683ce061/unc0ver_Release_8.0.2.ipa",
+      "archived_date": "2026-12-21",
+      "verification": "SHA1 matches the publisher's hash (in the official URL)"
+    },
+    {
+      "id": "unc0vertv-unc0vertv_5.3.0.ipa",
+      "tool": "unc0verTV 5.3.0",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/unc0vertv/unc0verTV_5.3.0.ipa",
+      "sha256": "2e11afa7f60baef578f6b96d501151e00bb05b7b4b0dc8474d93bf7a8bf82774",
+      "size_bytes": 42381390,
+      "source_url": "https://unc0ver.dev/tvos/downloads/5.3.0/695e7f6e95364171db3bdb1c7bb4d5e18df4089e/unc0verTV_5.3.0.ipa",
+      "archived_date": "2026-12-21",
+      "verification": "SHA1 matches the publisher's hash (in the official URL)"
     }
   ],
   "pending": [
@@ -787,6 +875,26 @@
       "file": "odysseyn1x/odysseyn1x-v2.16-amd64.iso",
       "source_url": "https://github.com/raspberryenvoie/odysseyn1x/releases/download/v2.16/odysseyn1x-v2.16-amd64.iso",
       "reason": "221 MB, on Spencer's PC (Downloads/jailbird-toolbox/g2); needs blob storage"
+    },
+    {
+      "file": "backr00m/backr00m.ipa",
+      "source_url": "https://nitosoft.com/ATV4/jb/backr00m.ipa",
+      "reason": "123.7 MB on PC; needs blob storage"
+    },
+    {
+      "file": "itunes/iTunesSetup-11.1.5.exe",
+      "source_url": "https://secure-appldnld.apple.com/iTunes11/031-3481.20140225.SdYYY/iTunesSetup.exe",
+      "reason": "137.7 MB on PC (sha256 143feaf4…); needs blob storage"
+    },
+    {
+      "file": "itunes/iTunes64Setup-11.1.5.exe",
+      "source_url": "https://secure-appldnld.apple.com/iTunes11/031-3482.20140225.kdX8s/iTunes64Setup.exe",
+      "reason": "148.9 MB on PC (sha256 982d226b…); needs blob storage"
+    },
+    {
+      "file": "pangu9/Pangu9_v1.3.2.exe",
+      "source_url": "https://web.archive.org/web/20170628022716id_/http://dl.pangu.25pp.com/jb/Pangu9_v1.3.2.exe",
+      "reason": "81.7 MB on PC, SHA-1 verified (9a88b81c…); over repo guideline, needs blob storage"
     }
   ]
 }
