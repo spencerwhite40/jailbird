@@ -1,0 +1,189 @@
+Source: https://theapplewiki.com/wiki/Apple_TV_Software
+Revision: 293293 (2025-05-08T07:05:34Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+{{about|the operating system on the first-generation [[Apple TV]]|the operating system used on Apple TV ([[Apple TV (2nd generation)|2nd]] and [[Apple TV (3rd generation)|3rd]] generation)|iOS|the current operating system|tvOS}}
+{{Infobox OS
+ | title                  = Apple TV OS
+ | logo                   = 
+ | caption                = 
+ | developer              = [[wikipedia:Apple Inc.|Apple Inc.]]
+ | programmed in          = {{plainlist|
+* [[wikipedia:ARM architecture|ARM assembly]]
+* [[wikipedia:C (programming language)|C]]
+* [[wikipedia:C++|C++]]
+* [[wikipedia:Objective-C|Objective-C]]
+}}
+ | family                 = [[Mac OS X]]-based ([[wikipedia:Unix-like|Unix-like]])
+ | working state          = Discontinued
+ | source model           = Closed source
+ | released               = {{Start date and age|2007|03|21|df=yes}}
+ | latest release version = 3.0.2 (8N6014)
+ | latest release date    = {{Start date and age|2010|02|10|df=yes}}
+ | update model           = {{plainlist|
+* [[iTunes]]
+* [[Front Row]]
+}}
+ | supported platforms    = [[Apple TV]] (1st generation)
+ | kernel type            = [[wikipedia:Hybrid kernel|Hybrid]] ([[Kernel|XNU]])
+ | ui                     = [[Front Row]]
+ | license                = [http://www.apple.com/legal/sla/ Proprietary]
+ | website                = {{URL|https://web.archive.org/web/20100827140050/http://www.apple.com/appletv/|www.apple.com/appletv}} (archived)
+}}
+
+'''Apple TV OS''' is a variant of [[Mac OS X]] Tiger 10.4.7 that runs on the first-generation [[Apple TV]]. It boots directly to the [[Front Row]] [[wikipedia:10-foot user interface|10-foot user interface]], for use with the Apple TV's included [[wikipedia:infrared|infrared]] remote.
+
+[[Filesystem:/System/Library/CoreServices/SystemVersion.plist|SystemVersion.plist]] indicates the operating system name as "Apple TV OS", although public documentation refers to it as simply "Apple TV" or "Apple TV software update".<ref name="relnotes">https://web.archive.org/web/20200508111049/https://support.apple.com/en-us/HT3187</ref>
+
+Versions 1.x and 2.x of the operating system are [[Firmware Codenames|codenamed]] "[[w:List of Star Wars characters#Lobot|Lobot]]", a [[w:Star Wars|Star Wars]] character that has a "brain-enhancing device wrapped around the back of his skull that allowed him to contact directly with the city's central computer". Likewise, the Apple TV is a playback device for content in an [[iTunes]] library found on a computer on the network.<ref>https://www.starwars.com/databank/Lobot</ref> 3.x is codenamed "Lando", referencing [[w:Lando Calrissian|Lando Calrissian]], Lobot's employer.
+
+On {{date|2008|02|12}}, Apple TV OS 2.0 was released, branded as the "Take Two" software update. It allows the device to directly purchase and stream music and video from the [[iTunes Store]], no longer requiring content to first be purchased and downloaded on a computer. It also adds an [[AirPlay]] (AirTunes at the time) server, allowing iTunes to play music through speakers connected to the Apple TV.<ref>https://www.macworld.com/article/189433/appletv2.html</ref>
+
+On {{date|2009|10|29}}, Apple TV OS 3.0 was released. It redesigns the user interface, adds further features from iTunes such as iTunes Extras, iTunes LP, Genius Mixes, and Internet Radio, and introduces support for HD (720p) YouTube playback.
+
+Front Row checks for firmware updates from http://mesu.apple.com/version.xml.
+
+== Modifications from Mac OS X ==
+The operating system is significantly stripped down to only the necessary components to run Front Row. It automatically logs into a user account named "frontrow", after which [[WindowServer]] starts [[Finder]], which in fact starts Front Row, because Finder.app has been replaced by Front Row on disk. Standard Mac OS X desktop components, such as the [[Dock]] and [[SystemUIServer]], are not present. The [[Filesystem:/Applications|/Applications]] directory is empty.
+
+The Apple TV was in development at the same time as the [[iPhone]]. Due to the secrecy of the iPhone project, engineers working on the Apple TV would not have been aware of [[iPhone OS]], which had a very similar goal of stripping down Mac OS X into a foundation for a new operating system. As iOS evolved, it became a far more flexible platform than Mac OS X for specialized, [[w:Embedded system|embedded]] use cases. The [[Apple TV (2nd generation)]] switches to an ARM-based platform, running an iOS-based operating system. Code from Front Row was ported to this operating system.
+
+All versions of the operating system are based on Mac OS X 10.4.7, with some [[kernel extension]]s backported from 10.4.9.{{which}}<ref name="insanelymac">https://www.insanelymac.com/forum/topic/46241-apple-tv-what-we-know-so-far/</ref> It otherwise does not appear that any underlying operating system components receive updates over the lifetime of the product, with the exception of some security fixes to [[QuickTime]] and related frameworks.<ref>https://support.apple.com/102698</ref><ref>https://support.apple.com/104117</ref>
+
+Notably, the Apple TV's [[Intel]] [[w:Pentium M|Pentium M]] processor lacks the [[w:SSE3|SSE3]] instruction set, which is present in all other Intel Macs.<ref name="insanelymac" /> As Intel releases of Mac OS X Tiger are compiled against at least the [[w:Pentium 4|Pentium 4]] "[[w:Pentium 4#Prescott|Prescott]]" instruction set, [[hackintosh]] users on Pentium M or [[w:Athlon 64|AMD Athlon 64]] hardware were forced to use patches to replace SSE3 instructions with alternatives. Apple TV OS, therefore, is the only official variant of Intel Mac OS X to not require SSE3. However, due to the operating system being significantly stripped down, it ultimately did not provide value to hackintosh users.
+
+== Modifications ==
+{{expand section|date=May 2025}}
+
+As Apple TV OS, and the EFI firmware of the device, do not implement thorough signature checks, it is possible to boot [[w:UEFI|EFI]] operating systems from a USB drive. Such an operating system can make modifications to Apple TV OS. For example, it is possible to install an OpenSSH server, which can then be used to install further software alongside Front Row.
+
+== Version History ==
+{{for|firmware downloads|Firmware/Apple TV}}
+
+{| class="wikitable"
+! Version
+! [[Firmware Codenames|Codename]]
+! Build
+! Release Date
+! Release Notes<ref name="relnotes" />
+|-
+| 1.0
+| rowspan="10" | Lobot
+| 8N5107
+| {{date|2007|03|21}}
+|
+* Initial release.
+|-
+| [https://web.archive.org/web/20080418153619/http://docs.info.apple.com/article.html?artnum=305738 1.1]
+| 8N5239
+| {{date|2007|06|20}}
+|
+* Have an Apple TV and want to watch YouTube videos on your widescreen television? Get the latest update to enable YouTube browsing and viewing.<ref>https://web.archive.org/web/20080418153619/http://docs.info.apple.com/article.html?artnum=305738</ref>
+|-
+| 2.0
+| 8N5400
+| {{date|2008|02|12}}
+|
+* In the US, rent movies from the [[iTunes Store]] in Standard Definition and stunning High Definition with Dolby Digital 5.1 surround sound directly from Apple TV.
+* Buy TV Shows, music and music videos on Apple TV. These automatically sync back to your computer.
+* Browse and enjoy the iTunes Store podcast directory of over one hundred thousand video and audio podcasts.
+* View photos from [[.Mac]] and Flickr galleries.
+* Play your iTunes content on the audio system connected to your Apple TV via [[AirPlay|AirTunes]].
+|-
+| 2.0.1
+| 8N5455
+| {{date|2008|03|28}}
+|
+* Adds option to view movies by genre.
+* Bug fixes and stability improvements.<ref>https://www.applegazette.com/news/appletv-21-software-update-released/</ref>
+|-
+| [https://web.archive.org/web/20080724023558/http://support.apple.com/kb/HT1600 2.0.2]
+| 8N5461
+| {{date|2008|04|14}}
+|
+* Apple TV software version 2.0.2 increases wireless network reliability on certain high speed wireless networks and improves the overall Apple TV experience.<ref>https://web.archive.org/web/20080724023558/http://support.apple.com/kb/HT1600</ref>
+|-
+| 2.1
+| 8N5519
+| {{date|2008|07|09}}
+|
+* '''Movie Wish List''': Select More on the movie detail page then select Add to Wish List to mark a movie for rental or purchase at a later date.
+* '''Support for Remote application''': Control your Apple TV playback via [[Remote.app|Remote]], the free application for iPhone and iPod touch.
+* '''AirTunes receiver''': Stream AirTunes to Apple TV from iTunes, including synchronized whole-house audio.
+* '''Photo browser''': Browse your photos or photos from Flickr and [[MobileMe]] in a grid or in a full screen view.
+* '''MobileMe protected albums''': Access MobileMe protected albums via Apple TV.
+* '''Podcasts browsable by video and audio''': Podcasts on the iTunes Store are now browsable by video or audio allowing for quicker access to tens of thousands of podcasts.
+* '''Security fixes''': Details are available in this [https://support.apple.com/102698 article].
+|-
+| 2.2
+| 8N5622
+| {{date|2008|10|02}}
+|
+* '''HD TV shows''': Purchase the leading HD TV shows directly from the iTunes Store. (US only)
+* '''Movie browsing by actor and director''': Browse movies on the iTunes store by actor and director. Select “More” on the movie page and browse the actor and director list on the left to see other movies for that individual.
+* '''Chapter selection, alternate audio and subtitles''': While playing a movie, press and hold Play/Pause to access chapter selection, alternate audio and subtitle display. The display shows the options available for the current movie.
+* '''Movie description''': Press Up when playing a movie to display a description of that movie.
+* '''Genius playlists''': To create a Genius playlist based on the currently playing song, press and hold Play/Pause to bring up the contextual menu and select Start Genius. Note: The Genius feature must first be enabled in iTunes 8.0.1 and synced with Apple TV.
+* '''On-The-Go playlists''': To add the currently playing song to the On-The-Go playlist, press and hold Play/Pause to bring up the contextual menu and select Add To On-The-Go.
+* '''Music videos in playlists''': Make playlists in iTunes combining your favorite music videos and songs. Play them back on Apple TV and let them play continuously.
+* '''Apple TV standby mode''': From the main menu, press Play/Pause for about three seconds (or go to Settings > Standby).
+* '''Security fixes''': Details are available in this [https://support.apple.com/104117 article].
+|-
+| 2.3
+| 8N5722
+| {{date|2008|11|19}}
+|
+* '''AirTunes Streaming from Apple TV''': Music can be streamed via AirTunes to Airport Express speakers or other Apple TVs in your house.
+* '''Third-party Remote Controls''': Apple TV can now learn other remote controls and use them in addition to the Apple Remote.
+* '''Playlists''': Playlists in iTunes that contain Movies, TV Shows, Podcasts, and Music Videos can now be seen on Apple TV.
+* '''Music Volume Control''': Support for volume control in Music.
+|-
+| 2.3.1
+| 8N5818
+| {{date|2009|02|24}}
+|
+* '''Network Test''': Network Test sends information about your Internet connection to Apple in order to help improve download performance.
+|-
+| 2.4
+| 8N5880
+| {{date|2009|06|24}}
+|
+* '''Remote app directional control''': Control your Apple TV with simple finger gestures via the [[Remote.app|Remote]] app. This feature requires Remote 1.3 running on an iPhone or iPod touch with iOS 3.0.
+* '''Flickr Search''': Search Flickr photo tags to find recently updated photos of interest. Save searches to quickly find new photos or use as a screen saver for Apple TV.
+* '''New view options''': View movies By Genre, By Movie, or Unwatched. View TV Shows and Podcasts By Date, By Show, or Unwatched.
+* '''Updated transport and chapter modes''': During video playback, click right or left to fast forward or rewind. Additional clicks increase the speed. Click down to show chapter markers.
+|-
+| 3.0
+| rowspan="3" | Lando
+| 8N5966
+| {{date|2009|10|29}}
+|
+* '''Redesigned user interface''': Navigating your favorite content is even simpler and faster.
+* '''iTunes Extras''': Stunning full screen additional content for select movies, including deleted scenes, interviews, and interactive galleries.
+* '''iTunes LP''': Stunning full screen additional content for select music albums, including live performance videos, lyrics, artwork, liner notes, interviews, photos, and more.
+* '''Genius Mixes''': Enjoy endless mixes of songs from your iTunes library that go great together.
+* '''Internet Radio''': Browse thousands of stations and enjoy them directly on your TV. Tag favorite stations for later listening.
+* '''Local Music Search''': Search your local music library with a few clicks of the remote.
+* '''iPhoto Events and Faces''': Simplify finding your favorite photos from iPhoto.
+* '''YouTube in HD''': Enjoy hundreds of thousands of YouTube videos in stunning HD.
+|-
+| [https://web.archive.org/web/20140628180709/http://support.apple.com/kb/TS3116 3.0.1]
+| 8N5983
+| {{date|2009|11|07}}
+|
+* '''Temporary disappearing of content''': Update to prevent content from temporarily disappearing from Apple TV until re-synced
+|-
+| 3.0.2
+| 8N6014
+| {{date|2010|02|10}}
+|
+* '''Connectivity, performance, and media-related fixes''': Apple TV Software update 3.0.2 includes fixes for Genius playlists, MobileMe gallery photos, iTunes U content, Internet Radio, and other media-related features. The update also includes performance and connectivity fixes for Apple TV.
+|}
+
+== References ==
+<references />
+
+[[Category:Firmware]]
+[[Category:Apple TV OS]]
+
+{{Navbox Operating Systems}}

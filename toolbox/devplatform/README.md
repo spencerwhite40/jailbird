@@ -25,4 +25,6 @@ python3 -I build_devplatform.py
 
 `plan_for_device.py` (in `toolbox/hosts`) adds the profile for the iOS a device ends up on as `dev_platform`, and prints it in the Markdown plan.
 
-Coverage: iPhone, iPad, iPod touch (181 identifiers, 43,862 firmware rows, 557 profiles). Apple TV / Watch / HomePod profiles are not generated yet.
+Coverage: iPhone, iPad, iPod touch (181 identifiers, 43,862 firmware rows, 557 profiles in `dev_profiles.json`) plus Apple TV, Apple Watch, HomePod and T2 (94 identifiers, 687 profiles in `dev_profiles_other_platforms.json` / `dev_platform_by_device_other.json`).
+
+Supporting discussion: `sources/forums/apple/` (Apple Developer Forums, Apple-staff and accepted answers marked) and `sources/forums/github/` (Theos, palera1n, Dopamine, roothide, Procursus issue threads), linked under each rule in DEV_PLATFORM.md.

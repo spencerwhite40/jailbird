@@ -1,0 +1,286 @@
+Source: https://theapplewiki.com/wiki/PwnageTool
+Revision: 352752 (2026-12-01T01:13:23Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+[[File:PwnageTool.png|200px|thumb|right]]
+'''PwnageTool''' is an [[iOS]] [[jailbreak]] tool for Mac OS X that jailbreaks by creating a custom [[IPSW File Format|IPSW]]. You are allowed to change boot logos and add pre-installed packages to the IPSW. After an IPSW is created you can use it for restore using [[iTunes]].
+
+== Credit ==
+[[iPhone Dev Team]]
+
+==Exploits Used==
+===Version 1.0===
+* [[Pwnage]]
+* [[Ramdisk Hack]]
+
+===Version 2.0===
+* [[Pwnage 2.0]]
+* [[Pwnage]]
+
+===Version 4.0===
+* [[limera1n (exploit)|limera1n exploit]] (used by [[limera1n]] and [[Greenpois0n (jailbreak)|greenpois0n]])
+
+== Models Supported ==
+{| class="wikitable"
+|-
+! Model
+! Since
+|-
+| [[iPhone 3G]]
+| {{date|2008|07|19}}
+|-
+| [[iPod touch (2nd generation)]]
+| {{date|2009|10|02}}
+|-
+| [[iPhone 4|iPhone 4 (iPhone3,1)]]
+| {{date|2010|10|20}}
+|-
+| [[iPod touch (3rd generation)]]
+| {{date|2010|10|20}}
+|-
+| [[iPod touch (4th generation)]]
+| {{date|2010|10|20}}
+|-
+| [[iPad]]
+| {{date|2010|10|20}}
+|-
+| [[Apple TV (2nd generation)]]
+| {{date|2010|10|20}}
+|}
+Please note that the [[iPad 2]] and the [[iPhone 4S]] are not supported, as there is no publicly available bootrom exploit (like [[Pwnage]], [[Pwnage 2.0]], [[limera1n]]) for the A5-Processor.
+
+==Versions==
+
+PwnageTool was released {{date|2008|04|03}} but largely unused until version 2.0 was released {{date|2008|07|19}}.
+The following versions that are shown here are not beta, alpha, or in development. 
+
+===1.x: First release of PwnageTool===
+{| class="wikitable"
+! Version
+! Release Date
+! Features
+|-
+!1.0
+| {{date|2008|04|03}}
+|
+*Initial release
+* Supports iPod touch and iPhone.
+* Includes 2 modes: iPwner and custom .ipsw
+* Uses [[Ramdisk Hack]]+[[Pwnage]] in iPwner then creates the firmware.
+|-
+! 1.1
+| {{date|2008|04|17}}
+|
+* Jailbreaks 1.1.4 firmware
+* Supports iPod touch and iPhone.
+* Custom boot logos can now be added
+* Added Bootneuter integration
+* Still uses iPwner and custom .ipsw
+|-
+|}
+
+===2.x: Second major release of Pwnagetool===
+{| class="wikitable"
+! Version
+! Release date
+! Features
+|-
+! 2.0
+| {{date|2008|07|19}}
+|
+* Added iPhone 3G support [http://www.engadget.com/2008/07/19/iphone-dev-team-unleashes-pwnage-tool-2-0/]
+* Jailbreaks 2.0 Firmware
+* Change boot logos
+* Adds Cydia by default
+|-
+! 2.0.1
+| {{date|2008|08|04}}
+|
+* Jailbreaks 2.0.1 firmware
+* Works for 2.0 and 2.0.1.
+|-
+! 2.0.2
+| {{date|2008|08|21}}
+|
+* Jailbreaks 2.0.2 firmware [http://www.iphonehacks.com/2008/08/pwnage-tool-202.html] {{webarchive|url=https://web.archive.org/web/20100201154738/http://www.iphonehacks.com/2008/08/pwnage-tool-202.html |date=1265039258 }}
+* Works for 2.0, 2.0.1, and 2.0.2.
+* Bug fixes - for when it doesn't go to the next page when you click on something.
+|-
+! 2.0.3
+| {{date|2008|08|25}}
+|
+* Jailbreaks 2.0.2 firmware
+* Works for 2.0, 2.0.1, and 2.0.2.
+|-
+! 2.1
+| {{date|2008|09|13}}
+|
+* Jailbreaks 2.1 firmware
+* Removed backwards compatibility
+* Download packages from a valid Cydia source, and add them onto your custom IPSW.
+|-
+! 2.2
+| {{date|2008|11|21}}
+|
+* Jailbreaks 2.2 firmware
+|-
+! 2.2.5
+| {{date|2009|01|30}}
+|
+* Jailbreaks 2.2.1
+* Not updated by [[iPhone Dev Team]] but made official.
+|-
+|}
+
+===3.x: Third Major Release of PwnageTool===
+{| class="wikitable"
+! Version
+! Release date
+! Features
+|-
+! 3.0
+| {{date|2009|06|19}}
+|
+* Jailbreaks 3.0 firmware
+* DFU mode instructions included
+|-
+! 3.1
+| {{date|2009|09|15}}
+| |
+* Jailbreaks 3.1 firmware for iPhone and iPhone 3G
+* Jailbreaks 3.1.1 firmware for iPod touch
+|-
+! 3.1.3
+| {{date|2009|10|02}}
+|
+* Support for iPhone 3GS with [[Bootrom 359.3]] bootrom and iPod touch (2nd generation) with [[Bootrom 240.4]] bootrom (these devices need to be pwned from 3.0/3.0.1)
+|-
+! 3.1.4
+| {{date|2009|10|13}}
+| |
+* Jailbreaks 3.1.2 firmware for iPhone, iPhone 3G, 3GS with [[Bootrom 359.3]] bootrom, iPod touch, iPod touch (2nd generation) with [[Bootrom 240.4]] bootrom
+* iPod touch (3rd generation) not supported.
+|-
+! 3.1.5
+| {{date|2010|02|07}}
+|
+* Jailbreaks 3.1.3 firmware for devices supported in 3.1.4.
+|-
+|}
+
+=== 4.x: Fourth Major Release of PwnageTool ===
+{| class="wikitable"
+! Version
+! Release date
+! Features
+|-
+! 4.0
+| {{date|2010|06|22}}
+|
+* Jailbreaks iOS 4.0 for devices supported in 3.1.4.
+|-
+! 4.01
+| {{date|2010|06|23}}
+|
+* Fixes iBooks issue.
+|-
+! 4.1
+| {{date|2010|10|20}}
+|
+* Jailbreaks iOS 4.1 for [[Apple TV (2nd generation)]], [[iPad]], [[iPhone 3G]], [[iPhone 3GS]] (both bootroms), [[iPhone 4]], [[iPod touch (3rd generation)]], and [[iPod touch (4th generation)]].
+|-
+! 4.1.1
+| {{date|2010|10|22}}
+|
+* Fixes issues with Leopard.
+|-
+! 4.1.2
+| {{date|2010|10|22}}
+|
+* Fixes more issues with Leopard.
+|-
+! 4.1.3
+| {{date|2010|11|28}}
+|
+* Enables installing the [[06.15.00]] baseband on the [[iPhone 3G]] and [[iPhone 3GS]]
+|-
+! 4.2
+| {{date|2011|02|15}}
+|
+* Support for iOS 4.2.1 on every device that is compatible, except for the [[iPod touch (2nd generation)]].
+|-
+! 4.3
+| {{date|2011|04|03}}
+|
+* Support for iOS 4.3.1 on every device that is compatible, except for the [[iPad 2]].
+|-
+! 4.3.2
+| {{date|2011|12|27}}
+|
+* Support for iOS 4.3.2 on every device that is compatible, except for the [[iPad 2]].
+|-
+! 4.3.3
+| {{date|2011|06|08}}
+|
+* Support for iOS 4.3.3 on every device that is compatible, except for the [[iPad 2]].
+|-
+! 4.3.3.1
+| {{date|2011|05|08}}
+|
+* includes a fix for the iPhone 3GS / iPhone 4 side switch vibration issue (only for 4.3.3)
+|}
+
+=== 5.x: Fifth Major Release of PwnageTool ===
+{| class="wikitable"
+! Version
+! Release date
+! Features
+|-
+! 5.0.1
+| {{date|2011|12|27}}
+|
+* Jailbreaks iOS 5.0.1 for non-[[S5L8940|A5]] devices.
+|-
+! 5.1.1
+| {{date|2012|06|04}}
+|
+* Jailbreaks iOS 5.1.1 for non-A5(X) devices.
+|}
+
+==Creating the Firmware==
+PwnageTool takes the IPSW file and patches it, creating a custom version. This enables a lot more features such as pre-installed packages, [[BootNeuter]] ([[iPhone]] software unlock), custom packages and boot logos. This method is usually less secure than the quick exploits such ([[redsn0w]], [[QuickPwn]], [[purplera1n]], [[blackra1n]], etc.).
+
+==How to create Custom Firmware Bundles==
+{{main|Tutorial:Making PwnageTool Bundles}}
+
+==Problems==
+This method does have negative aspects. The most common errors are the [[ITunes Errors#Errors 16xx|16xx range of errors]], which mean that the either the firmware file is corrupt or you didn't put it in the right mode (Recovery, DFU Mode). Sometimes the problems could just be a computer problem such as the memory is full or the USB port is broken. The most common error is [[ITunes Errors#Error 1604|Error 1604]] which means that the firmware file is corrupted.
+
+==Windows==
+PwnageTool is expected to remain exclusive to Mac OS X. As of {{date|2009|10}}, [[User:ih8sn0w|iH8sn0w]], et. al. has announced that they made a project that will bring PwnageTool's functionality to Windows, called [[sn0wbreeze]]. [http://ih8sn0w.com/]
+
+== License ==
+PwnageTool is freeware.
+
+==See also==
+* [[redsn0w]]
+* [[ultrasn0w]]
+
+==External Links==
+* [https://sites.google.com/a/ipad-dev.com/files/pwnagetool/ Official PwnageTool 5.0.1 and 5.1.1 links]{{dead link}}
+* [https://web.archive.org/web/20120112055850/http://thepiratebay.org/user/iphonedev Official iPhone Dev Team torrents]
+
+[[Category:Hacking Software]]
+[[Category:GUI Tools]]
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iPhone OS 1]]
+[[Category:Jailbreaks for iPhone OS 2]]
+[[Category:Jailbreaks for iPhone OS 3]]
+[[Category:Jailbreaks for iOS 4]]
+[[Category:Jailbreaks for iOS 5]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]

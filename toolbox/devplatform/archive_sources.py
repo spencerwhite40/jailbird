@@ -150,6 +150,8 @@ GIT = [
     ("apple_swift/docs/ABI", "*.md", "swift/ABI", "https://github.com/apple/swift"),
     ("apple_swift/docs/ABI", "*.rst", "swift/ABI", "https://github.com/apple/swift"),
     ("theos_headers", "rootless.h", "theos-headers", "https://github.com/theos/headers"),
+    ("theos_theos/makefiles/targets/Darwin", "*.mk", "theos-targets", "https://github.com/theos/theos"),
+    ("ProcursusTeam_Procursus", "Makefile", "procursus", "https://github.com/ProcursusTeam/Procursus"),
     ("theos_headers", "substrate.h", "theos-headers", "https://github.com/theos/headers"),
     ("coolstar_libhooker/substrate-shim", "*.c", "libhooker", "https://github.com/coolstar/libhooker"),
 ]
@@ -248,6 +250,13 @@ if os.path.exists(gi):
         write(rel, "\n".join(md), url, "2026-12-21", kind="forum")
         gidx.append({"issue": url, "title": it["title"], "file": rel, "rules": sorted(set(it["rules"])), "comments": len(comments), "comments_complete": len(comments) == it["comments_count"]})
     write("forums/github/INDEX.json", json.dumps(gidx, indent=1), "https://github.com", "2026-12-21", kind="data")
+
+pw = cap("jb_theapplewiki_platforms.json")
+if pw:
+    for title, p_ in sorted(pw["pages"].items()):
+        url = "https://theapplewiki.com/wiki/" + title.replace(" ", "_")
+        sub = "dev" if title.startswith("Dev:") else "main"
+        write("theapplewiki/%s/%s.wiki" % (sub, slug(title.replace("Dev:", ""))), "Source: %s\nRevision: %s (%s)\nRetrieved: %s\n\n%s\n" % (url, p_["revid"], p_["timestamp"], pw["retrieved"], p_["wikitext"]), url, pw["retrieved"])
 
 # Theme engines: their own repos/package indexes
 te = []

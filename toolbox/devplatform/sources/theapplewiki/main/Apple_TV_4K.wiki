@@ -1,0 +1,107 @@
+Source: https://theapplewiki.com/wiki/Apple_TV_4K
+Revision: 311968 (2025-09-22T17:27:27Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+[[File:Apple TV 4K.png|thumb|131px|Apple TV 4K]]
+The '''Apple TV 4K''' starts at $179 for 32GB of storage, and $199 for 64GB. It uses the board configuration J105aAP and the firmware identifier is AppleTV6,2. It is capable of playing 4K content.
+
+The Apple TV 4K was announced on {{date|2017|09|12}} and released on {{date|2017|09|22}}.
+
+== Application processor ==
+The Apple TV 4K makes use of the [[A10X|Apple A10X]] processor.
+
+== Debug Port ==
+
+[[File:AppleTV4K_Debug_Ethernet.jpg|thumb|right]]
+
+Hidden behind a small trapdoor in the back of the Ethernet port is a debug port that includes USB access.
+
+Without a custom cable the easiest method of access to the port is to solder directly onto the pins. Care should be taken with the test points that are near the port as they also serve as the top of the via that connects the debug port to the rest of the Apple TV. USB access is enabled by setting the voltage on the mode pin to either USB device mode or assert force_dfu mode. While in DFU or recovery Apple's firmware does not care about the mode pin state and always enables USB. In assert force_dfu mode the Apple TV will enter DFU on every boot. 
+
+[[File:AppleTV4K_Debug_Internal.jpg|thumb|left]]
+</br>
+</br>
+{| class="wikitable"
+|+ Pinout
+! Pin
+! Name
+! Max Voltage
+! Notes
+|-
+! scope=row | 1
+| Unknown 
+| 1.8V
+| Purpose of the pin is unknown but it is connected to the A10X near the USB pins
+|-
+! scope=row | 2
+| ACC_PWR 
+| 3.3V
+| Pin is connected to a power switch, more exploration is required to see if it is capable of outputting 5V
+|-
+! scope=row | 3
+| USB_DM 
+| 3.3V
+| Pin operates at USB logic levels.
+|-
+! scope=row | 4
+| USB_DP 
+| 3.3V
+| Pin operates at USB logic levels.
+|-
+! scope=row | 5
+| GND 
+| 0V
+| Pin is connected directly to the boards ground plane
+|-
+! scope=row | 6
+| Mode Pin 
+| 1.8V
+| Selects mode dependant on voltage
+|-
+! scope=row | 7
+| Unknown
+| 1.8V
+| See pin 1, connected to the A10X next to pin 1
+|}
+</br>
+</br>
+</br>
+</br>
+== Mode Pin ==
+
+Pin 6 in the debug connector is a mode select pin. There are 4 known modes available.
+{| class="wikitable"
+|+ Modes
+! VMin
+! VMax
+! Function
+|-
+! scope=row | 0V
+| 0.49V
+| Disabled
+|-
+! scope=row | 0.51V
+| 0.76V
+| USB Device mode active
+|-
+! scope=row | 0.76V
+| 0.99V
+| Assert force_dfu
+|- 
+! scope=row | 1.01V
+| 1.8V
+| Reset device
+|}
+
+USB Device mode is active from 0.5-0.99V After 0.99V the device will enter a reset loop. Force_dfu is asserted with voltages above 0.76V, and will enter DFU on reboot. To trigger a reboot and enter DFU from the port alone without an external reboot requires first raising the voltage about 1.01V then dropping it no lower than 0.76V. The transition between each mode results in metastability for ±10mV from the transition point (0.50V, 0.75V, 1.00V) between modes.
+
+{{Sequence
+| prev = [[Apple TV HD]]
+| list = [[List of Apple TVs|Apple TV Models]]
+| curr = Apple TV 4K
+| next = [[Apple TV 4K (2nd generation)]]
+}}
+{{Navbox Devices}}
+
+[[Category:Apple TV]]
+[[Category:Apple TV 4K]]

@@ -1,0 +1,60 @@
+Source: https://theapplewiki.com/wiki/A12
+Revision: 352667 (2026-12-01T00:47:11Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+[[File:Apple A12.jpg|242px|thumb|The Apple A12 Bionic SoC]]
+The '''T8020''' is the Apple A12 Bionic [[wikipedia:System on a chip|SoC]].
+
+Kernel Extensions for this CPU were first found in [[TigrisAni 15A93261h]].
+
+The Part number is <code>APL1W81</code>.
+
+==Specifications==
+===General===
+*Manufacturer: [[wikipedia:TSMC|TSMC]]
+*Clock rate: 2.49 GHz
+*Core design: [[Apple Vortex]] x 2 and [[Apple Tempest]] x 4
+*Instruction set: Aarch64; ARMv8.3-A
+===Cache===
+*L1 128 KB instruction, 128 KB data.
+*L2 8 MB
+===GPU===
+*Apple-designed quad-core "Apple-G11P"
+===Memory (RAM)===
+*4 GB for the [[iPhone XS]] and [[iPhone XS Max]].
+*3 GB for the [[Apple TV 4K (2nd generation)]], [[iPad (8th generation)]], [[iPad Air (3rd generation)]], [[iPad mini (5th generation)]] and [[iPhone XR]].
+
+===Embedded Coprocessor===
+* Apple M12 Motion coprocessor
+
+==Devices==
+* [[Apple TV 4K (2nd generation)]]
+* [[iPad (8th generation)]]
+* [[iPad Air (3rd generation)]]
+* [[iPad mini (5th generation)]]
+* [[iPhone XR]]
+* [[iPhone XS]]
+* [[iPhone XS Max]]
+
+==Bootrom==
+===Version===
+* 3865.0.0.4.7
+
+===Vulnerabilities===
+* [[usbliter8]]
+
+==See also==
+[[T8027]]<br>[[T8006]]<br>[[Application Processor]]
+
+==External links==
+[[wikipedia:Apple A12|Apple A12 on Wikipedia]]
+
+{{sequence
+ | prev = [[A11|A11 Bionic]]
+ | list = "A" Series [[Application Processor|SoCs]]
+ | curr = A12 Bionic<br>A12X Bionic/A12Z Bionic
+ | next = [[A13|A13 Bionic]]
+}}
+
+{{stub|hardware}}
+{{Navbox Apple Silicon}}

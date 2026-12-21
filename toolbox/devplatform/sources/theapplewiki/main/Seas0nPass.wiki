@@ -1,0 +1,44 @@
+Source: https://theapplewiki.com/wiki/Seas0nPass
+Revision: 333618 (2026-04-19T09:11:42Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+[[Image:Seas0nPass.png|thumb|seas0nPass|150px]]
+
+'''Seas0nPass''' is a [[jailbreak]] tool exclusively for the [[Apple TV (2nd generation)]], developed by Firecore. It provides a front-end interface for [[XPwn]].
+
+It creates a custom [[IPSW File Format|IPSW]] for a restore-based jailbreak, rather than one that consists of running unsigned code to jailbreak the device. Currently, Seas0nPass provides a [[untethered jailbreak]] ([[tethered jailbreak]] for 6.2.1). It can also save SHSH blobs.
+
+As of {{date|2023|02|13}}, Firecore considers Seas0nPass a legacy product.<ref>https://web.archive.org/web/20230314052543/https://support.firecore.com/hc/en-us/articles/215090347-Seas0nPass</ref> It has not been updated since 2017.
+
+== Requirements ==
+* [[Apple TV (2nd generation)]]
+* A [[wikipedia:USB#Mini and micro connectors|micro-USB]] cable
+* x86-based computer running either of these operating systems:
+** [[wikipedia:Mac OS X Snow Leopard|Mac OS X Snow Leopard]] (10.6) or later
+** [[wikipedia:Windows XP|Windows XP]] or later (also requires .NET Framework 4.0)
+* Latest version of [[iTunes]]
+* Aluminum Apple Remote (no other remote will work)
+
+== External Links ==
+* [http://www.seas0npass.com/ Official Website]
+* [https://github.com/firecore/Seas0nPass/releases Downloads for macOS]
+* [https://github.com/firecore/Seas0nPass-Windows/releases Downloads for Windows]
+* [https://github.com/firecore/atvflash-black Downloads for aTV Flash (black)]
+
+== References ==
+<references />
+
+{{Navbox Jailbreak}}
+
+[[Category:Hacking Software]]
+[[Category:GUI Tools]]
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 4]]
+[[Category:Jailbreaks for iOS 5]]
+[[Category:Jailbreaks for iOS 6]]
+[[Category:Untethered Jailbreaks]]
+[[Category:Tethered Jailbreaks]]
+[[Category:Software]]
+[[Category:macOS Software]]
+[[Category:Windows Software]]

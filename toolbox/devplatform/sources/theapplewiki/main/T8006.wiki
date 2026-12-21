@@ -1,0 +1,43 @@
+Source: https://theapplewiki.com/wiki/T8006
+Revision: 352666 (2026-12-01T00:47:11Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+[[File:Apple_S4_module.png|240px|thumb|The Apple S4]]
+[[File:Apple_S5_module.png|240px|thumb|The Apple S5 (Apple Watch)]]
+[[File:Apple_S5_HomePod.png|240px|thumb|The Apple S5 (HomePod mini)]]
+
+The '''T8006''' is the Apple S4 and Apple S5 [[wikipedia:System in package|SiP]]s
+
+The Part Number is <code>APL1W82</code>
+
+==Devices==
+'''S4'''
+* [[Apple Watch Series 4]]
+'''S5'''
+* [[Apple Watch Series 5]]
+* [[Apple Watch SE (1st generation)|Apple Watch SE]]
+* [[HomePod mini]]
+
+==Bootrom==
+'''Version'''
+* 3988.0.0.2.12
+
+'''Vulnerabilities'''
+* [[usbliter8]]
+
+==See also==
+[[A12]]<br>[[T8027]]<br>[[Application Processor]]
+
+==External links==
+[https://en.wikipedia.org/wiki/Apple_S4 Apple S4 on Wikipedia]
+
+{{sequence
+ | prev = [[S3]]
+ | list = "S" Series [[Application Processor|SoCs]]
+ | curr = S4/S5
+ | next = [[T8301|S6/S7/S8]]
+}}
+
+
+{{stub|hardware}}
+{{Navbox Apple Silicon}}

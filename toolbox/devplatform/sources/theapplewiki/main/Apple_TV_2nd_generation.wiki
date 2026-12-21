@@ -1,0 +1,73 @@
+Source: https://theapplewiki.com/wiki/Apple_TV_(2nd_generation)
+Revision: 348804 (2026-10-16T17:49:59Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+[[File:Apple TV (2nd generation).jpg|thumb|Apple TV (2nd generation).|300px]]
+This is the '''[[List of Apple TVs|Apple TV]] (2nd generation)'''.
+
+==Introduction==
+The second-generation Apple TV, a digital media receiver made and sold by Apple Inc., was unveiled during an Apple press conference on {{date|2010|09|01}}. It is a small form factor network appliance designed to play digital content originating from the iTunes Store, Netflix, YouTube, Flickr, MobileMe, Online Radio or any Mac OS X or Windows computer running [[iTunes]] onto an enhanced-definition or high-definition widescreen television, and will accept music, video and photo streams from other iOS devices using [[AirPlay]] in 4.2. It sold 250,000 in its first two weeks available. 
+
+After being jailbroken it can stream music from [http://last.fm last.fm], browse the web, show RSS feeds, use the PLEX Client and run most previous [[iOS]] terminal applications via SSH until a local terminal application is created. The name used in firmware is AppleTV2,1.
+
+== Application Processor ==
+It uses the [[A4]] [[application processor]].
+
+==Wireless==
+The Apple TV (2nd generation) uses the dual-band [[BCM4329]] for [[Bluetooth]] and Wi-Fi communications; it supports 802.11 a/b/g/n on both frequencies (2.4 GHz and 5 GHz). Bluetooth is not enabled natively but can be used through BTStack to support the use of bluetooth keyboards.
+
+== Specifications ==
+'''Size''': 23 mm (0.9 inches) (h), 98 mm (3.9 inches) (w), 98 mm (3.9 inches) (d) <br />
+'''Weight''': 0.6 pounds <br />
+'''I/O''': HDMI, Optical audio, 10/100 Mbps Ethernet, IR receiver, Micro-USB port <br />
+'''Storage Capacity''': 8 Gigabytes (Not directly usable)
+
+*Samsung K9LCG08U1M 8GB NAND Flash chip
+*256 MB RAM
+*Apple 343S0479 1005 005BB
+*M430 F2350 TI E03K C0GP G4
+*SMSC 8710A-EZK B1023-A2 (10/100 Ethernet Transceiver)
+*TXC MUGT 27.000
+*TXCPCUM3 50.000
+*Apple 338S0891
+
+== Packaged iOS Software ==
+[[Filesystem:/Applications/AppleTV.app|AppleTV.app]] is the application running on the Apple TV with iOS 4.2 or higher. Up to iOS 4.1 it was Lowtide. It is essentially an updated "[[wikipedia:FrontRow|FrontRow]]" system that handles all user interaction, video playback, streaming, etc. It has been shown to run on other iOS hardware such as the iPod Touch. It is the only application on the device and is the equivalent of the [[SpringBoard]] application on other iOS devices. [[Filesystem:/Applications/AppleTV.app/Appliances|FRAppliance]]s can be added to the [[Filesystem:/Applications/AppleTV.app/Appliances|/Applications/AppleTV.app/Appliances]] folder on a jailbroken device to enable more functions. ([[Filesystem:/Applications/Lowtide.app/Appliances|/Applications/Lowtide.app/Appliances]] on 4.1 and below)
+
+== Dock Connector ==
+Interestingly, the Apple TV (2nd generation) has [http://guide-images.ifixit.net/igi/GyAEfCsoVVLJD3a5.medium a predetermined spot that is apparently for a 30-pin dock connector]. This is most probably here for Apple's in-house developer units.
+
+Due to positioning of the micro-USB port it is difficult to use the HDMI port and the micro-USB port at the same time with default hardware. This can be done with cracking an HDMI connector open, so both the HDMI plug and the micro-USB plug fit next to each other (http://i.imgbox.com/acq312aI.jpg,  http://i.imgbox.com/adchDWYN.jpg). Adding a dock to the spot will also bypass this hardware restriction, allowing both hacking and viewing.
+
+Soldering to the dock terminals on pins 2 and 3 failed to get analog audio out. It is not known if this is because of a hardware or software limitation. Sound was able to be produced out of the HDMI port but no sound came out of the dock pins corresponding to audio out on other iOS devices.
+
+== Useful Links ==
+*[http://nitosoft.com/ATV2/ATV_4.1_2.0_DHFTW.zip Complete Proper Headers for OS 4.1]
+*[http://nitosoft.com/ATV2/frappliance_test.zip Sample frappliance template]
+*[http://nitosoft.com/ATV2/helloWorld.zip New and Improved Sample frappliance]
+*[http://github.com/DHowett/beigelist Dustin Howett's beigelist]
+*[http://www.ifixit.com/Teardown/Apple-TV-2nd-Generation-Teardown/3625/1 iFixit Teardown]
+*[http://netputing.com/2010/10/01/how-to-save-apple-tv-2g-ios-4-1-shsh-blobs/ How to save SHSH blob] {{webarchive|url=https://web.archive.org/web/20110109132134/http://netputing.com/2010/10/01/how-to-save-apple-tv-2g-ios-4-1-shsh-blobs/ |date=1294579294 }}
+*[http://pastie.org/1231241 dyldcache listing] {{webarchive|url=https://web.archive.org/web/20110104082810/http://pastie.org/1231241 |date=1294129690 }}
+*[http://www.iclarified.com/entry/index.php?enid=12374 Buildable / linkable sample project for ATV-2 via NitoTV]
+
+== 3rd Party Apple TV iOS Software ==
+*[http://firecore.com/ Fire Core], a software development group who have released software for the Apple TV (1st Gen), is actively working on a product [http://firecore.com/category/blog-tags/atv-flash-black aTV Flash black] {{Webarchive|url=https://web.archive.org/web/20101005115708/http://firecore.com/category/blog-tags/atv-flash-black |date=2010-10-05 }} and a corresponding SDK.
+
+*[http://wiki.awkwardtv.org/wiki/NitoTV NitoTV] {{webarchive|url=https://web.archive.org/web/20110116054036/http://wiki.awkwardtv.org/wiki/NitoTV |date=1295156436 }}, a popular application and standard set of tools to enhance the functionality for the original Apple TV. [http://www.iclarified.com/entry/index.php?enid=12361 NitoTV is the first publicly disclosed Application running on the Apple TV (2nd generation)].
+
+Currently, the NitoTV Take 3 release for the current generation Apple TV provides a Weather Forecast and an RSS Reader application within it's own Frappliance wrapper. Its developer has stated that these first two applications were intended as Proof-of-Concepts, as well as serve as a testbed for further development for the [[iOS]]-Based Apple TV.
+
+For more information regarding the state of development, as well as get an installation guide for installing NitoTV to your Apple TV (2nd generation), please see: http://wiki.awkwardtv.org/wiki/NitoTV_Take_3 {{webarchive|url=https://web.archive.org/web/20101027183837/http://wiki.awkwardtv.org/wiki/NitoTV_Take_3 |date=1288204717 }}
+
+{{Sequence
+| prev = [[Apple TV]]
+| list = [[List of Apple TVs|Apple TV Models]]
+| curr = Apple TV (2nd generation)
+| next = [[Apple TV (3rd generation)]]
+}}
+
+{{Navbox Devices}}
+
+[[Category:Apple TV]]
+[[Category:Apple TV (2nd generation)]]

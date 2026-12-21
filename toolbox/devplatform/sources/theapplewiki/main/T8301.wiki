@@ -1,0 +1,40 @@
+Source: https://theapplewiki.com/wiki/T8301
+Revision: 344845 (2026-08-29T11:23:26Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+[[File:Apple_S6.png|240px|thumb|The S6 Module]]
+[[File:Apple_S7_module.png|240px|thumb|The S7 Module (Apple Watch)]]
+[[File:Apple_S8_module.png|240px|thumb|The S8 Module]]
+
+The '''T8301''' is the Apple S6, S7, and S8 [[wikipedia:System in package|SiP]].
+
+The Part Number is <code>APL1W86</code>
+
+==Devices==
+'''S6'''
+* [[Apple Watch Series 6]]
+'''S7'''
+* [[Apple Watch Series 7]]
+* [[HomePod (2nd generation)]]
+'''S8'''
+* [[Apple Watch Series 8]]
+* [[Apple Watch SE (2nd generation)|Apple Watch SE]]
+* [[Apple Watch Ultra]]
+
+==Bootrom==
+'''Version'''
+* 5281.0.0.300.17
+
+'''Vulnerabilities'''
+* None
+
+
+{{sequence
+ | prev = [[T8006|S4/S5]]
+ | list = "S" Series [[Application Processor|SoCs]]
+ | curr = S6/S7/S8
+ | next = [[T8310|S9/S10]]
+}}
+
+{{stub|hardware}}
+{{Navbox Apple Silicon}}

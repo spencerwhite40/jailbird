@@ -656,5 +656,131 @@
   "line": 1,
   "quote": "Source: https://theapplewiki.com/wiki/Dev:Updating_extensions_for_iOS_15/16",
   "origin": "https://theapplewiki.com/wiki/Dev:Updating_extensions_for_iOS_15/16"
+ },
+ {
+  "rule": "PLAT-TVOS",
+  "file": "theos-targets/appletv.mk",
+  "line": 11,
+  "quote": "NEUTRAL_ARCH := arm64",
+  "origin": null
+ },
+ {
+  "rule": "PLAT-TVOS",
+  "file": "procursus/Makefile",
+  "line": 212,
+  "quote": "DEB_ARCH              := appletvos-arm64",
+  "origin": null
+ },
+ {
+  "rule": "PLAT-TVOS",
+  "file": "procursus/Makefile",
+  "line": 230,
+  "quote": "DEB_ARCH              := appletvos-arm64e",
+  "origin": null
+ },
+ {
+  "rule": "PLAT-TVOS",
+  "file": "palera1n/palera1n.1",
+  "line": 37,
+  "quote": "only rootful is supported. On versions where fakefs-rootful is not",
+  "origin": null
+ },
+ {
+  "rule": "PLAT-TVOS",
+  "file": "apple/support-xcode.md",
+  "line": 31,
+  "quote": "| Xcode 14.3.1 | macOS Ventura 13.x | iOS 16.4 tvOS 16.4 watchOS 9.4 macOS 13.3 DriverKit 22.4 | iOS 11\u201316.4 iPadOS 13\u201316.4 tvOS 11\u201316.4 watchOS 4\u20139.4 macOS 10.13\u201313.3 DriverKit 19\u201322.4 | iOS 11 - 16.4 tvOS 11 - 16.4 watchOS 4 - 9.4 | iOS 13.7-16.4 tvOS 13.4-16.4 watchOS 7-9.4 | Compiler: Swift 5.8.1 Language mode: Swift 5 Swift 4.2 Swift 4 |",
+  "origin": "https://developer.apple.com/support/xcode/"
+ },
+ {
+  "rule": "PLAT-ATV-IOS",
+  "file": "theapplewiki/main/Apple_TV_2nd_generation.wiki",
+  "line": 34,
+  "quote": "== Packaged iOS Software ==",
+  "origin": "https://theapplewiki.com/wiki/Apple_TV_(2nd_generation)"
+ },
+ {
+  "rule": "PLAT-ATV-IOS",
+  "file": "theapplewiki/main/Apple_TV_2nd_generation.wiki",
+  "line": 11,
+  "quote": "After being jailbroken it can stream music from [http://last.fm last.fm], browse the web, show RSS feeds, use the PLEX Client and run most previous [[iOS]] terminal applications via SSH until a local terminal application is created. The name used in firmware is AppleTV2,1.",
+  "origin": "https://theapplewiki.com/wiki/Apple_TV_(2nd_generation)"
+ },
+ {
+  "rule": "PLAT-ATV1",
+  "file": "theapplewiki/main/Apple_TV.wiki",
+  "line": 16,
+  "quote": "The Apple TV (1st generation) is an [[Intel]] [[wikipedia:x86|x86]]-based PC, based on a 1 GHz \"Crofton\" [[wikipedia:Pentium M|Pentium M]] processor with spec number [https://www.cpu-world.com/sspec/SL/SL9YN.html SL9YN] {{webarchive|url=https://web.archive.org/web/20101102175658/http://www.cpu-world.com/sspec/SL/SL9YN.html |date=1288720618 }}.<ref name=\"cpu\">http://www.appleinsider.com/articles/07",
+  "origin": "https://theapplewiki.com/wiki/Apple_TV"
+ },
+ {
+  "rule": "PLAT-ATV1",
+  "file": "theapplewiki/main/Apple_TV_Software.wiki",
+  "line": 49,
+  "quote": "The Apple TV was in development at the same time as the [[iPhone]]. Due to the secrecy of the iPhone project, engineers working on the Apple TV would not have been aware of [[iPhone OS]], which had a very similar goal of stripping down Mac OS X into a foundation for a new operating system. As iOS evolved, it became a far more flexible platform than Mac OS X for specialized, [[w:Embedded system|emb",
+  "origin": "https://theapplewiki.com/wiki/Apple_TV_Software"
+ },
+ {
+  "rule": "PLAT-WATCHOS",
+  "file": "theapplewiki/main/ARMv7k.wiki",
+  "line": 5,
+  "quote": "'''ARMv7k''' is the processor architecture used inside the [[Apple Watch]]. It started with [[S1]] and ended with [[S3]]. Despite it being based on the ARMv7 32 bit architecture, it uses [[IMG4 File Format|IMG4]] files, instead of IMG3 files.",
+  "origin": "https://theapplewiki.com/wiki/ARMv7k"
+ },
+ {
+  "rule": "PLAT-WATCHOS",
+  "file": "theos-targets/watchos.mk",
+  "line": 11,
+  "quote": "NEUTRAL_ARCH := armv7k",
+  "origin": null
+ },
+ {
+  "rule": "PLAT-WATCHOS",
+  "file": "procursus/Makefile",
+  "line": 266,
+  "quote": "DEB_ARCH              := watchos-arm64-32",
+  "origin": null
+ },
+ {
+  "rule": "PLAT-WATCHOS",
+  "file": "procursus/Makefile",
+  "line": 284,
+  "quote": "DEB_ARCH              := watchos-armv7k",
+  "origin": null
+ },
+ {
+  "rule": "PLAT-WATCHOS",
+  "file": "apple/support-xcode.md",
+  "line": 31,
+  "quote": "| Xcode 14.3.1 | macOS Ventura 13.x | iOS 16.4 tvOS 16.4 watchOS 9.4 macOS 13.3 DriverKit 22.4 | iOS 11\u201316.4 iPadOS 13\u201316.4 tvOS 11\u201316.4 watchOS 4\u20139.4 macOS 10.13\u201313.3 DriverKit 19\u201322.4 | iOS 11 - 16.4 tvOS 11 - 16.4 watchOS 4 - 9.4 | iOS 13.7-16.4 tvOS 13.4-16.4 watchOS 7-9.4 | Compiler: Swift 5.8.1 Language mode: Swift 5 Swift 4.2 Swift 4 |",
+  "origin": "https://developer.apple.com/support/xcode/"
+ },
+ {
+  "rule": "PLAT-AUDIOOS",
+  "file": "theapplewiki/main/HomePod.wiki",
+  "line": 7,
+  "quote": "The '''HomePod''' was announced at [[Keynote|WWDC 2017]] on {{date|2017|06|05}} and was released on {{date|2018|02|09}}. It is a smart speaker that features [[AirPlay]] 2 and [[Siri]], as well as arrays of microphones and tweeters for 360&deg; audio. It runs a variant of iOS (and in later versions, tvOS), called [[audioOS]].",
+  "origin": "https://theapplewiki.com/wiki/HomePod"
+ },
+ {
+  "rule": "PLAT-BRIDGEOS",
+  "file": "procursus/Makefile",
+  "line": 248,
+  "quote": "DEB_ARCH              := bridgeos-arm64",
+  "origin": null
+ },
+ {
+  "rule": "PLAT-BRIDGEOS",
+  "file": "procursus/Makefile",
+  "line": 247,
+  "quote": "PLATFORM              := iphoneos # find me a BridgeOS.sdk and you win.",
+  "origin": null
+ },
+ {
+  "rule": "PLAT-BRIDGEOS",
+  "file": "palera1n/palera1n.1",
+  "line": 37,
+  "quote": "only rootful is supported. On versions where fakefs-rootful is not",
+  "origin": null
  }
 ]

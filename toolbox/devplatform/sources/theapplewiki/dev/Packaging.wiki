@@ -1,6 +1,6 @@
 Source: https://theapplewiki.com/wiki/Dev:Packaging
 Revision: 294540 (2025-06-01T13:01:30Z)
-Retrieved: 2026-12-21T04:21:28.264Z
+Retrieved: 2026-12-21T05:18:28.673Z
 
 Packaging is the step prior to sharing or releasing a tweak/application/tool/library/theme. Here you put all your project files into a single nicely wrapped file that others can install on their devices.
 

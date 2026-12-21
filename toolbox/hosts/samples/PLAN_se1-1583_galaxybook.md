@@ -27,8 +27,8 @@ Guide variant: TrollInstallerX (16.0 to 16.6.1 / A9(X) and later 15.7 to 15.8.6 
 - Swift: yes, runtime ships with iOS · C++: libc++ · Concurrency: yes (Xcode 13.2+ back-deploys to iOS 13)
 - UI: UIKit or SwiftUI
 - Package scheme(s): rootless (Dopamine, palera1n default) → `iphoneos-arm64`; roothide (Dopamine-roothide) → `iphoneos-arm64e`; rootful (palera1n fakefs, checkm8 A8-A11 only) → `iphoneos-arm`
-- Theme engines: Anemone, SnowBoard
+- Theme engines: SnowBoard 2.x
 - Backend link: HTTPS OK (Let's Encrypt X1 trusted)
 - Porting guide: sources/theapplewiki/dev/Updating_extensions_for_iOS_15_16.wiki
-- Rules applied: ARCH-ARM64-MIN, LANG-OBJC-CXX, LANG-SWIFT-CONCURRENCY, LANG-SWIFT-FLOOR, LINK-CHAINED-FIXUPS, NET-ATS, PKG-MANAGERS, PORT-PER-ERA, THEME-ENGINES, TOOL-HOST-MACOS, TOOL-ONDEVICE-DEBUG, TWEAK-HOOK-API, TWEAK-ROOTFUL, TWEAK-ROOTHIDE, TWEAK-ROOTLESS, TWEAK-SCHEMES-IOS15, UI-FRAMEWORK-AVAILABILITY — see toolbox/devplatform/DEV_PLATFORM.md
+- Rules applied: ARCH-ARM64-MIN, DEPLOY-RANGE-XCODE14PLUS, LANG-OBJC-CXX, LANG-SWIFT-CONCURRENCY, LANG-SWIFT-FLOOR, LINK-CHAINED-FIXUPS, NET-ATS, PKG-MANAGERS, PORT-PER-ERA, THEME-ENGINES, TOOL-HOST-MACOS, TOOL-ONDEVICE-DEBUG, TWEAK-HOOK-API, TWEAK-ROOTFUL, TWEAK-ROOTHIDE, TWEAK-ROOTLESS, TWEAK-SCHEMES-IOS15, UI-FRAMEWORK-AVAILABILITY — see toolbox/devplatform/DEV_PLATFORM.md
 

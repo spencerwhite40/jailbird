@@ -505,6 +505,72 @@ Require: `{"see": "sources/theapplewiki/dev/Updating_extensions_for_iOS_*.wiki"}
 - `sources/theapplewiki/dev/Updating_extensions_for_iOS_7.wiki:1` (https://theapplewiki.com/wiki/Dev:Updating_extensions_for_iOS_7) — Source: https://theapplewiki.com/wiki/Dev:Updating_extensions_for_iOS_7
 - `sources/theapplewiki/dev/Updating_extensions_for_iOS_15_16.wiki:1` (https://theapplewiki.com/wiki/Dev:Updating_extensions_for_iOS_15/16) — Source: https://theapplewiki.com/wiki/Dev:Updating_extensions_for_iOS_15/16
 
+### PLAT-TVOS — platform
+
+tvOS (Apple TV HD/4K) is built with the AppleTVOS SDK: Theos target `appletv`, default arch arm64 (arm64e on A12+ Apple TVs). Procursus packages use `appletvos-arm64` or `appletvos-arm64e`. palera1n supports only rootful on tvOS. Deployment and debug floors per Xcode come from Apple's table (tvOS column).
+
+Applies when: `{"family": "Apple TV", "os": "tvOS"}`
+Require: `{"theos_TARGET": "appletv:clang:latest:<tvOS>", "deb_Architecture": "appletvos-arm64 | appletvos-arm64e", "scheme": "rootful (palera1n)"}`
+
+- `sources/theos-targets/appletv.mk:11` — NEUTRAL_ARCH := arm64
+- `sources/procursus/Makefile:212` — DEB_ARCH              := appletvos-arm64
+- `sources/procursus/Makefile:230` — DEB_ARCH              := appletvos-arm64e
+- `sources/palera1n/palera1n.1:37` — only rootful is supported. On versions where fakefs-rootful is not
+- `sources/apple/support-xcode.md:31` (https://developer.apple.com/support/xcode/) — / Xcode 14.3.1 / macOS Ventura 13.x / iOS 16.4 tvOS 16.4 watchOS 9.4 macOS 13.3 DriverKit 22.4 / iOS 11–16.4 iPadOS 13–16.4 tvOS 11–16.4 watchOS 4–9.4 macOS 10.13–13.3 DriverKit 19–22.4 / iOS 11 - 16.4 tvOS 11 - 16.4 watchOS 4 - 9.4 / iOS 13.7-16.4 tvOS 13.4-16.4 watchOS 7-9.4 / Compiler: Swift 5.8.…
+
+### PLAT-ATV-IOS — platform
+
+Apple TV 2nd/3rd gen run a packaged iOS (AppleTV.app front end), so their userland is iOS for its armv7 CPU (A4/A5). Build CLI tools and tweaks as iOS armv7 binaries under the iOS-era rules. The `iphoneos-arm` package format is INFERRED from the iOS userland; no captured source states it for Apple TV.
+
+Applies when: `{"device": ["AppleTV2,1", "AppleTV3,1", "AppleTV3,2"]}`
+Require: `{"ARCHS": "armv7", "sdk": "iPhoneOS", "deb_Architecture": "iphoneos-arm (inferred)"}`
+
+- `sources/theapplewiki/main/Apple_TV_2nd_generation.wiki:34` (https://theapplewiki.com/wiki/Apple_TV_(2nd_generation)) — == Packaged iOS Software ==
+- `sources/theapplewiki/main/Apple_TV_2nd_generation.wiki:11` (https://theapplewiki.com/wiki/Apple_TV_(2nd_generation)) — After being jailbroken it can stream music from [http://last.fm last.fm], browse the web, show RSS feeds, use the PLEX Client and run most previous [[iOS]] terminal applications via SSH until a local terminal application is created. The name used in firmware is AppleTV2,1.
+
+### PLAT-ATV1 — platform
+
+Apple TV (1st generation) is an Intel x86 machine running a stripped-down Mac OS X (Tiger-era). It's not an iOS device: build x86 Mac OS X binaries. iOS rules don't apply.
+
+Applies when: `{"device": ["AppleTV1,1"]}`
+Require: `{"arch": "i386", "sdk": "Mac OS X 10.4-era"}`
+
+- `sources/theapplewiki/main/Apple_TV.wiki:16` (https://theapplewiki.com/wiki/Apple_TV) — The Apple TV (1st generation) is an [[Intel]] [[wikipedia:x86/x86]]-based PC, based on a 1 GHz "Crofton" [[wikipedia:Pentium M/Pentium M]] processor with spec number [https://www.cpu-world.com/sspec/SL/SL9YN.html SL9YN] {{webarchive/url=https://web.archive.org/web/20101102175658/http://www.cpu-world…
+- `sources/theapplewiki/main/Apple_TV_Software.wiki:49` (https://theapplewiki.com/wiki/Apple_TV_Software) — The Apple TV was in development at the same time as the [[iPhone]]. Due to the secrecy of the iPhone project, engineers working on the Apple TV would not have been aware of [[iPhone OS]], which had a very similar goal of stripping down Mac OS X into a foundation for a new operating system. As iOS ev…
+
+### PLAT-WATCHOS — platform
+
+watchOS: S1–S3 are armv7k (32-bit); S4 and later run arm64_32. Theos target `watchos` (default armv7k). Procursus packages use `watchos-armv7k` or `watchos-arm64-32`. Deployment floors per Xcode come from Apple's table (watchOS column). No mainstream public watchOS jailbreak exists in the matrix tools; treat on-device code as research-only.
+
+Applies when: `{"family": "Apple Watch"}`
+Require: `{"theos_TARGET": "watchos:clang:latest:<watchOS>", "deb_Architecture": "watchos-armv7k | watchos-arm64-32"}`
+
+- `sources/theapplewiki/main/ARMv7k.wiki:5` (https://theapplewiki.com/wiki/ARMv7k) — '''ARMv7k''' is the processor architecture used inside the [[Apple Watch]]. It started with [[S1]] and ended with [[S3]]. Despite it being based on the ARMv7 32 bit architecture, it uses [[IMG4 File Format/IMG4]] files, instead of IMG3 files.
+- `sources/theos-targets/watchos.mk:11` — NEUTRAL_ARCH := armv7k
+- `sources/procursus/Makefile:266` — DEB_ARCH              := watchos-arm64-32
+- `sources/procursus/Makefile:284` — DEB_ARCH              := watchos-armv7k
+- `sources/apple/support-xcode.md:31` (https://developer.apple.com/support/xcode/) — / Xcode 14.3.1 / macOS Ventura 13.x / iOS 16.4 tvOS 16.4 watchOS 9.4 macOS 13.3 DriverKit 22.4 / iOS 11–16.4 iPadOS 13–16.4 tvOS 11–16.4 watchOS 4–9.4 macOS 10.13–13.3 DriverKit 19–22.4 / iOS 11 - 16.4 tvOS 11 - 16.4 watchOS 4 - 9.4 / iOS 13.7-16.4 tvOS 13.4-16.4 watchOS 7-9.4 / Compiler: Swift 5.8.…
+
+### PLAT-AUDIOOS — platform
+
+HomePod runs audioOS, a variant of iOS (later tvOS). Apple ships no audioOS SDK. Anything built for it is a CLI binary for the underlying iOS/tvOS ABI on its arm64 CPU, with no package architecture defined by Procursus or Theos.
+
+Applies when: `{"family": "HomePod"}`
+Require: `{"sdk": "none public (use iPhoneOS/AppleTVOS SDK for CLI)", "deb_Architecture": "none defined"}`
+
+- `sources/theapplewiki/main/HomePod.wiki:7` (https://theapplewiki.com/wiki/HomePod) — The '''HomePod''' was announced at [[Keynote/WWDC 2017]] on {{date/2017/06/05}} and was released on {{date/2018/02/09}}. It is a smart speaker that features [[AirPlay]] 2 and [[Siri]], as well as arrays of microphones and tweeters for 360&deg; audio. It runs a variant of iOS (and in later versions, …
+
+### PLAT-BRIDGEOS — platform
+
+T2 (iBridge) runs bridgeOS. Apple ships no SDK. Procursus builds `bridgeos-arm64` packages using the iPhoneOS SDK with `--target=arm64-apple-bridgeos<N>`. palera1n supports only rootful on bridgeOS.
+
+Applies when: `{"family": "iBridge"}`
+Require: `{"sdk": "iPhoneOS SDK + --target=arm64-apple-bridgeos", "deb_Architecture": "bridgeos-arm64", "scheme": "rootful"}`
+
+- `sources/procursus/Makefile:248` — DEB_ARCH              := bridgeos-arm64
+- `sources/procursus/Makefile:247` — PLATFORM              := iphoneos # find me a BridgeOS.sdk and you win.
+- `sources/palera1n/palera1n.1:37` — only rootful is supported. On versions where fakefs-rootful is not
+
 ## Cheat sheet by CPU and iOS major
 
 | CPU | iOS | ARCHS | Xcode window | Swift | UI | Package scheme(s) | Let's Encrypt OK |
@@ -552,4 +618,6 @@ Require: `{"see": "sources/theapplewiki/dev/Updating_extensions_for_iOS_*.wiki"}
 - SnowBoard releases before the current 2.x (for iOS below 13) are not archived; the current package supports iOS 13.0–26.0.
 - Apple's support table starts at Xcode 14; deployment floors for Xcode 4.5–13 come from their release notes where stated (4.5: iOS 4.3; 5.0.1 arm64: 5.1.1; 9: no 32-bit slice at iOS 11).
 - Dopamine's README (current main) lists arm64 support for iOS 15–18.7.1; older Dopamine releases were A12+ only. Check the release you install.
-- tvOS, watchOS, audioOS (Apple TV, Watch, HomePod) profiles are not generated yet; this layer covers iPhone, iPad and iPod touch.
+- Apple TV 2/3 package architecture `iphoneos-arm` is inferred from their iOS userland; no captured source states it.
+- Apple Watch models that AppleDB lists as arm64e have no Procursus/Theos watchOS package target for that architecture.
+- HomePod (audioOS) has no public SDK or package architecture; only CLI binaries built against the iOS/tvOS ABI.

@@ -1,0 +1,23 @@
+Source: https://theapplewiki.com/wiki/Apple_TV_HD
+Revision: 348801 (2026-10-16T17:48:06Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+[[File:Apple TV HD.jpg|thumb|131px|Apple TV HD]]
+The '''Apple TV HD''', previously known as '''Apple TV (4th generation)''', started at $149 for 32GB of storage, and $199 for 64GB. It has 2GB RAM, board configuration J42dAP and its firmware identifier is AppleTV5,3. Unlike the previous generation of Apple TVs, developers are able to write native apps for the set-top-box operating system derived from iOS 9, known as [[tvOS]].
+
+The Apple TV HD was announced on {{date|2015|09|09}} and released on {{date|2015|10|26}} in select markets. Following the release of the third generation Apple TV 4K on {{date|2022|10|18 }}, the Apple TV HD was discontinued and is no longer sold by Apple.
+
+== Application processor ==
+The Apple TV HD makes use of the [[A8|Apple A8]] processor.
+
+{{Sequence
+| prev = [[Apple TV (3rd generation)]]
+| list = [[List of Apple TVs|Apple TV Models]]
+| curr = Apple TV HD
+| next = [[Apple TV 4K]]
+}}
+
+{{Navbox Devices}}
+
+[[Category:Apple TV]]
+[[Category:Apple TV HD]]

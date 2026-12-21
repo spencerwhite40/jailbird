@@ -1,0 +1,20 @@
+Source: https://theapplewiki.com/wiki/S1
+Revision: 344840 (2026-08-29T11:16:49Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+The '''S7002''' is the Apple S1 [[wikipedia:System in package|SiP]]. It has [[ARMv7k]] 32-bit architecture.
+
+== Devices ==
+* [[Apple Watch (1st generation)]]
+
+== Bootrom Exploits ==
+* [[checkm8]]
+
+{{sequence
+ | list = "S" Series [[Application Processor|SoCs]]
+ | curr = S1
+ | next = [[T8002|S1P/S2]]
+}}
+
+{{stub|hardware}}
+{{Navbox Apple Silicon}}

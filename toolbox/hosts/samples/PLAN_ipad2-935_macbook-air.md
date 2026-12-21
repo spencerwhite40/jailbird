@@ -27,8 +27,8 @@ Guide variant: default
 - Swift: yes, with runtime embedded (apps) or Depends: firmware (>= 12.2) | ${LIBSWIFT} (tweaks) · C++: libc++ · Concurrency: no — use GCD/callbacks
 - UI: UIKit only (SwiftUI needs iOS 13)
 - Package scheme(s): rootful → `iphoneos-arm`
-- Theme engines: WinterBoard, Anemone, SnowBoard
+- Theme engines: WinterBoard, Anemone 2
 - Backend link: HTTP on LAN or a legacy-trusted chain — Let's Encrypt HTTPS will fail
 - Porting guide: sources/theapplewiki/dev/Updating_extensions_for_iOS_9.wiki
-- Rules applied: ARCH-32BIT-END, LANG-OBJC-CXX, LANG-SWIFT-ARMV7-XCODE13, LANG-SWIFT-CONCURRENCY, LANG-SWIFT-FLOOR, LINK-CHAINED-FIXUPS, NET-ATS, NET-TLS-ROOTS, PKG-MANAGERS, PORT-PER-ERA, THEME-ENGINES, TOOL-HOST-MACOS, TOOL-ONDEVICE-DEBUG, TWEAK-HOOK-API, TWEAK-ROOTFUL, UI-FRAMEWORK-AVAILABILITY — see toolbox/devplatform/DEV_PLATFORM.md
+- Rules applied: ARCH-32BIT-END, DEPLOY-RANGE-XCODE14PLUS, LANG-OBJC-CXX, LANG-SWIFT-ARMV7-XCODE13, LANG-SWIFT-CONCURRENCY, LANG-SWIFT-FLOOR, LINK-CHAINED-FIXUPS, NET-ATS, NET-TLS-ROOTS, PKG-MANAGERS, PORT-PER-ERA, THEME-ENGINES, TOOL-HOST-MACOS, TOOL-ONDEVICE-DEBUG, TWEAK-HOOK-API, TWEAK-ROOTFUL, UI-FRAMEWORK-AVAILABILITY — see toolbox/devplatform/DEV_PLATFORM.md
 

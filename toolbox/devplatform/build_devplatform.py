@@ -167,6 +167,63 @@ def profile(arch, ios):
     return p
 
 M = json.load(open(os.path.join(HERE, "../matrix/jailbreak_matrix.json")))["rows"]
+
+# ---------- other Apple platforms ----------
+OSFLOOR = {}
+for f in glob.glob(os.path.join(S, "apple/docc/xcode-release-notes/*.md")):
+    t = open(f, encoding="utf-8").read()
+    m = re.search(r"Xcode ([0-9.]+)[^.]*?on-device debugging (?:for|in) iOS [0-9.]+ and later, tvOS ([0-9.]+) and later,? (?:and )?watchOS ([0-9.]+) and later", t)
+    if m: OSFLOOR[m.group(1)] = {"tvOS": m.group(2), "watchOS": m.group(3)}
+
+def other_profile(fam, dev, arch, osname, ver):
+    p = {"family": fam, "os": osname, "arch": arch, "version": ver, "rules": [], "build": {}, "network": {}, "notes": []}
+    R = lambda rid: p["rules"].append(rid)
+    if dev == "AppleTV1,1":
+        p["build"] = {"arch": "i386", "sdk": "Mac OS X 10.4-era (Tiger) toolchain", "ios_rules": "do not apply"}; R("PLAT-ATV1")
+    elif dev in ("AppleTV2,1", "AppleTV3,1", "AppleTV3,2"):
+        ios_like = profile("armv7", "4.3" if V(ver) < (4, 3) else ver) if False else None
+        p["build"] = {"ARCHS": "armv7", "sdk": "iPhoneOS (the device runs a packaged iOS)", "deb_Architecture": "iphoneos-arm (inferred, unsourced)",
+                      "note": "apply the iOS armv7 rules for the iOS version this Apple TV Software build is based on"}
+        R("PLAT-ATV-IOS"); R("ARCH-32BIT-END")
+    elif osname == "tvOS":
+        ok = [x for x, rg in XC_DEP_OS("tvOS") if rg and ge(ver, rg[0])]
+        dbg = [x for x, f in sorted(OSFLOOR.items(), key=lambda kv: V(kv[0])) if ge(ver, f["tvOS"])]
+        p["build"] = {"ARCHS": "arm64e" if arch == "arm64e" else "arm64", "theos_TARGET": "appletv:clang:latest:%s" % ver,
+                      "deb_Architecture": "appletvos-arm64e" if arch == "arm64e" else "appletvos-arm64", "scheme": "rootful (palera1n)",
+                      "xcode_deployment_ok_14plus": ok or "none of Xcode 14+ — use Xcode <= 13.4.1", "xcode_debug_documented": dbg[-1] if dbg else None}
+        R("PLAT-TVOS"); R("DEPLOY-RANGE-XCODE14PLUS"); R("TOOL-ONDEVICE-DEBUG")
+        if arch == "arm64e": R("ARCH-ARM64E")
+    elif fam == "Apple Watch":
+        target = {"armv7k": "watchos-armv7k", "arm64_32": "watchos-arm64-32"}.get(arch)
+        ok = [x for x, rg in XC_DEP_OS("watchOS") if rg and ge(ver, rg[0])]
+        p["build"] = {"ARCHS": arch, "theos_TARGET": "watchos:clang:latest:%s" % ver,
+                      "deb_Architecture": target or "none defined (no Procursus/Theos watchOS target for %s)" % arch,
+                      "xcode_deployment_ok_14plus": ok or "none of Xcode 14+ — use Xcode <= 13.4.1", "status": "research-only: no mainstream public watchOS jailbreak in the matrix"}
+        R("PLAT-WATCHOS"); R("DEPLOY-RANGE-XCODE14PLUS")
+    elif fam == "HomePod":
+        p["build"] = {"ARCHS": arch, "sdk": "none public; CLI binaries against iPhoneOS/AppleTVOS SDK ABI", "deb_Architecture": "none defined"}; R("PLAT-AUDIOOS")
+    elif fam == "iBridge":
+        p["build"] = {"ARCHS": "arm64", "sdk": "iPhoneOS SDK with --target=arm64-apple-bridgeos%s" % V(ver)[0], "deb_Architecture": "bridgeos-arm64", "scheme": "rootful (palera1n)"}; R("PLAT-BRIDGEOS")
+    p["rules"] = sorted(set(p["rules"]))
+    return p
+
+def XC_DEP_OS(osn):
+    return [(r["Xcode Version"].replace("Xcode", "").replace("*", "").strip(), dep_range(r, osn)) for r in SUP]
+
+other_profiles, other_by_device = {}, {}
+for r in M:
+    fam = r["family"]
+    if fam not in ("Apple TV", "Apple Watch", "HomePod", "iBridge") or not r.get("version"): continue
+    arch = (r.get("arch") or "").split(".")[0].replace("armv8", "arm64")
+    m = re.match(r"[0-9.]+", r["version"])
+    if not m: continue
+    dev = r["device"]
+    key = "%s|%s|%s|%s" % (fam, dev if fam == "Apple TV" and r["os"] == "Apple TV Software" else r["os"], arch, m.group(0))
+    if key not in other_profiles: other_profiles[key] = other_profile(fam, dev, arch, r["os"], m.group(0))
+    other_by_device.setdefault(dev, {"name": r["device_name"], "family": fam, "soc": r.get("soc"), "arch": arch, "os": r["os"], "versions": {}})["versions"][r["version"] + (" (" + r["build"] + ")" if r.get("build") else "")] = key
+json.dump(other_profiles, open(os.path.join(HERE, "dev_profiles_other_platforms.json"), "w"), indent=1)
+json.dump(other_by_device, open(os.path.join(HERE, "dev_platform_by_device_other.json"), "w"), indent=1)
+print("other platforms: profiles", len(other_profiles), "devices", len(other_by_device))
 FAM = {"iPhone", "iPad", "iPod touch"}
 profiles, by_device = {}, {}
 for r in M:
@@ -250,6 +307,8 @@ out += ["", "## Known gaps (not yet sourced)", "",
         "- SnowBoard releases before the current 2.x (for iOS below 13) are not archived; the current package supports iOS 13.0–26.0.",
         "- Apple's support table starts at Xcode 14; deployment floors for Xcode 4.5–13 come from their release notes where stated (4.5: iOS 4.3; 5.0.1 arm64: 5.1.1; 9: no 32-bit slice at iOS 11).",
         "- Dopamine's README (current main) lists arm64 support for iOS 15–18.7.1; older Dopamine releases were A12+ only. Check the release you install.",
-        "- tvOS, watchOS, audioOS (Apple TV, Watch, HomePod) profiles are not generated yet; this layer covers iPhone, iPad and iPod touch.", ""]
+        "- Apple TV 2/3 package architecture `iphoneos-arm` is inferred from their iOS userland; no captured source states it.",
+        "- Apple Watch models that AppleDB lists as arm64e have no Procursus/Theos watchOS package target for that architecture.",
+        "- HomePod (audioOS) has no public SDK or package architecture; only CLI binaries built against the iOS/tvOS ABI.", ""]
 open(os.path.join(HERE, "DEV_PLATFORM.md"), "w").write("\n".join(out))
 print("DEV_PLATFORM.md written")

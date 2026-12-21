@@ -1,0 +1,86 @@
+Source: https://theapplewiki.com/wiki/A5
+Revision: 352818 (2026-12-01T01:46:09Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+{{Infobox chip
+ | name            = Apple A5
+ | image           = Apple A5 Chip.jpg
+ | purpose         = [[Application Processor]]
+ | designer        = Apple
+ | manufacturer    = [[Samsung]]
+ | clock_speed     = 1.0 GHz (underclocked to 800 MHz in [[iPhone 4s]] and [[iPod touch (5th generation)]])
+ | instruction_set = [[ARMv7]]
+ | core_design     = {{plainlist|
+* [[iPad 2]]: 2 × 45 nm [[w:ARM Cortex-A9|Cortex-A9]]
+* iPad2,4, [[Apple TV (3rd generation)]]: 1 × 32 nm Cortex-A9
+* Others: 2 × 32 nm Cortex-A9
+}}
+ | cache           = {{plainlist|
+* L1: 32 KiB (instructions), 32 KiB (data)
+* L2: 1 MiB
+}}
+ | memory          = 512 MiB LPDDR2-800
+ | gpu             = 2 × [[w:PowerVR|PowerVR]] SGX543, 200 MHz
+}}
+
+The '''Apple A5''' (Samsung S5L8940 series) is a [[wikipedia:system on a chip|system on a chip]] developed by Apple's in-house chip design department. It is a major improvement over [[A4]], upgrading to dual [[w:ARM Cortex-A9|Cortex-A9]] CPU cores and dual [[w:PowerVR|PowerVR]] SGX543 GPU cores.
+
+The original variant of this SoC is the S5L8940. The H4P CPU clock speed is natively 1.0 GHz, but is underclocked to 800 MHz in the [[iPhone 4s]].
+
+Later, the S5L8942 was developed as a revised version; the most notable difference is a switch to a 32 nm manufacturing process, as opposed to 45 nm. The software architecture of the S5L8942 as reported by "hostinfo" is armv7f. In the [[Apple TV (3rd generation)]], one of the two CPU cores is disabled, likely as a result of [[w:Chip binning|binning]] chips where one of the two cores was defective.
+
+The S5L8947 is a subsequent variant; like the S5L8942, it is another 32 nm variant. It has one core, and does not use a [[w:Package on a package|package-on-package]] configuration for RAM like its counterparts, giving it a smaller footprint.<ref name="chipworks" />
+
+== Devices ==
+=== S5L8940 ===
+* [[iPad 2]] (iPad2,1; iPad2,2; iPad2,3)
+* [[iPhone 4S]]
+
+=== S5L8942 ===
+[[File:Apple-A5-APL2498.jpg|thumb|S5L9842]]
+
+* [[Apple TV (3rd generation)]] (AppleTV3,1); one core disabled
+* [[iPad 2]] (iPad2,4)
+* [[iPad mini]]
+* [[iPod touch (5th generation)]]
+
+=== S5L8947 ===
+[[File:Apple-A5-APL7498.jpg|thumb|S5L9847]]
+
+* [[Apple TV (3rd generation)]] (AppleTV3,2)
+
+==GPU==
+
+The S5L8940 chipset has a 45nm dual core PowerVR SGX543MP2 GPU which is clocked at 200MHz. 
+
+== Device Tree Dump Information ==
+ Mach kernel version:
+ 	 Darwin Kernel Version 15.5.0: Mon Apr 18 16:44:05 PDT 2016; root:xnu-3248.50.21~4/RELEASE_ARM_S5L8942X
+ Kernel configured for up to 2 processors.
+ 2 processors are physically available.
+ 2 processors are logically available.
+ Processor type: armv7f (arm v7f)
+ Processors active: 0 1
+ Primary memory available: 502.98 megabytes
+ Default processor set: 131 tasks, 545 threads, 2 processors
+ Load average: 0.27, Mach factor: 1.72
+
+== Bootrom Exploits ==
+* [[checkm8]]
+
+== See Also ==
+* [[A5X]]
+
+== References ==
+<references>
+<ref name="chipworks">[https://web.archive.org/web/20150328182954/http://www.chipworks.com/en/technical-competitive-analysis/resources/blog/inside-the-latest-apple-a5-from-a-new-apple-tv/ Apple's TV surprise - a new A5 chip! | Chipworks Blog]</ref>
+</references>
+
+{{sequence
+ | prev = [[A4]]
+ | list = "A" Series [[Application Processor|SoCs]]
+ | curr = A5<br>[[A5X]]
+ | next = [[A6]]<br>[[A6X]]
+}}
+
+{{Navbox Apple Silicon}}

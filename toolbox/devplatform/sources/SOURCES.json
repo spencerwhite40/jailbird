@@ -5589,6 +5589,87 @@
   "bytes": 1002
  },
  {
+  "file": "theos-targets/appletv.mk",
+  "origin": "https://github.com/theos/theos/blob/1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7/makefiles/targets/Darwin/appletv.mk",
+  "retrieved": null,
+  "commit": "1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7 2026-12-20",
+  "kind": "doc",
+  "sha256": "7e1b92b00f7f963da2036a95858f9d72732b66bc279117e1dfdc119ed31d092b",
+  "bytes": 509
+ },
+ {
+  "file": "theos-targets/appletv_simulator.mk",
+  "origin": "https://github.com/theos/theos/blob/1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7/makefiles/targets/Darwin/appletv_simulator.mk",
+  "retrieved": null,
+  "commit": "1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7 2026-12-20",
+  "kind": "doc",
+  "sha256": "d50a10692dffa378a13b446db70edc27a854eea0130651e6aa5d6493c15802ea",
+  "bytes": 1271
+ },
+ {
+  "file": "theos-targets/iphone.mk",
+  "origin": "https://github.com/theos/theos/blob/1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7/makefiles/targets/Darwin/iphone.mk",
+  "retrieved": null,
+  "commit": "1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7 2026-12-20",
+  "kind": "doc",
+  "sha256": "1b151b229da4f667a12c6139a86f0f796d0de84ecddec82234c0d0ee5fed7598",
+  "bytes": 481
+ },
+ {
+  "file": "theos-targets/macosx.mk",
+  "origin": "https://github.com/theos/theos/blob/1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7/makefiles/targets/Darwin/macosx.mk",
+  "retrieved": null,
+  "commit": "1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7 2026-12-20",
+  "kind": "doc",
+  "sha256": "7ff8ee5e1218bd869eea798ae7d878b4ace394652d4e065bea9938d57809f6fa",
+  "bytes": 2114
+ },
+ {
+  "file": "theos-targets/native.mk",
+  "origin": "https://github.com/theos/theos/blob/1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7/makefiles/targets/Darwin/native.mk",
+  "retrieved": null,
+  "commit": "1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7 2026-12-20",
+  "kind": "doc",
+  "sha256": "b3639637f5a048b1f61fe21a9ba85e802a13512fbb657a1afcb5dbb9aab5d959",
+  "bytes": 68
+ },
+ {
+  "file": "theos-targets/simulator.mk",
+  "origin": "https://github.com/theos/theos/blob/1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7/makefiles/targets/Darwin/simulator.mk",
+  "retrieved": null,
+  "commit": "1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7 2026-12-20",
+  "kind": "doc",
+  "sha256": "516b0e38b96aa54aaf7a76d33d1f53d8ddb467e931954a74f38dfcb6f511a186",
+  "bytes": 2966
+ },
+ {
+  "file": "theos-targets/watchos.mk",
+  "origin": "https://github.com/theos/theos/blob/1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7/makefiles/targets/Darwin/watchos.mk",
+  "retrieved": null,
+  "commit": "1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7 2026-12-20",
+  "kind": "doc",
+  "sha256": "535a925fbf509b5d99c2731c2b1d8312127de17686397ee195665ee3b53ae229",
+  "bytes": 460
+ },
+ {
+  "file": "theos-targets/watchos_simulator.mk",
+  "origin": "https://github.com/theos/theos/blob/1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7/makefiles/targets/Darwin/watchos_simulator.mk",
+  "retrieved": null,
+  "commit": "1e1ddfb68715eb19bcdad30d3a7a058c40e7abd7 2026-12-20",
+  "kind": "doc",
+  "sha256": "a4646161d8b6b1b2ea4c58df3c2c6f128ae0acdc3d2dfcf5452c50cbf70aebc4",
+  "bytes": 1224
+ },
+ {
+  "file": "procursus/Makefile",
+  "origin": "https://github.com/ProcursusTeam/Procursus/blob/b6185221bf1ce3dda8b4baeee61e75e3f7c7d399/Makefile",
+  "retrieved": null,
+  "commit": "b6185221bf1ce3dda8b4baeee61e75e3f7c7d399 2026-05-30",
+  "kind": "doc",
+  "sha256": "c4e271ebc9a332f4789fc936d7f3bb3abe3d5f9499b07e65a87f49b05769e605",
+  "bytes": 84681
+ },
+ {
   "file": "theos-headers/substrate.h",
   "origin": "https://github.com/theos/headers/blob/f714f5cdd37dd11af2597d3b60c7e9fa1d09faf0/substrate.h",
   "retrieved": null,
@@ -7119,6 +7200,276 @@
   "bytes": 15084
  },
  {
+  "file": "theapplewiki/main/A10X.wiki",
+  "origin": "https://theapplewiki.com/wiki/A10X",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "1062b8452767afb043fc175501ea0676b08bbe5fc66e5679187acc9ad30e97ac",
+  "bytes": 1832
+ },
+ {
+  "file": "theapplewiki/main/A12.wiki",
+  "origin": "https://theapplewiki.com/wiki/A12",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "7ae2323dfd796195c1b2ac850b9d9c625cfd5f332aa4caa7acfe20315888c88b",
+  "bytes": 1583
+ },
+ {
+  "file": "theapplewiki/main/A5.wiki",
+  "origin": "https://theapplewiki.com/wiki/A5",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "de6e025ae436c6647d360ac8d225a293d992ccaf2d16dee2cad07d9bbaaa631a",
+  "bytes": 3452
+ },
+ {
+  "file": "theapplewiki/main/ARMv7k.wiki",
+  "origin": "https://theapplewiki.com/wiki/ARMv7k",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "0aedc9510ec1f687b8a89015bbee2458c99219096aa4175de9b1903e5dce4f28",
+  "bytes": 375
+ },
+ {
+  "file": "theapplewiki/main/Apple_TV.wiki",
+  "origin": "https://theapplewiki.com/wiki/Apple_TV",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "7d7fdb86febbb8a64220b93ed697ed5cf14381e3d989f9dfa885046d79a4912a",
+  "bytes": 7801
+ },
+ {
+  "file": "theapplewiki/main/Apple_TV_2nd_generation.wiki",
+  "origin": "https://theapplewiki.com/wiki/Apple_TV_(2nd_generation)",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "0e6268eba15a6d226165a72741ec8a9811d9d04cfcde14b01497a1b3473321a8",
+  "bytes": 6595
+ },
+ {
+  "file": "theapplewiki/main/Apple_TV_3rd_generation.wiki",
+  "origin": "https://theapplewiki.com/wiki/Apple_TV_(3rd_generation)",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "138cdcf34adace5c3a8c7a7837146ba5b3c3327775eb8b232313e40694ba052f",
+  "bytes": 3293
+ },
+ {
+  "file": "theapplewiki/main/Apple_TV_4K.wiki",
+  "origin": "https://theapplewiki.com/wiki/Apple_TV_4K",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "9c854925a6afee7493f937497a6c65d1aef57beb0ed9b3f133bf13f7fe33708e",
+  "bytes": 3129
+ },
+ {
+  "file": "theapplewiki/main/Apple_TV_HD.wiki",
+  "origin": "https://theapplewiki.com/wiki/Apple_TV_HD",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "7043dd41b0af913af7f79d16cbc9325e1c9f163d341f1b804cba4c4d168a39cc",
+  "bytes": 1117
+ },
+ {
+  "file": "theapplewiki/main/Apple_TV_Software.wiki",
+  "origin": "https://theapplewiki.com/wiki/Apple_TV_Software",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "fa00388bf012106a0399140e0a0d38b5a154e962d64931923b3c552b4de85a32",
+  "bytes": 13675
+ },
+ {
+  "file": "theapplewiki/main/Apple_Watch_1st_generation.wiki",
+  "origin": "https://theapplewiki.com/wiki/Apple_Watch_(1st_generation)",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "a768276469e955e7dcafadaa8e5f6b18534f5e03ddc09e90969e60134daa475c",
+  "bytes": 3018
+ },
+ {
+  "file": "theapplewiki/main/AudioOS.wiki",
+  "origin": "https://theapplewiki.com/wiki/AudioOS",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "4691171ac1d85ce1fbe37d3d61c560c04a3dbeca965c3e14e4ffe14167ffdaa0",
+  "bytes": 2152
+ },
+ {
+  "file": "theapplewiki/main/BridgeOS.wiki",
+  "origin": "https://theapplewiki.com/wiki/BridgeOS",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "e35d751eaf0b771a5fc8bf180907291b6582ea212e7efeef7b6b69df461e79c0",
+  "bytes": 1427
+ },
+ {
+  "file": "theapplewiki/main/Checkra1n.wiki",
+  "origin": "https://theapplewiki.com/wiki/Checkra1n",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "320ea79348ea92a0d3a5738b81a581d227be5e3737970424586ccdb8e7b3cc70",
+  "bytes": 14764
+ },
+ {
+  "file": "theapplewiki/dev/Packaging.wiki",
+  "origin": "https://theapplewiki.com/wiki/Dev:Packaging",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "b2c6e4212afda52521c1a30783c46e020a51f19d7f853429cda84d66ca08685c",
+  "bytes": 12933
+ },
+ {
+  "file": "theapplewiki/main/Filesystem_private_var_jb.wiki",
+  "origin": "https://theapplewiki.com/wiki/Filesystem:/private/var/jb",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "0dbfb0ee9a9964cd0bea9b97c4368240a77b41caabc110507321e2b68dc52205",
+  "bytes": 435
+ },
+ {
+  "file": "theapplewiki/main/HomePod.wiki",
+  "origin": "https://theapplewiki.com/wiki/HomePod",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "dc6b7a52420a9d2844b293d4fe7322ac08592482beaea959b68f1e183ddbdeea",
+  "bytes": 1559
+ },
+ {
+  "file": "theapplewiki/main/HomePod_mini.wiki",
+  "origin": "https://theapplewiki.com/wiki/HomePod_mini",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "c080c2b26e5448d59b3abb748ba4d8059e48a5527fcbd3969fbfccf65ccf7bac",
+  "bytes": 1318
+ },
+ {
+  "file": "theapplewiki/main/Kernel.wiki",
+  "origin": "https://theapplewiki.com/wiki/Kernel",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "e2fc755f1cade805394e434e242ce566c77f7b662ba06c08ddaf2312d92531de",
+  "bytes": 493614
+ },
+ {
+  "file": "theapplewiki/main/List_of_Apple_Watches.wiki",
+  "origin": "https://theapplewiki.com/wiki/List_of_Apple_Watches",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "2d1e6976a7a30314dba05a9b2ac5fbee9f24a702567e1d1b25894214e1e75b48",
+  "bytes": 30359
+ },
+ {
+  "file": "theapplewiki/main/Palera1n.wiki",
+  "origin": "https://theapplewiki.com/wiki/Palera1n",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "c39fbed7c474b29fdf9f1676043548ed15179c4d769aec513203382eb4dd485e",
+  "bytes": 23975
+ },
+ {
+  "file": "theapplewiki/main/Procursus.wiki",
+  "origin": "https://theapplewiki.com/wiki/Procursus",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "79daf86f5b30550907290682c0332ba6ef20f3f5a2b0e0b49764edeaa2c0e354",
+  "bytes": 2740
+ },
+ {
+  "file": "theapplewiki/main/PwnageTool.wiki",
+  "origin": "https://theapplewiki.com/wiki/PwnageTool",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "1c961fd86ce7d0a7fdba1b96d460de60ede2a65daaa4c5629479185f6d1386ee",
+  "bytes": 7760
+ },
+ {
+  "file": "theapplewiki/main/S1.wiki",
+  "origin": "https://theapplewiki.com/wiki/S1",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "b547e78e5fb3ce0e55dfbd3bb8da787f63052b5a76328c378409087d247755bf",
+  "bytes": 465
+ },
+ {
+  "file": "theapplewiki/main/Seas0nPass.wiki",
+  "origin": "https://theapplewiki.com/wiki/Seas0nPass",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "93045dfcf488a15ae310fbdcc974920c093d6ccb8dd450c19e8644f095c1f6c0",
+  "bytes": 1987
+ },
+ {
+  "file": "theapplewiki/main/T2.wiki",
+  "origin": "https://theapplewiki.com/wiki/T2",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "2bb0f837e485b29104e54a8ec164cc6b18ae01f7f065c989b90ddbff6d4d2e31",
+  "bytes": 10441
+ },
+ {
+  "file": "theapplewiki/main/T8006.wiki",
+  "origin": "https://theapplewiki.com/wiki/T8006",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "d383091d2d569ebeca5f550ae702f6999d8f82a00d02316b2b13b90c97eda79d",
+  "bytes": 997
+ },
+ {
+  "file": "theapplewiki/main/T8301.wiki",
+  "origin": "https://theapplewiki.com/wiki/T8301",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "a2b1a55231d57ccb2d7427967b94f6a3589b76affd12b9053ab2379e36f9f68c",
+  "bytes": 904
+ },
+ {
+  "file": "theapplewiki/main/TvOS.wiki",
+  "origin": "https://theapplewiki.com/wiki/TvOS",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "e7a619d1ac90f180e960d2f6f507b44f4f1c32f3125d2e5e2ec8f49ec78b096a",
+  "bytes": 2737
+ },
+ {
+  "file": "theapplewiki/main/WatchOS.wiki",
+  "origin": "https://theapplewiki.com/wiki/WatchOS",
+  "retrieved": "2026-12-21T05:18:28.673Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "eb86ce516b2931867a752f063fe78be16c8e752709c65c7b1ad2ccbcceb7b928",
+  "bytes": 1782
+ },
+ {
   "file": "theme-engines/anemone-repo-Packages.txt",
   "origin": "https://github.com/AnemoneTeam/anemone",
   "retrieved": null,
@@ -7180,15 +7531,6 @@
   "kind": "data",
   "sha256": "671c86c5666741648fb072303e4e8a4ae3d64ee78bd50dc23554017dc5d58670",
   "bytes": 22371
- },
- {
-  "file": "secondary/swift-1.0-deployment-target.md",
-  "origin": "see file header",
-  "retrieved": null,
-  "commit": null,
-  "kind": "secondary",
-  "sha256": "11765ddb3aa9d69766923f8c684bbf4b250a0521e060f35972c3cd165d6d1a21",
-  "bytes": 690
  },
  {
   "file": "xcodereleases_xcode_releases.json",

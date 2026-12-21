@@ -1,0 +1,30 @@
+Source: https://theapplewiki.com/wiki/HomePod_mini
+Revision: 348462 (2026-10-13T14:00:21Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+[[File:HomePod_mini.png|thumb|right|220px|HomePod mini]]
+The '''HomePod mini''' was announced at Apple's [[Keynotes#2020|'Hi, Speed' event]] on {{date|2020|10|13}}. It was available for preorder on {{date|2020|11|06}} and was released on {{date|2020|11|16}}. It is a smart speaker that features [[AirPlay]] 2 and [[Siri]], as well as arrays of microphones and tweeters for 360&deg; audio. It runs a variant of tvOS, called [[audioOS]].
+
+It uses the board configuration B520AP and the model identifier is <code>AudioAccessory5,1</code>.
+
+== Application Processor ==
+This device uses the Apple [[T8006|S5]] system-on-a-chip, which is also found in other devices such as the [[Apple Watch Series 5]] and [[Apple Watch SE (1st generation)|Apple Watch SE]].
+
+== Specifications ==
+*'''Height:''' 3.3 inches (84.3 mm)
+*'''Width:''' 3.9 inches (97.9 mm)
+*'''Color:''' Space Gray, White, Orange, Yellow, Blue, Midnight
+*'''Weight:''' 345 grams (0.76 pounds)
+*'''Wi-Fi:''' 802.11n
+
+{{Sequence
+| list = [[List of HomePods|HomePod Models]]
+| next = [[HomePod mini 2]]
+| curr = HomePod mini
+}}
+
+{{Navbox Devices}}
+{{Navbox Devices}}
+
+[[Category:HomePod mini]]
+[[Category:HomePod mini (1st generation)]]

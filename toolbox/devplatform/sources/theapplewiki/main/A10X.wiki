@@ -1,0 +1,56 @@
+Source: https://theapplewiki.com/wiki/A10X
+Revision: 352823 (2026-12-01T01:46:09Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+{{Infobox chip
+ | name            = Apple A10X
+ | image           = Apple A10X.jpg
+ | purpose         = [[Application Processor]]
+ | designer        = Apple
+ | manufacturer    = [[w:TSMC|TSMC]]
+ | clock_speed     = {{plainlist|
+* P-core: 2.38 GHz
+* E-core: 1.30 GHz
+}}
+ | instruction_set = [[ARMv8|ARMv8.1-A]]
+ | core_design     = {{plainlist|
+* P-core: 3 × 10 nm "Hurricane"
+* E-core: 3 × 10 nm "Zephyr"
+}}
+ | cache           = {{plainlist|
+* P-core L1: 64 KiB (instructions), 64 KiB (data)
+* P-cluster L2: 8 MiB
+* E-core L1: 32 KiB (instructions), 32 KiB (data)
+* E-cluster L2: 1 MiB
+}}
+ | memory          = 4 GiB LPDDR4-3200 (3 GiB in [[Apple TV 4K]])
+ | gpu             = 12 × [[w:PowerVR|PowerVR]] GT7600 Plus ("G9"), 1.0 GHz
+}}
+
+The '''Apple A10X Fusion''' (T8011) is an upgraded variant of the [[A10|A10 Fusion]]. Compared to the A10, it is die-shrunk from 16 nm to 10 nm, and adds one extra of each CPU core type, with minor increases in clock speed. It doubles the number of GPU cores, and is the first Apple [[w:system on a chip|system on a chip]] to have a GPU reaching 1.0 GHz. It includes 4 GiB RAM, except in the [[Apple TV 4K]], which uses 3 GiB. As with other "X" variants, it uses a doubled 128-bit memory bus width.
+
+The part number is <code>APL1071</code>.
+
+== Devices ==
+* [[Apple TV 4K]]
+* [[iPad Pro (10.5-inch)]]
+* [[iPad Pro (12.9-inch) (2nd generation)]]
+
+==Bootrom Exploits==
+* [[checkm8]]
+
+== See Also ==
+* [[A10]]
+
+== References ==
+* [[wikipedia:Apple A10X|Wikipedia]]
+
+{{sequence
+ | prev = [[A9]]<br>[[A9X]]
+ | list = "A" Series [[Application Processor|SoCs]]
+ | curr = [[A10|A10 Fusion]]<br>A10X Fusion
+ | next = [[A11|A11 Bionic]]
+}}
+
+{{stub|hardware}}
+{{Navbox Apple Silicon}}

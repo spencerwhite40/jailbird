@@ -1,0 +1,50 @@
+Source: https://theapplewiki.com/wiki/TvOS
+Revision: 351285 (2026-11-07T23:42:09Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+{{lowercase}}
+{{Infobox OS
+ | title                  = tvOS
+ | logo                   = [[File:tvOS Logo.svg|x40px]]
+ | caption                = 
+ | developer              = [[wikipedia:Apple Inc.|Apple Inc.]]
+ | programmed in          = {{plainlist|
+* [[wikipedia:ARM architecture|ARM assembly]]
+* [[wikipedia:C (programming language)|C]]
+* [[wikipedia:C++|C++]]
+* [[wikipedia:Objective-C|Objective-C]]
+* [[wikipedia:Swift (programming language)|Swift]]
+}}
+ | family                 = [[iOS]]-based ([[wikipedia:Unix-like|Unix-like]])
+ | working state          = Current
+ | source model           = Closed source
+ | released               = {{Start date and age|2015|10|29|df=yes}}
+ | latest release version = {{replace|{{Latest firmware|tvOS}}|<hr|<br}}
+ | latest preview version = {{replace|{{Latest beta firmware|tvOS}}|<hr|<br}}
+ | update model           = {{plainlist|
+* [[iTunes]]
+* [[OTA Updates]]
+}}
+ | package manager        = [[Filesystem:/Applications/AppStore.app|App Store]]
+ | supported platforms    = [[List of Apple TVs#Apple TV HD|Apple TV HD]] and later
+ | kernel type            = [[wikipedia:Hybrid kernel|Hybrid]] ([[Kernel|XNU]])
+ | ui                     = [[Filesystem:/System/Library/CoreServices/PineBoard.app|PineBoard]]
+ | license                = [http://www.apple.com/legal/sla/ Proprietary]
+ | website                = {{URL|http://www.apple.com/tvos}}
+}}
+'''tvOS''' is the operating system that is used on the [[Apple TV]], as of the [[Apple TV HD]] and newer. It's a forked version of [[iOS]]. The first version released was stylized and marketed as tvOS 9.0, which was based on iOS 9.1.
+
+== Research ==
+Since the first public version of tvOS, Apple provides a complete filesystem image in the form of an OTA update. This allows people to reconstruct the entire system partition along with all binaries, in order to perform static analysis on them. 
+
+Additionally, Apple has not actually fixed any bugs from Pangu's iOS 9.0.x jailbreak in iOS 9.1 aside from the kernel exploit (CVE-2015-6974). Because of this, Pangu9 could be modified (notably, exploiting a different kernel vulnerability) to jailbreak tvOS 9.0.
+
+An overview analysis of tvOS OTA updates can be found in http://newosxbook.com/articles/OTA3.html.
+
+
+The Yalu Jailbreak has been ported to support tvOS versions 10.0-10.1. q.v. http://newosxbook.com/forum/viewtopic.php?f=11&t=16820&p=18268#p18268 {{webarchive|url=https://web.archive.org/web/20170308055444/http://newosxbook.com/forum/viewtopic.php?f=11&t=16820&p=18268#p18268 |date=1488952484 }}
+
+[[Category:Firmware]]
+[[Category:TvOS]]
+
+{{Navbox Operating Systems}}

@@ -1,0 +1,97 @@
+Source: https://theapplewiki.com/wiki/Apple_TV
+Revision: 348805 (2026-10-16T17:50:34Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+{{first gen|Apple TV}}
+[[File:AppleTv1g.jpg|thumb|200px|Apple TV (1st generation)]]
+The '''Apple TV (1st generation)''' was announced on {{date|2006|09|12}}, and was made available for purchase on {{date|2007|03|21}}. The model identifier is <code>AppleTV1,1</code> and the board identifier is <code>Mac-F4228DC8</code>.
+
+It was first announced under the name '''iTV''' at the {{date|2006|09}} [[Keynote#2006|"It's Showtime"]] keynote, before being reintroduced as '''Apple TV''' at the [[Keynote#2007|Macworld 2007]] keynote, alongside the [[iPhone (1st generation)|iPhone]]. It is speculated that British broadcaster [[wikipedia:ITV plc|ITV plc]] requested the product name be changed to avoid confusion.
+
+The Apple TV runs the [[Front Row]] [[w:10-foot user interface|"10-foot"]] media center software, originally introduced with the [[iMac G5 (iSight 20")]]. As with the iMac, the device includes the [[Apple Remote]] infrared remote control, but unlike running Front Row on a Mac, the remote is the only supported input method. It features a USB port, but it is documented as only "for service and diagnostics", and does not function when booted into the operating system.
+
+Around {{date|2018|05|25}}, authorizing a first-generation Apple TV to stream or download [[FairPlay]]-encrypted content from the [[iTunes Store]] was broken.<ref>https://lowendmac.com/2018/appletv-1st-generation-apples-improper-abandonment-and-what-to-do/</ref> Additionally, changes to the YouTube API render the YouTube feature broken.{{when}} As such, an Apple TV can only be used to play unencrypted files stored on a local computer running [[iTunes]], or boot an alternative operating system.
+
+== Application Processor ==
+The Apple TV (1st generation) is an [[Intel]] [[wikipedia:x86|x86]]-based PC, based on a 1 GHz "Crofton" [[wikipedia:Pentium M|Pentium M]] processor with spec number [https://www.cpu-world.com/sspec/SL/SL9YN.html SL9YN] {{webarchive|url=https://web.archive.org/web/20101102175658/http://www.cpu-world.com/sspec/SL/SL9YN.html |date=1288720618 }}.<ref name="cpu">http://www.appleinsider.com/articles/07/01/16/intel_confirms_low_voltage_small_form_factor_chip_in_apple_tv</ref> It is based on a 90 nm process, placing it in the same Intel generation as [[wikipedia:List of Intel Pentium M processors#"Dothan" (90 nm)|"Dothan"]]. While the processor is known to have a front-side bus of 400 MHz, Intel confirms that it is underclocked to 350 MHz in the Apple TV.<ref name="cpu" />
+
+The Intel CPU is paired with an [[wikipedia:GeForce 7 series#GeForce Go 7 series|Nvidia GeForce Go 7300]] GPU, a 90 nm chip running over a PCIe x16 bus. The GPU is paired with 64 MiB of [[w:Video random-access memory|video RAM]]; some units have been found to have 128 MiB from factory.<ref name="vram" /> Their functions, and those of other components, are integrated through the Intel [[wikipedia:List of Intel chipsets#9xx chipsets and 3/4 Series chipsets|945GUX]] "Lakeport-G" northbridge and [[wikipedia:I/O Controller Hub#ICH7|801GUX]] ICH7 southbridge.
+
+The Apple TV (1st generation) hardware is unique, as its [[List of Apple TVs|successors]] are based on an [[ARM]] platform, and run a variant of [[iOS]].
+
+== Specifications ==
+[[File:Apple TV. 1st generation-2290.jpg|thumb|Rear I/O]]
+
+* '''Color:''' Silver/White
+* '''Size:'''
+** '''Device:''' 1.1 inches (28 mm) (height) × 7.7 inches (197 mm) (width) × 7.7 inches (197 mm) (depth)
+* '''Weight:'''
+** '''Device:''' 2.4 pounds (1.09 kg)
+* '''Power Supply Specs:'''
+** '''Current:''' 7.2 Amps
+** '''Power:''' 48 Wh
+** '''Voltage:''' 5 V
+* '''CPU Specs:'''
+** '''Core Design:''' [https://www.cpu-world.com/sspec/SL/SL9YN.html Intel "Crofton" Pentium M] × 1<ref name="cpu"/>
+** '''CPU Speed:''' 1 GHz
+* '''RAM:''' 256 MiB 400 MHz [[wikipedia:DDR2 SDRAM|DDR2]] [[wikipedia:Synchronous dynamic random-access memory|SDRAM]]
+* '''GPU:''' [https://www.techpowerup.com/gpu-specs/geforce-go-7300.c1579 Nvidia GeForce Go 7300] (G72B)
+** '''Core Design:''' [[wikipedia:GeForce 7 series|GeForce 7 series]] [[wikipedia:Curie (microarchitecture)|"Curie"]]
+** '''VRAM:''' 128 MiB or 64 MiB [[wikipedia:GDDR3|GDDR3]] SDRAM<ref group="note" name="vram">In early revisions, the device features 128 MiB VRAM. Later{{when}} revisions reduce this to 64 MiB.</ref><ref name="vram">https://github.com/DistroHopper39B/NTATV/issues/18#issuecomment-2843834511</ref>
+* '''Storage:''' 40GB or 160GB 2.5" [[wikipedia:Parallel ATA#44-pin variant|IDE]] hard drive
+* '''Wireless:'''
+** '''Wi-Fi:''' [[wikipedia:IEEE 802.11n|802.11n]] Wi‑Fi 4 with MIMO; simultaneous dual band (2.4GHz and 5GHz)
+* '''Connectors:'''
+** [[wikipedia:IEC 60320#C7/C8 coupler|C7/C8 Power Input]]
+** [[wikipedia:USB#2.0|USB 2.0]]
+** [[wikipedia:HDMI|HDMI]] ([[wikipedia:Silicon Image|Silicon Image]] SiI1930CTU HDMI/[[wikipedia:High-bandwidth Digital Content Protection|HDCP]] transmitter)
+** [[wikipedia:RCA connector|RCA Component]] video out
+** RCA and [[wikipedia:TOSLINK|TOSLINK]] optical audio out ([[wikipedia:Realtek|Realtek]] ALC885 [[wikipedia:Audio codec|codec]])
+** [[wikipedia:Ethernet over twisted pair|10/100BASE-T Ethernet]] (Realtek RTL8139 [[wikipedia:Network interface controller|NIC]])
+* '''Firmware:''' Modified build of [[wikipedia:Mac OS X Tiger|Mac OS X 10.4 Tiger]]
+** '''Initial firmware:''' 1.0
+** '''Last firmware:''' 3.0.2
+
+<references group="note" />
+
+== Operating System ==
+{{main|Apple TV Software}}
+
+The Apple TV runs modified builds of [[Mac OS X]] 10.4.7 Tiger that are significantly stripped down to only the necessary components to run Front Row.
+
+As Apple TV OS, and the EFI firmware of the device, do not implement thorough integrity checks, it is possible to boot alternative operating systems from a USB drive. Such an operating system can make modifications to Apple TV OS, or overwrite it with another operating system. Alternative operating systems include various [[w:List of software based on Kodi and XBMC|forks of XBMC]] (now [[w:Kodi (software)|Kodi]]), and some editions of Windows through [[NTATV]].
+
+== Internals ==
+{{gallery
+ | width=200
+ | height=200
+ | align=center
+ | File:Apple TV, 1st generation - opened-2961.jpg|Case opened - fully assembled internally
+ | File:Apple TV, 1st generation - mainboard-3471.jpg|Logic board - top view
+ | File:Apple TV, 1st generation - mainboard-3472.jpg|Logic board - bottom view (with 128 MiB VRAM)
+ | File:Apple TV, 1st generation - Amphenol WiFi antennas-3121.jpg|Wi-Fi antenna assembly - top view
+ | File:Apple TV, 1st generation - Amphenol WiFi antennas-3122.jpg|Wi-Fi antenna assembly - side view
+ | File:Apple TV, 1st generation - Delta Electronics BFB0605LB cooling fan-3152.jpg|Delta Electronics cooling fan
+ | File:Apple TV, 1st generation - Delta Electronics ADP-36BF switching power supply-3166.jpg|Delta Electronics ADP-36BF switching power supply
+ | File:Apple TV, 1st generation - mainboard - Intel L834B728-3205.jpg|Intel Pentium M CPU (SL9YN)
+ | File:Apple TV, 1st generation - mainboard - Intel QG89245GUXL-3203.jpg|Intel 82945GUXL northbridge (SL9T5)
+ | File:Apple TV, 1st generation - mainboard - Intel PC82801GUX-3207.jpg|Intel 82801GUX (ICH7) southbridge (SL9U9)
+ | File:Apple TV, 1st generation - mainboard - Nvidia GF-G07300T-N-A3-3206.jpg|Nvidia GeForce Go 7300 GPU (GF-G07300TN-A3-3206)
+}}
+
+== External Links ==
+* [https://web.archive.org/web/20100827140050/http://www.apple.com/appletv/ Apple TV (1st generation) website (archived)]
+
+== References ==
+<references />
+
+{{Sequence
+| list = [[List of Apple TVs|Apple TV Models]]
+| curr = Apple TV
+| next = [[Apple TV (2nd generation)]]
+}}
+
+{{Navbox Devices}}
+
+[[Category:Apple TV]]
+[[Category:Apple TV (1st generation)]]

@@ -14,17 +14,17 @@ The literal documentation behind every rule in `../RULES.md`. Stored whole (DocC
 | `libroot/` | 2 | https://github.com/opa334/libroot |
 | `package-managers/` | 1 | project.pbxproj of Sileo and Zebra |
 | `palera1n/` | 2 | https://github.com/palera1n/palera1n |
-| `procursus/` | 2 | https://github.com/ProcursusTeam/Procursus |
+| `procursus/` | 3 | https://github.com/ProcursusTeam/Procursus |
 | `roothide/` | 6 | https://github.com/roothide/Developer |
-| `secondary/` | 1 | see file header |
 | `sileo/` | 1 | https://github.com/Sileo/Sileo |
 | `swift/` | 13 | https://github.com/apple/swift |
 | `swift.org/` | 4 | https://www.swift.org/blog/abi-stability-and-more/ |
-| `theapplewiki/` | 472 | https://theapplewiki.com |
+| `theapplewiki/` | 502 | https://theapplewiki.com |
 | `theme-engines/` | 7 | https://github.com/AnemoneTeam/anemone |
 | `theos-headers/` | 2 | https://github.com/theos/headers |
+| `theos-targets/` | 8 | https://github.com/theos/theos |
 | `theos.dev/` | 31 | https://github.com/theos/theos.dev |
 | `xcodereleases_xcode_releases.json/` | 1 | https://github.com/xcodereleases/data |
 | `zebra/` | 1 | https://github.com/zbrateam/Zebra |
 
-Total: 800 files, 6.3 MB.
+Total: 838 files, 7.1 MB.

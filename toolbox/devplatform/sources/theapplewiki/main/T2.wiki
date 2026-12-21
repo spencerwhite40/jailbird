@@ -1,0 +1,264 @@
+Source: https://theapplewiki.com/wiki/T2
+Revision: 352683 (2026-12-01T00:49:12Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+{{for|the team named after the chip|t8012 checkm8}}
+
+'''T8012''', also just known as the '''T2''' is the CPU introduced in the [[J137AP|second-generation iBridge processor]], the processor found on the iMac Pro, and used on all subsequent T2 enabled Mac products.
+
+== Enabled Mac Products ==
+<ref>https://github.com/libimobiledevice/libirecovery/blob/master/src/libirecovery.c</ref><ref>https://dortania.github.io/OpenCore-Post-Install/universal/security/applesecureboot.html</ref>
+
+{| class="wikitable"
+! [[iBridge]] Product ID
+! Board ID
+! Board Minor
+! Description (Product ID)
+! [[checkm8]]/[[blackbird Exploit|blackbird]] confirmed
+! Model name
+! First Release
+! Last Release
+|-
+| iBridge2,1
+| J137AP
+| 0x0A
+| Apple T2 iMacPro1,1 (j137)
+| {{yes}}
+| iMac Pro (2017)
+| [[Keys:Pyramid 15P254 (iBridge2,1)|2.0 (15P254)]]
+| {{Latest firmware|iBridge2,1}}
+|-
+| iBridge2,3
+| J680AP
+| 0x0B
+| Apple T2 MacBookPro15,1 (j680)
+| {{yes}}
+| MacBook Pro (15-inch, 2018/2019)
+| [[Keys:LoboGoatHWBridge 15P6613 (iBridge2,3)|2.4.1 (15P6613)]]
+| {{Latest firmware|iBridge2,3}}
+|-
+| iBridge2,4
+| J132AP
+| 0x0C
+| Apple T2 MacBookPro15,2 (j132)
+| {{yes}}
+| MacBook Pro (13-inch, 2018/2019, Four Thunderbolt 3 ports)
+| [[Keys:LoboGoatHWBridge 15P6613 (iBridge2,4)|2.4.1 (15P6613)]]
+| {{Latest firmware|iBridge2,4}}
+|-
+| iBridge2,5
+| J174AP
+| 0x0E
+| Apple T2 Macmini8,1 (j174)
+| {{yes}}
+| Mac Mini (2018)
+| [[Keys:bridgeOSLibertyHW 16P554 (iBridge2,5)|3.0 (16P554)]]
+| {{Latest firmware|iBridge2,5}}
+|-
+| iBridge2,6
+| J160AP
+| 0x0F
+| Apple T2 MacPro7,1 (j160)
+| {{yes}}
+| Mac Pro (2019)
+| [[Keys:bridgeOSJazz 17P572 (iBridge2,6)|4.0 (17P572)]]
+| {{Latest firmware|iBridge2,6}}
+|-
+| iBridge2,7
+| J780AP
+| 0x07
+| Apple T2 MacBookPro15,3 (j780)
+| {{yes}}
+| MacBook Pro (15-inch, 2018/2019)
+| [[Keys:bridgeOSLibertyBHWTwo 16P2088 (iBridge2,7)|3.1 (16P2088)]]
+| {{Latest firmware|iBridge2,7}}
+|-
+| iBridge2,8
+| J140kAP
+| 0x17
+| Apple T2 MacBookAir8,1 (j140k)
+| {{yes}}
+| MacBook Air (Retina, 13-inch, 2018)
+| [[Keys:bridgeOSLibertyBHW 16P1578 (iBridge2,8)|3.1 (16P1578)]]
+| {{Latest firmware|iBridge2,8}}
+|-
+| iBridge2,10
+| J213AP
+| 0x18
+| Apple T2 MacBookPro15,4 (j213)
+| {{yes}}
+| MacBook Pro (13-inch, 2019, Two Thunderbolt 3 ports)
+| [[Keys:bridgeOSLibertyFHW 16P5601 (iBridge2,10)|3.5 (16P5601)]]
+| {{Latest firmware|iBridge2,10}}
+|-
+| iBridge2,11
+| J230AP
+| 0x1F
+| ?
+| {{Yes}}
+| colspan="4" {{n/a}}
+|-
+| iBridge2,12
+| J140aAP
+| 0x37
+| Apple T2 MacBookAir8,2 (j140a)
+| {{yes}}
+| MacBook Air (Retina, 13-inch, 2019)
+| [[Keys:bridgeOSLibertyFHW 16P5601 (iBridge2,12)|3.5 (16P5601)]]
+| {{Latest firmware|iBridge2,12}}
+|-
+| iBridge2,13
+| J214AP
+| 0x1E
+| ?
+| {{Yes}}
+| colspan="4" {{n/a}}
+|-
+| iBridge2,14
+| J152fAP
+| 0x3A
+| Apple T2 MacBookPro16,1 (j152f)
+| {{yes}}
+| MacBook Pro (16-inch, 2019)
+| [[Keys:bridgeOSJazzBHW 17P1583 (iBridge2,14)|4.1 (17P1583)]]
+| {{Latest firmware|iBridge2,14}}
+|-
+| iBridge2,15
+| J230kAP
+| 0x3F
+| Apple T2 MacBookAir9,1 (j230k)
+| {{yes}}
+| MacBook Air (Retina, 13-inch, 2020)
+| [[Keys:bridgeOSJazzDHW 17P3561 (iBridge2,15)|4.3 (17P3561)]]
+| {{Latest firmware|iBridge2,15}}
+|-
+| iBridge2,16
+| J214kAP
+| 0x3E
+| Apple T2 MacBookPro16,2 (j214k)
+| {{Yes}}
+| MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports)
+| [[Keys:bridgeOSJazzEHW 17P4534 (iBridge2,16)|4.4 (17P4534)]]
+| {{Latest firmware|iBridge2,16}}
+|-
+| iBridge2,19
+| J185AP
+| 0x22
+| Apple T2 iMac20,1 (j185)
+| {{Yes}}
+| rowspan="2" | iMac (Retina 5K, 27-inch, 2020)
+| [[Keys:bridgeOSJazzGHW 17P6604 (iBridge2,19)|4.6 (17P6604)]]
+| {{Latest firmware|iBridge2,19}}
+|-
+| iBridge2,20
+| J185fAP
+| 0x23
+| Apple T2 iMac20,2 (j185f)
+| {{Yes}}
+| [[Keys:bridgeOSJazzGHW 17P6604 (iBridge2,20)|4.6 (17P6604)]]
+| {{Latest firmware|iBridge2,20}}
+|-
+| iBridge2,21
+| J223AP
+| 0x3B
+| Apple T2 MacBookPro16,3 (j223)
+| {{Yes}}
+| MacBook Pro (13-inch, 2020, Two Thunderbolt 3 ports)
+| [[Keys:bridgeOSJazzEHW 17P4538 (iBridge2,21)|4.4 (17P4538)]]
+| {{Latest firmware|iBridge2,21}}
+|-
+| iBridge2,22
+| J215AP
+| 0x38
+| Apple T2 MacBookPro16,4 (j215)
+| {{Yes}}
+| MacBook Pro (16-inch, 2019)
+| [[Keys:bridgeOSJazzFHW 17P5566 (iBridge2,22)|4.5 (17P5566)]]
+| {{Latest firmware|iBridge2,22}}
+|}
+
+==T2 Recovery USB Device ID==
+During the restore process, the T2 presents as a [[Restore Mode]] <code>com.apple.recoveryd</code> service, but uses the USB product ID of <code>0x8086</code> ([https://usb-ids.gowdy.us/read/UD/8086 owned by Intel]) instead of the iPhone's <code>0x1290-0x12AF</code>.[https://github.com/libimobiledevice/usbmuxd/blob/master/udev/39-usbmuxd.rules.in]
+
+==Bootrom Exploits==
+The T8012 uses Bootrom version 3401.0.0.1.16 which is vulnerable to [[checkm8]].  A fork of [[checkm8]] with support for the t2 exists at [https://github.com/h0m3us3r/ipwndfu h0m3us3r] and a checkra1n with T2 tutorial is at [https://blog.t8012.dev/t2-checkra1n-guide/ t8012 blog] {{webarchive|url=https://web.archive.org/web/20201013211149/https://blog.t8012.dev/t2-checkra1n-guide/ |date=1602623509 }}.  The adaption of checkm8 was performed by the [[t8012 checkm8]] group by brute forcing the various locations from ROM.  The copyright string reads <code>SecureROM for t8012si, Copyright 2007-2016, Apple Inc</code>, for version 3401.0.0.1.16.
+
+* [https://twitter.com/axi0mX/status/1182915286858522624 axi0mX T2 support tweet]
+* [https://twitter.com/qwertyoruiopz/status/1237400943047704576?s=21 quertyoruiop's early checkra1n previews]
+
+Similar to iPhones, iPads, and iPods, iBridge firmware bundles come in IPSW form. Build train codenames are appended with "Bridge" to distinguish them from macOS firmwares, and the disk image files inside have labels that are appended with "UniversalBridgeOS." They can only be restored to if the Mac is in [[DFU mode]].
+
+=== The T2 Secure Enclave Processor (SEP) ===
+
+The T2 is based on the A10 silicon design and therefore has a [[A10]] SEP.  The A10 SEP is a ARM Cortex-A7 32bit CPU.  The T2 Secure Enclave is vulnerable to the same exploit Pangu presented at MOSEC named [[blackbird Exploit|blackbird]].
+
+The T2 SEP is responsible for acting as a secure store for symmetric secrets (tokens) as well as asymmetric credentials that can be generated and wrapped by the SEP.  The SEP plays a key role in disk encryption.
+
+== Entering DFU Mode ==
+The T2 models can be restored via a USB 3 or Thunderbolt cable using [https://apps.apple.com/us/app/apple-configurator-2/id1037126344?mt=12 Apple Configurator] or Finder (in macOS Sonoma or later).<ref>https://support.apple.com/en-us/108900</ref>
+
+=== iMac Pro (2017), Mac mini (2018), Mac Pro (2019), and iMac (Retina 5K, 27-inch, 2020) ===
+
+# Completely power off the Mac; disconnect it from external power.
+# Attach one end of a Thunderbolt cable to the correct Thunderbolt port on the Mac.
+#* iMac Pro and iMac (2020): The Thunderbolt port that is located next to the Ethernet port.
+#* Mac mini: The Thunderbolt port that is located next to the HDMI port.
+#* Mac Pro (2019, desktop): The Thunderbolt port that is located farthest away from the power button.
+#* Mac Pro (2019, rack): The Thunderbolt port that is located closest to the power button.
+# Connect the other end to any Thunderbolt or USB port on the host Mac (the device which will be used for restoring).
+# Hold down the power button on the back of the Mac for 3 seconds, while connecting the power cord.
+
+=== Intel-based MacBook Pro and MacBook Air from 2018 to 2020 ===
+
+# Completely power off the Mac; disconnect it from external power.
+# Attach one end of a Thunderbolt cable to the Thunderbolt port that is located on the left side, closest to the front.
+# Connect the other end to any Thunderbolt or USB port on the host Mac (the device which will be used for restoring).
+# Hold down the power button, right Shift key, and left Control and Option keys, for 3 seconds.
+
+== Identifying the T2 ==
+
+=== From DFU ===
+
+Once a device is in DFU enumerating the USB device yields the BoardID.  Using either Linux's <code>lsusb -v</code> or macOS's <code>ioreg -p IOUSB</code> the USB serial attribute will contain the same information as any other Apple A core iBoot device.  (http://newosxbook.com/bonus/iBoot.pdf).  The ChipID will always be 8012.  The value for BDID is the BoardID.  Full decoding of the version string can be performed using the code at https://github.com/das-iboot/das-iboot/blob/master/das_iboot/device.py.  These values for BDID, CPID, CPRV and ECID are in Hex.
+
+=== From macOS ===
+
+This will provide many of the same values as DFU but in Decimal instead of Hex like above:
+
+<syntaxhighlight lang="bash">
+# ECID in decimal instead of Hex
+/usr/libexec/remotectl get-property localbridge UniqueChipID
+# Chip ID CPID in decimal (32786 == 0x8012)
+/usr/libexec/remotectl get-property localbridge ChipID
+# Board Revision CPRV in decimal instead of hex
+/usr/libexec/remotectl get-property localbridge BoardRevision
+# Board ID (BDID) in decimal instead of hex
+/usr/libexec/remotectl get-property localbridge BoardId
+# Hardware Model is the name of the Board
+/usr/libexec/remotectl get-property localbridge HWModel
+# Mac Model String
+sysctl -n hw.model
+</syntaxhighlight>
+
+== Mac Configuration Utility ==
+[[Image:MCUIcon.png|150px|thumb|Mac Configuration Utility icon]]
+
+In order to recalibrate components that were replaced on a Mac with the T2 chip, technicians must use two Apple Internal tools. The first one, '''Apple Service Toolkit (AST)''', is used to initiate a diagnostic session between the host Mac and the Mac in DFU mode. The second tool, which must be installed on the host Mac, is known as the '''Mac Configuration Utility (MCU)'''. It communicates with AST to provide board information and initiates diagnostics over-the-air. MCU supports macOS 10.13.2 or later.
+
+[[Image:MCU.png|thumb|The Mac Configuration Utility startup screen.]]
+
+iBridge devices can still be managed if there is no firmware present by booting a diagnostic image, which is pushed to the device by MCU after a '''Blank Board Serializer''' test is initiated on AST. This test will also assign a serial number to a new board.
+
+During a restore, an Apple logo and progress bar will show on the screen, similar to that of a normal device restore. 
+
+== References ==
+<references />
+
+{{sequence
+ | prev = [[T8002|T1]]
+ | list = "T" Series [[Application Processor|SoCs]]
+ | curr = T2
+ | next = Platform Discontinued
+}}
+
+{{Navbox Apple Silicon}}

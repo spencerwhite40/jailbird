@@ -158,8 +158,15 @@ DEVP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "devplatfo
 def dev_profile(row, choice):
     """What anything built for this device must follow, for the iOS it will END UP on (after any restore)."""
     import re as _re
-    if not os.path.exists(DEVP) or row.get("family") not in ("iPhone", "iPad", "iPod touch"):
+    if not os.path.exists(DEVP):
         return None
+    if row.get("family") not in ("iPhone", "iPad", "iPod touch"):
+        other = os.path.join(os.path.dirname(DEVP), "dev_platform_by_device_other.json")
+        if not os.path.exists(other): return None
+        dev = load(other).get(row.get("device"), {})
+        key = next((k for v, k in dev.get("versions", {}).items() if v.startswith(row.get("version") or "~")), None)
+        prof = load(os.path.join(os.path.dirname(DEVP), "dev_profiles_other_platforms.json")).get(key) if key else None
+        return dict(prof, guide="toolbox/devplatform/DEV_PLATFORM.md", other_platform=True) if prof else None
     profiles = load(DEVP)
     ver = choice.get("target_version") if choice.get("action") != "stay" else row.get("version")
     arch = (row.get("arch") or "").split(".")[0].replace("armv8", "arm64")
@@ -192,7 +199,11 @@ def to_md(p):
             L.append(RE.to_md(e))
         if s.get("note"):
             L.append(s["note"])
-    if dp:
+    if dp and dp.get("other_platform"):
+        L += ["\n## Building for this device afterwards (" + dp["family"] + ", " + dp["os"] + " " + dp["version"] + ")"]
+        L += [f"- {k}: {v}" for k, v in dp["build"].items()]
+        L.append(f"- Rules applied: {', '.join(dp['rules'])} — see {dp['guide']}")
+    elif dp:
         b, l, t = dp["build"], dp["language"], dp["tweak"]
         L += ["\n## Building for this device afterwards (" + dp["arch"] + ", iOS " + dp["ios"] + ")",
               f"- ARCHS: `{b['ARCHS']}` · deployment target `{b['IPHONEOS_DEPLOYMENT_TARGET']}` · Theos `TARGET = {b['theos_TARGET']}`",

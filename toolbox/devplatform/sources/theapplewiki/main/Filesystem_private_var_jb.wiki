@@ -1,0 +1,11 @@
+Source: https://theapplewiki.com/wiki/Filesystem:/private/var/jb
+Revision: 185065 (2023-09-18T16:28:56Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+{{lowercase}}
+This is a [[wikipedia:Symbolic link|symbolic link]] to [[Filesystem:/private/preboot/$boot-manifest-hash$/procursus|/private/preboot/''$boot-manifest-hash$''/procursus]], created during bootstrap of a [[rootless]] jailbreak.
+
+{{Navbox Filesystem}}
+
+== See Also ==
+* [[Rootless]]

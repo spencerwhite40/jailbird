@@ -1,0 +1,520 @@
+Source: https://theapplewiki.com/wiki/Palera1n
+Revision: 356788 (2026-12-20T01:06:01Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+{{lowercase}}
+{{Infobox software
+| name = palera1n
+| title = palera1n
+| logo = Palera1n.png
+| author = {{plainlist|
+* [https://twitter.com/itsnebulalol Nebula]
+* [https://twitter.com/mineekdev Mineek]
+* [https://twitter.com/dedbeddedbed Nathan]
+* [https://twitter.com/llsc121 llsc12]
+}}
+| developer = {{plainlist|
+* [https://twitter.com/riscv64 asdfugil]
+* [https://twitter.com/claration claration]
+* [https://twitter.com/dora2ios kok3shidoll (dora2ios)]
+* [https://twitter.com/ploosh_ptr Ploosh]
+* [https://twitter.com/mineekdev Mineek]
+* [https://twitter.com/staturnzdev staturnz]
+}}
+| released = {{Start date|2022|09|26|df=yes}}
+| ver layout             = stacked
+| latest release version = {{plainlist|
+* {{Release variant
+ | name                   = palera1n
+ | latest release version = 1.4.2
+ | latest release date    = {{Start date and age|2023|02|16|df=yes}}
+}}
+* {{Release variant
+ | name                   = palera1n-c
+ | latest release version = 2.4
+ | latest release date    = {{Start date and age|2026|07|27|df=yes}}
+}}
+}}
+| latest preview version = {{plainlist|
+* {{Release variant
+ | latest release version = 3.0.0 beta 5
+ | latest release date    = {{Start date and age|2026|12|18|df=yes}}
+}}
+}}
+| repo = {{URL|https://github.com/palera1n/palera1n}}
+| operating system = {{plainlist|
+* [[macOS]]
+* [[Linux]]
+* [[iOS]]
+}}
+| language = English, Japanese, Traditional Chinese, Simplified Chinese, Afrikaans, Albanian, Arabic, Catalan, Czech, Dutch, French, German, Greek, Hungarian, Indonesian, Italian, Japanese, Korean, Lithuanian, Persian, Polish, Portuguese, Portuguese (Brazilian), Romanian, Russian, Serbian (Cyrillic), Slovak, Spanish, Swedish, Turkish, Ukrainian, Vietnamese<ref group="note">Only palera1n loader is localized into these languages</ref>
+| genre = Jailbreaking
+| website = {{URL|https://palera.in/}}
+}}
+
+'''palera1n''' is both a [[Tethered jailbreak|tethered]] and a [[semi-tethered jailbreak]] for devices vulnerable to the [[checkm8]] bootrom exploit running iOS/iPadOS 15.0-18.7.12, tvOS 15.0-26.6.1, as well as bridgeOS 6.0 and later. This jailbreak supports both rootful and rootless modes via an argument.
+
+palera1n Legacy (or 1.x) is deprecated and no longer maintained by it's original authors due to the introduction of palera1n-c (or 2.0.0 beta), which utilizes [[checkra1n]]'s 0.1337.x builds to boot into pongoOS - however, using its own components (such as binpack, overlay, kpf, fork of pongoOS) to help it boot into the jailbroken state. 
+
+Due to the nature of checkra1n, palera1n-c (or 2.0.0) dropped support on making an option for it also to be a [[Tethered jailbreak|tethered]] jailbreak, unlike palera1n Legacy (1.x) which doesn't use checkra1n.
+
+== Supported devices ==
+* [[iPad (5th generation)]]
+* [[iPad (6th generation)]]
+* [[iPad (7th generation)]]
+* [[iPad Pro (12.9-inch)]]
+* [[iPad Pro (9.7-inch)]]
+* [[iPad Pro (12.9-inch) (2nd generation)]]
+* [[iPad Pro (10.5-inch)]]
+* [[iPad mini 4]]
+* [[iPad Air 2]]
+* [[iPhone 6s]]
+* [[iPhone 6s Plus]]
+* [[iPhone SE (1st generation)]]
+* [[iPhone 7]]
+* [[iPhone 7 Plus]]
+* [[iPhone 8]]
+* [[iPhone 8 Plus]]
+* [[iPhone X]]
+* [[iPod touch (7th generation)]]
+* [[Apple TV HD]]
+* [[Apple TV 4K]]
+* [[T2|iBridge T2]]
+'''Note:''' On [[A10]][[A10X|(X)]] and [[A11]] devices, the passcode must be disabled while in a jailbroken state. On iOS 16, those SOCs require erasing the device before use. Using palera1n 2.0.0 allows the use of a passcode if on [[A10]][[A10X|(X)]].
+
+{{clear}}
+
+== Release History ==
+=== palera1n (1.x) ===
+{| class="wikitable"
+|-
+! Version
+! Date
+! Changes
+|-
+| 1.0.0
+| {{date|2022|10|04}}
+|
+* Initial release
+|-
+| 1.1.0
+| {{date|2022|10|06}}
+|
+* Add blob validation
+* Check if Tips is installed
+* Only prompt for disclaimer once
+* Check for DFU
+* Make ramdisk use device's version
+* Add support for all checkm8 iPad models excluding iPad Pro.
+|-
+| 1.1.1
+| {{date|2022|10|09}}
+|
+* Support iPad beta URLs
+* Make sure auto-boot is always set to false (unless restoring rootfs)
+* Wait for sshd to start before running postboot
+* Fix Tips check error
+* Fix --restorerootfs
+|-
+| 1.2.0
+| {{date|2022|10|16}}
+|
+* Fix deep sleep bug
+* Numerous fixes
+* Let Pogo install tweak support
+|-
+| 1.3.0
+| {{date|2022|11|13}}
+|
+* Fully fix deep sleep bug
+* Support 15.0-15.7.1 on all checkm8 devices
+* Increase stability
+* Fix TrollStore, camera, and screen recording
+|-
+| 1.4.0
+| {{date|2022|12|12}}
+|
+* Does not mount user data partition for iPhone X compatibility, isn't even really needed anymore
+* Deploys files to the rootfs (fakefs if needed)
+* Fix deviceid finding
+* Use apticket.der because dumping rdisk seems to freeze
+* Add /.installed_palera1n with info
+* uicache loader app on boot (no more Tips app hijacking)
+* Fix rootless
+* Webkit fix on 16
+* Switch to local boot
+* Fix home button on iPhone 7(+) and 8(+)
+* Increase stability
+* Supports 15.0-16.2 on all checkm8 devices
+|-
+| 1.4.1
+| {{date|2022|12|18}}
+|
+* ibot.patched fix
+* Use payload on the X
+* use jq --arg for variables
+* fix dfuhelper instructions in phase 2
+* fix removal of existing dsc on fakefs
+* fix developer mode patch
+* fix stderr not going to log file
+|-
+| 1.4.2
+| {{date|2023|02|16}}
+|
+* Add iOS 16.4 support
+* Various fixes
+* Make palera1n.sh not directory dependant by @junepark678 in #308
+* Add check for arm64e devices when started from recovery/DFU by @0xallie in #310
+* add note about force reboot after restore rootfs by @0xallie in #312
+* Update payload by @asdfugil in #315
+* fix _kill_if_running for root processes by @0xallie in #321
+* Increasing stability by @vadim-a-yegorov in #322
+* Hide non-error messages from iproxy by @0xallie in #346
+* Add --ipsw option by @0xallie in #347
+* dfuhelper: check if device is already in DFU mode by @0xallie in #348
+* dfuhelper: fail early if device rebooted to normal/recovery mode by @0xallie in #333
+* ensure fs is always set by @0xallie in #331
+* Fix dfuhelper slowness (mainly on macOS) by @0xallie in #351
+* Update COMMONISSUES.md and fix some restorerootfs things by @BananaOnGitHub in #350
+* Use curl to check for connection instead of ping by @0xallie in #353
+* Prevent Finder from popping up while palera1n is running by @0xallie in #352
+|}
+
+=== palera1n-c (2.x) ===
+{| class="wikitable"
+|-
+! Version
+! Date
+! Changes
+|-
+|-
+| 2.0.0 beta 1
+| {{date|2023|02|12}}
+|
+* Initial release
+|-
+| 2.0.0 beta 2
+| rowspan="2" | {{date|2023|02|13}}
+| 
+* Should be able to create fakefs on 16 GB devices on iOS 15 with -B -f
+|-
+| 2.0.0 beta 3
+|
+* Fix palera1n-ios entitlements
+* Fix A8(X) fakefs
+|-
+| 2.0.0 beta 4
+| {{date|2023|02|15}}
+|
+* Display an error instead of crashing when the machine has no detected USB ports.
+* Fix Detecting DFU mode devices that are already connected when palera1n-c is started
+* Make SpringBoard show non-default system apps (seems to be relevant on iPads)
+* Fix amd64 binaries being embedded into non-amd64 releases
+* Fixed version string
+|-
+| 2.0.0 beta 5
+| {{date|2023|03|22}}
+|
+'''palera1n Loader'''
+* Removed palera1n droplet from title
+* Added userspace reboot option
+* Added socials in credits
+* Made terminal window show your jbtype
+* Changed the content view gradient to be animated
+* Added debug options (triple tap a title in settings)
+* palera1n app colors are different depending on iOS version
+* If you're not bootstrapped, loader will not display any options apart from install and open trollhelper
+* Rootless will not display an option to install other package managers
+'''Other device-side changes'''
+* Dyld patch - Remove Mach-O platform restrictions. (i.e. tvOS and bridgeOS binaries can now be ran on iOS, and vice versa)
+* Update tools and SSH server in the builtin binpack
+* Kernel patchfidner does not crash on 16.4 anymore (NOTE: palera1n still does not work on iOS 16.4)
+'''CLI changes'''
+* Changed format of the version string
+* Credits now goes into standard error instead of standard output
+* Added -S, --no-colors to not output any colours
+* -O, --disable-ohio is gone because Ohio has been deleted
+|-
+| 2.0.0 beta 6
+| {{date|2023|04|27}}
+|
+''' Highlighted changes '''
+* iOS 16.4 - 16.4.1 support
+* BindFS 16.0+ support
+* New rewritten loader app
+* Baked with bakera1n (?)
+''' palera1n Loader '''
+* 90%~ less in size (290kb) (approximate)
+* Fully rewritten loader in UIKit, with some localisations for Chinese and Japanese
+* Loader creates a randomized string jb-XXXXXXXX that would contain the procursus folder, similar to Dopamine
+* A lot of debugging info
+* Download progress bar
+* Hide environment option, for jailbreak detection (on rootless)
+* Updated bootstraps
+''' Other device-side changes '''
+* For existing rootless installs, your procursus folder will now include having a randomized string
+** /private/preboot/uuid/procursus to /private/preboot/uuid/jb-XXXXXXXX/procursus
+* Missing /var/jb symlink will be moved when jailbreaking rootless
+* cfprefsd hook for rootless
+''' Verbose changes '''
+* Creating FakeFS / BindFS will be more noticeable for the user
+''' CLI changes '''
+* Update credits
+|-
+| 2.0.0 beta 7
+| {{date|2023|05|30}}
+|
+'''Highlighted changes'''
+* Fixed 16.0 beta 1 (20A5283p) not being able to jailbreak.
+* Fixed Error 256/512 during rootful bootstrap installation.
+* Fixed rootless --force-revert issue not being able to find boot hash.
+'''Loader'''
+* Added better logging for Loader.
+* Added French, Arabic, Polish, German, Spanish, Czech, Swedish, Dutch, and Catalan translations.
+* APT packages update on first install.
+* Check if user has sideloaded.
+* Fixed crashing when installing package manager on rootful for some users.
+* Fixed Error 256/512 during rootful bootstrap installation.
+* Fixed Input/Output Error during bootstrap installation (--force-revert).
+* General code cleanup, some better practices.
+* Helper moved to jbinit/jbloader.
+* Nebula Keyring will be installed on bootstrap.
+* Re-added alert if user has used --force-revert.
+'''Other device-side changes'''
+* Fixed rootless --force-revert issue not being able to find boot hash.
+* Jailbreak contents such as /private/preboot/&{boot_hash}/jb-* and or /procursus would not be deleted, but is fixed in this release.
+'''CLI changes'''
+* Added -C, --clean-fakefs flag.
+** This will revert the snapshot back to when the fakefs was first created, this will not remove the fakefs.
+** This only works if a snapshot is created when fakefs is created, so it will only work if fakefs is also created with release or a newer release.
+* MbedTLS was updated.
+|-
+| 2.0.0 beta 8
+| {{date|2023|10|26}}
+|
+'''Highlighted changes'''
+* Support for 17.0 - 17.1 (and potentially higher)
+** "Rootful" type jailbreak will not be officially supported by us on these versions.
+* Loader now has (limited) json functionality, which now we can change the configuration on where the loader would download from without needing a new beta.
+** By limited, we mean there is no functionality in place to update the packages or repositories that the helper installs/adds (yet). However, bootstrap/package managers are working currently.
+** Proper documentation for this soon.
+'''Loader'''
+* Downloaded content is now in /tmp/ due to potential permission issues from other jailbreaks.
+* Changes some loader internals to accommodate for json loading changes, this includes having some optimizations for the interface.
+* Cleanup of useless files/directories being created that were there for development purposes.
+* Upon using --force-revert, --clean-fakefs, and "Revert Install", it now deletes leftover Zebra files.
+* Helper will no longer try to write to Zebra's sources.list to add palera1n's default repositories, rather now you should use Zebra's built in community sources page for default repos.
+'''CLI changes'''
+* Update checkra1n version to 0.1337.2
+* Log info will no longer show the user their device UDID when going in to recovery mode, unless user has specified having double verbose in their arguments (-vv).
+|-
+| 2.0.0 beta 9
+| {{date|2024|03|02}}
+|
+'''Highlighted changes'''
+* Apply thid_should_crash=0 automatically for iOS 17.0+, which fixes App Store apps crashing in certain cases.
+* Improved initproc handling
+* Added functionality to download packages within the online configuration
+
+'''Loader / Helper'''
+* Improved logic for receiving the online configuration if you're on a version that is higher than it can provide
+* If you're on a lower version, for example iOS 14 (17XX) it will reject and not let you continue
+* Added functionality to download packages within the online configuration
+
+'''Other device-side changes'''
+* Improved initproc handling
+* Fix platform patch for iOS 16+
+* Improved logic for safemode and reboot
+
+'''CLI'''
+* Compressed ramdisk support
+* MbedTLS was updated
+|-
+| 2.0.0 beta 9 Update
+| {{date|2024|03|06}}
+|
+'''Device-side changes'''
+* Fix bug where thid_should_crash=0 is not applied correctly on iOS 17.0-17.3.1
+|-
+| 2.0
+| {{date|2024|07|22}}
+|
+'''Highlighted changes'''
+* iPadOS 18 support.
+:: This only supports iPads that have gotten 18, and due to this being extremely new some aspects when jailbreaking are gonna be broken. For example, the settings application has been rewritten on 18 and preferenceloader will need to be updated to work. Additionally, ellekit safe mode UI's red top bar is not currently working.
+You can use [https://creaturecoding.com/?page=depiction&id=tweaksettings TweakSettings] in the mean time.
+* iPadOS 17.6 (and potentially higher 17 versions) support.
+* Apple TV support for tvOS 15.0 and above, shipping checkra1n_memo-based bootstrap.
+:: tvOS 15 - 18.0 will NOT require the use of creating a fakeFS, rather you have the classic jailbreak experience similar to 14 and below. Use palera1n -f to jailbreak.
+:: Apple TV does not have a completed package manager, for now we will ship a package manager that is somewhat working however there's no guarenteed success when using it. It is recommended you use some sort of command-line tool using APT or with ssh to be able to install packages.
+* iBridge (T2) support for 5.0 and above, shipping with only SSH and no bootstrap.
+
+'''Fixes'''
+* Fix 17.6b3+ mac_mount top
+* Added iPadOS 17 and 18 rootful support.
+* Fixed creating fakefs on 16 and above.
+* The loader app is less likely to disappear.
+
+'''Loader changes'''
+* Rewritten the majority of the loader application. Now fully supporting tvOS and custom configurations for installations from the app.
+* New screen when bootstrapping, this will show you the download speeds and what file its currently downloading.
+* New 'Exit Safemode' option within the loader to use whenever you've booted into safemode with palera1n CLI, this will userspace reboot.
+
+'''Device-side changes'''
+* Rewritten the entirety of the device-side logic when booting up using palera1n, this also includes some new features which you may notice when booting.
+* You will now be thrown into recovery mode after using specifying either -B or -f. This is to reduce wait time when trying to boot the copied filesystem.
+* Userspace reboots no longer breaks Xcode debugging on a device that has been prepared for development.
+* Basic libroot support for both rootful and rootless, implemented libroot_get_root_prefix and libroot_get_jbroot_prefix.
+* New alert will appear on your homescreen after using --force-revert, prompting you to reboot the device to finish the process.
+
+'''CLI changes'''
+
+Due to multiple supported environments such as appletv-arm64 being the only environment supported on tvOS 15.0 and above, the user is now required to specify a jailbreak type within the CLI. That being -l (rootless) or -f (rootful)
+* New -T, --telnetd option to start an unauthenticated, unencrypted telnet shell on all interfaces on port 46. This is insecure and is intended to be a backup. Only use it behind a protected firewall and when you are done, rejailbreak without the option. A warning is issued when you try to use this option.
+|-
+| 2.0.1
+| {{date|2024|08|10}}
+|
+'''Fixes'''
+* Work around a stock bug not creating the overprovisioning volume in 18.0 beta 5.
+* Attempts to fix preboot permissions on rootless
+* Loader: now disables idleTimer when attempting to install, to avoid aborting when the device sleeps.
+* Loader: Work around very specific edge-case to where the user has manually removed /var/jb while keeping the fakeroot intact, prompting the user to reboot the device to proceed with any Loader install actions.
+* Loader: fixed improper handling of certain keys in a malformed configuration file, also prompting the user that the environment is not supported if the environment doesn't exist.
+|-
+| 2.0.2
+| {{date|2024|09|23}}
+|
+'''Fixes'''
+* iPadOS/tvOS 18.1, bridgeOS 9.1 support (Update checkra1n to 0.1337.3)
+* Fix -p option sometimes getting ignored
+* Fix arm64e detection in normal mode
+|-
+| 2.1 beta 1
+| {{date|2024|12|23}}
+|
+'''Fixes'''
+* Full tvOS 18.2 bindfs and fakefs support
+* iPadOS 17.7.3 support
+|-
+| 2.1 beta 2
+| {{date|2025|02|09}}
+|
+'''Fixes'''
+* Fixes crash when using 12 hour time upon opening the loader app
+|-
+| 2.2
+| {{date|2025|09|23}}
+|
+'''Fixes'''
+* iPadOS/tvOS 18.4, bridgeOS 9.4 support
+* tvOS 26.0 and bridgeOS 10.0 support
+NOTE: On tvOS 26, during bootstrap there might be an error related to dyld and launchctl in the system log, this is okay as it is mitigated by other parts of the bootstrapping code. palera1n loader will still to bootstrap as normal when this happens.
+
+'''Other changes'''
+* Rewritten loader (once again, primarily for better practices)
+* Only fakefs loaded by palera1n 2.0.1 or newer is supported. Fakefs created by palera1n 2.0 or older, or by other tools must be loaded with palera1n 2.0.1-2.1 beta before they can be loaded in 2.2.
+|-
+| 2.2.1
+| {{date|2025|09|25}}
+|
+'''Fixes'''
+* Fixed issue where users were unable to create a fakefs when jailbreaking and only allowing pre-existing fakefs to be booted. This bug was introduced in palera1n v2.2.
+|-
+| 2.3
+| {{date|2026|05|27}}
+|
+'''Fixes'''
+* Support up to tvOS 26.5/bridgeOS 10.5
+|-
+| 2.4
+| {{date|2026|07|27}}
+|
+* Added support for tvOS 18.2+ rootful on a live filesystem.
+* Added --force-enable-ssv argument for above changes.
+** Force the jailbreak to detect Signed System Volume (SSV) as being required on the system. This option provides compatibility with previous version of palera1n that incorrectly detect SSV as being required on tvOS 18.2 and above. When using this option with -f, --rootful, the jailbreak will behave as if fakefs is required, which allows the user to boot into fakefs possibly created by previous versions of palera1n, or remove it if the --force-revert option is specified as well. (It is technically possible to setup fakefs using this option as well, but this is not a supported scenario)
+* Fix iPod touch 7 DFU helper instructions. It uses volume down button despite having a physical home button.
+|-
+| 3.0.0 beta 1
+| {{date|2026|07|26}}
+|
+* Rewritten the entirety of the program with flexibility in mind.
+* Added support for tvOS 18.2+ rootful on a live filesystem.
+* Added --force-enable-ssv argument for above changes.
+** Force the jailbreak to detect Signed System Volume (SSV) as being required on the system. This option provides compatibility with previous version of palera1n that incorrectly detect SSV as being required on tvOS 18.2 and above. When using this option with -f, --rootful, the jailbreak will behave as if fakefs is required, which allows the user to boot into fakefs possibly created by previous versions of palera1n, or remove it if the --force-revert option is specified as well. (It is technically possible to setup fakefs using this option as well, but this is not a supported scenario)
+* Added GUI in macOS builds.
+** --gui argument forces the program to run in graphical user interface mode. On macOS, this enabled by default when launching the application.
+* Added TUI in macOS/Linux builds.
+** --tui argument forces the program to run in text user interface mode. On Linux, this is enabled by default when launching the program.
+* Added environment variables that overrides default/existing passed program arguments.
+* Implements new private '''libciderra1n''' checkm8 libary for macOS/Linux builds.
+** '''libciderra1n''' builds support RA1N_ABORT_TIMEOUT environment variable which sets a custom timeout value (0 to 999999999) for the exploit abort timer. While the default value is sufficient for standard platforms (Intel or Apple Silicon), this variable allows timing adjustments on specific environments such as Linux (AMD) or Raspberry Pi (ARM64), where the exploit may fail due to platform-specific USB stack behavior.
+* Implements new '''libopenra1n''' library for iOS builds (https://github.com/palera1n/palera1n/tree/koputer/1stparty/libopenra1n).
+* Reimplemented libirecovery for use with appropriate USB backends depending on build configuration.
+** *OS: IOKit
+** Linux[libciderra1n]: Liteusb
+** Linux[libopenra1n]: Libusb
+* Replaced libimobiledevice to instead use idevice as a licensing compliant usbmuxd backend.
+* Reworked flag display inside of the Loader application to better indicate what type of environment has been loaded.
+* Changed the Loader applications colors for accessibility.
+* Changed -f, --fakefs arguments to -f, --rootful.
+* Changed -v, --debug-logging arguments to -d, --debug-logging.
+* Changed -S, --no-colors arguments to -n, --no-colors.
+|-
+| 3.0.0 beta 2
+| {{date|2026|08|03}}
+|
+* Added the ability to jailbreak from DFU & PongoOS within the UI interfaces.
+* Added option to toggle --force-enable-ssv within the UI interfaces.
+* Added -P, --late-exit, which boots PongoOS with all of embedded images already uploaded.
+* Added a menubar for GUI builds, primarily to allow users to use the CMD+Q keybind to quit.
+* Fixed the donation button from leading nowhere by @bradleytechman in #769
+* Fixed an issue where entering the exploit panels within the UI interfaces without a device plugged in would lead to the exploit never running (even when replugging in a DFU mode device)
+* Fixed an issue where quick mode option didn't start the DFU helper in GUI.
+* Fixed an issue where iOS builds didn't have proper entitlements.
+* Fixed 26.4+ updated stage2 payloads not being present in libciderra1n builds (previously introduced in release v2.3)
+* Fixed stack buffer overflow in bootscreend.
+* Fixed sbx extensions buffer overflow in systemhook.
+* Implemented libciderra1n in iOS builds.
+* Refactored "pongo helper" internals to be more reliable and should lead to less hiccups.
+|-
+| 3.0.0 beta 3
+| {{date|2026|10|18}}
+|
+* Added bare-bones DFU helper in CLI mode when you're in recovery.
+* Added experimental .AppImage release binaries for Linux, which also contain a GUI interface.
+* Added Liquid Glass icon for macOS.
+* Fixed incorrect credits being displayed in CLI mode.
+|-
+| 3.0.0 beta 4
+| {{date|2026|11|21}}
+|
+* Fixed an issue where a timing attack may allow an attacker to gain root privileges from GUI linux builds. This issue was introduced in palera1n v3.0.0-beta.3.
+|-
+| 3.0.0 beta 5
+| {{date|2026|12|18}}
+|
+* Fixed an issue where on GNOME & Wayland the window would be smaller than usual.
+** Window size in GUI mode has been slightly increased to accommodate this change on Linux.
+* Fixed an issue where text wasn't wrapping properly in GUI mode on Linux.
+* Fixed misconfigured Ncurses library on Linux GUI builds which led issues to not supporting wide characters in TUI mode.
+* Fixed wrong colors being used GUI mode which caused bad contrast in light mode.
+|}
+
+== Notes ==
+<references group="note"/>
+
+{{Navbox Jailbreak}}
+
+[[Category:Jailbreaks]]
+[[Category:Jailbreaking]]
+[[Category:Jailbreaks for iOS 15]]
+[[Category:Jailbreaks for iOS 16]]
+[[Category:Jailbreaks for iOS 17]]
+[[Category:Jailbreaks for iOS 18]]
+[[Category:Jailbreaks using checkm8]]
+[[Category:Semi-tethered Jailbreaks]]
+[[Category:Software]]
+[[Category:tvOS Software]]
+[[Category:macOS Software]]
+[[Category:Linux Software]]

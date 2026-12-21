@@ -1,0 +1,49 @@
+Source: https://theapplewiki.com/wiki/HomePod
+Revision: 343920 (2026-08-17T09:51:33Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+{{first gen}}
+[[File:HomePod (1st generation).png|thumb|right|220px|HomePod in Space Gray]]
+The '''HomePod''' was announced at [[Keynote|WWDC 2017]] on {{date|2017|06|05}} and was released on {{date|2018|02|09}}. It is a smart speaker that features [[AirPlay]] 2 and [[Siri]], as well as arrays of microphones and tweeters for 360&deg; audio. It runs a variant of iOS (and in later versions, tvOS), called [[audioOS]]. 
+
+== Identifiers ==
+{| class="wikitable"
+! ProductType
+! BoardConfig
+! [[BDID]]
+! Models
+|-
+| AudioAccessory1,1
+| B238aAP
+| 0x38
+| A1639
+|-
+| AudioAccessory1,2<ref name="ProductType"/>
+| B238AP
+| 0x1A
+| ?
+|}
+<references>
+<ref name="ProductType">The device_map.plist and device_map.db files included in Whitetail 14A171 [[HomeDiagnostic]] use the identifier iProd6,1.</ref>
+</references>
+
+== Application Processor ==
+This device uses the Apple [[A8]] system-on-a-chip, which is also found in other devices such as the [[Apple TV HD]], [[iPad mini 4]], [[iPhone 6]], [[iPhone 6 Plus]], and [[iPod touch (6th generation)]].
+
+== Specifications ==
+*'''Height:''' 6.8 inches (172 mm)
+*'''Width:''' 5.6 inches (142 mm)
+*'''Color:''' Space Gray, White
+*'''Weight:''' 5.5 pounds (2.5 kg)
+*'''Wi-Fi:''' 802.11a/b/g/n/ac (with MIMO)
+
+{{Sequence
+| list = [[List of HomePods|HomePod Models]]
+| next = [[HomePod (2nd generation)]]
+| curr = HomePod
+}}
+
+{{Navbox Devices}}
+
+[[Category:HomePod]]
+[[Category:HomePod (1st generation)]]

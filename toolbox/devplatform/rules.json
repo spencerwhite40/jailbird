@@ -782,6 +782,172 @@
      "match": "."
     }
    ]
+  },
+  {
+   "id": "PLAT-TVOS",
+   "category": "platform",
+   "statement": "tvOS (Apple TV HD/4K) is built with the AppleTVOS SDK: Theos target `appletv`, default arch arm64 (arm64e on A12+ Apple TVs). Procursus packages use `appletvos-arm64` or `appletvos-arm64e`. palera1n supports only rootful on tvOS. Deployment and debug floors per Xcode come from Apple's table (tvOS column).",
+   "applies": {
+    "family": "Apple TV",
+    "os": "tvOS"
+   },
+   "require": {
+    "theos_TARGET": "appletv:clang:latest:<tvOS>",
+    "deb_Architecture": "appletvos-arm64 | appletvos-arm64e",
+    "scheme": "rootful (palera1n)"
+   },
+   "cite": [
+    {
+     "file": "theos-targets/appletv.mk",
+     "match": "NEUTRAL_ARCH := arm64"
+    },
+    {
+     "file": "procursus/Makefile",
+     "match": "DEB_ARCH              := appletvos-arm64"
+    },
+    {
+     "file": "procursus/Makefile",
+     "match": "DEB_ARCH              := appletvos-arm64e"
+    },
+    {
+     "file": "palera1n/palera1n.1",
+     "match": "only rootful is supported"
+    },
+    {
+     "file": "apple/support-xcode.md",
+     "match": "tvOS 11–16"
+    }
+   ]
+  },
+  {
+   "id": "PLAT-ATV-IOS",
+   "category": "platform",
+   "statement": "Apple TV 2nd/3rd gen run a packaged iOS (AppleTV.app front end), so their userland is iOS for its armv7 CPU (A4/A5). Build CLI tools and tweaks as iOS armv7 binaries under the iOS-era rules. The `iphoneos-arm` package format is INFERRED from the iOS userland; no captured source states it for Apple TV.",
+   "applies": {
+    "device": [
+     "AppleTV2,1",
+     "AppleTV3,1",
+     "AppleTV3,2"
+    ]
+   },
+   "require": {
+    "ARCHS": "armv7",
+    "sdk": "iPhoneOS",
+    "deb_Architecture": "iphoneos-arm (inferred)"
+   },
+   "cite": [
+    {
+     "file": "theapplewiki/main/Apple_TV_2nd_generation.wiki",
+     "match": "== Packaged iOS Software =="
+    },
+    {
+     "file": "theapplewiki/main/Apple_TV_2nd_generation.wiki",
+     "match": "run most previous \\[\\[iOS\\]\\] terminal applications"
+    }
+   ]
+  },
+  {
+   "id": "PLAT-ATV1",
+   "category": "platform",
+   "statement": "Apple TV (1st generation) is an Intel x86 machine running a stripped-down Mac OS X (Tiger-era). It's not an iOS device: build x86 Mac OS X binaries. iOS rules don't apply.",
+   "applies": {
+    "device": [
+     "AppleTV1,1"
+    ]
+   },
+   "require": {
+    "arch": "i386",
+    "sdk": "Mac OS X 10.4-era"
+   },
+   "cite": [
+    {
+     "file": "theapplewiki/main/Apple_TV.wiki",
+     "match": "is an \\[\\[Intel\\]\\] \\[\\[wikipedia:x86\\|x86\\]\\]-based PC"
+    },
+    {
+     "file": "theapplewiki/main/Apple_TV_Software.wiki",
+     "match": "stripping down Mac OS X"
+    }
+   ]
+  },
+  {
+   "id": "PLAT-WATCHOS",
+   "category": "platform",
+   "statement": "watchOS: S1–S3 are armv7k (32-bit); S4 and later run arm64_32. Theos target `watchos` (default armv7k). Procursus packages use `watchos-armv7k` or `watchos-arm64-32`. Deployment floors per Xcode come from Apple's table (watchOS column). No mainstream public watchOS jailbreak exists in the matrix tools; treat on-device code as research-only.",
+   "applies": {
+    "family": "Apple Watch"
+   },
+   "require": {
+    "theos_TARGET": "watchos:clang:latest:<watchOS>",
+    "deb_Architecture": "watchos-armv7k | watchos-arm64-32"
+   },
+   "cite": [
+    {
+     "file": "theapplewiki/main/ARMv7k.wiki",
+     "match": "processor architecture used inside the \\[\\[Apple Watch\\]\\]"
+    },
+    {
+     "file": "theos-targets/watchos.mk",
+     "match": "NEUTRAL_ARCH := armv7k"
+    },
+    {
+     "file": "procursus/Makefile",
+     "match": "DEB_ARCH              := watchos-arm64-32"
+    },
+    {
+     "file": "procursus/Makefile",
+     "match": "DEB_ARCH              := watchos-armv7k"
+    },
+    {
+     "file": "apple/support-xcode.md",
+     "match": "watchOS 4–9"
+    }
+   ]
+  },
+  {
+   "id": "PLAT-AUDIOOS",
+   "category": "platform",
+   "statement": "HomePod runs audioOS, a variant of iOS (later tvOS). Apple ships no audioOS SDK. Anything built for it is a CLI binary for the underlying iOS/tvOS ABI on its arm64 CPU, with no package architecture defined by Procursus or Theos.",
+   "applies": {
+    "family": "HomePod"
+   },
+   "require": {
+    "sdk": "none public (use iPhoneOS/AppleTVOS SDK for CLI)",
+    "deb_Architecture": "none defined"
+   },
+   "cite": [
+    {
+     "file": "theapplewiki/main/HomePod.wiki",
+     "match": "called \\[\\[audioOS\\]\\]"
+    }
+   ]
+  },
+  {
+   "id": "PLAT-BRIDGEOS",
+   "category": "platform",
+   "statement": "T2 (iBridge) runs bridgeOS. Apple ships no SDK. Procursus builds `bridgeos-arm64` packages using the iPhoneOS SDK with `--target=arm64-apple-bridgeos<N>`. palera1n supports only rootful on bridgeOS.",
+   "applies": {
+    "family": "iBridge"
+   },
+   "require": {
+    "sdk": "iPhoneOS SDK + --target=arm64-apple-bridgeos",
+    "deb_Architecture": "bridgeos-arm64",
+    "scheme": "rootful"
+   },
+   "cite": [
+    {
+     "file": "procursus/Makefile",
+     "match": "DEB_ARCH              := bridgeos-arm64"
+    },
+    {
+     "file": "procursus/Makefile",
+     "match": "find me a BridgeOS.sdk"
+    },
+    {
+     "file": "palera1n/palera1n.1",
+     "match": "only rootful is supported"
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,43 @@
+Source: https://theapplewiki.com/wiki/BridgeOS
+Revision: 332711 (2026-04-14T23:07:37Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+{{lowercase}}
+{{Infobox OS
+ | title                  = bridgeOS
+ | logo                   = 
+ | caption                = 
+ | developer              = [[wikipedia:Apple Inc.|Apple Inc.]]
+ | programmed in          = {{plainlist|
+* [[wikipedia:ARM architecture|ARM assembly]]
+* [[wikipedia:C (programming language)|C]]
+* [[wikipedia:C++|C++]]
+* [[wikipedia:Objective-C|Objective-C]]
+* [[wikipedia:Swift (programming language)|Swift]]
+}}
+ | family                 = [[watchOS]]-based ([[iOS]]-based, [[wikipedia:Unix-like|Unix-like]])
+ | working state          = Current
+ | source model           = Closed source
+ | released               = {{Start date and age|2017|12|14|df=yes}}
+ | update model           = {{plainlist|
+* [[Software Update]]
+* [[Apple Configurator]]
+}}
+ | supported platforms    = [[T2|iBridge T2]]
+ | kernel type            = [[wikipedia:Hybrid kernel|Hybrid]] ([[Kernel|XNU]])
+ | ui                     = 
+ | license                = [http://www.apple.com/legal/sla/ Proprietary]
+ | website                = 
+}}
+
+'''bridgeOS''' is a heavily modified variant of [[watchOS]] that runs on integrated [[T2|iBridge T2]] devices.
+
+== See also ==
+* [[Firmware/iBridge]]
+** [[Beta Firmware/iBridge]]
+
+{{stub|software}}
+{{Navbox Operating Systems}}
+
+[[Category:Firmware]]
+[[Category:BridgeOS]]

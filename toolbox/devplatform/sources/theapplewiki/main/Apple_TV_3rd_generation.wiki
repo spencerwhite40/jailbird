@@ -1,0 +1,57 @@
+Source: https://theapplewiki.com/wiki/Apple_TV_(3rd_generation)
+Revision: 348803 (2026-10-16T17:49:40Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+[[File:Apple TV (3rd generation).png|thumb|The Apple TV (3rd generation) has the same case as the Apple TV (2nd generation).|300px]]
+The '''Apple TV (3rd generation)''' was announced on {{date|2012|03|07}} and supports 1080p playback. The name used in firmware for this is AppleTV3,1.
+
+On {{date|2013|09|28}}, alongside iOS 6.1 (5.2 for [[List of Apple TVs|Apple TVs]]), Apple released the revised model (AppleTV3,2).
+
+== Identifiers ==
+{| class="wikitable"
+! ProductType
+! BoardConfig
+! [[BDID]]
+! Models
+|-
+| AppleTV3,1
+| J33AP
+| 0x08
+| A1427
+|-
+| AppleTV3,2
+| J33iAP
+| 0x00
+| A1469
+|}
+
+
+== Application Processor ==
+The Apple TV (3rd generation) uses the revised [[A5]] chip (S5L8942). Despite Apple's claim that it has one core, the A5 chip in the Apple TV (3rd generation) physically has two cores (though one of the cores is disabled; whether this is a software limit or if Apple is [[wikipedia:Product binning|binning]] chips is currently unknown).
+
+The revised model uses a modified [[A5]] chip (S5L8947) that only has one physical core.
+
+== Wireless ==
+The Apple TV (3rd generation) uses the dual-band [[BCM4330]] ([[BCM4334]] for AppleTV3,2) for wireless communications. It supports 802.11a/b/g/n on both 2.4 and 5 GHz frequencies.
+== Software ==
+This Apple TV does not run tvOS. Instead, it uses a heavily customized version of iOS called "Apple TV Software." This software also supports the last version of Apple TV Software, Apple TV Software 7.9, which is based on iOS 8 and was released in March 2022. There's no App Store, and most apps don't work. However, you can still listen to purchased music, and watch purchased TV shows and movies, or simply watch the trailers. AirPlay and Home Sharing are also available. This means you can mirror your screen to Apple TV via AirPlay or connect a Mac and use Home Sharing.
+== Specifications ==
+* '''Size''': 0.9 inches (23 mm) (height) x 3.9 inches (98 mm) (width) x 3.9 inches (98 mm) (depth)
+* '''Weight''': 0.6 pounds
+* '''I/O''': HDMI, Optical audio, 10/100 Mbps Ethernet, IR receiver, Micro-USB port
+* '''Storage capacity''': 8 GB (not user-manageable)
+* '''RAM''': 512 MB
+* '''Audio Format support''': HE-AAC (V1), AAC (16 to 320 Kbps), protected AAC (from iTunes Store), MP3 (16 to 320 Kbps), MP3 VBR, Apple Lossless, AIFF, and WAV; Dolby Digital 5.1 surround sound pass-through
+* '''Video Format support''': H.264 video up to 1080p, 30 frames per second, High or Main Profile level 4.0 or lower, Baseline profile level 3.0 or lower with AAC-LC audio up to 160 Kbps per channel, 48kHz, stereo audio in .m4v, .mp4, and .mov file formats. MPEG-4 video up to 2.5 Mbps, 640 by 480 pixels, 30 frames per second, Simple Profile with AAC-LC audio up to 160 Kbps, 48kHz, stereo audio in .m4v, .mp4, and .mov file formats. Motion JPEG (M-JPEG) up to 35 Mbps, 1280 by 720 pixels, 30 frames per second, audio in ulaw, PCM stereo audio in .avi file format
+
+{{Sequence
+| prev = [[Apple TV (2nd generation)]]
+| list = [[List of Apple TVs|Apple TV Models]]
+| curr = Apple TV (3rd generation)
+| next = [[Apple TV HD]]
+}}
+
+{{Navbox Devices}}
+
+[[Category:Apple TV]]
+[[Category:Apple TV (3rd generation)]]

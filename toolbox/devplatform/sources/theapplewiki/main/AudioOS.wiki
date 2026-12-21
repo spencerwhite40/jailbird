@@ -1,0 +1,45 @@
+Source: https://theapplewiki.com/wiki/AudioOS
+Revision: 351286 (2026-11-07T23:42:18Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+{{lowercase}}
+{{Infobox OS
+ | title                  = audioOS
+ | logo                   = 
+ | caption                = 
+ | developer              = [[wikipedia:Apple Inc.|Apple Inc.]]
+ | programmed in          = {{plainlist|
+* [[wikipedia:ARM architecture|ARM assembly]]
+* [[wikipedia:C (programming language)|C]]
+* [[wikipedia:C++|C++]]
+* [[wikipedia:Objective-C|Objective-C]]
+* [[wikipedia:Swift (programming language)|Swift]]
+}}
+ | family                 = [[tvOS]]-based ([[iOS]]-based, [[wikipedia:Unix-like|Unix-like]])
+ | working state          = Current
+ | source model           = Closed source
+ | released               = {{Start date and age|2018|02|09|df=yes}}
+ | latest release version = {{replace|{{Latest firmware|audioOS}}|<hr|<br}}
+ | latest preview version = {{replace|{{Latest beta firmware|audioOS}}|<hr|<br}}
+ | update model           = {{plainlist|
+* [[iTunes]]
+* [[OTA Updates]]
+}}
+ | supported platforms    = [[List of HomePods|HomePod]]
+ | kernel type            = [[wikipedia:Hybrid kernel|Hybrid]] ([[Kernel|XNU]])
+ | ui                     = [[Filesystem:/System/Library/CoreServices/SoundBoard.app|SoundBoard]]
+ | license                = [http://www.apple.com/legal/sla/ Proprietary]
+ | website                = {{URL|http://www.apple.com/audioos}}
+}}
+
+'''audioOS''' (often referred to by Apple as '''HomePod Software''') is the operating system used by the [[HomePod]] and [[HomePod mini]]. It is a forked version of tvOS as of 13.4 (prior to 13.4, it was a forked version of iOS). 
+
+The first version of audioOS is marketed as 11.0. An OTA update was released before the HomePod's launch as 11.0.2. OTAs with broadened firmware requirements are prefixed with "9.9." (example: 9.9.11.0.2).
+
+The shell for audioOS is called by "SoundBoard" (instead of [[SpringBoard]]), although it has no user interface. Most frameworks and applications are replaced with HomePod equivalents that are prefixed with "Air".
+
+{{stub|software}}
+{{Navbox Operating Systems}}
+
+[[Category:Firmware]]
+[[Category:AudioOS]]

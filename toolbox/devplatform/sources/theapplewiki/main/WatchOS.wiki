@@ -1,0 +1,38 @@
+Source: https://theapplewiki.com/wiki/WatchOS
+Revision: 351288 (2026-11-07T23:42:56Z)
+Retrieved: 2026-12-21T05:18:28.673Z
+
+{{lowercase}}
+{{Infobox OS
+ | title                  = watchOS
+ | logo                   = [[File:watchOS Logo.svg|x40px]]
+ | caption                = 
+ | developer              = [[wikipedia:Apple Inc.|Apple Inc.]]
+ | programmed in          = {{plainlist|
+* [[wikipedia:ARM architecture|ARM assembly]]
+* [[wikipedia:C (programming language)|C]]
+* [[wikipedia:C++|C++]]
+* [[wikipedia:Objective-C|Objective-C]]
+* [[wikipedia:Swift (programming language)|Swift]]
+}}
+ | family                 = [[iOS]]-based ([[wikipedia:Unix-like|Unix-like]])
+ | working state          = Current
+ | source model           = Closed source
+ | released               = {{Start date and age|2015|04|24|df=yes}}
+ | latest release version = {{replace|{{Latest firmware|watchOS}}|<hr|<br}}
+ | latest preview version = {{replace|{{Latest beta firmware|watchOS}}|<hr|<br}}
+ | update model           = [[OTA Updates]]
+ | package manager        = [[Filesystem:/Applications/AppStore.app|App Store]]
+ | supported platforms    = [[List of Apple Watches|Apple Watch]]
+ | kernel type            = [[wikipedia:Hybrid kernel|Hybrid]] ([[Kernel|XNU]])
+ | ui                     = [[Filesystem:/System/Library/CoreServices/Carousel.app|Carousel]]
+ | license                = [http://www.apple.com/legal/sla/ Proprietary]
+ | website                = {{URL|http://www.apple.com/watchos}}
+}}
+'''watchOS''' is the Operating System that is used by the [[Apple Watch]]. It is a stripped down version of [[iOS]]. The first version released was stylized and marketed as Watch OS 1.0, which was based on iOS 8.2.
+
+{{stub|software}}
+{{Navbox Operating Systems}}
+
+[[Category:Firmware]]
+[[Category:WatchOS]]
