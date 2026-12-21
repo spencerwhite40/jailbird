@@ -10,6 +10,10 @@ from test_phase5_ssh import FakeDevice, token  # noqa: F401
 
 
 def test_prepare_and_stage(settings, token, tmp_path, monkeypatch):  # noqa: F811
+    from jailbird_server import knowledge as kn
+    if not (kn.repo_root() / "toolbox/releases/aquila/aquila.exe").exists():
+        import pytest
+        pytest.skip("toolbox/releases is not in this checkout (CI sparse checkout)")
     settings.log_runs_to_repo = False
     c = TestClient(create_app(settings, "https"), client=("192.168.1.60", 1))
     h = {"Authorization": f"Bearer {token}"}
