@@ -275,6 +275,70 @@ async def app_remove(bundle_id: str, udid: str | None = None) -> dict[str, Any]:
     return {"removed": bundle_id}
 
 
+# --- USB tunnels (catalog: ssh.tunnel) ------------------------------------------------------------------------
+# A local TCP port forwarded to a port on a USB-connected device through usbmuxd (what iproxy does), so SSH works
+# over the cable: devices with no Wi-Fi, a checkra1n/palera1n device in a fresh boot, or a broken network config.
+import threading as _threading
+
+_TUNNELS: dict[int, dict[str, Any]] = {}
+
+
+def tunnel_start(udid: str | None, device_port: int = 22, local_port: int = 2222) -> dict[str, Any]:
+    from pymobiledevice3.tcp_forwarder import UsbmuxTcpForwarder
+    if local_port in _TUNNELS:
+        t = _TUNNELS[local_port]
+        return {"already_running": True, **{k: t[k] for k in ("udid", "device_port", "local_port")}}
+    if not (1024 <= local_port <= 65535 and 1 <= device_port <= 65535):
+        raise UsbError("local_port must be 1024-65535")
+    ready, err = _threading.Event(), {}
+    holder: dict[str, Any] = {}
+
+    def run():
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+        listening = asyncio.Event()
+        fwd = UsbmuxTcpForwarder(udid, device_port, local_port, listening_event=listening, usbmux_connection_type="USB")
+        holder.update(loop=loop, fwd=fwd)
+
+        async def main():
+            task = asyncio.ensure_future(fwd.start("127.0.0.1"))
+            waiter = asyncio.ensure_future(listening.wait())
+            done, _ = await asyncio.wait({task, waiter}, return_when=asyncio.FIRST_COMPLETED)
+            if task in done and task.exception():
+                err["e"] = task.exception()
+            ready.set()
+            await task
+        try:
+            loop.run_until_complete(main())
+        except Exception as e:  # noqa: BLE001
+            err.setdefault("e", e)
+            ready.set()
+        finally:
+            _TUNNELS.pop(local_port, None)
+            loop.close()
+
+    th = _threading.Thread(target=run, name=f"usb-tunnel-{local_port}", daemon=True)
+    th.start()
+    if not ready.wait(10) or err:
+        raise UsbError(f"tunnel did not start: {err.get('e', 'timeout')}")
+    _TUNNELS[local_port] = {"udid": udid, "device_port": device_port, "local_port": local_port, **holder, "thread": th}
+    return {"udid": udid, "device_port": device_port, "local_port": local_port,
+            "ssh": f"ssh -p {local_port} root@127.0.0.1"}
+
+
+def tunnel_stop(local_port: int) -> dict[str, Any]:
+    t = _TUNNELS.get(local_port)
+    if not t:
+        return {"stopped": False, "note": "no tunnel on that port"}
+    t["loop"].call_soon_threadsafe(t["fwd"].stop)
+    t["thread"].join(5)
+    return {"stopped": True, "local_port": local_port}
+
+
+def tunnel_list() -> list[dict[str, Any]]:
+    return [{k: t[k] for k in ("udid", "device_port", "local_port")} for t in _TUNNELS.values()]
+
+
 def checkin_payload(identity: dict, batt: dict | None) -> dict:
     """Shape a USB reading like a device check-in, for the fleet registry's health history."""
     b = batt or {}

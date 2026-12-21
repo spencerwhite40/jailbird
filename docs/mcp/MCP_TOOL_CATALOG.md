@@ -112,7 +112,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `ssh.group` | Same command across a fleet selector (built: `ssh_run_group`, dry run by default, per-device results, audited) | destructive |
 | `ssh.files` | Push/pull/edit files, with automatic backup before overwrite (built for devices: `ssh_file_get`, `ssh_file_put` over SFTP; overwrite = rename to `.ark-bak-<ts>` then atomic write) | change |
 | `ssh.processes` | **Built** (`proc_list`, `proc_control` kill/restart). | change |
-| `ssh.tunnel` | USB tunnel (iproxy) or Wi-Fi discovery to reach a device | read |
+| `ssh.tunnel` | **USB tunnel built** (`device_usb_tunnel` start/stop/list: local port to a device port over usbmuxd, 127.0.0.1 only). Wi-Fi discovery later. | read |
 | `ssh.keys` | Install/rotate SSH keys on a target (from the local vault). Built: pairing installs the backend key (tagged `ark-project`, replaced on re-pair); `ssh_settings` sets host/port/user or clears a host-key pin | change |
 | `ssh.change_root_password` | Replace default jailbreak passwords (alpine) | change |
 

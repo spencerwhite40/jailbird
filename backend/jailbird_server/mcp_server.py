@@ -593,6 +593,22 @@ def device_app_remove(bundle_id: str, udid: str | None = None, confirm: bool = F
     return _usb(usbdev.app_remove(bundle_id, udid))
 
 
+@mcp.tool(annotations=CHANGE)
+def device_usb_tunnel(action: str = "list", udid: str | None = None, device_port: int = 22,
+                      local_port: int = 2222) -> Any:
+    """Forward a local port on this machine to a port on a USB-connected device (what iproxy does), so SSH works
+    over the cable when the device has no network. action: start | stop | list. After start:
+    ssh -p <local_port> root@127.0.0.1. Listens on 127.0.0.1 only; lives as long as this MCP server process."""
+    try:
+        if action == "start":
+            return usbdev.tunnel_start(udid, device_port, local_port)
+        if action == "stop":
+            return usbdev.tunnel_stop(local_port)
+        return usbdev.tunnel_list()
+    except usbdev.UsbError as e:
+        raise RuntimeError(str(e)) from None
+
+
 @mcp.tool(annotations=DESTRUCTIVE)
 def device_power(action: str, udid: str | None = None, confirm: bool = False) -> dict[str, Any]:
     """Reboot, shut down or put a connected device into recovery mode. action: reboot | shutdown | recovery.

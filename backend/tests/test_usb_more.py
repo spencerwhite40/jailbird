@@ -93,3 +93,35 @@ def test_apps_install_remove(fake_usb, monkeypatch, tmp_path):  # noqa: F811
     assert mcp_server.device_app_remove("org.coolstar.odyssey", confirm=True)["removed"] == "org.coolstar.odyssey"
     with pytest.raises(Exception):
         mcp_server.device_app_remove("a;b", confirm=True)
+
+
+def test_usb_tunnel(monkeypatch):
+    """A stand-in forwarder with the real one's shape: start() listens and serves until stop()."""
+    import socket
+    from pymobiledevice3 import tcp_forwarder
+
+    class Fwd:
+        def __init__(self, serial, dst, src, listening_event=None, usbmux_connection_type=None):
+            self.src, self.ev, self.stopped = src, listening_event, asyncio.Event()
+
+        async def start(self, address="127.0.0.1"):
+            async def h(r, w):
+                w.write(b"SSH-2.0-OpenSSH_fake\r\n"); await w.drain(); w.close()
+            srv = await asyncio.start_server(h, address, self.src)
+            self.ev.set()
+            await self.stopped.wait()
+            srv.close()
+
+        def stop(self):
+            self.stopped.set()
+    monkeypatch.setattr(tcp_forwarder, "UsbmuxTcpForwarder", Fwd)
+    from test_phase3 import _free_port
+    port = _free_port()
+    out = mcp_server.device_usb_tunnel("start", "UDID1", 22, port)
+    assert out["ssh"] == f"ssh -p {port} root@127.0.0.1"
+    assert mcp_server.device_usb_tunnel("start", "UDID1", 22, port)["already_running"]
+    with socket.create_connection(("127.0.0.1", port), 3) as sk:
+        assert sk.recv(64).startswith(b"SSH-2.0")
+    assert mcp_server.device_usb_tunnel("list")[0]["local_port"] == port
+    assert mcp_server.device_usb_tunnel("stop", local_port=port)["stopped"]
+    assert mcp_server.device_usb_tunnel("list") == []
