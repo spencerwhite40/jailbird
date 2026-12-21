@@ -40,6 +40,8 @@ this catalog later; it doesn't need to exist for the catalog to be worth
 keeping now. See `/toolbox/README.md` for what belongs here vs. what belongs in
 blob storage instead, and for the `environment_setup` field each entry carries.
 
+**Archive completeness is a standing requirement**, not a phase item: see "Archive completeness plan" in `/toolbox/README.md`. Layers 3 (every IPSW) and 4 (every version of every tool) are non-negotiable and start the moment the AI server's storage is online.
+
 ## Current phase: Phase 1 — backend skeleton
 
 Per the spec's Build Phases table, Phase 1 has no gate — it can be built now, independent of device work.

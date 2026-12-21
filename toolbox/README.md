@@ -104,6 +104,37 @@ or static — it's worth re-sweeping Drive for new folders/files before
 reporting something as "still missing," since Duet appears to add material
 between sessions without flagging it.
 
+## Archive completeness plan (set 2026-12-21)
+
+Goal: hold every tool, version, dependency and firmware the hub could ever need,
+so no recipe depends on a server that can disappear. Four layers:
+
+1. **Tools: final build of every tool, every platform.** Sources: the vault (`toolbox/releases/`),
+   The Apple Wiki's Legacy Archives on MEGA (full file index in `toolbox/vault/legacy_archives_index.json`,
+   3,505 files, with MEGA node handles so any file can be re-fetched), developer GitHub releases and
+   developer sites. Status: in progress (MEGA bundles, GitHub/dev-site fetch scripts on the PC).
+   Known unrecoverable so far: mineekJB, to.panga, unthredera1n, unthredeh4il (Wayback retry pending).
+2. **Runtime dependencies.** Anything a tool downloads while it runs, or a jailbreak installs after it
+   lands, is archived next to the tool: Procursus/Elucubratus bootstraps, Cydia/Sileo/Zebra,
+   Substrate/Substitute/libhooker/ElleKit, PreferenceLoader, the theme engines (WinterBoard, Anemone,
+   SnowBoard), old iTunes builds with Apple Mobile Device Support, libimobiledevice, blob tools
+   (tsschecker, blobsaver, img4tool), sideloaders (Sideloadly, AltServer). Source code for each is
+   archived too (`deps-src__*` vault assets). Status: in progress (`get-deps.ps1` phase 1, then .deb
+   selection from the APT indexes in phase 2).
+3. **NON-NEGOTIABLE once storage exists: every IPSW for every jailbreakable device and version.**
+   Today the matrix stores Apple CDN links (`toolbox/matrix/firmware_links.json`), not the files.
+   That's multi-terabyte, so it waits for the AI server's storage, not GitHub. Also includes the
+   firmware Apple no longer hosts (in the Legacy Archives index: Apple TV 1, iPhone 2G,
+   iPod touch 1/2) and pre-patched IPSWs (GeekGrade). Do not drop or defer this past the storage build.
+4. **NON-NEGOTIABLE once storage exists: every version of every tool.** Old jailbreaks are
+   version-bound (a given iOS often needs one exact redsn0w/TaiG/Pangu build), so the final build
+   alone isn't enough for a full archive. Everything is already indexed; bulk-pulling the
+   Legacy Archives' Jailbreaks/Downgrades/Utilities/Exploits/Patches folders is ~41 GB, plus the
+   Linux folder (~19 GB of iDroid/OpenELEC/etc. images for old devices). Same storage dependency as 3.
+
+Layers 3 and 4 are blocked only on disk space. When the AI server's storage is online, they are
+the first archive job, ahead of any new feature work on the toolbox.
+
 ## Adding a tool
 
 1. Drop the file in the matching device folder (create one if needed).
