@@ -30,6 +30,19 @@ MAX_BODY = 1_000_000
 MAX_DEB = 200_000_000
 
 
+class SshIn(BaseModel):
+    command: str = Field(min_length=1, max_length=20000)
+    timeout: float = Field(default=60, gt=0, le=3600)
+    dry_run: bool = False
+
+
+class SshSettingsIn(BaseModel):
+    ssh_host: Optional[str] = Field(default=None, max_length=255)
+    ssh_port: Optional[int] = Field(default=None, ge=1, le=65535)
+    ssh_user: Optional[str] = Field(default=None, pattern="^[a-z_][a-z0-9_-]{0,31}$")
+    forget_hostkey: bool = False
+
+
 class PushIn(BaseModel):
     source: str = Field(min_length=1, description="Theme source folder (theme.json) on the server")
     select: str = Field(default="all", description="Fleet selector: which devices get it")
@@ -310,7 +323,8 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
             s.commit()
             s.refresh(dev)
             ca = settings.tls_dir / "ca.crt"
-            payload = {"SCHEME": security.SCHEME, "DEVICE_ID": dev.id, "NAME": dev.name.replace("\n", " "),
+            from . import remote
+            payload = {"SSH_PUBKEY": remote.keypair(settings)[1], "SCHEME": security.SCHEME, "DEVICE_ID": dev.id, "NAME": dev.name.replace("\n", " "),
                        "SECRET": security.device_secret(master, dev.id, dev.key_version),
                        "HTTPS_PORT": str(settings.https_port), "HTTP_PORT": str(settings.http_port),
                        "CA_PEM_B64": base64.b64encode(ca.read_bytes()).decode() if ca.exists() else ""}
@@ -412,6 +426,57 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
                                 "battery_level": r.battery_level, "battery_health": r.battery_health,
                                 "battery_cycles": r.battery_cycles, "battery_temperature_c": r.battery_temperature_c,
                                 "charging": r.charging, "transport": r.transport} for r in rows]}
+
+    @app.post("/v1/admin/devices/{device_id}/ssh")
+    def device_ssh(device_id: str, body: SshIn, actor: str = Depends(admin)):
+        from . import remote
+        with session(settings) as s:
+            d = _get(s, device_id)
+            extra = dict(d.extra or {})
+            host = extra.get("ssh_host")
+            if not host:
+                last = s.exec(select(CheckIn).where(CheckIn.device_id == d.id, CheckIn.remote_addr != None)  # noqa: E711
+                              .order_by(CheckIn.received_at.desc())).first()
+                host = last.remote_addr if last else None
+            if not host:
+                raise HTTPException(409, "no address for this device yet: it hasn't checked in (or set ssh_host)")
+            port, user, pinned = int(extra.get("ssh_port", 22)), extra.get("ssh_user", "root"), extra.get("ssh_hostkey")
+            dev_id = d.id
+        target = {"device_id": dev_id, "host": host, "port": port, "user": user}
+        if body.dry_run:
+            return {"dry_run": True, **target, "command": body.command, "pinned_host_key": pinned}
+        try:
+            out = remote.run(settings, host, port, user, body.command, body.timeout, pinned)
+        except remote.RemoteError as e:
+            with session(settings) as s:
+                audit(s, actor, "ssh.run", dev_id, command=body.command, error=str(e), **target)
+                s.commit()
+            raise HTTPException(502, str(e))
+        with session(settings) as s:
+            d = s.get(Device, dev_id)
+            if not pinned and out.get("host_key"):
+                d.extra = {**(d.extra or {}), "ssh_hostkey": out["host_key"]}
+                s.add(d)
+            audit(s, actor, "ssh.run", dev_id, command=body.command, exit_status=out["exit_status"], **target)
+            s.commit()
+        return {**target, **out}
+
+    @app.post("/v1/admin/devices/{device_id}/ssh/settings")
+    def device_ssh_settings(device_id: str, body: SshSettingsIn, actor: str = Depends(admin)):
+        with session(settings) as s:
+            d = _get(s, device_id)
+            extra = dict(d.extra or {})
+            for k in ("ssh_host", "ssh_port", "ssh_user"):
+                v = getattr(body, k)
+                if v is not None:
+                    extra[k] = v
+            if body.forget_hostkey:
+                extra.pop("ssh_hostkey", None)
+            d.extra = extra
+            s.add(d)
+            audit(s, actor, "ssh.settings", d.id, **body.model_dump(exclude_none=True))
+            s.commit()
+            return {k: extra.get(k) for k in ("ssh_host", "ssh_port", "ssh_user", "ssh_hostkey")}
 
     @app.post("/v1/admin/devices/{device_id}/revoke")
     def revoke(device_id: str, actor: str = Depends(admin)):

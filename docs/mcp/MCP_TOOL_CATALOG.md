@@ -105,12 +105,12 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `ssh` — shell on anything
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `ssh.exec` | Run a command on a device or host (classified by the server: read/change/destructive) | varies |
+| `ssh.exec` | Run a command on a device or host (classified by the server: read/change/destructive). Built for devices: `ssh_run` (backend's own key, installed by the agent at pairing; host key pinned on first use, changes refused; marked destructive until per-command classification lands) | varies |
 | `ssh.shell` | Interactive session (streamed) | varies |
 | `ssh.files` | Push/pull/edit files, with automatic backup before overwrite | change |
 | `ssh.processes` | List, kill, restart processes and daemons (launchctl) | change |
 | `ssh.tunnel` | USB tunnel (iproxy) or Wi-Fi discovery to reach a device | read |
-| `ssh.keys` | Install/rotate SSH keys on a target (from the local vault) | change |
+| `ssh.keys` | Install/rotate SSH keys on a target (from the local vault). Built: pairing installs the backend key (tagged `ark-project`, replaced on re-pair); `ssh_settings` sets host/port/user or clears a host-key pin | change |
 | `ssh.change_root_password` | Replace default jailbreak passwords (alpine) | change |
 
 ### `pkg` and `repo` — packages and the Jailbird repo

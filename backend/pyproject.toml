@@ -12,6 +12,7 @@ dependencies = [
   "mcp>=2.3,<3",
   "keyring>=25",
   "pillow>=10",
+  "asyncssh>=2.14",
 ]
 
 [project.optional-dependencies]

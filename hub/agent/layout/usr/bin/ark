@@ -18,7 +18,7 @@ set -u
 PREFIX="@PREFIX@"
 CONF_DIR="${ARK_CONF_DIR:-$PREFIX/etc/ark}"
 CONF="$CONF_DIR/ark.conf"
-VERSION="1.1.1"
+VERSION="1.2.0"
 PATH="$PREFIX/usr/local/bin:$PREFIX/usr/bin:$PREFIX/bin:$PREFIX/usr/sbin:$PREFIX/sbin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 export PATH
 
@@ -123,6 +123,17 @@ cmd_enroll() {
     echo "DEVICE_ID=$(get DEVICE_ID)"; echo "NAME=$(get NAME)"; echo "SECRET=$(get SECRET)"
   } > "$CONF"
   ca=$(get CA_PEM_B64); [ -n "$ca" ] && printf '%s' "$ca" | openssl base64 -d -A > "$CONF_DIR/ca.crt"
+  # the backend's SSH key (Phase 5 remote control): root can be reached by the home backend only, key-tagged so
+  # re-pairing replaces it; set ARK_NO_SSH_KEY=1 to skip
+  key=$(get SSH_PUBKEY)
+  if [ -n "$key" ] && [ -z "${ARK_NO_SSH_KEY:-}" ]; then
+    sshd_dir="${ARK_SSH_DIR:-/var/root/.ssh}"
+    mkdir -p "$sshd_dir" && chmod 700 "$sshd_dir"
+    touch "$sshd_dir/authorized_keys"
+    grep -v ' ark-project$' "$sshd_dir/authorized_keys" > "$tmp/ak" 2>/dev/null
+    echo "$key" >> "$tmp/ak"
+    cat "$tmp/ak" > "$sshd_dir/authorized_keys" && chmod 600 "$sshd_dir/authorized_keys"
+  fi
   rm -rf "$tmp"
   echo "enrolled as $(conf_get NAME) ($(conf_get DEVICE_ID)); transport $(base_url)"
   cmd_checkin

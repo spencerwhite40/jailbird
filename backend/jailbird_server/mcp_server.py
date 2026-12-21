@@ -42,7 +42,7 @@ mcp = MCPServer(
         "for a device/iOS/host), knowledge_matrix, dev_platform (mandatory before building for a device), "
         "knowledge_recipes, knowledge_devplatform, knowledge_sources, vault_search, archive_status, host_profiles. "
         "theme_push sends a theme to a fleet selector at runtime (no reinstall); theme_rollback withdraws it. "
-        "Devices: fleet_register makes a pairing code for `ark enroll`; fleet_retire revokes a device."
+        "ssh_run runs a root command on a device over SSH (audited, host key pinned). Devices: fleet_register makes a pairing code for `ark enroll`; fleet_retire revokes a device."
     ),
 )
 
@@ -136,6 +136,26 @@ def fleet_retire(device: str) -> dict[str, Any]:
     """Retire a device: revoke its secret so it can no longer check in (history is kept). Re-pair it with
     fleet_register to bring it back. device: id or exact name."""
     return backend.post(f"/v1/admin/devices/{device}/revoke")
+
+
+@mcp.tool(annotations=DESTRUCTIVE)
+def ssh_run(target: str, command: str, timeout: float = 60, dry_run: bool = False) -> dict[str, Any]:
+    """Run a shell command as root on an enrolled device over SSH (the backend connects with its own key, which
+    the device installed at pairing). Returns exit_status, stdout, stderr. Anything is possible here, so check
+    dev_platform/fleet_get first and prefer dry_run for anything that changes the device. The host key is pinned
+    on first contact; a changed key is refused. Every call is audited.
+    target: device id or name. Needs OpenSSH on the device and a check-in from its LAN address."""
+    return backend.post(f"/v1/admin/devices/{target}/ssh", json={"command": command, "timeout": timeout,
+                                                                "dry_run": dry_run})
+
+
+@mcp.tool(annotations=CHANGE)
+def ssh_settings(target: str, host: str | None = None, port: int | None = None, user: str | None = None,
+                 forget_hostkey: bool = False) -> dict[str, Any]:
+    """Set how the backend reaches a device over SSH (host override, port e.g. 2222 for dropbear, user), or clear
+    its pinned host key after the device was re-imaged or re-jailbroken (forget_hostkey)."""
+    return backend.post(f"/v1/admin/devices/{target}/ssh/settings",
+                        json={"ssh_host": host, "ssh_port": port, "ssh_user": user, "forget_hostkey": forget_hostkey})
 
 
 # ---------------- repo (Phase 2) ----------------
