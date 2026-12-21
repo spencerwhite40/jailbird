@@ -1,0 +1,230 @@
+{
+ "source": "mega:TheLegacyArchives (k4FAXCIB), folder index toolbox/vault/legacy_archives_index.json",
+ "checked": "2026-12-21, against the laptop's jailbird-toolbox (g3, g2, gh, gh2)",
+ "note": "Folders of The Legacy Archives not yet on the laptop. Firmware and Linux-port folders are archive layer 3 material; fetch when the AI server's storage is online or the MEGA transfer quota allows. Matching is by folder name against downloaded bundle names, so a few entries may already be present under a slightly different name (e.g. '&' dropped): check before re-downloading.",
+ "missing_count": 44,
+ "missing_gb": 46.4,
+ "have_count": 164,
+ "missing": [
+  {
+   "folder": "Downgrades/GeekGrade (BlackGeekTutorial)",
+   "mb": 13599.3,
+   "files": 18
+  },
+  {
+   "folder": "Linux/OpenELEC (OpenELEC Team)",
+   "mb": 10868.4,
+   "files": 94
+  },
+  {
+   "folder": "Firmwares/Apple TV (1st generation)",
+   "mb": 2920.7,
+   "files": 15
+  },
+  {
+   "folder": "Linux/iPhoDroid (Sergio Mcfly)",
+   "mb": 2726.7,
+   "files": 22
+  },
+  {
+   "folder": "Firmwares/iPod touch (1st generation)",
+   "mb": 2499.5,
+   "files": 10
+  },
+  {
+   "folder": "Linux/OSMC (Sam Nazarko)",
+   "mb": 2328.7,
+   "files": 12
+  },
+  {
+   "folder": "Linux/iDroid (iDroidProject)",
+   "mb": 2017.0,
+   "files": 68
+  },
+  {
+   "folder": "Linux/Crystalbuntu (Sam Nazarko)",
+   "mb": 1977.7,
+   "files": 5
+  },
+  {
+   "folder": "Jailbreaks/Electra (Electra Team)",
+   "mb": 1551.1,
+   "files": 59
+  },
+  {
+   "folder": "Firmwares/iPod touch (2nd generation)",
+   "mb": 1089.1,
+   "files": 4
+  },
+  {
+   "folder": "Jailbreaks/unc0ver dark (Diatrus & Shady)",
+   "mb": 934.0,
+   "files": 21
+  },
+  {
+   "folder": "Jailbreaks/backr00m (nitoTV)",
+   "mb": 903.3,
+   "files": 8
+  },
+  {
+   "folder": "Packages/PXL",
+   "mb": 684.2,
+   "files": 621
+  },
+  {
+   "folder": "Utilities/Lex's Toolchain Installer (Lex)",
+   "mb": 467.4,
+   "files": 1
+  },
+  {
+   "folder": "Linux/iX (iXProject)",
+   "mb": 266.7,
+   "files": 3
+  },
+  {
+   "folder": "Jailbreaks/Blackb0x (NSSpiral)",
+   "mb": 252.4,
+   "files": 9
+  },
+  {
+   "folder": "Jailbreaks/doubleH3lix (tihmstar & Siguza)",
+   "mb": 226.8,
+   "files": 13
+  },
+  {
+   "folder": "Jailbreaks/Ph\u0153nix (Siguza & tihmstar)",
+   "mb": 207.7,
+   "files": 7
+  },
+  {
+   "folder": "Jailbreaks/Sai\u0308gon (cheesecakeufo)",
+   "mb": 135.4,
+   "files": 6
+  },
+  {
+   "folder": "Jailbreaks/iLiberty+ (George Zhu)",
+   "mb": 121.9,
+   "files": 6
+  },
+  {
+   "folder": "Packages/Installer",
+   "mb": 103.0,
+   "files": 136
+  },
+  {
+   "folder": "Jailbreaks/unofficialsn0w (shortperson1026, pheonix_1018 & Cyw00d)",
+   "mb": 71.9,
+   "files": 7
+  },
+  {
+   "folder": "Jailbreaks/extra_recipe+yaluX (qwertyoruiop)",
+   "mb": 61.7,
+   "files": 7
+  },
+  {
+   "folder": "Jailbreaks/mach_portal+yalu (qwertyoruiop)",
+   "mb": 58.0,
+   "files": 5
+  },
+  {
+   "folder": "Utilities/Patched iTunes v7.5 (Lex & parrotgeek1)",
+   "mb": 56.8,
+   "files": 3
+  },
+  {
+   "folder": "Jailbreaks/h3lix (tihmstar & Siguza)",
+   "mb": 52.7,
+   "files": 9
+  },
+  {
+   "folder": "Linux/OpeniBoot (iDroidProject)",
+   "mb": 47.3,
+   "files": 25
+  },
+  {
+   "folder": "Jailbreaks/etasonJB (tihmstar)",
+   "mb": 39.3,
+   "files": 12
+  },
+  {
+   "folder": "Firmwares/iPhone 2G",
+   "mb": 22.8,
+   "files": 4
+  },
+  {
+   "folder": "Jailbreaks/Jailbreak.me 4.0 (tihmstar)",
+   "mb": 20.1,
+   "files": 6
+  },
+  {
+   "folder": "Jailbreaks/iPhone Interface & iPHUC (iPhone Dev-Team)",
+   "mb": 17.7,
+   "files": 31
+  },
+  {
+   "folder": "Utilities/futurerestore (tihmstar)",
+   "mb": 13.3,
+   "files": 10
+  },
+  {
+   "folder": "Jailbreaks/JailbreakMe 3.0 (comex)",
+   "mb": 9.9,
+   "files": 158
+  },
+  {
+   "folder": "Jailbreaks/JailbreakMe 2.0 (comex)",
+   "mb": 9.2,
+   "files": 22
+  },
+  {
+   "folder": "Packages/Source Code",
+   "mb": 7.4,
+   "files": 7
+  },
+  {
+   "folder": "Utilities/Redsn0w Booter (Deeboy55 & Salamantis)",
+   "mb": 7.1,
+   "files": 5
+  },
+  {
+   "folder": "Patches/iUnlock & anySIM (iPhone Dev-Team)",
+   "mb": 6.4,
+   "files": 19
+  },
+  {
+   "folder": "Utilities/PLPatch (Lex & parrotgeek1)",
+   "mb": 4.2,
+   "files": 2
+  },
+  {
+   "folder": "Jailbreaks/limera1n (geohot)",
+   "mb": 2.4,
+   "files": 7
+  },
+  {
+   "folder": "Jailbreaks/TotallyNotSpyware (JakeBlair420)",
+   "mb": 1.4,
+   "files": 10
+  },
+  {
+   "folder": "Utilities/Ph\u0153nixNonce (Siguza)",
+   "mb": 0.5,
+   "files": 3
+  },
+  {
+   "folder": "Exploits/SHAtter (posixninja & pod2g)",
+   "mb": 0.1,
+   "files": 4
+  },
+  {
+   "folder": "Utilities/iTunes Mode Switcher (chronic & westbaer)",
+   "mb": 0.0,
+   "files": 1
+  },
+  {
+   "folder": "Utilities/PwnPie (0wnDev & qwertyoruiop)",
+   "mb": 0.0,
+   "files": 1
+  }
+ ]
+}
