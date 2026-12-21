@@ -129,6 +129,13 @@ class PrepareIn(BaseModel):
     dry_run: bool = True
 
 
+class MirrorIn(BaseModel):
+    base: str = Field(min_length=8, max_length=500)
+    dists: Optional[list[str]] = Field(default=None, max_length=20)
+    dry_run: bool = True
+    limit: Optional[int] = Field(default=None, ge=1, le=1_000_000)
+
+
 class StopIn(BaseModel):
     reason: str = Field(default="", max_length=500)
 
@@ -256,6 +263,8 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
     master = security.load_or_create_master_key(settings)
     from .firmware import Firmware, FirmwareError
     app.state.firmware = Firmware(settings)
+    from .mirror import Mirror, MirrorError
+    app.state.mirror = Mirror(settings)
     started = datetime.now(timezone.utc)
 
     @app.middleware("http")
@@ -1081,6 +1090,23 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
                   all_verified=all(x["verified_on_host"] for x in staged))
             s.commit()
         return {**out, "dry_run": False, "host": h.name, "staged": staged}
+
+    @app.post("/v1/admin/mirror")
+    def repo_mirror(body: MirrorIn, actor: str = Depends(admin)):
+        """Mirror an APT repo into the vault in the background, each file checked against the repo's own indexes."""
+        try:
+            job = app.state.mirror.start(body.base, body.dists, body.dry_run, body.limit)
+        except MirrorError as e:
+            raise HTTPException(400, str(e))
+        if not body.dry_run:
+            with session(settings) as s:
+                audit(s, actor, "repo.mirror", job["id"], base=body.base, dists=body.dists)
+                s.commit()
+        return job
+
+    @app.get("/v1/admin/mirror")
+    def repo_mirror_jobs(actor: str = Depends(admin)):
+        return app.state.mirror.list_jobs()
 
     @app.get("/v1/admin/control")
     def control_status(actor: str = Depends(admin)):

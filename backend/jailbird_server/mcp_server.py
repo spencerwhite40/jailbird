@@ -358,6 +358,22 @@ def jb_prepare(playbook_id: str, host: str | None = None, dry_run: bool = True) 
     return backend.post(f"/v1/admin/playbooks/{playbook_id}/prepare", json={"host": host, "dry_run": dry_run})
 
 
+@mcp.tool(annotations=CHANGE)
+def repo_mirror(base: str, dists: list[str] | None = None, dry_run: bool = True, limit: int | None = None) -> dict[str, Any]:
+    """Mirror an external APT repository into the home vault (archive layer 4): every .deb checked against the
+    repo's own Packages hashes (SHA256/SHA1/MD5 + size), indexes stored too, already-held files skipped so a
+    rerun resumes. Flat repos: base only (e.g. https://repo.chariz.com/). Dists repos: base + dists (e.g.
+    https://apt.saurik.com/ with ['ios/1443.00', 'tangelo-3.7']). dry_run (default) counts packages and bytes
+    first. Runs in the background on the home server; follow it with repo_mirror_jobs."""
+    return backend.post("/v1/admin/mirror", json={"base": base, "dists": dists, "dry_run": dry_run, "limit": limit})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def repo_mirror_jobs() -> list[dict[str, Any]]:
+    """Mirror jobs: indexes read, packages planned, stored, already held, failures (first 50) and state."""
+    return backend.get("/v1/admin/mirror")
+
+
 @mcp.tool(annotations=READ_ONLY)
 def fleet_alerts() -> dict[str, Any]:
     """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery

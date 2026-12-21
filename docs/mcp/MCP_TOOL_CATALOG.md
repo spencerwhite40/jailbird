@@ -127,7 +127,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `repo.upload` | Stage a prebuilt .deb (dev pipeline output, mirrored package) | change |
 | `repo.publish` | Staged → live; regenerate Packages (plain/gz/bz2/xz) and Release on the home server | change |
 | `repo.remove` | Take a package off the repo; .debs go to trash/ (recoverable) | destructive |
-| `repo.mirror` | Mirror an external repo or package into the archive | change |
+| `repo.mirror` | **Built** (`repo_mirror`, `repo_mirror_jobs`: flat or dists APT repos into the home vault, each .deb checked against the repo's own Packages hashes and size, indexes kept, resumable, background). | change |
 
 ### `dev` — building things that run on devices
 | Tool | What it does | Risk |
