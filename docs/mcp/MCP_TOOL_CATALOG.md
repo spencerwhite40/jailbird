@@ -86,7 +86,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `jb.prepare` | Fetch and hash-verify every file the recipe needs; prepare the host | change |
 | `jb.run_step` | Run one recipe step, verify its check, report | per step |
 | `jb.run` | Run the whole recipe, pausing only at physical steps and `irreversible` gates; unattended only for tested playbooks (`playbooks.assert_unattended_ok`) | per step |
-| `jb.verify` | Is the device jailbroken now: state, bootstrap, package manager, SSH reachable | read |
+| `jb.verify` | **Built** (`jb_verify`: root, bootstrap markers, package managers, dpkg/apt, roothide jbroot, scheme of record, ARK agent). | read |
 | `jb.rejailbreak` | Restore the jailbreak after a reboot (semi-tethered/semi-untethered) | change |
 | `jb.untether_check` | Confirm a device survives reboot without help | change |
 | `jb.safe_mode` / `jb.disable_tweaks` | Recover from a tweak crash loop | change |
@@ -111,7 +111,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `ssh.shell` | Interactive session (streamed) | varies |
 | `ssh.group` | Same command across a fleet selector (built: `ssh_run_group`, dry run by default, per-device results, audited) | destructive |
 | `ssh.files` | Push/pull/edit files, with automatic backup before overwrite (built for devices: `ssh_file_get`, `ssh_file_put` over SFTP; overwrite = rename to `.ark-bak-<ts>` then atomic write) | change |
-| `ssh.processes` | List, kill, restart processes and daemons (launchctl) | change |
+| `ssh.processes` | **Built** (`proc_list`, `proc_control` kill/restart). | change |
 | `ssh.tunnel` | USB tunnel (iproxy) or Wi-Fi discovery to reach a device | read |
 | `ssh.keys` | Install/rotate SSH keys on a target (from the local vault). Built: pairing installs the backend key (tagged `ark-project`, replaced on re-pair); `ssh_settings` sets host/port/user or clears a host-key pin | change |
 | `ssh.change_root_password` | Replace default jailbreak passwords (alpine) | change |
@@ -119,8 +119,8 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `pkg` and `repo` — packages and the Jailbird repo
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `pkg.list` / `pkg.search` | Installed and available packages on a device, across its sources | read |
-| `pkg.install` / `pkg.remove` / `pkg.upgrade` | apt/dpkg on the device, dependency-resolved | change |
+| `pkg.list` / `pkg.search` | **Built** (`pkg_query`: list/search/show/sources over SSH, scheme-aware paths). | read |
+| `pkg.install` / `pkg.remove` / `pkg.upgrade` | **Built** (`pkg_change`: update/install/remove/upgrade, apt simulation first by default, plan returned). | change |
 | `pkg.sources` | Add/remove repos on a device | change |
 | `repo.list` | Published and staged packages in the ARK repo (id, version, scheme, sha256) | read |
 | `repo.build` | Build .debs for every package scheme (iphoneos-arm/arm64/arm64e) from a theme.json or package.json source, into staging | change |
@@ -186,8 +186,8 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | Tool | What it does | Risk |
 | --- | --- | --- |
 | `backend.status` / `backend.deploy` / `backend.logs` | The project's own home-hosted backend (start, stop, update, logs) | read / change |
-| `audit.query` / `audit.replay` | Search the action log; repeat a past action | read / per action |
-| `control.stop_all` / `control.autonomy` | Kill switch; set confirm/automatic per risk class and target | change |
+| `audit.query` / `audit.replay` | **Query built** (`audit_query`: action prefix, device, actor, days). | read / per action |
+| `control.stop_all` / `control.autonomy` | **Kill switch built** (`control_stop_all`, `control_status`; every admin change refused with 423, reads and check-ins keep working; only the owner resumes, via CLI or Command Center). | change |
 | `notify.send` | Push a message to Spencer (phone) — action done, decision needed, physical step needed | change |
 | `schedule.add` / `schedule.list` / `schedule.remove` | Recurring jobs: blob saving, signing watch, cert refresh, health snapshots, re-jailbreak checks | change |
 

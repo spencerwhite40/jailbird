@@ -22,6 +22,7 @@ from .config import Settings
 from .db import session
 from . import pairing
 from . import themepush
+from . import control
 from .models import AdminToken, AuditEvent, CheckIn, Device, Nonce, PairingCode, utcnow
 from .netguard import is_allowed
 from .knowledge import KnowledgeError as kn_error
@@ -56,6 +57,23 @@ class SshIn(BaseModel):
     command: str = Field(min_length=1, max_length=20000)
     timeout: float = Field(default=60, gt=0, le=3600)
     dry_run: bool = False
+
+
+class PkgIn(BaseModel):
+    action: str = Field(pattern="^(list|search|show|sources|update|install|remove|upgrade)$")
+    packages: list[str] = Field(default_factory=list, max_length=200)
+    query: Optional[str] = Field(default=None, max_length=64)
+    dry_run: bool = False
+    timeout: float = Field(default=600, gt=0, le=3600)
+
+
+class ProcIn(BaseModel):
+    action: str = Field(pattern="^(list|daemons|kill|restart)$")
+    name: Optional[str] = Field(default=None, max_length=128)
+
+
+class StopIn(BaseModel):
+    reason: str = Field(default="", max_length=500)
 
 
 class SshGroupIn(BaseModel):
@@ -188,6 +206,11 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         if legacy and request.url.path not in ("/v1/health", "/v1/checkin", "/v1/enroll", "/v1/device/theme") \
                 and not request.url.path.startswith(("/repo/", "/assets/")):
             return JSONResponse({"detail": "not available on the legacy listener"}, status_code=404)
+        if request.method != "GET" and request.url.path.startswith("/v1/admin/") \
+                and not request.url.path.startswith("/v1/admin/control/") and control.stopped(settings):
+            return JSONResponse({"detail": "stopped: every action is halted by the kill switch "
+                                 "(control_status says why; the owner resumes with `jailbird control resume`)"},
+                                status_code=423)
         return await call_next(request)
 
     def audit(s, actor: str, action: str, target: str | None = None, **detail):
@@ -582,6 +605,118 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
             s.commit()
         return {**target, **out}
 
+    def run_on_device(device_id: str, command: str, timeout: float, actor: str, action: str, **detail) -> dict:
+        """One SSH command on one device: pinned host key, audited (also when it fails)."""
+        from . import remote
+        dev_id, host, port, user, pinned = ssh_target(device_id)
+        try:
+            out = remote.run(settings, host, port, user, command, timeout, pinned)
+        except remote.RemoteError as e:
+            with session(settings) as s:
+                audit(s, actor, action, dev_id, error=str(e), **detail)
+                s.commit()
+            raise HTTPException(502, str(e))
+        pin_if_new(dev_id, pinned, out.get("host_key"))
+        with session(settings) as s:
+            audit(s, actor, action, dev_id, exit_status=out["exit_status"], **detail)
+            s.commit()
+        return {"device_id": dev_id, **{k: v for k, v in out.items() if k != "host_key"}}
+
+    def jb_verify_device(device_id: str, actor: str) -> dict:
+        from . import devicectl as dc
+        out = run_on_device(device_id, dc.verify_command(), 60, actor, "jb.verify")
+        result = {"device_id": out["device_id"], **dc.parse_verify(out["stdout"])}
+        with session(settings) as s:          # the device's own answer is the scheme of record
+            d = s.get(Device, out["device_id"])
+            if result["package_scheme"] and d.package_scheme != result["package_scheme"]:
+                result["scheme_updated_from"] = d.package_scheme
+                d.package_scheme = result["package_scheme"]
+                s.add(d)
+                s.commit()
+        return result
+
+    @app.get("/v1/admin/devices/{device_id}/jb/verify")
+    def jb_verify(device_id: str, actor: str = Depends(admin)):
+        """Is the device jailbroken now: root, bootstrap markers, package managers, dpkg/apt, scheme, ARK agent."""
+        return jb_verify_device(device_id, actor)
+
+    @app.get("/v1/admin/devices/{device_id}/pkg")
+    def device_pkg_read(device_id: str, action: str = "list", query: Optional[str] = None,
+                        packages: list[str] = Query(default=[]), actor: str = Depends(admin)):
+        """Read-only package calls (list, search, show, sources) — kept on GET so they work during a stop."""
+        if action not in ("list", "search", "show", "sources"):
+            raise HTTPException(400, "GET is for list, search, show and sources; changes are POSTed")
+        return device_pkg(device_id, PkgIn(action=action, packages=packages, query=query), actor)
+
+    @app.get("/v1/admin/devices/{device_id}/proc")
+    def device_proc_read(device_id: str, daemons: bool = False, actor: str = Depends(admin)):
+        return device_proc(device_id, ProcIn(action="daemons" if daemons else "list"), actor)
+
+    @app.post("/v1/admin/devices/{device_id}/pkg")
+    def device_pkg(device_id: str, body: PkgIn, actor: str = Depends(admin)):
+        from . import devicectl as dc
+        with session(settings) as s:
+            scheme = _get(s, device_id).package_scheme
+        if not scheme:
+            scheme = jb_verify_device(device_id, actor)["package_scheme"]
+        if not scheme:
+            raise HTTPException(409, "the device did not report a package scheme (dpkg missing?): run jb_verify")
+        try:
+            cmd = dc.pkg_command(body.action, scheme, body.packages, body.query, body.dry_run)
+        except dc.DeviceCtlError as e:
+            raise HTTPException(400, str(e))
+        out = run_on_device(device_id, cmd, body.timeout, actor, f"pkg.{body.action}",
+                            packages=body.packages, query=body.query, dry_run=body.dry_run)
+        res = {"device_id": out["device_id"], "action": body.action, "scheme": scheme, "dry_run": body.dry_run,
+               "exit_status": out["exit_status"], "ok": out["exit_status"] == 0}
+        if body.action == "list":
+            res["packages"] = dc.parse_list(out["stdout"])
+            res["count"] = len(res["packages"])
+        elif body.action == "search":
+            res["results"] = dc.parse_search(out["stdout"])
+        elif body.action in ("install", "remove", "upgrade"):
+            res["plan" if body.dry_run else "changes"] = dc.parse_simulation(out["stdout"]) if body.dry_run else None
+            res["output"] = out["stdout"][-8000:]
+        else:
+            res["output"] = out["stdout"][-20000:]
+        return res
+
+    @app.post("/v1/admin/devices/{device_id}/proc")
+    def device_proc(device_id: str, body: ProcIn, actor: str = Depends(admin)):
+        from . import devicectl as dc
+        try:
+            cmd = dc.proc_command(body.action, body.name)
+        except dc.DeviceCtlError as e:
+            raise HTTPException(400, str(e))
+        out = run_on_device(device_id, cmd, 60, actor, f"proc.{body.action}", name=body.name)
+        res = {"device_id": out["device_id"], "action": body.action, "exit_status": out["exit_status"]}
+        if body.action == "list":
+            res["processes"] = dc.parse_ps(out["stdout"])
+        else:
+            res["output"] = out["stdout"][-20000:] + out.get("stderr", "")[-4000:]
+        return res
+
+    @app.get("/v1/admin/control")
+    def control_status(actor: str = Depends(admin)):
+        return control.status(settings)
+
+    @app.post("/v1/admin/control/stop")
+    def control_stop(body: StopIn, actor: str = Depends(admin)):
+        """Kill switch: every admin action (anything but reads) is refused until the owner resumes."""
+        st = control.stop(settings, actor, body.reason)
+        with session(settings) as s:
+            audit(s, actor, "control.stop", None, reason=body.reason)
+            s.commit()
+        return st
+
+    @app.post("/v1/admin/control/resume")
+    def control_resume(actor: str = Depends(admin)):
+        st = control.resume(settings, actor)
+        with session(settings) as s:
+            audit(s, actor, "control.resume", None)
+            s.commit()
+        return st
+
     @app.post("/v1/admin/ssh/group")
     def ssh_group(body: SshGroupIn, actor: str = Depends(admin)):
         """Same command on every non-revoked device matching a fleet selector, one after another."""
@@ -838,9 +973,25 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         return FileResponse(info["path"], media_type="application/octet-stream", filename=info["names"][0])
 
     @app.get("/v1/admin/audit")
-    def audit_log(limit: int = Query(default=100, ge=1, le=5000), actor: str = Depends(admin)):
+    def audit_log(limit: int = Query(default=100, ge=1, le=5000), action: Optional[str] = None,
+                  target: Optional[str] = None, who: Optional[str] = None, days: Optional[float] = Query(default=None, gt=0),
+                  actor: str = Depends(admin)):
+        """Newest first. action: prefix (e.g. `ssh.` or `pkg.install`); target: device id/name or exact target;
+        who: actor substring (e.g. `mcp`); days: only the last N days."""
+        from datetime import timedelta
+        q = select(AuditEvent)
+        if action:
+            q = q.where(AuditEvent.action.startswith(action))
+        if target:
+            with session(settings) as s:
+                d = s.get(Device, target) or s.exec(select(Device).where(Device.name == target)).first()
+            q = q.where(AuditEvent.target == (d.id if d else target))
+        if who:
+            q = q.where(AuditEvent.actor.contains(who))
+        if days:
+            q = q.where(AuditEvent.at >= utcnow() - timedelta(days=days))
         with session(settings) as s:
-            rows = s.exec(select(AuditEvent).order_by(AuditEvent.at.desc()).limit(limit)).all()
+            rows = s.exec(q.order_by(AuditEvent.at.desc()).limit(limit)).all()
             return [r.model_dump(mode="json") for r in rows]
 
     return app

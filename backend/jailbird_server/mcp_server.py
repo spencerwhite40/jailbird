@@ -45,7 +45,9 @@ mcp = MCPServer(
         "Playbooks: jb_playbook (versioned plan for device+iOS+host), jb_playbooks, jb_record_run. "
         "USB (this machine, no jailbreak): device_list, device_info, diag_battery, diag_full (records health "
         "history), device_crash_reports, device_apps, device_screenshot, device_power (confirm required). "
-        "ssh_run runs a root command on a device over SSH (audited, host key pinned). Devices: fleet_register makes a pairing code for `ark enroll`; fleet_retire revokes a device."
+        "ssh_run runs a root command on a device over SSH (audited, host key pinned); jb_verify, pkg_query, "
+        "pkg_change (apt, dry run first), proc_list/proc_control do the common ones safely. audit_query searches "
+        "the action log. control_stop_all is the kill switch (only the owner resumes). Devices: fleet_register makes a pairing code for `ark enroll`; fleet_retire revokes a device."
     ),
 )
 
@@ -123,6 +125,76 @@ def fleet_health_history(device: str, days: int = 30) -> dict[str, Any]:
     battery health %, cycle count, temperature, charging, transport. Use it to spot battery wear or
     a device that stopped checking in."""
     return backend.get(f"/v1/admin/devices/{device}/history", days=days)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def jb_verify(device: str) -> dict[str, Any]:
+    """Is the device jailbroken right now (over SSH): root, bootstrap markers (Procursus, Dopamine, palera1n,
+    unc0ver, Elucubratus), package managers (Cydia/Sileo/Zebra/Installer), dpkg/apt, roothide jbroot, the
+    package scheme dpkg reports (stored as the device's scheme of record) and the ARK agent version.
+    Run it after a reboot to see whether a semi-tethered jailbreak needs re-running."""
+    return backend.get(f"/v1/admin/devices/{device}/jb/verify")
+
+
+@mcp.tool(annotations=READ_ONLY)
+def pkg_query(device: str, action: str = "list", packages: list[str] | None = None,
+              query: str | None = None) -> dict[str, Any]:
+    """Read a device's packages over SSH. action: list (installed, with versions), search (query against the
+    device's sources), show (packages' full records), sources (its repo list files). Paths follow the device's
+    package scheme (rootless under /var/jb)."""
+    if action not in ("list", "search", "show", "sources"):
+        raise ValueError("pkg_query action is list, search, show or sources; changes go through pkg_change")
+    return backend.get(f"/v1/admin/devices/{device}/pkg", action=action, packages=packages or None, query=query)
+
+
+@mcp.tool(annotations=CHANGE)
+def pkg_change(device: str, action: str, packages: list[str] | None = None, dry_run: bool = True) -> dict[str, Any]:
+    """Change a device's packages with apt over SSH. action: update (refresh sources), install, remove, upgrade
+    (named packages, or everything when none named). dry_run (default True) runs apt's own simulation and
+    returns the plan (what gets installed, upgraded, removed, including dependencies); run again with
+    dry_run=False to apply. Removing a jailbreak's core packages can break it: read the plan. Audited."""
+    if action not in ("update", "install", "remove", "upgrade"):
+        raise ValueError("pkg_change action is update, install, remove or upgrade")
+    return backend.post(f"/v1/admin/devices/{device}/pkg",
+                        json={"action": action, "packages": packages or [], "dry_run": dry_run})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def proc_list(device: str, daemons: bool = False) -> dict[str, Any]:
+    """Processes on a device (pid, user, cpu, mem, command), or with daemons=True the launchd job list."""
+    return backend.get(f"/v1/admin/devices/{device}/proc", daemons=daemons)
+
+
+@mcp.tool(annotations=CHANGE)
+def proc_control(device: str, action: str, name: str) -> dict[str, Any]:
+    """kill: killall a process by name (e.g. SpringBoard to respring). restart: stop and start a launchd job by
+    label (e.g. com.arkproject.agent). Audited."""
+    if action not in ("kill", "restart"):
+        raise ValueError("proc_control action is kill or restart")
+    return backend.post(f"/v1/admin/devices/{device}/proc", json={"action": action, "name": name})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def audit_query(action: str | None = None, device: str | None = None, who: str | None = None,
+                days: float | None = None, limit: int = 100) -> list[dict[str, Any]]:
+    """Search the action log, newest first. action: prefix such as 'ssh.', 'pkg.install', 'theme.';
+    device: id or name; who: actor substring; days: only the last N days. Use it to answer 'what changed on X'
+    or before repeating something that may already have run."""
+    return backend.get("/v1/admin/audit", action=action, target=device, who=who, days=days, limit=limit)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def control_status() -> dict[str, Any]:
+    """Is the kill switch on, who set it, when and why."""
+    return backend.get("/v1/admin/control")
+
+
+@mcp.tool(annotations=CHANGE)
+def control_stop_all(reason: str) -> dict[str, Any]:
+    """Kill switch: halt every action across the fleet now (all admin changes refused; reads and check-ins keep
+    working). Use it the moment something is going wrong. Only the owner can resume (CLI or Command Center),
+    so say in reason what happened."""
+    return backend.post("/v1/admin/control/stop", json={"reason": reason})
 
 
 @mcp.tool(annotations=READ_ONLY)

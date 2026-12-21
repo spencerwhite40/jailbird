@@ -70,6 +70,19 @@ def create_desktop(session_token: str | None = None, claude_bin: str | None = No
     def fleet(select: str = "all"):
         return call(tools.fleet_list, select)
 
+    @app.get("/api/control", dependencies=[Depends(auth)])
+    def control_get():
+        return call(tools.control_status)
+
+    @app.post("/api/control/{what}", dependencies=[Depends(auth)])
+    def control_set(what: str):
+        # The owner's console: the one place besides the CLI that can resume after a kill-switch stop.
+        if what == "stop":
+            return call(tools.control_stop_all, "stopped from the Command Center")
+        if what == "resume":
+            return call(tools.backend.post, "/v1/admin/control/resume")
+        raise HTTPException(404)
+
     @app.get("/api/alerts", dependencies=[Depends(auth)])
     def alerts():
         return call(tools.fleet_alerts)

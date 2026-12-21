@@ -57,6 +57,7 @@
     <h2>fleet</h2>
     <div class="row2"><input id="sel" placeholder="selector: all | os&lt;10 | chip=A9 | seen_within=1d" value="all">
       <button onclick="loadFleet()">list</button></div>
+    <div class="row2"><button id="killbtn" onclick="toggleStop()">STOP ALL</button> <span id="ctl" class="muted"></span></div>
     <div id="alerts" class="muted"></div>
     <table id="fleet"><thead><tr><th>name</th><th>model</th><th>iOS</th><th>batt</th><th>seen</th></tr></thead><tbody></tbody></table>
     <h2>pair a device</h2>
@@ -118,6 +119,18 @@ async function loadFleet() {
       <td>${esc(d.os_version || "-")}</td><td>${d.battery_level ?? "-"}${d.battery_health ? ` / ${d.battery_health}%` : ""}</td>
       <td>${ago(d.last_seen)}</td></tr>`).join("") || `<tr><td colspan=5 class="muted">no devices yet: pair one</td></tr>`;
   } catch (e) { $("st").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
+}
+let stopped = false;
+async function loadControl() {
+  try {
+    const c = await api("/api/control"); stopped = c.stopped;
+    $("killbtn").textContent = stopped ? "RESUME" : "STOP ALL";
+    $("ctl").innerHTML = stopped ? `<span class="warn">stopped by ${esc(c.by || "?")}: ${esc(c.reason || "")}</span>` : "running";
+  } catch (e) { $("ctl").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
+}
+async function toggleStop() {
+  try { await api(`/api/control/${stopped ? "resume" : "stop"}`, {method: "POST"}); } catch (e) {}
+  loadControl();
 }
 async function loadAlerts() {
   try {
@@ -231,7 +244,7 @@ async function ask() {
 }
 $("q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
 if (!TOKEN) $("st").innerHTML = '<span class="warn">open the link printed by `jailbird desktop`</span>';
-else { loadFleet(); loadAlerts(); loadThemes(); setInterval(() => { loadFleet(); loadAlerts(); }, 30000); }
+else { loadFleet(); loadAlerts(); loadControl(); loadThemes(); setInterval(() => { loadFleet(); loadAlerts(); loadControl(); }, 30000); }
 </script>
 </body>
 </html>

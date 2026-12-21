@@ -100,6 +100,11 @@ def main(argv: list[str] | None = None) -> int:
     cr = sub.add_parser("cert").add_subparsers(dest="ccmd", required=True)
     cr.add_parser("regen")
     sub.add_parser("alerts")
+    ct = sub.add_parser("control").add_subparsers(dest="ccmd2", required=True)
+    ct.add_parser("status")
+    cs = ct.add_parser("stop")
+    cs.add_argument("reason", nargs="*")
+    ct.add_parser("resume")
     sub.add_parser("where")
     a = p.parse_args(argv)
 
@@ -177,6 +182,19 @@ def main(argv: list[str] | None = None) -> int:
                     if matches(d, terms):
                         print(f"{d.id}  {d.name:24} {d.product_type or '-':12} iOS {d.os_version or '-':8} "
                               f"last_seen={d.last_seen} revoked={d.revoked}")
+    elif a.cmd == "control":
+        from . import control
+        if a.ccmd2 == "stop":
+            out = control.stop(settings, "cli", " ".join(a.reason))
+        elif a.ccmd2 == "resume":
+            out = control.resume(settings, "cli")
+        else:
+            out = control.status(settings)
+        if a.ccmd2 != "status":
+            with session(settings) as s:
+                s.add(AuditEvent(actor="cli", action=f"control.{a.ccmd2}", detail={"reason": " ".join(getattr(a, "reason", []))}))
+                s.commit()
+        print(json.dumps(out, indent=2))
     elif a.cmd == "alerts":
         from . import alerts
         with session(settings) as s:
