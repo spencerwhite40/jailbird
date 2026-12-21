@@ -820,9 +820,9 @@
   "pc_path": "g3\\turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_macosx.tar.gz",
   "bytes": 3445459,
   "sha384": "721382e5b616c761ecf15ae315aa812def9fc9d6c91d05d75d0322f4606fd8d4cfff8144d33a7e7e703b50096a7c411a",
-  "sha256": null,
+  "sha256": "21acd38b6213c2f25f3fe6fb5b46047e1f9a7fdc67b641cb11c425b64113a7bd",
   "from": "https://sep.lol/files/releases/v1.3r3/721382e5b616c761ecf15ae315aa812def9fc9d6c91d05d75d0322f4606fd8d4cfff8144d33a7e7e703b50096a7c411a/turdus_m3rula_v1.3_1fc7203b_macosx.tar.gz",
-  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+  "verify": "SHA-384 in publisher URL re-checked on the laptop 2026-12-21"
  },
  {
   "asset": "g3__turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_legacymacosx.tar.gz",
@@ -1045,5 +1045,1733 @@
   "sha256": "6de92c06e30c499f812a149909080944dfd36b25f63827894164ab4c2f886fad",
   "from": "https://cdn.altstore.io/file/altstore/altserver.zip",
   "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__bigboss__Packages.bz2",
+  "pc_path": "deps\\apt__bigboss__Packages.bz2",
+  "bytes": 1319055,
+  "sha256": "4eb0eb929503011dea963baff2c26ff1765c422ae29a7a789c449104a9cf7f02",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__ellekit__source.zip",
+  "pc_path": "deps\\github__ellekit__source.zip",
+  "bytes": 1281871,
+  "sha256": "fc86b32e5a762906d9d348ff0a5f290a597ec4c96504fb0ecf6a6ff178f0e093",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__odyssey__v1.4.3__Odyssey-1.4.3.ipa",
+  "pc_path": "deps\\github__odyssey__v1.4.3__Odyssey-1.4.3.ipa",
+  "bytes": 27204395,
+  "sha256": "69e4196f1ba567c89adfec43c744aa8840ccb001b20c9fdb4f1e59e4257a6fee",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__sileo__2.5.1__org.coolstar.sileo_2.5.1_iphoneos-arm.deb",
+  "pc_path": "deps\\github__sileo__2.5.1__org.coolstar.sileo_2.5.1_iphoneos-arm.deb",
+  "bytes": 2906812,
+  "sha256": "85f4d93ce78d2a84b776abf91adcbdac41746e751aa3506daaceddabfbf38599",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__sileo__2.5.1__org.coolstar.sileo_2.5.1_iphoneos-arm64.deb",
+  "pc_path": "deps\\github__sileo__2.5.1__org.coolstar.sileo_2.5.1_iphoneos-arm64.deb",
+  "bytes": 2909972,
+  "sha256": "8e3c90e5a7d32f4ca207a0ac30d3cfa8a13dca86a2b4e11cb3f9e5c68d7bc97a",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__tsschecker__450__tsschecker_linux_aarch64",
+  "pc_path": "deps\\github__tsschecker__450__tsschecker_linux_aarch64",
+  "bytes": 5393168,
+  "sha256": "495d23fb5e796fce1b50aa780bf5b45dfc12898b7581a3f426c7754113b17c52",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__tsschecker__450__tsschecker_linux_arm",
+  "pc_path": "deps\\github__tsschecker__450__tsschecker_linux_arm",
+  "bytes": 3598820,
+  "sha256": "8d1a92a06c6f68ecc0edaff5ba70a749a3ab7519ed8e03f7854ef49919ddcd45",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__tsschecker__450__tsschecker_linux_mips",
+  "pc_path": "deps\\github__tsschecker__450__tsschecker_linux_mips",
+  "bytes": 4522992,
+  "sha256": "f6f15ec5345d5e1f960f75f338aee3d942094412eea794dd931d755b8e158fe6",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__tsschecker__450__tsschecker_linux_mipsel",
+  "pc_path": "deps\\github__tsschecker__450__tsschecker_linux_mipsel",
+  "bytes": 4526832,
+  "sha256": "81e9cf1a56cf77556166bfbf20c853f43ec9aaace628dc58c30fe5d098dfa07d",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__tsschecker__450__tsschecker_linux_riscv32",
+  "pc_path": "deps\\github__tsschecker__450__tsschecker_linux_riscv32",
+  "bytes": 3070200,
+  "sha256": "fb9c8acf97f9279f0fdb1cdc36453b94b398bd239da745a842872c532c4cc752",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__tsschecker__450__tsschecker_linux_riscv64",
+  "pc_path": "deps\\github__tsschecker__450__tsschecker_linux_riscv64",
+  "bytes": 3646696,
+  "sha256": "2fea7aab6ba192a096690d48206cd2e787a75c1d948cefa0421608c5fba083ed",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__tsschecker__450__tsschecker_linux_x86_64",
+  "pc_path": "deps\\github__tsschecker__450__tsschecker_linux_x86_64",
+  "bytes": 5752176,
+  "sha256": "e993f5c03b7742976ae56eead781973ede76859efac029cedba5302de25e863a",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__tsschecker__450__tsschecker_macOS_arm64",
+  "pc_path": "deps\\github__tsschecker__450__tsschecker_macOS_arm64",
+  "bytes": 4328088,
+  "sha256": "825035d99f7ffd53ddf0e478e9f22d01abb104c27f8dc71265eb70a268ee97b3",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__zebra__v1.1.37__xyz.willy.zebra_1.1.37_iphoneos-arm64.deb",
+  "pc_path": "deps\\github__zebra__v1.1.37__xyz.willy.zebra_1.1.37_iphoneos-arm64.deb",
+  "bytes": 4139726,
+  "sha256": "962d7af1ea58dff44cc3cc4896533865b18aca10d1ac30cc8d7d8516cd781b9a",
+  "from": "laptop download script (get-deps.ps1)",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "g3__Downgrades__AutoDown Anonymous.zip",
+  "pc_path": "g3\\Downgrades__AutoDown Anonymous.zip",
+  "bytes": 2230883,
+  "sha256": "a13f6fa25b6edf47c594271e61e1ff87d8ff7f05ad67ea8b833864912d81276b",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__Beehind BlackGeekTutorial.zip",
+  "pc_path": "g3\\Downgrades__Beehind BlackGeekTutorial.zip",
+  "bytes": 101640723,
+  "sha256": "f100dd9e4ff6014c5969a7f6a5daf3d6c1ca88949541316baaedb5e9d01ea043",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__Deca5 zzanehip.zip",
+  "pc_path": "g3\\Downgrades__Deca5 zzanehip.zip",
+  "bytes": 17857028,
+  "sha256": "c67c788b683d18abe6bb4de445eeab8ecde403e1c373f336d9c860f2de507b6f",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__iDeviceReRestore alitek12.zip",
+  "pc_path": "g3\\Downgrades__iDeviceReRestore alitek12.zip",
+  "bytes": 13606571,
+  "sha256": "12f945b82be8cc85f8249586c5bdb28b7bc46921013bcc402fe1aac837f32a10",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__iOS-OTA-Downgrader LukeZGD__Linux.zip",
+  "pc_path": "g3\\Downgrades__iOS-OTA-Downgrader LukeZGD__Linux.zip",
+  "bytes": 17731782,
+  "sha256": "f6bc55208e513c04f190640915eb60eb165242364aa47d8e716c3d93c3a9f5cc",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__iOS-OTA-Downgrader LukeZGD__Source Code.zip",
+  "pc_path": "g3\\Downgrades__iOS-OTA-Downgrader LukeZGD__Source Code.zip",
+  "bytes": 13457102,
+  "sha256": "b8aef98108aaca69f037ac006d3ffdab87aea6a644b3ca41780f508ac1b60e1f",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__iPhone4Down LukeZGD__Linux.zip",
+  "pc_path": "g3\\Downgrades__iPhone4Down LukeZGD__Linux.zip",
+  "bytes": 7943374,
+  "sha256": "34cc2130d0075ea17a1285d77a21df603cc1297b97a09f4194c5750b27a22224",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__iPhone4Down LukeZGD__Source Code.zip",
+  "pc_path": "g3\\Downgrades__iPhone4Down LukeZGD__Source Code.zip",
+  "bytes": 7940314,
+  "sha256": "7535eb7b24f0e96ad38b8b4bd182f1685d94265d307174bcd6db3b13edb9957c",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__ipwndfu axi0mX__Linux.zip",
+  "pc_path": "g3\\Downgrades__ipwndfu axi0mX__Linux.zip",
+  "bytes": 2735581,
+  "sha256": "fcd6a95e91925431b337956cf9d3fc8a3549e81542955a6e2f18fc4d844fbe78",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__ipwndfu axi0mX__Windows.zip",
+  "pc_path": "g3\\Downgrades__ipwndfu axi0mX__Windows.zip",
+  "bytes": 1375938,
+  "sha256": "02ff09337b3ef0b1ceccf33f5a9ec2a49a35c8216a6dc4c13b4757665867bf22",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__kDFUApp tihmstar.zip",
+  "pc_path": "g3\\Downgrades__kDFUApp tihmstar.zip",
+  "bytes": 382292,
+  "sha256": "d92cb28e9b40c46c22858b56c027444581b125af735d2ad3d99915dbcf998311",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__LeetDown rA9.zip",
+  "pc_path": "g3\\Downgrades__LeetDown rA9.zip",
+  "bytes": 16695945,
+  "sha256": "c16bf57d4bfbc1338d0c2ff7dc09eba6ae5e6f057f82102cca51a6e578f717a9",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__n1ghtshade synackuk.zip",
+  "pc_path": "g3\\Downgrades__n1ghtshade synackuk.zip",
+  "bytes": 4235761,
+  "sha256": "1a45f07ffa34d3fe48a9ba5d9c333918f35dcbff6ceb27f06a2741fe0ad9d7e5",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__Ramiel moski.zip",
+  "pc_path": "g3\\Downgrades__Ramiel moski.zip",
+  "bytes": 10108417,
+  "sha256": "cb0cdc73d77fb87851157eab952af656e71c9bdd19904eef985ce7d0f1600605",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__Sund0wn iSuns9.zip",
+  "pc_path": "g3\\Downgrades__Sund0wn iSuns9.zip",
+  "bytes": 14840745,
+  "sha256": "41d0f1d141b78fdc87e2c0a2468ae9b45dc8885f3c55fadb247bf3fd99506947",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__Suns9 iSuns9.zip",
+  "pc_path": "g3\\Downgrades__Suns9 iSuns9.zip",
+  "bytes": 4699708,
+  "sha256": "fc900b1f23398c577270974fff8f23029b8afb591fd5ace00dfaa1a02436564d",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Downgrades__Vieux moski.zip",
+  "pc_path": "g3\\Downgrades__Vieux moski.zip",
+  "bytes": 18931518,
+  "sha256": "b86af698bf231e657387b764851945f097326420bf7fcbcc39de8ee3153121e3",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__etasonJB (tihmstar).zip",
+  "pc_path": "g3\\etasonJB (tihmstar).zip",
+  "bytes": 39308283,
+  "sha256": "175502f2a69602db4a47160909446bb36bf2a28d57f30184cc45efc78521e3a4",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Exploits__0wnboot Chronic-Dev Team.zip",
+  "pc_path": "g3\\Exploits__0wnboot Chronic-Dev Team.zip",
+  "bytes": 530115,
+  "sha256": "72f551e9c56b8d3e1847006e1d09f324151d23ce8e8b653f8cfb4dbff3144b9b",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Exploits__24kpwn iPhone Dev-Team.zip",
+  "pc_path": "g3\\Exploits__24kpwn iPhone Dev-Team.zip",
+  "bytes": 30051,
+  "sha256": "c48532fe4d5f29db10c296d28b941b12bb5098420b1658afb5c46054a45cc4a3",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Exploits__Antid0te i0n1c.zip",
+  "pc_path": "g3\\Exploits__Antid0te i0n1c.zip",
+  "bytes": 1213825,
+  "sha256": "94e2e717e9dbca8239867fef323305ec5e1ee0ac74336c82e108c9305d6d9dd9",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Exploits__async_wake i41nbeer.zip",
+  "pc_path": "g3\\Exploits__async_wake i41nbeer.zip",
+  "bytes": 6476115,
+  "sha256": "4859ef5ea4b5e07fe980621d9d5c32e2e575368681b51a46d06172689c14856f",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Exploits__libTiff Toc2rta.zip",
+  "pc_path": "g3\\Exploits__libTiff Toc2rta.zip",
+  "bytes": 6437,
+  "sha256": "196b0d7445bd140414aa2bcc7ee61bb23deed062903bbfcacb977e6d5cb2a898",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Exploits__SHAtter posixninja  pod2g.zip",
+  "pc_path": "g3\\Exploits__SHAtter posixninja  pod2g.zip",
+  "bytes": 136001,
+  "sha256": "a661472f0daeb6800c479bf32ebc22b701e87e41dc47bae4661efc2d9edd2a6a",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__JailbreakMe 2.0 (comex).zip",
+  "pc_path": "g3\\JailbreakMe 2.0 (comex).zip",
+  "bytes": 9155970,
+  "sha256": "4a329da327e21bbbed79d43eee4d720ef5248710f5b3e2d6e06b9afb666918a2",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__JailbreakMe 3.0 (comex).zip",
+  "pc_path": "g3\\JailbreakMe 3.0 (comex).zip",
+  "bytes": 9916378,
+  "sha256": "977ffeee74b479df9fc2f88e6c4342d20fb40e7b2f60967e802a9f5023ee3287",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__4039 iPhone 1337 Team.zip",
+  "pc_path": "g3\\Jailbreaks__4039 iPhone 1337 Team.zip",
+  "bytes": 226734754,
+  "sha256": "196bd31c1763455db244f4380e2f27bd5623e8d493d3530e2edd39e1b1f99ac0",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Ac1dsn0w Pwn Dev Team.zip",
+  "pc_path": "g3\\Jailbreaks__Ac1dsn0w Pwn Dev Team.zip",
+  "bytes": 11276179,
+  "sha256": "f75b167df4e57fb71ee89ba75ee163f7279521e60e747cc4c494a77cc743145b",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__AppTapp Installer Nullriver.zip",
+  "pc_path": "g3\\Jailbreaks__AppTapp Installer Nullriver.zip",
+  "bytes": 1223121,
+  "sha256": "8f1b149462598b039a15f057661bab0d936242a88e8fbd85fd39b848896748e8",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__blackra1n geohot.zip",
+  "pc_path": "g3\\Jailbreaks__blackra1n geohot.zip",
+  "bytes": 23928378,
+  "sha256": "b7e2b8db68c220ca24d3699543aa3b3f40278a8f950c1bae455f1cb24a067ef6",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Blizzard GeoSn0w.zip",
+  "pc_path": "g3\\Jailbreaks__Blizzard GeoSn0w.zip",
+  "bytes": 45364874,
+  "sha256": "0de4d3463279bcd90e665d5fa0554739d23163ff962804e82ff39acd31da3f2e",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Breezy Riverdark.zip",
+  "pc_path": "g3\\Jailbreaks__Breezy Riverdark.zip",
+  "bytes": 2238191,
+  "sha256": "5068cc0eb8bec7e39d577fca902a0906e12f660e70f838e4e500ef5af84254b3",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__cinject iPhone Dev-Team__macOS.zip",
+  "pc_path": "g3\\Jailbreaks__cinject iPhone Dev-Team__macOS.zip",
+  "bytes": 11569071,
+  "sha256": "c235e7974da2835b316d0d0625bb61994676a1a158f324cd9d1a327ba3bd3171",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__doubleH3lix tihmstar  Siguza.zip",
+  "pc_path": "g3\\Jailbreaks__doubleH3lix tihmstar  Siguza.zip",
+  "bytes": 35591419,
+  "sha256": "81c3518d00f38d8aebcbb30b0019716232b1419df629260b03c94eb12801dae3",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Electra1131 1.1.0.zip",
+  "pc_path": "g3\\Jailbreaks__Electra1131 1.1.0.zip",
+  "bytes": 67244637,
+  "sha256": "6fe9f63dd661ac70325bdb2fd573425b54734121c6c40546e1e8a2c9530cf801",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__extra_recipeyaluX qwertyoruiop.zip",
+  "pc_path": "g3\\Jailbreaks__extra_recipeyaluX qwertyoruiop.zip",
+  "bytes": 24443980,
+  "sha256": "1a20d53bc77d8c58cb2c8a307d4bab4f7d50afa3e0b44415cf32ed1bb530184e",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__failbreak chpwn.zip",
+  "pc_path": "g3\\Jailbreaks__failbreak chpwn.zip",
+  "bytes": 9102921,
+  "sha256": "1616b1aa4c1d734967b4c7c470a071f62ef89667ab459ac980ecab9b334b0a87",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__g0blin sticktron.zip",
+  "pc_path": "g3\\Jailbreaks__g0blin sticktron.zip",
+  "bytes": 126293990,
+  "sha256": "f5b3438274459e8c8112535295cfc17d65144fbdc9eb93ee75215e140b76db81",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__GeekSn0w BlackGeekTutorial.zip",
+  "pc_path": "g3\\Jailbreaks__GeekSn0w BlackGeekTutorial.zip",
+  "bytes": 62759549,
+  "sha256": "15d6da40887480933067a4e0e81a0bb772005ac871e67e5ff8fc4d787d63a736",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__greeng0blin nitoTV.zip",
+  "pc_path": "g3\\Jailbreaks__greeng0blin nitoTV.zip",
+  "bytes": 191804816,
+  "sha256": "18f1bab523fb4fb1de32da7e062bb019e5dff5b3825afdf48e51241be8a92636",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__greengr4ss posixninja__macOS.zip",
+  "pc_path": "g3\\Jailbreaks__greengr4ss posixninja__macOS.zip",
+  "bytes": 522486,
+  "sha256": "5b6929e9d2fdbea04ecac3ca64c471c4c8bc9bd42a7c48f23cd3009e24d1424e",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__h3lix tihmstar  Siguza.zip",
+  "pc_path": "g3\\Jailbreaks__h3lix tihmstar  Siguza.zip",
+  "bytes": 8809064,
+  "sha256": "6c7dcff518e2fc22334e2e62a79352d3d24b501f187d8dddeca89fce487ad15d",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Home Depot jk9357.zip",
+  "pc_path": "g3\\Jailbreaks__Home Depot jk9357.zip",
+  "bytes": 3085585,
+  "sha256": "aa80305c9a177beae93b415e8f1018e33c7f42f532227ab3b1371021ade3013b",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__iBrickr Nate True.zip",
+  "pc_path": "g3\\Jailbreaks__iBrickr Nate True.zip",
+  "bytes": 3465080,
+  "sha256": "79b7ff668e610bd09ff53f4c45e4b25c7ba09f25853a45c995929e89cae9b5a1",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__iDemocracy Drakenza.zip",
+  "pc_path": "g3\\Jailbreaks__iDemocracy Drakenza.zip",
+  "bytes": 31038107,
+  "sha256": "b0d8b3f95fabc2fd3a03aa8adaa4b237bcb466961fec19a00baaaeb14f6cb46c",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__iFuntastic bitSplit Enterprises.zip",
+  "pc_path": "g3\\Jailbreaks__iFuntastic bitSplit Enterprises.zip",
+  "bytes": 130036831,
+  "sha256": "67c9b16932f612920ea0d88cfaca5249a2de5aebf1c7caf80cea991a82a2a098",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__iJailbreak AriX.zip",
+  "pc_path": "g3\\Jailbreaks__iJailbreak AriX.zip",
+  "bytes": 23074477,
+  "sha256": "1e12d27195ebc04328454b7355ce389f8938999f4faba9cd4c2b9adb554a0775",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__iLiberty George Zhu.zip",
+  "pc_path": "g3\\Jailbreaks__iLiberty George Zhu.zip",
+  "bytes": 52337524,
+  "sha256": "c66b8fe89328f090729193e23db583ae67d07cb56a171c9221fee9495b767c00",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__iNdependence The Operator.zip",
+  "pc_path": "g3\\Jailbreaks__iNdependence The Operator.zip",
+  "bytes": 84653067,
+  "sha256": "10507f2fd8cee84d54f80988ec2b9452fefe55eaabb882f7b846496c04b75164",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__iPhone Interface  iPHUC iPhone Dev-Team__macOS.zip",
+  "pc_path": "g3\\Jailbreaks__iPhone Interface  iPHUC iPhone Dev-Team__macOS.zip",
+  "bytes": 4559889,
+  "sha256": "aa5da1fe0641d86ba4221232ee8c8e8fe0987ee2ba0ddda1bf18e78950f66e14",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__iPhone Interface  iPHUC iPhone Dev-Team__Source Code.zip",
+  "pc_path": "g3\\Jailbreaks__iPhone Interface  iPHUC iPhone Dev-Team__Source Code.zip",
+  "bytes": 6623587,
+  "sha256": "39dd95688ca99769b5346c01ffef74ed93f8268c4b590fd6d98c8fbd6c2b7949",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__iPhone Interface  iPHUC iPhone Dev-Team__Windows.zip",
+  "pc_path": "g3\\Jailbreaks__iPhone Interface  iPHUC iPhone Dev-Team__Windows.zip",
+  "bytes": 6526735,
+  "sha256": "3d801f7f87fc8e96410b50f3b1c6398adb36f4e05f10eac435fdcc1d9f897f7d",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__iPlus Aviegas__macOS.zip",
+  "pc_path": "g3\\Jailbreaks__iPlus Aviegas__macOS.zip",
+  "bytes": 22325929,
+  "sha256": "84f45e02aaed8281fcab34d6602d033eeca4dedc55dc0a0be4541509d64e0bbe",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__JailbreakMe AppSnapp Toc2rta.zip",
+  "pc_path": "g3\\Jailbreaks__JailbreakMe AppSnapp Toc2rta.zip",
+  "bytes": 17190,
+  "sha256": "0267336fb944dc6dd12b802be23430ee638ce74e45ca92072cb97c4f4d2354fb",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__jbme qwertyoruiop.zip",
+  "pc_path": "g3\\Jailbreaks__jbme qwertyoruiop.zip",
+  "bytes": 1205172,
+  "sha256": "4a1d4a33f0d18ae58db109f38d460c8eefcdabc23d29c79627505cdbdf1e15a8",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__jelbrekTime tihmstar.zip",
+  "pc_path": "g3\\Jailbreaks__jelbrekTime tihmstar.zip",
+  "bytes": 19443517,
+  "sha256": "b0fc02976b07e9032dc760002866e98bc1f245775dc7d6d7ee4832d52cbc4c32",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__LiberiOS 11.0.4.zip",
+  "pc_path": "g3\\Jailbreaks__LiberiOS 11.0.4.zip",
+  "bytes": 7414136,
+  "sha256": "d79db8e0fb68c48cadc8e545e668951e916fa97f4cb1b5672d960ce0414a22f0",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__mach_portalyalu qwertyoruiop.zip",
+  "pc_path": "g3\\Jailbreaks__mach_portalyalu qwertyoruiop.zip",
+  "bytes": 14000571,
+  "sha256": "33201633f7c9150043344c105eec4c38c5acf45561438d694077fdb72ed1e149",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Meridian PsychoTea.zip",
+  "pc_path": "g3\\Jailbreaks__Meridian PsychoTea.zip",
+  "bytes": 18809087,
+  "sha256": "1fbeb660040c42a1ef6147b9fb3bea48d98f0a90a874899ecfdccd0c6a98f7d3",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__openpwnage zachary7829.zip",
+  "pc_path": "g3\\Jailbreaks__openpwnage zachary7829.zip",
+  "bytes": 66131847,
+  "sha256": "6458d7fc2ab1039232352f42bd8aefec25e1052cbbcaab1b9491a640f729fdac",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__opensn0w winocm.zip",
+  "pc_path": "g3\\Jailbreaks__opensn0w winocm.zip",
+  "bytes": 110688184,
+  "sha256": "ec18360900530028762ccf8ef6e5a78fa5f8c4b859a029d9addb02e89120e168",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__OrangeSn0w iOSTechJunkie.zip",
+  "pc_path": "g3\\Jailbreaks__OrangeSn0w iOSTechJunkie.zip",
+  "bytes": 19153,
+  "sha256": "f4b6b2db7b7a4c3ab944378c0c1ba608205c97d1a7766e92df2916bde7498274",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__OverCl0ck PsychoTea.zip",
+  "pc_path": "g3\\Jailbreaks__OverCl0ck PsychoTea.zip",
+  "bytes": 167095,
+  "sha256": "969d9260c4e54329bfa172db0ded72b698b2a68c1d029375054e264bd805118e",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__p0laris spv.zip",
+  "pc_path": "g3\\Jailbreaks__p0laris spv.zip",
+  "bytes": 36457887,
+  "sha256": "f9cd1d403cf8f1f6655e29f9d2583916245bcece85cefa58ac6a7ff166909aca",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Pangu7 mac + untether.zip",
+  "pc_path": "g3\\Jailbreaks__Pangu7 mac + untether.zip",
+  "bytes": 32756138,
+  "sha256": "2f21525508342375ee4d6001f20ee81f612de55bf578653380e8aa618976f9d7",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Pangu8 Pangu Team.zip",
+  "pc_path": "g3\\Jailbreaks__Pangu8 Pangu Team.zip",
+  "bytes": 85239608,
+  "sha256": "ad17b4ddc5bca7a1d9ec5b5da636290ed22a335ff7afba1b2e95b3019accdbd3",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Pangu933 NvwaStone + Pangu9 extras.zip",
+  "pc_path": "g3\\Jailbreaks__Pangu933 NvwaStone + Pangu9 extras.zip",
+  "bytes": 141840044,
+  "sha256": "9ab46db0ed34c155e639a1b37c748e394a6ccd56530e311a1c95f43c74d94a43",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Phnix Siguza  tihmstar.zip",
+  "pc_path": "g3\\Jailbreaks__Phnix Siguza  tihmstar.zip",
+  "bytes": 23368584,
+  "sha256": "0647fc9fc3f38ecc75da0135e178c287e4bc511c76a52fc71fb9b79b9ca251b9",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__PPJailbreak 25PP.zip",
+  "pc_path": "g3\\Jailbreaks__PPJailbreak 25PP.zip",
+  "bytes": 75388207,
+  "sha256": "45d5bb1ce0d5b1ef246c346b6033f813fbc5d8edeeb326667133226e6afa6c1f",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__purplera1n geohot.zip",
+  "pc_path": "g3\\Jailbreaks__purplera1n geohot.zip",
+  "bytes": 1708432,
+  "sha256": "f3a13d689855d93530cee6916e40a47cb3744d76208780adebe5588fa03cd46e",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Pusher RiPDev.zip",
+  "pc_path": "g3\\Jailbreaks__Pusher RiPDev.zip",
+  "bytes": 46588789,
+  "sha256": "46a560a2c081474953201b9cc62a2b634a2f0635fb5904078ea5091c1f29fe45",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__QuickFreedom dancool999.zip",
+  "pc_path": "g3\\Jailbreaks__QuickFreedom dancool999.zip",
+  "bytes": 11968518,
+  "sha256": "9cc8592202006f4a763b15e5abe2f6d4e17acb871ffbef39ca08d53fcd25408d",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__QuickPwn iPhone Dev-Team.zip",
+  "pc_path": "g3\\Jailbreaks__QuickPwn iPhone Dev-Team.zip",
+  "bytes": 42710992,
+  "sha256": "6385542a47dc0106268d73ca03030f3777ea2d4cc6630ebaf2967aeb0cd18991",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__RageBreak TeamSync.zip",
+  "pc_path": "g3\\Jailbreaks__RageBreak TeamSync.zip",
+  "bytes": 89589228,
+  "sha256": "0130524e0133a2823266657faa8bb584dbc72fc6abf272361aed4667f7f88866",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__redsn0w iPhone Dev-Team.zip",
+  "pc_path": "g3\\Jailbreaks__redsn0w iPhone Dev-Team.zip",
+  "bytes": 28750608,
+  "sha256": "cd437c4bd99ae10e1f95c33f9e45b88a551ee5b6c9300067ce5c9efb743fec74",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__redTool crizh4x.zip",
+  "pc_path": "g3\\Jailbreaks__redTool crizh4x.zip",
+  "bytes": 24808732,
+  "sha256": "32fc94475de5e1d5a11bf4a93b5d2f15cd3ccbcf03010e689c3ee23ae84e262f",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Saigon cheesecakeufo.zip",
+  "pc_path": "g3\\Jailbreaks__Saigon cheesecakeufo.zip",
+  "bytes": 23964411,
+  "sha256": "165152e45974efbb67a3f6bb0a284c0dd99c0560e377d9495c6c065315ee4256",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__sn0wbreak Spydar007.zip",
+  "pc_path": "g3\\Jailbreaks__sn0wbreak Spydar007.zip",
+  "bytes": 16995456,
+  "sha256": "54b27ace471650f0d5c1fa6c82045acf47e309a097f24bfa0c5e20b0c002a436",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__sn0wbreeze iH8sn0w.zip",
+  "pc_path": "g3\\Jailbreaks__sn0wbreeze iH8sn0w.zip",
+  "bytes": 57019203,
+  "sha256": "ae36d36ff60e1c3ea3f3f1d72e25007c93a5a6c61e2ea035c11bd2f00a9cf274",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__sn0wflake 3x7r00tripper.zip",
+  "pc_path": "g3\\Jailbreaks__sn0wflake 3x7r00tripper.zip",
+  "bytes": 334595,
+  "sha256": "a5cfc590ea8d0fc4a5021d4092d0e0b9197f836e42c65b723daf20aa4ed43791",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__sockH3lix SongXiaoXi.zip",
+  "pc_path": "g3\\Jailbreaks__sockH3lix SongXiaoXi.zip",
+  "bytes": 24261388,
+  "sha256": "b5930116769eb50251d3d54d0f683b867087e2c957b91e9c135d3fb88c278b5a",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Soft Upgrade iPhone Dev-Team.zip",
+  "pc_path": "g3\\Jailbreaks__Soft Upgrade iPhone Dev-Team.zip",
+  "bytes": 705739,
+  "sha256": "802a3aee16c2ef159bb7a863c7dee6629a9378f737abfabbbfe01adeee505d42",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Spice JakeBlair420.zip",
+  "pc_path": "g3\\Jailbreaks__Spice JakeBlair420.zip",
+  "bytes": 13750692,
+  "sha256": "d5f8415494aab0161a417af0c1d888c9d22b8c8c16fce449f367b4b3b1030afb",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Spirit comex.zip",
+  "pc_path": "g3\\Jailbreaks__Spirit comex.zip",
+  "bytes": 32228417,
+  "sha256": "f155cb753bcd7d9f4ba9a38419662c3372d7be450c9202df8dc1c86b4f2d8b36",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__SpiritNET InvoxiPlayGames.zip",
+  "pc_path": "g3\\Jailbreaks__SpiritNET InvoxiPlayGames.zip",
+  "bytes": 10102365,
+  "sha256": "08432307208915419334c216e6813c9adaf368f8859334c3430682268f762c21",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__TaiG TaiG.zip",
+  "pc_path": "g3\\Jailbreaks__TaiG TaiG.zip",
+  "bytes": 104770311,
+  "sha256": "7a45d102fcf25e79fcc1f1278131aeb90670f6c5bab19342e8d009796ec57bcb",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__touchFree planetbeing.zip",
+  "pc_path": "g3\\Jailbreaks__touchFree planetbeing.zip",
+  "bytes": 16209400,
+  "sha256": "98c148d90471d5566c65d2e341ed9ccd4ae972935b3892e54b35deed977711e7",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__unc0ver dark Diatrus  Shady.zip",
+  "pc_path": "g3\\Jailbreaks__unc0ver dark Diatrus  Shady.zip",
+  "bytes": 125515038,
+  "sha256": "d03d9f8ec3bc2baca61e571e1ab2e7a7903fd9d7db28e530617cb6745c8b6382",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__unofficialsn0w shortperson1026 pheonix_1018  Cyw00d.zip",
+  "pc_path": "g3\\Jailbreaks__unofficialsn0w shortperson1026 pheonix_1018  Cyw00d.zip",
+  "bytes": 16863183,
+  "sha256": "3cc3a932f02e4fa1a4361a6d239886ac83b0c12d00678c0d5e5fa0982120f2f9",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Untetherizer Jaikob.zip",
+  "pc_path": "g3\\Jailbreaks__Untetherizer Jaikob.zip",
+  "bytes": 377269,
+  "sha256": "920c23e101583e6034261e3090e709e493c62ea490480187ea9df93104bd9af2",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__unthreaded UnthreadedJB.zip",
+  "pc_path": "g3\\Jailbreaks__unthreaded UnthreadedJB.zip",
+  "bytes": 44667357,
+  "sha256": "48ab48f722dbb3a5ba3e0f5e0e66b036efbbaa3f7fdaae9d4110920c0e3191c1",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Whitera1n Lex.zip",
+  "pc_path": "g3\\Jailbreaks__Whitera1n Lex.zip",
+  "bytes": 36412354,
+  "sha256": "6e008610b35fbc1296f8aa4382919bf4911052ceed00e553961492c3c5fd29da",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__WinPwn cmw.zip",
+  "pc_path": "g3\\Jailbreaks__WinPwn cmw.zip",
+  "bytes": 19983674,
+  "sha256": "d5644cb6c7674ce1534e963af947d64f96f69ae06226aab7d2050e8020edf1d9",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__wiNstaller Anonymous.zip",
+  "pc_path": "g3\\Jailbreaks__wiNstaller Anonymous.zip",
+  "bytes": 6431325,
+  "sha256": "806d79444e832243c2976dd5f72783e20df5ae149f738edafb79bc10780d168c",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__Yalu Dark GeoSn0w.zip",
+  "pc_path": "g3\\Jailbreaks__Yalu Dark GeoSn0w.zip",
+  "bytes": 48592178,
+  "sha256": "861e15a8f51da4d459012406c4ab1c2ce26932d966ec424d2a3174b45873377a",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__yalu qwertyoruiop.zip",
+  "pc_path": "g3\\Jailbreaks__yalu qwertyoruiop.zip",
+  "bytes": 26593664,
+  "sha256": "a61ff730efeb363d0188780171d3021bc82e2e3022b54a00defdbf71f9cce6e9",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Jailbreaks__yalu102 qwertyoruiop.zip",
+  "pc_path": "g3\\Jailbreaks__yalu102 qwertyoruiop.zip",
+  "bytes": 15919741,
+  "sha256": "a3019e77176a759d8e832c50c103e7dbe6067e9fafdab4ab5a887b28fc7e4668",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__legacy_archives_index.json",
+  "pc_path": "g3\\legacy_archives_index.json",
+  "bytes": 454296,
+  "sha256": "a98fa4765d1fe8e72c729bc3e7d1ea5ebd128b0a3fc043aebdba8459c9282a0c",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "no published checksum"
+ },
+ {
+  "asset": "g3__Patches__AppSync Hackulous.zip",
+  "pc_path": "g3\\Patches__AppSync Hackulous.zip",
+  "bytes": 3044709,
+  "sha256": "eaefb19459937c0005c0d30815a9b7b2853f875d6674e2e81eb4f545eb3161eb",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__bbupdater iPhone Dev-Team.zip",
+  "pc_path": "g3\\Patches__bbupdater iPhone Dev-Team.zip",
+  "bytes": 2219,
+  "sha256": "40d035880414ab77e09466c2261aa576afd541ececf8ed2fa8d739d37b33512e",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__blacksn0w geohot.zip",
+  "pc_path": "g3\\Patches__blacksn0w geohot.zip",
+  "bytes": 82277,
+  "sha256": "d49d7e0465b83e67dd0379c6cde674d575bf30c9b57b9e61b92643b447afb8eb",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__BootNeuter iPhone Dev-Team.zip",
+  "pc_path": "g3\\Patches__BootNeuter iPhone Dev-Team.zip",
+  "bytes": 14949222,
+  "sha256": "378864263adfbbb3c76f641d7d548de02cbacf0d10163abb7090597e098eaafd",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__Clutch KJCracks.zip",
+  "pc_path": "g3\\Patches__Clutch KJCracks.zip",
+  "bytes": 1641681,
+  "sha256": "edb8480ab517d78ba04c297795a518b595e358b9afdf7d8d8fb60b73a5a9d49e",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__CommCenter iPhone Dev-Team.zip",
+  "pc_path": "g3\\Patches__CommCenter iPhone Dev-Team.zip",
+  "bytes": 361305,
+  "sha256": "fd5c9349a45a8fec73d9dc6c0bb5ddee8e85ff41ffdcd78d1f264e7cc73724aa",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__Crackulous Hackulous.zip",
+  "pc_path": "g3\\Patches__Crackulous Hackulous.zip",
+  "bytes": 1718102,
+  "sha256": "16541e1d57f0af2e72016e32eee0b46c8f0f439425847db782f18ac3880a15d1",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__DownBB EvilPenguin..zip",
+  "pc_path": "g3\\Patches__DownBB EvilPenguin..zip",
+  "bytes": 3547384,
+  "sha256": "06ee1b3db58033a759d9f0e65204011f9b7ad76e3fdb858aefd2b81e1aab7d73",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__gunlock geohot.zip",
+  "pc_path": "g3\\Patches__gunlock geohot.zip",
+  "bytes": 3547071,
+  "sha256": "7f3a83627c299192f95e58f3397cdb4555e8d35624c148a298ad2b68969e9651",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__iActivator The Operator.zip",
+  "pc_path": "g3\\Patches__iActivator The Operator.zip",
+  "bytes": 1587693,
+  "sha256": "b8966f467a0eea62078c2e445cb095c85e7adf53ea9612ad60647560a2582a51",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__iAsign iZsh__macOS.zip",
+  "pc_path": "g3\\Patches__iAsign iZsh__macOS.zip",
+  "bytes": 52804,
+  "sha256": "768b3fd13277c56d720e0500156a180a98b755d98744788b8ca6530f380a6838",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__iAsign iZsh__Source Code.zip",
+  "pc_path": "g3\\Patches__iAsign iZsh__Source Code.zip",
+  "bytes": 52804,
+  "sha256": "15dd9489cb84c87529f3b6582eaf6d5d644901b8e3fe4ceb5ea472fef9745140",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__iEraser geohot.zip",
+  "pc_path": "g3\\Patches__iEraser geohot.zip",
+  "bytes": 176743,
+  "sha256": "e1610a12d9b953519b4c1461a7927740f347f64d58afe3ca70b07290aae9bc6c",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__iPatcher iPhone Dev-Team__iOS.zip",
+  "pc_path": "g3\\Patches__iPatcher iPhone Dev-Team__iOS.zip",
+  "bytes": 35753,
+  "sha256": "543224c759c1a49a3e6587b8f88c0419d6c082a09074345467a7f59254b523b4",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__iPatcher iPhone Dev-Team__macOS.zip",
+  "pc_path": "g3\\Patches__iPatcher iPhone Dev-Team__macOS.zip",
+  "bytes": 27814,
+  "sha256": "5073aa8c02ab652328308951927fe531d995d57788b94e44e0eb9d89a346c185",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__iPatcher iPhone Dev-Team__Source Code.zip",
+  "pc_path": "g3\\Patches__iPatcher iPhone Dev-Team__Source Code.zip",
+  "bytes": 38807,
+  "sha256": "3428f60dcbae79ad201451282e5eee94e7a22fdcfbbccc69cf50e74fd29405e3",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__iPhone 4 CDMA GPS Fix parrotgeek1.zip",
+  "pc_path": "g3\\Patches__iPhone 4 CDMA GPS Fix parrotgeek1.zip",
+  "bytes": 6281004,
+  "sha256": "1ef90b804ae2fb21c7ad1cb787d6410e2324e655a67f17da69d1f20d05abf942",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__iPhoneTool osx86__macOS.zip",
+  "pc_path": "g3\\Patches__iPhoneTool osx86__macOS.zip",
+  "bytes": 30844,
+  "sha256": "72c6f8ab9d5f21eaee0c9836e3a0da5a773c29a55d08d0636bd420fd7e0399de",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__iPhoneTool osx86__Source Code.zip",
+  "pc_path": "g3\\Patches__iPhoneTool osx86__Source Code.zip",
+  "bytes": 23077,
+  "sha256": "a9d96efe0e152fd8c1138ff391ae9faa1247a7a7ad8f2f9fcf490de5a400c63b",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__IPSF geohot.zip",
+  "pc_path": "g3\\Patches__IPSF geohot.zip",
+  "bytes": 1891399,
+  "sha256": "29a5350441251f5fe8c0a8b8592fb391da886998700fe28958d6c5fa0f3f1978",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__iUnlock  anySIM iPhone Dev-Team.zip",
+  "pc_path": "g3\\Patches__iUnlock  anySIM iPhone Dev-Team.zip",
+  "bytes": 6432544,
+  "sha256": "b0ddaf3b36bd498a1208cdea493b7b6844a753d4f6f655dfe93b9b2d3aa06d8c",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__JerrySIM iPhone Dev-Team.zip",
+  "pc_path": "g3\\Patches__JerrySIM iPhone Dev-Team.zip",
+  "bytes": 11447,
+  "sha256": "8d104937baaafc4e05ed7e430959d7086373aa4affac06be18e85c36545f2ddc",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__MobileInstallation javacom.zip",
+  "pc_path": "g3\\Patches__MobileInstallation javacom.zip",
+  "bytes": 1696268,
+  "sha256": "3515451c808fc08da7aa25930b8b074ac9fe45612ec7ee1bd2aa39396db6b22b",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__PACAY brasuco.zip",
+  "pc_path": "g3\\Patches__PACAY brasuco.zip",
+  "bytes": 1004927,
+  "sha256": "3150abe57384c540e54175b6ac9254ef093613cf8cc10b20febca33cad974985",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__pHaseBanDowngrader pH.zip",
+  "pc_path": "g3\\Patches__pHaseBanDowngrader pH.zip",
+  "bytes": 6866275,
+  "sha256": "7a36885bada1115f416b23e247242395afaeef2726d973b0d532c006b0c818e3",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__purplesn0w geohot.zip",
+  "pc_path": "g3\\Patches__purplesn0w geohot.zip",
+  "bytes": 9465,
+  "sha256": "e0ff333dd69447ee582b3b892e9faa71716f7f1a2a2992ce35e51098a3ad22af",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__speedynor geohot__macOS.zip",
+  "pc_path": "g3\\Patches__speedynor geohot__macOS.zip",
+  "bytes": 6539,
+  "sha256": "87ae05738c1799d50ec4dae1ee2ef792f1241908d8e554f1a60d642f85a013e5",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__ultrasn0w iPhone Dev-Team.zip",
+  "pc_path": "g3\\Patches__ultrasn0w iPhone Dev-Team.zip",
+  "bytes": 236699,
+  "sha256": "1ec04cfce6d81626ee718cd54135ebff008ced5e01f9e9f0942136d9252c0550",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__Virginizer iPhone Dev-Team.zip",
+  "pc_path": "g3\\Patches__Virginizer iPhone Dev-Team.zip",
+  "bytes": 5291762,
+  "sha256": "01a0b22bdfd35452d7f4def1e5462626b9f92d5f52d4eabdf8a7602c1c6617f5",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__WiFi Fixer iPhone Dev-Team.zip",
+  "pc_path": "g3\\Patches__WiFi Fixer iPhone Dev-Team.zip",
+  "bytes": 5481,
+  "sha256": "403b4b59f5794d55f9a0c8d5079d8050c886a5fdd1cbf0fb8f24c75943eb5c22",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Patches__yellowsn0w iPhone Dev-Team.zip",
+  "pc_path": "g3\\Patches__yellowsn0w iPhone Dev-Team.zip",
+  "bytes": 63149,
+  "sha256": "12f08459ab755cc017388293bfb62f35b03c343af074f487ed252f1bfa5c1ace",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__PwnageTool_5.1.1.dmg",
+  "pc_path": "g3\\PwnageTool_5.1.1.dmg",
+  "bytes": 30843676,
+  "sha256": "84262734ad9f9186bce14a4f939d7ea290ed187782fdfa549a82c28bf837c808",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "no published checksum"
+ },
+ {
+  "asset": "g3__saurik-telesphoreo__dists__ios__Release.txt",
+  "pc_path": "g3\\saurik-telesphoreo__dists__ios__Release.txt",
+  "bytes": 238032,
+  "sha256": "64f6193fe2679c7edec4ed18702271371888b590b8bc4787cc229e0de3c4efcc",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "no published checksum"
+ },
+ {
+  "asset": "g3__Seas0nPass-098.zip",
+  "pc_path": "g3\\Seas0nPass-098.zip",
+  "bytes": 26712248,
+  "sha256": "226b715582acc61ee6551c2804687e7e0b3a56c346a380d49db7f6ef4e92b534",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Seas0nPass-master.zip",
+  "pc_path": "g3\\Seas0nPass-master.zip",
+  "bytes": 31424162,
+  "sha256": "d52506b57c2f32eabbbd8d01c92596e68f2bc9417861570fbb12688688e4b583",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Seas0nPass-win-096.zip",
+  "pc_path": "g3\\Seas0nPass-win-096.zip",
+  "bytes": 23643725,
+  "sha256": "2a54233bd3a6e413319a06d4586ea95a55f6417d070c732f284b4f622b5a1321",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Seas0nPass-Windows-master.zip",
+  "pc_path": "g3\\Seas0nPass-Windows-master.zip",
+  "bytes": 22138588,
+  "sha256": "567a4c3d9654d4579e8e718276afd1970b536582d68d6a6879678fd2f40f6dbc",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__0rangefreeze Private Dev Team.zip",
+  "pc_path": "g3\\Utilities__0rangefreeze Private Dev Team.zip",
+  "bytes": 856143,
+  "sha256": "44d2f3924f67256330c09e137d3b571f96efc569cd03101c6087ee0194e9bd00",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__2G Boot Launcher Jaikob.zip",
+  "pc_path": "g3\\Utilities__2G Boot Launcher Jaikob.zip",
+  "bytes": 1457349,
+  "sha256": "7b20ffcd46f258b2c208af1839712b1db0f1bbb7ec82e0b9684ca43c142b7f37",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__4tify zzanehip.zip",
+  "pc_path": "g3\\Utilities__4tify zzanehip.zip",
+  "bytes": 426127572,
+  "sha256": "b29bb0ff08a3d385c4416ac3e7719778ca682fa60dbd49d31276efd67b447a21",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__8900decrypter iPhone Dev-Team__iOS.zip",
+  "pc_path": "g3\\Utilities__8900decrypter iPhone Dev-Team__iOS.zip",
+  "bytes": 510255,
+  "sha256": "1fe38c2dabcb56c75b8939b3ccfdc839c41c529306165f41914abed257b85ac2",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__8900decrypter iPhone Dev-Team__Source Code.zip",
+  "pc_path": "g3\\Utilities__8900decrypter iPhone Dev-Team__Source Code.zip",
+  "bytes": 2790,
+  "sha256": "0603dea61da7c83c9478be3f7ba23f37d5bbb35cdfb1b914840cfce3b92ea098",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__8900decrypter iPhone Dev-Team__Windows.zip",
+  "pc_path": "g3\\Utilities__8900decrypter iPhone Dev-Team__Windows.zip",
+  "bytes": 517022,
+  "sha256": "edb3be1b058867ce19811791145a6abed3187b0c05eea615d45e85c0390d8e8d",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__AltDeploy pixelomer.zip",
+  "pc_path": "g3\\Utilities__AltDeploy pixelomer.zip",
+  "bytes": 17932458,
+  "sha256": "30f1a07139e8560963a6c3c56a5db19f19be5633e36e9c70911e646ec75dca8b",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__AltServerPatcher InvoxiPlayGames.zip",
+  "pc_path": "g3\\Utilities__AltServerPatcher InvoxiPlayGames.zip",
+  "bytes": 59575,
+  "sha256": "0a7e77b0e266d085547d3ef0d237bc6af384b35b2b06732c9051f9f50c476d69",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__AppManager KawaiiZenbo.zip",
+  "pc_path": "g3\\Utilities__AppManager KawaiiZenbo.zip",
+  "bytes": 8407603,
+  "sha256": "f5685afee4f32c0d9bfe8dcb73aadc4e3b3a8d709017845b93e15f536998c865",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__AutoSHSH iH8sn0w.zip",
+  "pc_path": "g3\\Utilities__AutoSHSH iH8sn0w.zip",
+  "bytes": 2675439,
+  "sha256": "35c4e9c2f9a11b77f38a09fa2e117c0021024fec1eecb2283ef30881df6899c5",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__Bluefreeze Private Dev Team.zip",
+  "pc_path": "g3\\Utilities__Bluefreeze Private Dev Team.zip",
+  "bytes": 22595723,
+  "sha256": "d9571edfd6651e26da14c3e5b0e6b376327d6b7716b48a8f1c09ffb78a03ddfe",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__Bootrom Dumper Utility pod2g__Linux.zip",
+  "pc_path": "g3\\Utilities__Bootrom Dumper Utility pod2g__Linux.zip",
+  "bytes": 32710,
+  "sha256": "248d3a9c49c12578a6f4cddd705fd4ec46e337d3160ecb71725fd188d2fc518d",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__Bootrom Dumper Utility pod2g__Source Code.zip",
+  "pc_path": "g3\\Utilities__Bootrom Dumper Utility pod2g__Source Code.zip",
+  "bytes": 31724,
+  "sha256": "601a5e9ea558fc94ab0fab0450cf2749a8c767d2129749e43126680003b5cc48",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__CDevReporter Chronic-Dev Team.zip",
+  "pc_path": "g3\\Utilities__CDevReporter Chronic-Dev Team.zip",
+  "bytes": 9723956,
+  "sha256": "29a9d8b3d094bdb2c7778d193f451e6a8d6cec546116f626d336a46a46349fd5",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__Cydia Eraser saurik.zip",
+  "pc_path": "g3\\Utilities__Cydia Eraser saurik.zip",
+  "bytes": 1620486,
+  "sha256": "2f9640caa86ab83ca45f32a5260c92a9fb2c9bd05c927a24076f98aef74479f1",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__Cydia Impactor saurik.zip",
+  "pc_path": "g3\\Utilities__Cydia Impactor saurik.zip",
+  "bytes": 54861954,
+  "sha256": "9dc54876b714ad95be41ec20546b432ce13f26fc812a043ecbcd488c98378c45",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__Decovery Alaric__Linux.zip",
+  "pc_path": "g3\\Utilities__Decovery Alaric__Linux.zip",
+  "bytes": 491620,
+  "sha256": "2eac097f925d2f4bebf72a3983eb0c6cc44e82f47474a794df574ee3bcafc53e",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__Decovery Alaric__Windows.zip",
+  "pc_path": "g3\\Utilities__Decovery Alaric__Windows.zip",
+  "bytes": 486952,
+  "sha256": "3410d072b4ef0b594e8a228aa87e6a51c1f855970d1f6023e4e93453a3e3b0ef",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__f0recast iH8sn0w.zip",
+  "pc_path": "g3\\Utilities__f0recast iH8sn0w.zip",
+  "bytes": 8662923,
+  "sha256": "8a90463deab45039619fb0e9706ec9063039e2211ba27231c0056cb62ecb8508",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__GenPass posixninja.zip",
+  "pc_path": "g3\\Utilities__GenPass posixninja.zip",
+  "bytes": 531018,
+  "sha256": "accc8852d625d5fea4aaf871279d951a01281e8bf865f89564649c34a4d44bb1",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__Houdini cheesecakeufo.zip",
+  "pc_path": "g3\\Utilities__Houdini cheesecakeufo.zip",
+  "bytes": 22108960,
+  "sha256": "cce672dc173bcc507e894e119bdaa9351b3ab5732a40d64d463ecb0b7c192750",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iDecrypt bennyyboi.zip",
+  "pc_path": "g3\\Utilities__iDecrypt bennyyboi.zip",
+  "bytes": 2305591,
+  "sha256": "0c0be4e231a6fe27930b393ea8c6c9d53608052934c29c87f673f2a0fc8e7d8d",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iDecryptIt colejohnson66.zip",
+  "pc_path": "g3\\Utilities__iDecryptIt colejohnson66.zip",
+  "bytes": 5667376,
+  "sha256": "b12e805ab79013f4e8f7934555ca229eb53efaebfabd01385e4935e5f389d454",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iFaith iH8sn0w.zip",
+  "pc_path": "g3\\Utilities__iFaith iH8sn0w.zip",
+  "bytes": 11974237,
+  "sha256": "d57f0e9d1b14792b912e96a212c684507e176778b637584a49762035a911201a",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__img3decrypt stroughtonsmith (1).zip",
+  "pc_path": "g3\\Utilities__img3decrypt stroughtonsmith (1).zip",
+  "bytes": 19761,
+  "sha256": "f513f3e796c25ef734fce554fcd38b3e0d2469d26906f5f54f11c352695ee4d1",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iMultiBoot PMBonneau.zip",
+  "pc_path": "g3\\Utilities__iMultiBoot PMBonneau.zip",
+  "bytes": 28585558,
+  "sha256": "ddd1ee529c6476af5333a2155f17882f30daac4fa8f1bc40fd0fb82971bbf3f7",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__InFolder HASHBANG Productions.zip",
+  "pc_path": "g3\\Utilities__InFolder HASHBANG Productions.zip",
+  "bytes": 1253700,
+  "sha256": "adf869bf1671b0fce0fa73da3d70ca50e74d6a3662826c167116cfcaabdbc977",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iOS App Signer DanTheMan827.zip",
+  "pc_path": "g3\\Utilities__iOS App Signer DanTheMan827.zip",
+  "bytes": 4557295,
+  "sha256": "f42f83172c883831a00e2b6a4bc1b65c7ff5b680f13d8b4db1b7bb2b56fda6a8",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__IPASorter KawaiiZenbo__macOS.zip",
+  "pc_path": "g3\\Utilities__IPASorter KawaiiZenbo__macOS.zip",
+  "bytes": 390462,
+  "sha256": "63b5998cd785da5ce5f5f607631fb9197d096e94b7d6b57353eef381fbdce052",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__IPASorter KawaiiZenbo__Source Code.zip",
+  "pc_path": "g3\\Utilities__IPASorter KawaiiZenbo__Source Code.zip",
+  "bytes": 14821,
+  "sha256": "9ca508cd3c8c9b2833021edf34024621d1b524e11103b5583bb370e896235059",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__IPASorter KawaiiZenbo__Windows.zip",
+  "pc_path": "g3\\Utilities__IPASorter KawaiiZenbo__Windows.zip",
+  "bytes": 463299,
+  "sha256": "9fd544235ba1eae8c5756e6f2722f182ceb87d2c709d0c5d97039c2072d3b6a6",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iPhone Firmware Tool iPhone Dev-Team (1).zip",
+  "pc_path": "g3\\Utilities__iPhone Firmware Tool iPhone Dev-Team (1).zip",
+  "bytes": 1140739,
+  "sha256": "4f0997c1ab8b2fa2967f976984a73ad2e3b766f1e7df1f895e2a1173836d3e16",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iPhone Recovery Mode Driver geohot__Linux.zip",
+  "pc_path": "g3\\Utilities__iPhone Recovery Mode Driver geohot__Linux.zip",
+  "bytes": 4539,
+  "sha256": "900a688466b5eaa30a2860eb66e0d328a2d7d4b598a89f6f76ffe8eb064ffb54",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iPhone Toolchain iPhone Dev-Team (1).zip",
+  "pc_path": "g3\\Utilities__iPhone Toolchain iPhone Dev-Team (1).zip",
+  "bytes": 257061565,
+  "sha256": "36605aa04e296a4b49174cd3a77a52703961a6a128ccc7eea2064c40e2ee645f",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iPhoneDisk allenporter (1).zip",
+  "pc_path": "g3\\Utilities__iPhoneDisk allenporter (1).zip",
+  "bytes": 4483866,
+  "sha256": "d448945a725308354655515910658b1fb3cea97487298493584a9fb225420700",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iPhoneFS lokkju (1).zip",
+  "pc_path": "g3\\Utilities__iPhoneFS lokkju (1).zip",
+  "bytes": 3008901,
+  "sha256": "5d66b88793d2bcf211a36d9d9e48e368e18d1bdbd927f7582e5802d4272e9572",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iRan geohot__Source Code (1).zip",
+  "pc_path": "g3\\Utilities__iRan geohot__Source Code (1).zip",
+  "bytes": 13901,
+  "sha256": "a7a1ea772269423b7b9f2a42bf5e752ce1ae464525caf270cbe253e3b594ea04",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iREB iH8sn0w (1).zip",
+  "pc_path": "g3\\Utilities__iREB iH8sn0w (1).zip",
+  "bytes": 6763861,
+  "sha256": "f4c98397611b5dd17f5690a60e8780d25c80991ab40124ac025d66a93aca6615",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iRecfo Kirma (1).zip",
+  "pc_path": "g3\\Utilities__iRecfo Kirma (1).zip",
+  "bytes": 1267785,
+  "sha256": "a89a4963258705d354e69f9191f0e00496ea919ed727486371db992c063a4b54",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iRecovery westbaer (1).zip",
+  "pc_path": "g3\\Utilities__iRecovery westbaer (1).zip",
+  "bytes": 1328705,
+  "sha256": "a5457b182dbe484d7c0124febe777a4314a96cb910137f4262efa1573c2a441e",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iSuite KawaiiZenbo (1).zip",
+  "pc_path": "g3\\Utilities__iSuite KawaiiZenbo (1).zip",
+  "bytes": 4392359,
+  "sha256": "5163033dd02a43595fd6d0b8aa7632cedb617b7698ee081478d5a5fd2a6083f2",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iTunes Eraser Lex (1).zip",
+  "pc_path": "g3\\Utilities__iTunes Eraser Lex (1).zip",
+  "bytes": 2694,
+  "sha256": "b9c30eb8e7551122a1469fa640f0ab1b4f7082a9bf10f12e7d80eb961026f1a5",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iTunes Mode Switcher chronic  westbaer (1).zip",
+  "pc_path": "g3\\Utilities__iTunes Mode Switcher chronic  westbaer (1).zip",
+  "bytes": 28288,
+  "sha256": "65ef4189e751c190125bcb98ee7490561df4f96c409410878bea940b351d222e",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__iTunnel msftguy (1).zip",
+  "pc_path": "g3\\Utilities__iTunnel msftguy (1).zip",
+  "bytes": 11896589,
+  "sha256": "d60997f2f193b5b2f08e631682fe34862e95ae8f61f05b734760d140ec144ab2",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__Lex Utils Lex__Linux.zip",
+  "pc_path": "g3\\Utilities__Lex Utils Lex__Linux.zip",
+  "bytes": 2224,
+  "sha256": "b3863c371f6ff2c8b6a71fc40a80b2125e7a09016f6c70dfc2b7b6453405e29c",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__Lexs Toolchain Installer Lex.zip",
+  "pc_path": "g3\\Utilities__Lexs Toolchain Installer Lex.zip",
+  "bytes": 467397131,
+  "sha256": "33fde8a76e9ec3d8e4763ac3295223a427173ec11100167601b3ee43703c0bfa",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__nullxImpactor nullx (1).zip",
+  "pc_path": "g3\\Utilities__nullxImpactor nullx (1).zip",
+  "bytes": 10109308,
+  "sha256": "44ef7cefc209147f414be2964c1a8cb520f2229a27448ed75df8015a13c9aaaa",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__Patched iTunes v7.5 Lex  parrotgeek1.zip",
+  "pc_path": "g3\\Utilities__Patched iTunes v7.5 Lex  parrotgeek1.zip",
+  "bytes": 56807368,
+  "sha256": "f92d43da16c8ac30381164ca1b6821337d2f107cc28fcddb8a65f95bb1cb78f9",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__PLPatch Lex  parrotgeek1__Linux.zip",
+  "pc_path": "g3\\Utilities__PLPatch Lex  parrotgeek1__Linux.zip",
+  "bytes": 2117687,
+  "sha256": "bc61a850debaebb7f456fb3d9a6acb7739151986c860b9475251d9653ef7b0a7",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__PwnPie 0wnDev  qwertyoruiop.zip",
+  "pc_path": "g3\\Utilities__PwnPie 0wnDev  qwertyoruiop.zip",
+  "bytes": 8581,
+  "sha256": "3c9ba3b13b8c934cb84e2e636cc465e15b5ee51663b0d9256422955f4631b1b1",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__pxl2ipa KawaiiZenbo (1).zip",
+  "pc_path": "g3\\Utilities__pxl2ipa KawaiiZenbo (1).zip",
+  "bytes": 52916,
+  "sha256": "21e180056defbae16db01a42902c58b647a7ec4005f924f961f3c9ca3ad317ee",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__RecBoot Core Dev Team.zip",
+  "pc_path": "g3\\Utilities__RecBoot Core Dev Team.zip",
+  "bytes": 7660668,
+  "sha256": "63852c2a26c2f7e575b57d3c28725061d91a459e48b7aac38342e4fc4aa89d01",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__RecoveryModeTool InvoxiPlayGames.zip",
+  "pc_path": "g3\\Utilities__RecoveryModeTool InvoxiPlayGames.zip",
+  "bytes": 1362390,
+  "sha256": "1617d5bf87653f87d7c70368db2926fc671d277d48e9bc260a2f0e2f757d6bd8",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__Redsn0w Booter Deeboy55  Salamantis.zip",
+  "pc_path": "g3\\Utilities__Redsn0w Booter Deeboy55  Salamantis.zip",
+  "bytes": 7065787,
+  "sha256": "bbc7646e09d9b7cb14d2dafb7bb8de87e0af6417faccfbec59fb111ed4fdd18f",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__RepoFullDownloader KawaiiZenbo.zip",
+  "pc_path": "g3\\Utilities__RepoFullDownloader KawaiiZenbo.zip",
+  "bytes": 4510235,
+  "sha256": "757f586de8a618239cf03fb8b95f5bd7d5f045a69cfb660194f905c223f4ee3a",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__SemiRestore coolstarorg (1).zip",
+  "pc_path": "g3\\Utilities__SemiRestore coolstarorg (1).zip",
+  "bytes": 25745060,
+  "sha256": "e42e2741aacd0f3d7f2f1de612cc5512572ff09b6aadc7b204d2ed2eba51f89e",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__sendmodem iPhone Dev-Team__iOS (1).zip",
+  "pc_path": "g3\\Utilities__sendmodem iPhone Dev-Team__iOS (1).zip",
+  "bytes": 4796,
+  "sha256": "d40d8ae1c2859eeb1eccd87baf50656e1bc08a28ab1657df414269fe2aa385af",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__StifleStand Filippo Bigarella.zip",
+  "pc_path": "g3\\Utilities__StifleStand Filippo Bigarella.zip",
+  "bytes": 160210,
+  "sha256": "cf63b8fba5698c126a517fd82dc593180c9e86fcd5da08466ab29cd35a9fbab9",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__TinyUmbrella semaphore.zip",
+  "pc_path": "g3\\Utilities__TinyUmbrella semaphore.zip",
+  "bytes": 2357428,
+  "sha256": "e7c7d33a1817c0821bfa7056d938e392cf325b56c6ff3b74228e2b66e5c00aed",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__v0rtex-injector thisiswisy (1).zip",
+  "pc_path": "g3\\Utilities__v0rtex-injector thisiswisy (1).zip",
+  "bytes": 20183682,
+  "sha256": "8a80ba16dd797e8ab325f22a6d06b8cf55906d733f96d42c9c368eb3921d0370",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__v0rtexNonce arx8x (1).zip",
+  "pc_path": "g3\\Utilities__v0rtexNonce arx8x (1).zip",
+  "bytes": 271021,
+  "sha256": "e03b8a819d13d78839432d1bced3f7409fe903237b767c40572496df1bf92359",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__VFDecrypt YellowSpace__Linux.zip",
+  "pc_path": "g3\\Utilities__VFDecrypt YellowSpace__Linux.zip",
+  "bytes": 12481,
+  "sha256": "c8098393effc9ad1db4829970cbf7644ea6e354897f137516c0fd1ca34f10857",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__VFDecrypt YellowSpace__macOS.zip",
+  "pc_path": "g3\\Utilities__VFDecrypt YellowSpace__macOS.zip",
+  "bytes": 58167,
+  "sha256": "27affad246d0868b03df1ddc6138dc779a723de85bd061b1039aeabd5340a886",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__VFDecrypt YellowSpace__Source Code.zip",
+  "pc_path": "g3\\Utilities__VFDecrypt YellowSpace__Source Code.zip",
+  "bytes": 56494,
+  "sha256": "cdc7be26e7c53c2990f3dcb719e6308f3ad77f9b4b720a7cf3f8874de909f169",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__VFDecrypt YellowSpace__Windows.zip",
+  "pc_path": "g3\\Utilities__VFDecrypt YellowSpace__Windows.zip",
+  "bytes": 7851,
+  "sha256": "7de68a314afed92725d004e4dc3dbd6af5be11c9e33c5e97b610d9ca285f94bf",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__WinDecrypt Wesimaster.zip",
+  "pc_path": "g3\\Utilities__WinDecrypt Wesimaster.zip",
+  "bytes": 393478,
+  "sha256": "35ffa705ba2753b8b39c0acb2b6eac7a9fb8f2befdbb4f4002c3c5c5bf52206f",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__Utilities__XPwn planetbeing.zip",
+  "pc_path": "g3\\Utilities__XPwn planetbeing.zip",
+  "bytes": 32690193,
+  "sha256": "0299d09048053a5dfa320bf9414ad7ef7b12ff0e3f97edfa6addd22119cadb84",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
  }
 ]
