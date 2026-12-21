@@ -484,6 +484,35 @@ def device_screenshot(dest: str, udid: str | None = None) -> dict[str, Any]:
     return {"saved": _usb(usbdev.screenshot(dest, udid))}
 
 
+@mcp.tool(annotations=READ_ONLY)
+def device_syslog(seconds: float = 10, match: str | None = None, max_lines: int = 2000,
+                  udid: str | None = None) -> dict[str, Any]:
+    """Capture a connected device's live system log for `seconds` (max 120), keeping lines that contain `match`
+    (case-insensitive) if given. Use it while reproducing a crash, a failed jailbreak step or a tweak problem."""
+    return _usb(usbdev.syslog(udid, seconds, max_lines, match))
+
+
+@mcp.tool(annotations=READ_ONLY)
+def device_files_list(path: str = "/", udid: str | None = None) -> dict[str, Any]:
+    """List a folder on a connected device's media partition over USB (AFC, no jailbreak): / , /DCIM, /Downloads,
+    /iTunes_Control ... with type and size."""
+    return _usb(usbdev.files_list(path, udid))
+
+
+@mcp.tool(annotations=READ_ONLY)
+def device_files_pull(path: str, dest: str, udid: str | None = None) -> dict[str, Any]:
+    """Copy one file from a connected device's media partition (AFC) to dest on this machine; returns its sha256.
+    Photos for data recovery live under /DCIM."""
+    return _usb(usbdev.files_pull(path, dest, udid))
+
+
+@mcp.tool(annotations=READ_ONLY)
+def device_profiles(udid: str | None = None) -> dict[str, Any]:
+    """Configuration profiles installed on a connected device (identifier, name, organization). An unknown MDM
+    or VPN profile is worth checking before jailbreaking a second-hand device."""
+    return _usb(usbdev.profiles(udid))
+
+
 @mcp.tool(annotations=DESTRUCTIVE)
 def device_power(action: str, udid: str | None = None, confirm: bool = False) -> dict[str, Any]:
     """Reboot, shut down or put a connected device into recovery mode. action: reboot | shutdown | recovery.

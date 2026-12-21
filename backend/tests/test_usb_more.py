@@ -1,0 +1,70 @@
+"""device_syslog, device_files_*, device_profiles against stand-ins shaped like pymobiledevice3's services."""
+import asyncio
+
+import pytest
+
+pytest.importorskip("pymobiledevice3")
+
+from jailbird_server import mcp_server, usbdev  # noqa: E402
+from test_phase5_usb import fake_usb  # noqa: E402,F401
+
+
+class Svc:
+    def __init__(self, ld):
+        pass
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *a):
+        return False
+
+
+class FakeSyslog(Svc):
+    async def watch(self):
+        for i in range(10_000):
+            yield f"Dec 21 SpringBoard[{i}] line {i}" if i % 2 else b"kernel: \xff bytes"
+            await asyncio.sleep(0)
+
+
+class FakeAfc(Svc):
+    files = {"/DCIM/100APPLE/IMG_0001.JPG": b"\xff\xd8jpeg"}
+
+    async def listdir(self, p):
+        return ["100APPLE"] if p == "/DCIM" else ["IMG_0001.JPG"]
+
+    async def stat(self, p):
+        return {"st_ifmt": "S_IFDIR", "st_size": 0} if p.endswith("100APPLE") else {"st_ifmt": "S_IFREG", "st_size": 6}
+
+    async def get_file_contents(self, p):
+        return self.files[p]
+
+
+class FakeMC(Svc):
+    async def get_profile_list(self):
+        return {"ProfileMetadata": {"com.corp.mdm": {"PayloadDisplayName": "Corp MDM", "PayloadOrganization": "Corp"}}}
+
+
+@pytest.fixture
+def svcs(monkeypatch, fake_usb):  # noqa: F811
+    from pymobiledevice3.services import afc, mobile_config, syslog
+    monkeypatch.setattr(syslog, "SyslogService", FakeSyslog)
+    monkeypatch.setattr(afc, "AfcService", FakeAfc)
+    monkeypatch.setattr(mobile_config, "MobileConfigService", FakeMC)
+
+
+def test_syslog_bounded_and_filtered(svcs):
+    out = mcp_server.device_syslog(seconds=1, match="springboard", max_lines=50)
+    assert out["count"] == 50 and out["truncated"] and all("SpringBoard" in x for x in out["lines"])
+    raw = usbdev.run(usbdev.syslog(None, 1, 3))
+    assert raw["lines"][0] == "kernel: \ufffd bytes"
+
+
+def test_files_and_profiles(svcs, tmp_path):
+    ls = mcp_server.device_files_list("/DCIM")
+    assert ls["entries"] == [{"name": "100APPLE", "type": "dir", "bytes": 0}]
+    got = mcp_server.device_files_pull("DCIM/100APPLE/IMG_0001.JPG", str(tmp_path / "a.jpg"))
+    assert got["bytes"] == 6 and (tmp_path / "a.jpg").read_bytes().startswith(b"\xff\xd8")
+    with pytest.raises(Exception):
+        mcp_server.device_files_list("/../../private")
+    assert mcp_server.device_profiles()["profiles"][0]["name"] == "Corp MDM"

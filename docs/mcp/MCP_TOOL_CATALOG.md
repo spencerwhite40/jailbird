@@ -56,11 +56,11 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `device.dfu_coach` | Live button-timing coach for DFU entry, confirms the mode by polling (the one physical step) | read |
 | `device.screenshot` / `device.screen_stream` | Capture the screen (mounts the developer disk image when needed) (screenshot built: `device_screenshot`) | read |
 | `device.apps` | List, install (.ipa), remove, archive apps (list built: `device_apps`) | change |
-| `device.profiles` | List, install, remove configuration profiles | change |
-| `device.files` | Browse/pull/push app containers, media (DCIM), crash logs | read/change |
+| `device.profiles` | List built (`device_profiles`); install/remove later. | change |
+| `device.files` | **Media partition built** (`device_files_list`, `device_files_pull` over AFC, sha256 returned); app containers later. | read/change |
 | `device.backup` / `device.backup_restore` | Full encrypted/unencrypted local backups; restore user data | read / destructive |
 | `device.backup_extract` | Pull photos, messages, notes and other data out of a backup (data recovery) | read |
-| `device.syslog` | Live system log stream with filters | read |
+| `device.syslog` | **Built** (`device_syslog`: bounded live capture with a filter). | read |
 | `device.wifi_connection` | Enable Wi-Fi sync/pairing so later calls work without the cable | change |
 | `device.location_sim` / `device.battery_sim` | Developer-mode simulations where the iOS allows | change |
 

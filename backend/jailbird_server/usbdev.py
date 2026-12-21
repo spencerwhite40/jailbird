@@ -154,6 +154,90 @@ async def power(action: str, udid: str | None = None) -> dict[str, Any]:
             pass
 
 
+async def syslog(udid: str | None = None, seconds: float = 10, max_lines: int = 2000,
+                 match: str | None = None) -> dict[str, Any]:
+    """Capture the live system log for a few seconds (bounded by time and line count), optionally filtered."""
+    from pymobiledevice3.services.syslog import SyslogService
+    seconds, max_lines = max(1.0, min(seconds, 120.0)), max(1, min(max_lines, 20000))
+    needle = (match or "").lower()
+    lines: list[str] = []
+    ld = await _lockdown(udid)
+    try:
+        async with SyslogService(ld) as svc:
+            async def pump():
+                async for line in svc.watch():
+                    text = line if isinstance(line, str) else line.decode("utf-8", "replace")
+                    if not needle or needle in text.lower():
+                        lines.append(text)
+                        if len(lines) >= max_lines:
+                            return
+            try:
+                await asyncio.wait_for(pump(), timeout=seconds)
+            except asyncio.TimeoutError:
+                pass
+    finally:
+        await ld.close()
+    return {"seconds": seconds, "count": len(lines), "truncated": len(lines) >= max_lines, "lines": lines}
+
+
+def _media_path(path: str) -> str:
+    """AFC sees only the media partition (/var/mobile/Media): DCIM, Downloads, iTunes_Control, Books..."""
+    p = "/" + (path or "/").strip().lstrip("/")
+    if ".." in p.split("/"):
+        raise UsbError("paths may not contain ..")
+    return p
+
+
+async def files_list(path: str = "/", udid: str | None = None) -> dict[str, Any]:
+    from pymobiledevice3.services.afc import AfcService
+    p = _media_path(path)
+    ld = await _lockdown(udid)
+    try:
+        async with AfcService(ld) as afc:
+            names = sorted(await afc.listdir(p))
+            entries = []
+            for n in names[:2000]:
+                full = p.rstrip("/") + "/" + n
+                try:
+                    st = await afc.stat(full)
+                    entries.append({"name": n, "type": "dir" if st.get("st_ifmt") == "S_IFDIR" else "file",
+                                    "bytes": int(st.get("st_size", 0))})
+                except Exception:  # noqa: BLE001
+                    entries.append({"name": n})
+        return {"path": p, "count": len(names), "entries": entries}
+    finally:
+        await ld.close()
+
+
+async def files_pull(path: str, dest: str, udid: str | None = None) -> dict[str, Any]:
+    from pymobiledevice3.services.afc import AfcService
+    p = _media_path(path)
+    ld = await _lockdown(udid)
+    try:
+        async with AfcService(ld) as afc:
+            data = await afc.get_file_contents(p)
+    finally:
+        await ld.close()
+    with open(dest, "wb") as f:
+        f.write(data)
+    import hashlib
+    return {"path": p, "dest": dest, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+async def profiles(udid: str | None = None) -> dict[str, Any]:
+    from pymobiledevice3.services.mobile_config import MobileConfigService
+    ld = await _lockdown(udid)
+    try:
+        async with MobileConfigService(ld) as mc:
+            res = await mc.get_profile_list()
+    finally:
+        await ld.close()
+    meta = (res or {}).get("ProfileMetadata", {})
+    return {"count": len(meta), "profiles": [{"identifier": k, "name": v.get("PayloadDisplayName"),
+                                              "organization": v.get("PayloadOrganization"),
+                                              "description": v.get("PayloadDescription")} for k, v in meta.items()]}
+
+
 def checkin_payload(identity: dict, batt: dict | None) -> dict:
     """Shape a USB reading like a device check-in, for the fleet registry's health history."""
     b = batt or {}
