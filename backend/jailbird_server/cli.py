@@ -108,6 +108,9 @@ def main(argv: list[str] | None = None) -> int:
     cs = ct.add_parser("stop")
     cs.add_argument("reason", nargs="*")
     ct.add_parser("resume")
+    ca = ct.add_parser("autonomy")
+    ca.add_argument("klass", nargs="?", choices=["destructive"])
+    ca.add_argument("mode", nargs="?", choices=["allow", "dry_run_only"])
     sub.add_parser("where")
     a = p.parse_args(argv)
 
@@ -204,6 +207,15 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"{x.id[:8]} {x.kind:8} every {x.every_minutes:>5} min  enabled={x.enabled}  last={x.last_run}")
     elif a.cmd == "control":
         from . import control
+        if a.ccmd2 == "autonomy":
+            if a.klass and a.mode:
+                settings.autonomy = {**settings.autonomy, a.klass: a.mode}
+                settings.save()
+                with session(settings) as s:
+                    s.add(AuditEvent(actor="cli", action="control.autonomy", detail={a.klass: a.mode}))
+                    s.commit()
+            print(json.dumps(settings.autonomy, indent=2))
+            return 0
         if a.ccmd2 == "stop":
             out = control.stop(settings, "cli", " ".join(a.reason))
         elif a.ccmd2 == "resume":

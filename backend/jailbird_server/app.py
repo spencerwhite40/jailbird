@@ -291,6 +291,11 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
                                 status_code=423)
         return await call_next(request)
 
+    def destructive_gate(dry_run: bool) -> None:
+        if not dry_run and Settings.load(settings.data_dir).autonomy.get("destructive") == "dry_run_only":
+            raise HTTPException(403, "destructive actions are set to dry-run only by the owner "
+                                     "(`jailbird control autonomy destructive allow` lifts it)")
+
     def audit(s, actor: str, action: str, target: str | None = None, **detail):
         s.add(AuditEvent(actor=actor, action=action, target=target, detail=detail))
 
@@ -689,6 +694,7 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
 
     @app.post("/v1/admin/devices/{device_id}/ssh")
     def device_ssh(device_id: str, body: SshIn, actor: str = Depends(admin)):
+        destructive_gate(body.dry_run)
         from . import remote
         dev_id, host, port, user, pinned = ssh_target(device_id)
         target = {"device_id": dev_id, "host": host, "port": port, "user": user}
@@ -1064,6 +1070,7 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
     @app.post("/v1/admin/hosts/{host}/exec")
     def hosts_exec(host: str, body: HostExecIn, actor: str = Depends(admin)):
         """Run a command (or, on macOS, an AppleScript via osascript) on a registered host over SSH."""
+        destructive_gate(body.dry_run)
         from . import remote
         if bool(body.command) == bool(body.applescript):
             raise HTTPException(400, "give exactly one of command or applescript")
@@ -1162,7 +1169,7 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
 
     @app.get("/v1/admin/control")
     def control_status(actor: str = Depends(admin)):
-        return control.status(settings)
+        return {**control.status(settings), "autonomy": Settings.load(settings.data_dir).autonomy}
 
     @app.post("/v1/admin/control/stop")
     def control_stop(body: StopIn, actor: str = Depends(admin)):
@@ -1184,6 +1191,7 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
     @app.post("/v1/admin/ssh/group")
     def ssh_group(body: SshGroupIn, actor: str = Depends(admin)):
         """Same command on every non-revoked device matching a fleet selector, one after another."""
+        destructive_gate(body.dry_run)
         from . import remote
         try:
             terms = selectors.parse(body.select)
@@ -1318,6 +1326,7 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
 
     @app.post("/v1/admin/repo/remove")
     def repo_remove(body: RemoveIn, actor: str = Depends(admin)):
+        destructive_gate(body.dry_run)
         out = _repo_call(repo.remove, body.package, body.version, body.architecture, body.dry_run)
         if not body.dry_run:
             with session(settings) as s:

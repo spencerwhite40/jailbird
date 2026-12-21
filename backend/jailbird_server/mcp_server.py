@@ -637,6 +637,8 @@ def device_app_install(ipa_path: str, udid: str | None = None) -> dict[str, Any]
 def device_app_remove(bundle_id: str, udid: str | None = None, confirm: bool = False) -> dict[str, Any]:
     """Uninstall an app (and its data) from a connected device. The app's data is gone unless backed up;
     confirm must be true, otherwise this only reports what would be removed."""
+    if confirm and Settings.load().autonomy.get("destructive") == "dry_run_only":
+        raise RuntimeError("destructive actions are set to dry-run only by the owner")
     if not confirm:
         return {"dry_run": True, "would_remove": bundle_id, "warning": "the app's data is deleted with it"}
     return _usb(usbdev.app_remove(bundle_id, udid))
@@ -686,6 +688,8 @@ def device_power(action: str, udid: str | None = None, confirm: bool = False) ->
     confirm must be true; without it this only reports what would happen."""
     if action not in ("reboot", "shutdown", "recovery"):
         raise RuntimeError("action must be reboot, shutdown or recovery")
+    if confirm and Settings.load().autonomy.get("destructive") == "dry_run_only":
+        raise RuntimeError("destructive actions are set to dry-run only by the owner")
     if not confirm:
         return {"dry_run": True, "action": action, "udid": udid,
                 "warning": "tethered/semi-tethered jailbreaks are lost until re-run; recovery needs exiting"}

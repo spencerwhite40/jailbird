@@ -38,6 +38,10 @@ class Settings:
     tsschecker: str = ""
     # Notification delivery: {} = audit log only; {"kind": "ntfy"|"webhook", "url": "..."} (see notify.py).
     notify: dict = field(default_factory=dict)
+    # Owner's autonomy setting for destructive actions (ssh_run, ssh_run_group, host_exec, repo_remove, USB power and
+    # app removal): "allow" (default) or "dry_run_only" (they only ever report what they would do). Set it with
+    # `jailbird control autonomy ...`; the MCP server cannot change it.
+    autonomy: dict = field(default_factory=lambda: {"destructive": "allow"})
 
     @property
     def db_path(self) -> Path:
