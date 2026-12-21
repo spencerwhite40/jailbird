@@ -349,6 +349,15 @@ def pkg_sources(device: str, action: str, name: str, url: str | None = None, upd
                         json={"action": action, "name": name, "url": url, "update": update})
 
 
+@mcp.tool(annotations=CHANGE)
+def jb_prepare(playbook_id: str, host: str | None = None, dry_run: bool = True) -> dict[str, Any]:
+    """Before running a playbook: list every file its tools need for the playbook's host OS, each proven by
+    SHA-256 from the repo's toolbox or the home vault, plus what's missing and why. With a registered host
+    (host_add) and dry_run=False, copy them to ~/ark-work/<playbook>/ on that host over SFTP and re-check each
+    hash there. Downloads nothing from the internet."""
+    return backend.post(f"/v1/admin/playbooks/{playbook_id}/prepare", json={"host": host, "dry_run": dry_run})
+
+
 @mcp.tool(annotations=READ_ONLY)
 def fleet_alerts() -> dict[str, Any]:
     """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery

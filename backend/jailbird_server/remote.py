@@ -125,6 +125,9 @@ async def _put(settings, host, port, user, pinned, path, data: bytes, mode: int 
     backup = None
     async with await _connect(settings, host, port, user, pinned, seen) as conn:
         async with conn.start_sftp_client() as sftp:
+            parent = path.rsplit("/", 1)[0] if "/" in path else ""
+            if parent and not await sftp.exists(parent):
+                await sftp.makedirs(parent, exist_ok=True)
             if await sftp.exists(path):
                 backup = f"{path}.ark-bak-{time.strftime('%Y%m%d%H%M%S')}"
                 await sftp.rename(path, backup)

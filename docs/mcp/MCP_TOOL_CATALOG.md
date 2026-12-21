@@ -83,7 +83,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `jb.plan` | Best route for a device right now (matrix + recipes + host profiles + vault): stay, downgrade, upgrade, tethered fallbacks, with reasons (built: `jb_plan`, runs `toolbox/hosts/plan_for_device.py`; takes a fleet device) | read |
 | `jb.recipe` | The full step list for a route, with environment setup and per-step checks | read |
 | `jb.playbook` / `jb.playbooks` / `jb.record_run` | Versioned per-device playbook (identifier + build + host) frozen from the plan; new content = new untested version; a recorded passing real-device run marks it tested, the gate for unattended runs; runs also go to `toolbox/hosts/test_log.jsonl` (built: `jb_playbook`, `jb_playbooks`, `jb_record_run`) | change |
-| `jb.prepare` | Fetch and hash-verify every file the recipe needs; prepare the host | change |
+| `jb.prepare` | **Built** (`jb_prepare`: every file the playbook's tools need for its host OS, proven by SHA-256 from the repo or the home vault, missing ones reported; optional SFTP staging to a registered host with hashes re-checked there). | change |
 | `jb.run_step` | Run one recipe step, verify its check, report | per step |
 | `jb.run` | Run the whole recipe, pausing only at physical steps and `irreversible` gates; unattended only for tested playbooks (`playbooks.assert_unattended_ok`) | per step |
 | `jb.verify` | **Built** (`jb_verify`: root, bootstrap markers, package managers, dpkg/apt, roothide jbroot, scheme of record, ARK agent). | read |

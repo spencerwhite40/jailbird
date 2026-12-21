@@ -7,8 +7,10 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import hmac
 import json
+from pathlib import Path
 from datetime import datetime, timezone
 from typing import Any, Optional
 
@@ -120,6 +122,11 @@ class SourceIn(BaseModel):
     name: str = Field(min_length=1, max_length=41)
     url: Optional[str] = Field(default=None, max_length=500)
     update: bool = True
+
+
+class PrepareIn(BaseModel):
+    host: Optional[str] = Field(default=None, max_length=64)
+    dry_run: bool = True
 
 
 class StopIn(BaseModel):
@@ -1042,6 +1049,38 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
             audit(s, actor, "host.exec", h.id, command=cmd, exit_status=out["exit_status"])
             s.commit()
         return {**target, **{k: v for k, v in out.items() if k != "host_key"}}
+
+    @app.post("/v1/admin/playbooks/{playbook_id}/prepare")
+    def jb_prepare(playbook_id: str, body: PrepareIn, actor: str = Depends(admin)):
+        """Gather and hash-verify every file the playbook's tools need for its host OS; with a registered host
+        and dry_run=False, copy them there (SFTP, ~/ark-work/<playbook>/) and re-check each hash on arrival."""
+        from . import playbooks as pbs, prepare, remote
+        try:
+            pb = pbs.get(settings, playbook_id)
+        except pbs.PlaybookError as e:
+            raise HTTPException(404, str(e))
+        out = prepare.gather(settings, {"id": pb["id"], "key": pb["key"], "doc": pb.get("doc") or pb})
+        if not body.host or body.dry_run:
+            return {**out, "dry_run": True}
+        with session(settings) as s:
+            h = _host(s, body.host)
+            s.expunge(h)
+        staged = []
+        for f in out["files"]:
+            dest = f"ark-work/{playbook_id[:12]}/{f['file']}"
+            data = Path(f["path"]).read_bytes()
+            try:
+                r = remote.put_file(settings, h.address, h.port, h.user, h.hostkey, dest, data)
+                back = remote.get_file(settings, h.address, h.port, h.user, h.hostkey, dest)["data"]
+            except remote.RemoteError as e:
+                raise HTTPException(502, f"{f['file']}: {e}")
+            ok = hashlib.sha256(back).hexdigest() == f["sha256"]
+            staged.append({"file": f["file"], "dest": dest, "verified_on_host": ok, "backup": r["backup"]})
+        with session(settings) as s:
+            audit(s, actor, "jb.prepare", playbook_id, host=h.name, files=[x["dest"] for x in staged],
+                  all_verified=all(x["verified_on_host"] for x in staged))
+            s.commit()
+        return {**out, "dry_run": False, "host": h.name, "staged": staged}
 
     @app.get("/v1/admin/control")
     def control_status(actor: str = Depends(admin)):
