@@ -12,6 +12,7 @@ Read it before starting any phase past Phase 1 — this file only carries what m
 - **Three jailbreak-era theming formats, one asset pipeline.** iPod Touch 4th gen → WinterBoard, iPad 2 → Anemone, SE 1st gen/11 Pro → SnowBoard (or rootless Substrate tweaks on the 11 Pro). The backend emits all three package formats from one source asset set — never hand-duplicate a theme per era.
 - **Repo format is boring on purpose.** Standard APT `Packages`+`Release` layout, read identically by Cydia/Sileo/Zebra. The leverage is in what's in front of it (Hub, Desktop Command Center), not the repo format itself.
 - **Hosting:** Spencer's existing Hostinger/Render infrastructure, not GitHub Pages — this is a branded product, not a hobby repo page.
+- **Every capability is an MCP tool.** The Jailbird MCP server (spec: "AI control layer") is critical, not an add-on: anything the backend or desktop can do — read a device, run diagnostics, run a recipe step, SSH into a device or host, control the Mac — must also be exposed as an MCP tool so Claude Code can operate the whole fleet autonomously. When building any feature in any phase, design its MCP tool alongside it. Irreversible actions (erase, restore, flash) stay behind an owner-configurable confirmation, and every action goes to the audit log.
 
 ## Building anything that runs on a device — mandatory, every phase
 
