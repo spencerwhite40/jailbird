@@ -127,6 +127,24 @@ def test_agent_package_every_scheme():
             assert "@PREFIX@" not in t.extractfile("./postinst").read().decode()
 
 
+def test_crlf_checkout_still_builds_working_scripts(tmp_path):
+    """A Windows checkout can turn scripts into CRLF; the builder must ship LF anyway (found by CI on Windows)."""
+    src = tmp_path / "agent"
+    shutil.copytree(AGENT, src)
+    for p in src.rglob("*"):
+        if p.is_file():
+            p.write_bytes(p.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    import io
+    import tarfile
+    from test_phase2 import members
+    deb = build_package(src, ["rootless"])["rootless"]
+    with tarfile.open(fileobj=io.BytesIO(members(deb)["data.tar.gz"])) as t:
+        assert b"\r" not in t.extractfile("./var/jb/usr/bin/ark").read()
+        assert b"\r" not in t.extractfile("./var/jb/Library/LaunchDaemons/com.arkproject.agent.plist").read()
+    with tarfile.open(fileobj=io.BytesIO(members(deb)["control.tar.gz"])) as t:
+        assert b"\r" not in t.extractfile("./postinst").read()
+
+
 def _free_port():
     s = socket.socket()
     s.bind(("127.0.0.1", 0))
@@ -152,7 +170,6 @@ def test_shell_agent_end_to_end(settings, token, tmp_path):
             break
         time.sleep(0.05)
     deb = build_package(AGENT, ["rootful"])["rootful"]
-    (tmp_path / "a.deb").write_bytes(deb)
     from test_phase2 import members
     import io
     import tarfile

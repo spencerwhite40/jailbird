@@ -1,0 +1,11 @@
+# Everything that ships to devices or runs in a POSIX shell must keep LF line endings, even in a Windows checkout
+# (a CRLF shebang script fails on the device: "set: Illegal option -"). The package builder also normalizes.
+hub/**            text eol=lf
+themes/**/*.json  text eol=lf
+*.sh              text eol=lf
+*.plist           text eol=lf
+*.control         text eol=lf
+backend/**/*.py   text eol=lf
+*.png             binary
+*.deb             binary
+*.ps1             text eol=crlf

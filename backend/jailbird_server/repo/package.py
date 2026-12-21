@@ -57,6 +57,19 @@ def load_manifest(root: Path) -> dict:
     return m
 
 
+TEXT_SUFFIXES = (".sh", ".plist", ".conf", ".json", ".txt", ".strings", ".xml", ".md", ".cfg", ".py", ".pl")
+
+
+def _normalize(rel: str, data: bytes, templated: bool) -> bytes:
+    """CRLF -> LF for text a device reads (scripts, plists, configs), so a package built from a Windows checkout
+    still runs: a shebang script with CRLF fails on iOS ("set: Illegal option -"). Binary files are untouched."""
+    if b"\r\n" not in data or b"\x00" in data[:8192]:
+        return data
+    if templated or data.startswith(b"#!") or rel.lower().endswith(TEXT_SUFFIXES):
+        return data.replace(b"\r\n", b"\n")
+    return data
+
+
 def _mode(rel: str, data: bytes) -> int:
     return 0o755 if any(d in "/" + rel for d in EXEC_DIRS) or data.startswith(b"#!") else 0o644
 
@@ -82,8 +95,11 @@ def build_package(root: Path, schemes: list[str] | None = None, mtime: int = 0) 
         if dep is not None:
             control["Depends"] = dep
         sub = lambda b: b.replace(b"@PREFIX@", sch.prefix.encode()).replace(b"@ARCH@", sch.arch.encode())  # noqa: E731
-        files = [DebFile(sch.path(rel), sub(data) if any(fnmatch.fnmatch(rel, g) for g in templated) else data,
-                         _mode(rel, data)) for rel, data in payload]
+        files = []
+        for rel, data in payload:
+            tpl = any(fnmatch.fnmatch(rel, g) for g in templated)
+            data = _normalize(rel, data, tpl)
+            files.append(DebFile(sch.path(rel), sub(data) if tpl else data, _mode(rel, data)))
         scr = {k: sub(v.encode()).decode() for k, v in scripts.items()}
         out[name] = build(DebSpec(control=control, files=files, scripts=scr, mtime=mtime))
     return out
