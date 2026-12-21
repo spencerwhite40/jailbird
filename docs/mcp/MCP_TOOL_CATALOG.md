@@ -166,9 +166,9 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | Tool | What it does | Risk |
 | --- | --- | --- |
 | `vault.search` | Search every tool, version and dependency (vault + Legacy Archives index + release index) (built) | read |
-| `vault.fetch` | Get any file on demand from wherever it lives, verify its hash | change |
-| `vault.verify` | Re-hash files against the manifest | read |
-| `vault.add` | Add a new tool/version with source, hash and environment_setup | change |
+| `vault.fetch` | Get any file on demand from wherever it lives, verify its hash (built for the home-server vault: `vault_fetch`, re-verified on arrival; `vault_stored` lists what's on hand) | change |
+| `vault.verify` | Re-hash files against the manifest (built: `vault_verify`) | read |
+| `vault.add` | Add a new tool/version with source, hash and environment_setup (built: `vault_import` checks a folder against `toolbox/vault/vault_index.json`: verified stored, truncated/corrupt refused, unknown only on request) | change |
 | `vault.publish` | Upload to the vault's storage (GitHub release today, AI server later) | change |
 | `archive.status` | Completeness per layer (tools, dependencies, every IPSW, every version) (built) | read |
 | `archive.fill` | Run the next archive job (bulk IPSWs, all versions) when storage allows | change |

@@ -1,0 +1,1049 @@
+[
+ {
+  "repo_path": "toolbox/ipod-touch-4-ios6/p0sixspwn-source/p0sixspwn-f1dff0ff1f6a.tar.gz",
+  "asset": "ipod-touch-4-ios6__p0sixspwn-source__p0sixspwn-f1dff0ff1f6a.tar.gz",
+  "bytes": 30262649,
+  "sha256": "75b9a278d9febf216a01e9b3177272bde71bbe971b85526b7ec633f4075c089b",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/ipod-touch-4-ios6/p0sixspwn-v1.0.8-mac.zip",
+  "asset": "ipod-touch-4-ios6__p0sixspwn-v1.0.8-mac.zip",
+  "bytes": 7661074,
+  "sha256": "3bd463c5d437657ffbaa4ab14a15e43027945f1b4785f56481d6b23acdbbfb5e",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/matrix/firmware_links.json",
+  "asset": "matrix__firmware_links.json",
+  "bytes": 14954476,
+  "sha256": "70a70dc02f1bb7df517b07805a9f7cc87db601b884308a0cdce40c7627d44eb8",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/matrix/jailbreak_matrix.csv",
+  "asset": "matrix__jailbreak_matrix.csv",
+  "bytes": 6936941,
+  "sha256": "5df5b7b77914265ec0e6b9af64f69b8fd0215dacd8ce050ffb19c60a8df09e7c",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/matrix/jailbreak_matrix.json",
+  "asset": "matrix__jailbreak_matrix.json",
+  "bytes": 44108589,
+  "sha256": "1d0d7a38cb66da477fbdecdfcd357d330e258ee71e4118c02b3ba8d07661c761",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/matrix/paths_by_device.json",
+  "asset": "matrix__paths_by_device.json",
+  "bytes": 5689799,
+  "sha256": "ae19a1a6cc5b8f49a160818746b27ddd1c917d0a304fcef5096983cabe2a62e1",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/absinthe/absinthe-mac-0.4.zip",
+  "asset": "absinthe__absinthe-mac-0.4.zip",
+  "bytes": 9784663,
+  "sha256": "880ddb3bea7413f2626225b43fb3d1c5fdfeb5ffc41777d9b40a034b63cc0a2e",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/absinthe/absinthe-mac-2.0.4.dmg",
+  "asset": "absinthe__absinthe-mac-2.0.4.dmg",
+  "bytes": 8202515,
+  "sha256": "95d939e9011a61b00bcfb23d985cb9b279f3cb9e98a1401571a7aa49798bccf0",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/absinthe/absinthe-win-0.4.zip",
+  "asset": "absinthe__absinthe-win-0.4.zip",
+  "bytes": 9123792,
+  "sha256": "ebd89339dd623cc82863f8500ab4f52704a257cab63a5d7aeed3bfa251a9a482",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/absinthe/absinthe-win-2.0.4.zip",
+  "asset": "absinthe__absinthe-win-2.0.4.zip",
+  "bytes": 5387407,
+  "sha256": "0fafee06aa63a7513bc08373345ac912c89ae593ea88ed0c744afbdd046b1e17",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/antares/Antares_Linux_x64.zip",
+  "asset": "antares__Antares_Linux_x64.zip",
+  "bytes": 21389261,
+  "sha256": "040d6c17aa1a52c8b9797c92c066402b4d7738f9fe8637450d94ab066a9e1694",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/antares/Antares_Windows_x64.zip",
+  "asset": "antares__Antares_Windows_x64.zip",
+  "bytes": 22177150,
+  "sha256": "08d06881118a0b5952a5d9b2c0469b9419c9896c9a7a91add8e559eb0be0d58a",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/antares/Antares_macOS_x64.zip",
+  "asset": "antares__Antares_macOS_x64.zip",
+  "bytes": 41406240,
+  "sha256": "f7c841b19d16ef8ce1f68af376991968556a5be4ffb4a931f653a0d15f6b3eb5",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/aquila/aquila.exe",
+  "asset": "aquila__aquila.exe",
+  "bytes": 29536256,
+  "sha256": "42a50f5e1ec40e547d2013ad9f7e7af9fe3381fce7ba8672e7360e59929a2290",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/aquila/aquila_macos.zip",
+  "asset": "aquila__aquila_macos.zip",
+  "bytes": 10427216,
+  "sha256": "3e66da662f883b4d10f50e01bdb3c4b2df3e478da722f82eeb9960278792c018",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/blackb0x/Blackb0x.app.zip",
+  "asset": "blackb0x__Blackb0x.app.zip",
+  "bytes": 27719817,
+  "sha256": "e491dd84e5344990390ae99a3ae6198b6ba35d6a4094fff6aff529ed81fc5dbb",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/checkra1n/checkra1n-0.12.4-linux-x86_64",
+  "asset": "checkra1n__checkra1n-0.12.4-linux-x86_64",
+  "bytes": 10360264,
+  "sha256": "dac9968939ea6e6bfbdedeb41d7e2579c4711dc2c5083f91dced66ca397dc51d",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/checkra1n/checkra1n-beta-0.12.4.dmg",
+  "asset": "checkra1n__checkra1n-beta-0.12.4.dmg",
+  "bytes": 7408832,
+  "sha256": "754bb6ec4747b2e700f01307315da8c9c32c8b5816d0fe1e91d1bdfc298fe07b",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/dopamine-pwnerblu/Dopamine.tipa",
+  "asset": "dopamine-pwnerblu__Dopamine.tipa",
+  "bytes": 55431263,
+  "sha256": "c1dd15666d6ab6f8e8e3ed116c294ffd9836c4a1f6b55a9734a3a8b8165780c7",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/dopamine/Dopamine.ipa",
+  "asset": "dopamine__Dopamine.ipa",
+  "bytes": 55422988,
+  "sha256": "3664edd737cc672af5d9036d2d1513fb1d50784f0c0cfd49cc6e651b8c665e14",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/dopamine/Dopamine.tipa",
+  "asset": "dopamine__Dopamine.tipa",
+  "bytes": 55422988,
+  "sha256": "3664edd737cc672af5d9036d2d1513fb1d50784f0c0cfd49cc6e651b8c665e14",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/electra/Electra1141-1.3.2-A8Xtest2.ipa",
+  "asset": "electra__Electra1141-1.3.2-A8Xtest2.ipa",
+  "bytes": 25445056,
+  "sha256": "e56d2b58d128fa9e26464b81a6eff15b8ef1339e292e70e9ac64a71028803dd0",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/electra/Electra1141-1.3.2.ipa",
+  "asset": "electra__Electra1141-1.3.2.ipa",
+  "bytes": 25438487,
+  "sha256": "c812096c682339c2b2018f6d35520b25b9e887a6be7226816ed8fd09a28583b9",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/electra/Electra1141-2.0.ipa",
+  "asset": "electra__Electra1141-2.0.ipa",
+  "bytes": 52200691,
+  "sha256": "24d52a79b4d13f50dc990df2ec2316d2f54c437d0f2e37ecde117bdca96aeda0",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/everpwnage/EverPwnage-v2.0.3.ipa",
+  "asset": "everpwnage__EverPwnage-v2.0.3.ipa",
+  "bytes": 16908118,
+  "sha256": "09c4edf923bd78dba655a37af803d971c79096d21df3c81c12bf3f34ba0e8a80",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/futurerestore/futurerestore-v194-macOS.tar.xz",
+  "asset": "futurerestore__futurerestore-v194-macOS.tar.xz",
+  "bytes": 1668196,
+  "sha256": "d4d3a6bdd0f8996f856d0be61d1dc518397d516b19b8c259881bdf0f3f27cd5f",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/futurerestore/futurerestore-v194-windows.zip",
+  "asset": "futurerestore__futurerestore-v194-windows.zip",
+  "bytes": 4844885,
+  "sha256": "1fbd547404adfeab96231ba88636d78e9ce786ff1a358deb5166b22f9467ac22",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/greenpois0n/gp_mac_rc4.zip",
+  "asset": "greenpois0n__gp_mac_rc4.zip",
+  "bytes": 790712,
+  "sha256": "0251cc83b4b9db3f91353b29bd62b90f8a973b09e5f90f115ff9b19f002c323b",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/greenpois0n/gp_mac_rc6_1.zip",
+  "asset": "greenpois0n__gp_mac_rc6_1.zip",
+  "bytes": 2161520,
+  "sha256": "9591edeb38f56c7fc7b73f570bd6a4bcea03ac228efa70cf8817e38a8707023d",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/greenpois0n/gp_win32_rc4.zip",
+  "asset": "greenpois0n__gp_win32_rc4.zip",
+  "bytes": 371204,
+  "sha256": "681e7266f35e9861b3773eccd49bb12b65a8d193e4067d793a871be39bfec3cc",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/greenpois0n/gp_win_rc6.1.zip",
+  "asset": "greenpois0n__gp_win_rc6.1.zip",
+  "bytes": 2179331,
+  "sha256": "196490b746fc8c6912562955cfba531842dea982025ed5691775aa7d7e9c0949",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/kok3shi9/kok3shi9_v5.0.3r.ipa.zst",
+  "asset": "kok3shi9__kok3shi9_v5.0.3r.ipa.zst",
+  "bytes": 8971185,
+  "sha256": "0067ed3591b9709b37fd0304ccd2b1f19f1ec2992814637005aaab87110001c3",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/legacy-ios-kit/Legacy-iOS-Kit_v26.12.32.zip",
+  "asset": "legacy-ios-kit__Legacy-iOS-Kit_v26.12.32.zip",
+  "bytes": 14934513,
+  "sha256": "d32ae0111d7f984ac7d55bdb75108cf1d7284f08ec808ed3f8d065824ed4171a",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/libertv/LiberTV11.0.3.ipa",
+  "asset": "libertv__LiberTV11.0.3.ipa",
+  "bytes": 7351228,
+  "sha256": "7d3024d682f6c6f98d904f131980a6785f1d99b91cbc35b7834c92a0da7e332e",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/limera1n/limera1n.exe",
+  "asset": "limera1n__limera1n.exe",
+  "bytes": 325120,
+  "sha256": "df66bbf8308d20adb056b63994272bf5b0656d54e8837d433eb0fb948db99260",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/limera1n/limera1n.zip",
+  "asset": "limera1n__limera1n.zip",
+  "bytes": 489598,
+  "sha256": "4cd1d9a2e30311754286a444db62cc66b7e543164ab613649223f9c38d19aed9",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/palen1x/palen1x-v2.4-x86_64.iso",
+  "asset": "palen1x__palen1x-v2.4-x86_64.iso",
+  "bytes": 32632832,
+  "sha256": "3a2659407d923fbc86d208ff25bad914bbea5aeebfb9803fde97d3a8175d0a23",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/palera1n/palera1n-linux-x86_64",
+  "asset": "palera1n__palera1n-linux-x86_64",
+  "bytes": 5042624,
+  "sha256": "ea531df933c0c8edab25ecb8f43faedd010177484482bb3744eaa4cf1cd48658",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/palera1n/palera1n-macos-x86_64",
+  "asset": "palera1n__palera1n-macos-x86_64",
+  "bytes": 4853824,
+  "sha256": "a1a798c4b9d9f0c74794f7d8c3bd3a4c01eee1c874b4980096d26e9403293047",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/pangu/Pangu_v1.2.1.exe",
+  "asset": "pangu__Pangu_v1.2.1.exe",
+  "bytes": 35796928,
+  "sha256": "66ce4f1d296851a4b3cb98337304fe22dd0f8d80c48b21069b3e46b254b5bb5e",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/redsn0w/redsn0w_mac_0.9.15b3.zip",
+  "asset": "redsn0w__redsn0w_mac_0.9.15b3.zip",
+  "bytes": 18013132,
+  "sha256": "ecfaea7bdc457a14beffce6e2dbe47813bce0b0ac57d2264bbef16d62b119065",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/redsn0w/redsn0w_win_0.9.15b3.zip",
+  "asset": "redsn0w__redsn0w_win_0.9.15b3.zip",
+  "bytes": 17279732,
+  "sha256": "6c137df90ae496e234692219f2555e6099b56c97fb698163b80b5222d8466b61",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/rufus/rufus-4.16.exe",
+  "asset": "rufus__rufus-4.16.exe",
+  "bytes": 1985016,
+  "sha256": "8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/socket/socket-v1.3.ipa",
+  "asset": "socket__socket-v1.3.ipa",
+  "bytes": 17505661,
+  "sha256": "10a291182941a2623cb6e1e0dc7ada5c81087bf06cfae55270482b5a09ea66f1",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/taurine-1.1.3/Taurine-1.1.3.ipa",
+  "asset": "taurine-1.1.3__Taurine-1.1.3.ipa",
+  "bytes": 32965554,
+  "sha256": "28d50a79a376e839f13fa6d90cd082e91d2e2abf95451bdd6d5abb0aa2441e45",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/taurine/Taurine.1.1.7-3.ipa",
+  "asset": "taurine__Taurine.1.1.7-3.ipa",
+  "bytes": 32244737,
+  "sha256": "7c8cf63b14084ef27739df163508415b955e95828f2d335af8f3045130cd18bf",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/trollinstallerx/TrollInstallerX-20D50.ipa",
+  "asset": "trollinstallerx__TrollInstallerX-20D50.ipa",
+  "bytes": 27098183,
+  "sha256": "49a225a35f51fd12e3b1b04d2b146bac0ba30eb08c23d083e84025ea62fbec17",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/trollinstallerx/TrollInstallerX.ipa",
+  "asset": "trollinstallerx__TrollInstallerX.ipa",
+  "bytes": 6889214,
+  "sha256": "7107251c6db1ca5536526d00d902956f4e7d1c9159d085ab5aed332dd097734e",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/trollrestore/TrollRestore.exe",
+  "asset": "trollrestore__TrollRestore.exe",
+  "bytes": 36616078,
+  "sha256": "78f032b448b544c23ffece9e9eb08dcfc7cf3535eeadee59d44c12ba2fb5f387",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/trollrestore/TrollRestore_macOS_amd64.zip",
+  "asset": "trollrestore__TrollRestore_macOS_amd64.zip",
+  "bytes": 35304578,
+  "sha256": "3855a23fed9b2ec4b84d85a69bce0b31429f6b7107d12d0a067b44ac13ef16fb",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/trollstore/PersistenceHelper_Embedded",
+  "asset": "trollstore__PersistenceHelper_Embedded",
+  "bytes": 213635,
+  "sha256": "f0915cb7a608522ef84a43c6617433037e030ff68f5db89a6bb982f8430a0cb9",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/trollstore/TrollStore.tar",
+  "asset": "trollstore__TrollStore.tar",
+  "bytes": 2429438,
+  "sha256": "144dc741d1b74d582c861e6ed504ddced3745724e216e3de79ab7d37b27d0551",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/trollstore/com.opa334.trollstorehelper_2.1.1_iphoneos-arm.deb",
+  "asset": "trollstore__com.opa334.trollstorehelper_2.1.1_iphoneos-arm.deb",
+  "bytes": 1920108,
+  "sha256": "3800d7710c62be7c70a68a4c7aabdb6e1a34b60183b1072603527b4e8253f69d",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/trollstore/com.opa334.trollstorehelper_2.1.1_iphoneos-arm64.deb",
+  "asset": "trollstore__com.opa334.trollstorehelper_2.1.1_iphoneos-arm64.deb",
+  "bytes": 1920492,
+  "sha256": "88cad85852ef55aea41468ecc4e781415dbd3ab14543cb45f627de5907c02549",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/unc0ver/unc0ver_Release_8.0.2.ipa",
+  "asset": "unc0ver__unc0ver_Release_8.0.2.ipa",
+  "bytes": 54489484,
+  "sha256": "d385c2be158c3106266b0b7795647fe2f873905bca94874b57ef35cce6cf50f6",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/unc0vertv/unc0verTV_5.3.0.ipa",
+  "asset": "unc0vertv__unc0verTV_5.3.0.ipa",
+  "bytes": 42381390,
+  "sha256": "2e11afa7f60baef578f6b96d501151e00bb05b7b4b0dc8474d93bf7a8bf82774",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/undecimus/unc0ver_5.2.0.ipa",
+  "asset": "undecimus__unc0ver_5.2.0.ipa",
+  "bytes": 43235739,
+  "sha256": "bb2d455c130d07b7c81bd548a66eb3ceecea047c14ca8021040716651b4d3234",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/wtfis/wtfis-1.0-b2.ipa",
+  "asset": "wtfis__wtfis-1.0-b2.ipa",
+  "bytes": 10446151,
+  "sha256": "e811d7e2642024d588e885bdbb5075e7ef77ee5deed4021f5cd137a09af9b4c6",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/zadig/zadig-2.9.exe",
+  "asset": "zadig__zadig-2.9.exe",
+  "bytes": 5334088,
+  "sha256": "4ecaa95df3da3621486a043aef8b3050b8bafe7c901402871e816229ef82039b",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/shared-tools/ellekit-v1.1.3-source.tar.gz",
+  "asset": "shared-tools__ellekit-v1.1.3-source.tar.gz",
+  "bytes": 1247827,
+  "sha256": "dd02fcdb46e641399b1e0dfb3ff8b2ff68325b3dd898840eb342575747a045b7",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/shared-tools/libirecovery-1.4.0.tar.bz2",
+  "asset": "shared-tools__libirecovery-1.4.0.tar.bz2",
+  "bytes": 349869,
+  "sha256": "ea358430fdcedc00ae7d5764b3d03737f7345c91364fb91271bc6ceeee5d9cac",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/web-jailbreaks/JakeBlair420_totally-not-spyware-213610c.tar.gz",
+  "asset": "web-jailbreaks__JakeBlair420_totally-not-spyware-213610c.tar.gz",
+  "bytes": 14293718,
+  "sha256": "25db57b94e160082bc3543aaa37e4479fa96dd9dd6826307c4f68cb204f06dbe",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/web-jailbreaks/LukeZGD_jbme4-09b5ecc.tar.gz",
+  "asset": "web-jailbreaks__LukeZGD_jbme4-09b5ecc.tar.gz",
+  "bytes": 18441229,
+  "sha256": "fddba722ccb7dcf95e843ebc36b1dcace4dae51b73adbdeb5bc3fa7191557e1f",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/web-jailbreaks/staturnzz_lyncis_site-82da5a5.tar.gz",
+  "asset": "web-jailbreaks__staturnzz_lyncis_site-82da5a5.tar.gz",
+  "bytes": 10549621,
+  "sha256": "82b8fae81e13db09c4105403b1d0117f1ca7ab526cd176c032b1907904773e48",
+  "from": "repo"
+ },
+ {
+  "repo_path": "toolbox/releases/electra/ElectraTV-1.3.2.ipa",
+  "asset": "electra__ElectraTV-1.3.2.ipa",
+  "bytes": 86582768,
+  "sha256": "46add1e5c2a184e09e518088f70c58182b2d4d0fae89899248c25161ee40df0d",
+  "from": "cloud-src",
+  "src": "/home/claude/src/coolstar_electra-ipas/ElectraTV-1.3.2.ipa"
+ },
+ {
+  "repo_path": "toolbox/releases/amethyst/Amethyst.ipa",
+  "asset": "amethyst__Amethyst.ipa",
+  "bytes": null,
+  "sha256": "65fad9542e3d73246d602b7ee259055928978650f4e93b8f93a513da8266f3b4",
+  "from": "pc",
+  "pc_path": "C:\\Users\\sw980\\Downloads\\jailbird-toolbox\\Amethyst.ipa"
+ },
+ {
+  "repo_path": "toolbox/releases/odysseyn1x/odysseyn1x-v2.16-amd64.iso",
+  "asset": "odysseyn1x__odysseyn1x-v2.16-amd64.iso",
+  "bytes": null,
+  "sha256": "964f471a1e05d0b4a97ab06ae29e237949c6509de4e8409937233a483bb0b9f9",
+  "from": "pc",
+  "pc_path": "C:\\Users\\sw980\\Downloads\\jailbird-toolbox\\g2\\odysseyn1x-v2.16-amd64.iso"
+ },
+ {
+  "repo_path": "toolbox/releases/backr00m/backr00m.ipa",
+  "asset": "backr00m__backr00m.ipa",
+  "bytes": null,
+  "sha256": "bf66ecc502b54d20729a2463bb5a9fa3f83506f3cd5bf01e2877c862c5e0f167",
+  "from": "pc",
+  "pc_path": "C:\\Users\\sw980\\Downloads\\jailbird-toolbox\\g2\\backr00m.ipa"
+ },
+ {
+  "repo_path": "toolbox/releases/pangu9/Pangu9_v1.3.2.exe",
+  "asset": "pangu9__Pangu9_v1.3.2.exe",
+  "bytes": null,
+  "sha256": "5d88e23ea273b163cf105a3e9a40099bb3156490b7998427dff4ba69c12e92ea",
+  "from": "pc",
+  "pc_path": "C:\\Users\\sw980\\Downloads\\jailbird-toolbox\\g2\\Pangu9_v1.3.2.exe"
+ },
+ {
+  "repo_path": null,
+  "asset": "atvusb-creator__atvusb-creator-1.0.b13b.zip",
+  "bytes": 39134122,
+  "sha256": "d2be0ebe3480e42c373c6ca49b56d198b9f06838b7faa627f7d21a0f78fe13e0",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "archive integrity + original build dates; no published checksum"
+ },
+ {
+  "repo_path": null,
+  "asset": "evasi0n__evasi0n-mac-1.5.3-f284166e164e33735163af64b0af4e6336654345-release.dmg",
+  "bytes": 9941722,
+  "sha256": "5ddf14dd546ca15a3e22c97ee84ce9130e8f337d7497737cd10e42fc07f9e43d",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "archive integrity + original build dates; no published checksum"
+ },
+ {
+  "repo_path": null,
+  "asset": "evasi0n__evasi0n-win-1.5.3-f284166e164e33735163af64b0af4e6336654345-release.zip",
+  "bytes": 10458359,
+  "sha256": "e7d3f3358635bed9dfb9c01880f2acccd1ea6f5eef7da29d976c10ff1a6e2606",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "archive integrity + original build dates; no published checksum"
+ },
+ {
+  "repo_path": null,
+  "asset": "evasi0n7__evasi0n7-mac-1.0.8-ccb6ff816eb8789bf039cf3ca00edbedc199464f.dmg",
+  "bytes": 16571548,
+  "sha256": "553fdc104776e337c744124ef9c5e570084e59baf9a01d4bd40ef84274ad621e",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "archive integrity + original build dates; no published checksum"
+ },
+ {
+  "repo_path": null,
+  "asset": "evasi0n7__evasi0n7-win-1.0.8-ccb6ff816eb8789bf039cf3ca00edbedc199464f.zip",
+  "bytes": 16955453,
+  "sha256": "a4d899003d04257372073703a84db0f00c0e4218975052837f140365252dcee1",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "archive integrity + original build dates; no published checksum"
+ },
+ {
+  "repo_path": null,
+  "asset": "p0sixspwn__p0sixspwn-v1.0.8-win.zip",
+  "bytes": 5006188,
+  "sha256": "565124477d2c8cf9a96e0272aaecd391a128d1cbd21054bf50e8063b0c7d3ee6",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "archive integrity + original build dates; no published checksum"
+ },
+ {
+  "repo_path": null,
+  "asset": "ziphone__ziphone-3.6-cli-windows-32.zip",
+  "bytes": 18297224,
+  "sha256": "704c2b9122326999fd789e1fdacea168f18c86ca08eb03d938682e684d05a7e7",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "archive integrity + original build dates; no published checksum"
+ },
+ {
+  "repo_path": null,
+  "asset": "ziphone__ziphone-3.6-gui-mac-intel-64.tar.bz2",
+  "bytes": 18847251,
+  "sha256": "91a0b5e3651f0e3848928f877104f0acd2dc692f875a8794f04fb831d8fb2af3",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "archive integrity + original build dates; no published checksum"
+ },
+ {
+  "repo_path": null,
+  "asset": "ziphone__ziphone-3.6-source.tar.bz2",
+  "bytes": 20010891,
+  "sha256": "7763668aa1a32435f432a34815a1e4ce21f5e505a665cbf964385ab86b5f94be",
+  "from": "mega:TheLegacyArchives (k4FAXCIB)",
+  "verify": "archive integrity + original build dates; no published checksum"
+ },
+ {
+  "asset": "gh2__def1nit3lyn0taja1lbr3aktool__v1.0.1__Def1nit3lyN0tAJa1lbr3akTool.ipa",
+  "pc_path": "gh2\\def1nit3lyn0taja1lbr3aktool__v1.0.1__Def1nit3lyN0tAJa1lbr3akTool.ipa",
+  "bytes": 67564547,
+  "sha256": "d1ecfee4d11b4d1b0ac4026ccfddc53c3afdd52bf7fb35e99fcc70d4debca344",
+  "from": "https://github.com/KpwnZ/Def1nit3lyN0tAJa1lbr3akTool/releases/download/v1.0.1/Def1nit3lyN0tAJa1lbr3akTool.ipa",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__fugu15__v0.0.1__Fugu15.tipa",
+  "pc_path": "gh2\\fugu15__v0.0.1__Fugu15.tipa",
+  "bytes": 34668390,
+  "sha256": "7bf3bd051200682867e80fb3e4f75f838270a4872247101ac3decf62f6a3864b",
+  "from": "https://github.com/pinauten/Fugu15/releases/download/v0.0.1/Fugu15.tipa",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__kfund__v1.0-dev1__kfund-arm64-v1.0-dev1.ipa",
+  "pc_path": "gh2\\kfund__v1.0-dev1__kfund-arm64-v1.0-dev1.ipa",
+  "bytes": 62716343,
+  "sha256": "a1a280f6e345182b0e1ac6821199254c97e398cf36223d1ad9fdda20daf58e4f",
+  "from": "https://github.com/wh1te4ever/kfund/releases/download/v1.0-dev1/kfund-arm64-v1.0-dev1.ipa",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__fugu__v0.4__Fugu_v0.4.zip",
+  "pc_path": "gh2\\fugu__v0.4__Fugu_v0.4.zip",
+  "bytes": 256841,
+  "sha256": "994f9d9870ba122b6cdb246fc5f99643ed2b8fc233f47f697c9cc9b1610ad7a1",
+  "from": "https://github.com/LinusHenze/Fugu/releases/download/v0.4/Fugu_v0.4.zip",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__g1lbertjb__v1.1.4__g1lbertJB-linux-aarch64-v1.1.4.zip",
+  "pc_path": "gh2\\g1lbertjb__v1.1.4__g1lbertJB-linux-aarch64-v1.1.4.zip",
+  "bytes": 15946884,
+  "sha256": "2a1354a755a01acbd4326baa78b196c005c0de8bdae93ae253f86e72ce31ce22",
+  "from": "https://github.com/g1lbertJB/g1lbertJB/releases/download/v1.1.4/g1lbertJB-linux-aarch64-v1.1.4.zip",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__g1lbertjb__v1.1.4__g1lbertJB-linux-x86_64-v1.1.4.zip",
+  "pc_path": "gh2\\g1lbertjb__v1.1.4__g1lbertJB-linux-x86_64-v1.1.4.zip",
+  "bytes": 16083004,
+  "sha256": "6f510c90131dd4c520fcf86188b8d45f3ef724dc5ab7d0aaeb250589171ec2ce",
+  "from": "https://github.com/g1lbertJB/g1lbertJB/releases/download/v1.1.4/g1lbertJB-linux-x86_64-v1.1.4.zip",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__g1lbertjb__v1.1.4__g1lbertJB-macos-v1.1.4.zip",
+  "pc_path": "gh2\\g1lbertjb__v1.1.4__g1lbertJB-macos-v1.1.4.zip",
+  "bytes": 13801076,
+  "sha256": "af2445ffb7ea2804464977a68f396de2ec7888349b73258dbd6893631e522b81",
+  "from": "https://github.com/g1lbertJB/g1lbertJB/releases/download/v1.1.4/g1lbertJB-macos-v1.1.4.zip",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__g1lbertjb__v1.1.4__g1lbertJB-windows-x86_64-v1.1.4.zip",
+  "pc_path": "gh2\\g1lbertjb__v1.1.4__g1lbertJB-windows-x86_64-v1.1.4.zip",
+  "bytes": 17132844,
+  "sha256": "34e97a147a6a859a40dd5e227aca7a281069d5e0bb798f69fa6551ac64a7d7d3",
+  "from": "https://github.com/g1lbertJB/g1lbertJB/releases/download/v1.1.4/g1lbertJB-windows-x86_64-v1.1.4.zip",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__rootlessjb4__2.1__rootlessJB4.ipa",
+  "pc_path": "gh2\\rootlessjb4__2.1__rootlessJB4.ipa",
+  "bytes": 38219791,
+  "sha256": "5f431bb566eb52870b1f5cc5e6f9b77355ec7c99a338709358d6db90a4b5327e",
+  "from": "https://github.com/brandonplank/rootlessJB4/releases/download/2.1/rootlessJB4.ipa",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__ayakurume__ayakurume-source.zip",
+  "pc_path": "gh2\\ayakurume__ayakurume-source.zip",
+  "bytes": 4839030,
+  "sha256": "a861e3ff3c4964c5ef104345fe053a3e1a80752de594900c2fa619e68dfbdc99",
+  "from": "https://codeload.github.com/dora2-iOS/ayakurume/zip/HEAD",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__fugu14__Fugu14-source.zip",
+  "pc_path": "gh2\\fugu14__Fugu14-source.zip",
+  "bytes": 1393051,
+  "sha256": "c4c7849af89e71e13feb8ddd7e411f4fed57148c5a62776c35f412b87b86bff5",
+  "from": "https://codeload.github.com/LinusHenze/Fugu14/zip/HEAD",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__nathanlr__nathanlr-source.zip",
+  "pc_path": "gh2\\nathanlr__nathanlr-source.zip",
+  "bytes": 55886469,
+  "sha256": "a99f86aec1f96fb5d580d946307273c0c94f1a2655d9cb7017a037191960d19e",
+  "from": "https://codeload.github.com/verygenericname/nathanlr/zip/HEAD",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__coalfire__iOS-11.1.2-15B202-Jailbreak-source.zip",
+  "pc_path": "gh2\\coalfire__iOS-11.1.2-15B202-Jailbreak-source.zip",
+  "bytes": 39406093,
+  "sha256": "819caae187bb007c544250149511976b07ff587acdbca4fe05046be46308e7cb",
+  "from": "https://codeload.github.com/Coalfire-Research/iOS-11.1.2-15B202-Jailbreak/zip/HEAD",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__chimera__1.6.5-12.2-12.5.ipa",
+  "pc_path": "gh2\\chimera__1.6.5-12.2-12.5.ipa",
+  "bytes": 25798848,
+  "sha256": "1a7f31f6b190d8a9842db08d4d35b19a7afdcc3b7b359190c850cec8ae1be1dc",
+  "from": "https://github.com/coolstar/electra-ipas/raw/master/chimera/1.6.5-12.2-12.5.ipa",
+  "verify": "sha256 computed on download; source/latest-HEAD zips are snapshots of 2026-12-21"
+ },
+ {
+  "asset": "gh2__chimera__1.6.5-12.0-12.5.ipa",
+  "pc_path": "gh2\\chimera__1.6.5-12.0-12.5.ipa",
+  "bytes": 90121890,
+  "sha256": "2f9dfd7bcbe1eb2d4d2dc582351b8362a0777e7e516946817b80e40be2b04ea7",
+  "from": "https://github.com/coolstar/electra-ipas/raw/master/chimera/1.6.5-12.0-12.5.ipa",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "gh2__chimera__1.3.9.ipa",
+  "pc_path": "gh2\\chimera__1.3.9.ipa",
+  "bytes": 99173484,
+  "sha256": "3988dcef4fcb54d2e53e1bd3248819330e48fcf7a3571d5d1f8ff6580d475811",
+  "from": "https://github.com/coolstar/electra-ipas/raw/master/chimera/tv/1.3.9.ipa",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__tsschecker__450__tsschecker_macOS_x86_64",
+  "pc_path": "deps\\github\\tsschecker__450__tsschecker_macOS_x86_64",
+  "bytes": 4750288,
+  "sha256": "45390a883b683ead1b8235f335ccc235b1429767bf749e90b9a7746eec8d75a6",
+  "from": "https://github.com/1Conan/tsschecker/releases/download/450/tsschecker_macOS_x86_64",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__tsschecker__450__tsschecker_win_x86_64.exe",
+  "pc_path": "deps\\github\\tsschecker__450__tsschecker_win_x86_64.exe",
+  "bytes": 765952,
+  "sha256": "b9818cc9e95db4cdc187cdbd1e4ed000172f03c4111d57465554c35187d5afb6",
+  "from": "https://github.com/1Conan/tsschecker/releases/download/450/tsschecker_win_x86_64.exe",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__blobsaver__v3.6.0__blobsaver-3.6.0-1.x86_64.rpm",
+  "pc_path": "deps\\github\\blobsaver__v3.6.0__blobsaver-3.6.0-1.x86_64.rpm",
+  "bytes": 49361650,
+  "sha256": "e3c024de6ecedd61a68079a8d5719706a01996e99dc836215688ba6addbe172e",
+  "from": "https://github.com/airsquared/blobsaver/releases/download/v3.6.0/blobsaver-3.6.0-1.x86_64.rpm",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__blobsaver__v3.6.0__blobsaver-3.6.0.exe",
+  "pc_path": "deps\\github\\blobsaver__v3.6.0__blobsaver-3.6.0.exe",
+  "bytes": 45554213,
+  "sha256": "48d45e70d2217046eb5243973f02c5d0bd71daf6ca0ab23cb0470811b81f4c01",
+  "from": "https://github.com/airsquared/blobsaver/releases/download/v3.6.0/blobsaver-3.6.0.exe",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__blobsaver__v3.6.0__blobsaver-3.6.0.tgz",
+  "pc_path": "deps\\github\\blobsaver__v3.6.0__blobsaver-3.6.0.tgz",
+  "bytes": 49422326,
+  "sha256": "465b3abf105af5ac081d8e25af219e2684dce6ab3ff212cbe3acb164453040b6",
+  "from": "https://github.com/airsquared/blobsaver/releases/download/v3.6.0/blobsaver-3.6.0.tgz",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__blobsaver__v3.6.0__blobsaver-arm-3.6.0.dmg",
+  "pc_path": "deps\\github\\blobsaver__v3.6.0__blobsaver-arm-3.6.0.dmg",
+  "bytes": 46388738,
+  "sha256": "bd80e6cf9d1d68a91ebdc4a8023c87203da2db63863b2a16845150f7e990f02f",
+  "from": "https://github.com/airsquared/blobsaver/releases/download/v3.6.0/blobsaver-arm-3.6.0.dmg",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__blobsaver__v3.6.0__blobsaver-arm-3.6.0.zip",
+  "pc_path": "deps\\github\\blobsaver__v3.6.0__blobsaver-arm-3.6.0.zip",
+  "bytes": 44325311,
+  "sha256": "e61095b24eed5abf99544920eacab847d1345a04c0d7f2067d91a7d1c692c385",
+  "from": "https://github.com/airsquared/blobsaver/releases/download/v3.6.0/blobsaver-arm-3.6.0.zip",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__blobsaver__v3.6.0__blobsaver-intel-3.6.0.dmg",
+  "pc_path": "deps\\github\\blobsaver__v3.6.0__blobsaver-intel-3.6.0.dmg",
+  "bytes": 47819624,
+  "sha256": "2820b333dbf7df9ddc92132a099496b533cabf11c151b4c875f7cd4f385ba70c",
+  "from": "https://github.com/airsquared/blobsaver/releases/download/v3.6.0/blobsaver-intel-3.6.0.dmg",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__blobsaver__v3.6.0__blobsaver-intel-3.6.0.zip",
+  "pc_path": "deps\\github\\blobsaver__v3.6.0__blobsaver-intel-3.6.0.zip",
+  "bytes": 45545611,
+  "sha256": "cc5db2df1863703e4444595adc2bdbfdaf215e956b2dcff732e3016bcce9f0c8",
+  "from": "https://github.com/airsquared/blobsaver/releases/download/v3.6.0/blobsaver-intel-3.6.0.zip",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__blobsaver__v3.6.0__blobsaver_3.6.0_amd64.deb",
+  "pc_path": "deps\\github\\blobsaver__v3.6.0__blobsaver_3.6.0_amd64.deb",
+  "bytes": 45978016,
+  "sha256": "dfe1e22b3548f92825dd179442f0f92fe66ad77d654381de88ed848c35ebce25",
+  "from": "https://github.com/airsquared/blobsaver/releases/download/v3.6.0/blobsaver_3.6.0_amd64.deb",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__img4tool__230__buildroot_macos-latest.zip",
+  "pc_path": "deps\\github\\img4tool__230__buildroot_macos-latest.zip",
+  "bytes": 2560090,
+  "sha256": "c51e61a59e3727b677e5e1d30b7b6012e2c21d0580901a9e7ff8d12590c014d0",
+  "from": "https://github.com/tihmstar/img4tool/releases/download/230/buildroot_macos-latest.zip",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__img4tool__230__buildroot_ubuntu-latest.zip",
+  "pc_path": "deps\\github\\img4tool__230__buildroot_ubuntu-latest.zip",
+  "bytes": 743550,
+  "sha256": "85412b6def701eab7142a3fce9c2a91d018a18ac17b1073c64e1bbb39e981229",
+  "from": "https://github.com/tihmstar/img4tool/releases/download/230/buildroot_ubuntu-latest.zip",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__libimobiledevice-win32__v1.3.17__iMobileDevice-net.1.3.17.nupkg",
+  "pc_path": "deps\\github\\libimobiledevice-win32__v1.3.17__iMobileDevice-net.1.3.17.nupkg",
+  "bytes": 10470507,
+  "sha256": "01393642fe7d5ca5baa65bb20ceec314f9f7923ca3a6ea47eb4a0d03f4b21535",
+  "from": "https://github.com/libimobiledevice-win32/imobiledevice-net/releases/download/v1.3.17/iMobileDevice-net.1.3.17.nupkg",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__libimobiledevice-win32__v1.3.17__libimobiledevice.1.2.1-r1122-osx-x64.zip",
+  "pc_path": "deps\\github\\libimobiledevice-win32__v1.3.17__libimobiledevice.1.2.1-r1122-osx-x64.zip",
+  "bytes": 767447,
+  "sha256": "b6a0902cb8137388594a3ea3135d81086e1dfcec1ad13118f51fbe4a9b24d9fc",
+  "from": "https://github.com/libimobiledevice-win32/imobiledevice-net/releases/download/v1.3.17/libimobiledevice.1.2.1-r1122-osx-x64.zip",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__libimobiledevice-win32__v1.3.17__libimobiledevice.1.2.1-r1122-win-x64.zip",
+  "pc_path": "deps\\github\\libimobiledevice-win32__v1.3.17__libimobiledevice.1.2.1-r1122-win-x64.zip",
+  "bytes": 4324268,
+  "sha256": "d7cb57a71270848c35c3f01006701535aadf6dfb52325863ea368c94a34a2cab",
+  "from": "https://github.com/libimobiledevice-win32/imobiledevice-net/releases/download/v1.3.17/libimobiledevice.1.2.1-r1122-win-x64.zip",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__github__libimobiledevice-win32__v1.3.17__libimobiledevice.1.2.1-r1122-win-x86.zip",
+  "pc_path": "deps\\github\\libimobiledevice-win32__v1.3.17__libimobiledevice.1.2.1-r1122-win-x86.zip",
+  "bytes": 3772459,
+  "sha256": "03a9f249ae55c641d3659a65535f867ed1c371f2b63eb2bd7fbc9aea53eb0860",
+  "from": "https://github.com/libimobiledevice-win32/imobiledevice-net/releases/download/v1.3.17/libimobiledevice.1.2.1-r1122-win-x86.zip",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "g3__turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_macosx.tar.gz",
+  "pc_path": "g3\\turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_macosx.tar.gz",
+  "bytes": 3445459,
+  "sha384": "721382e5b616c761ecf15ae315aa812def9fc9d6c91d05d75d0322f4606fd8d4cfff8144d33a7e7e703b50096a7c411a",
+  "sha256": null,
+  "from": "https://sep.lol/files/releases/v1.3r3/721382e5b616c761ecf15ae315aa812def9fc9d6c91d05d75d0322f4606fd8d4cfff8144d33a7e7e703b50096a7c411a/turdus_m3rula_v1.3_1fc7203b_macosx.tar.gz",
+  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+ },
+ {
+  "asset": "g3__turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_legacymacosx.tar.gz",
+  "pc_path": "g3\\turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_legacymacosx.tar.gz",
+  "bytes": 4742975,
+  "sha384": "7f515b94cb1eee041c383e1a33b66c2ca4382432ace66eb50a1d50677ea2226b4147dd9f8f0fa10f0a5eeddea66eaa25",
+  "sha256": null,
+  "from": "https://sep.lol/files/releases/v1.3r3/7f515b94cb1eee041c383e1a33b66c2ca4382432ace66eb50a1d50677ea2226b4147dd9f8f0fa10f0a5eeddea66eaa25/turdus_m3rula_v1.3_1fc7203b_legacymacosx.tar.gz",
+  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+ },
+ {
+  "asset": "g3__turdusmerula__v1.3r3__lol.sep.turdusmerula_v1.3_1fc7203b_iphoneos-arm.deb",
+  "pc_path": "g3\\turdusmerula__v1.3r3__lol.sep.turdusmerula_v1.3_1fc7203b_iphoneos-arm.deb",
+  "bytes": 2623538,
+  "sha384": "d56095dcb7f8abdba5417a825c9b0831e8411fcf73139ee8dd5ceb4e78a3868161a41f791bd50ea766ad65c4fdc7cdb2",
+  "sha256": null,
+  "from": "https://sep.lol/files/releases/v1.3r3/d56095dcb7f8abdba5417a825c9b0831e8411fcf73139ee8dd5ceb4e78a3868161a41f791bd50ea766ad65c4fdc7cdb2/lol.sep.turdusmerula_v1.3_1fc7203b_iphoneos-arm.deb",
+  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+ },
+ {
+  "asset": "g3__turdusmerula__v1.3r3__lol.sep.turdusmerula_v1.3_1fc7203b_iphoneos-arm64.deb",
+  "pc_path": "g3\\turdusmerula__v1.3r3__lol.sep.turdusmerula_v1.3_1fc7203b_iphoneos-arm64.deb",
+  "bytes": 2158416,
+  "sha384": "3e29e0766731b6ad0aa33d101cfc07b97d6b28fc87cab6e4d4b634a03256db7d881907e8da768f431fcfa5bcfdab40d1",
+  "sha256": null,
+  "from": "https://sep.lol/files/releases/v1.3r3/3e29e0766731b6ad0aa33d101cfc07b97d6b28fc87cab6e4d4b634a03256db7d881907e8da768f431fcfa5bcfdab40d1/lol.sep.turdusmerula_v1.3_1fc7203b_iphoneos-arm64.deb",
+  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+ },
+ {
+  "asset": "g3__turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_linux-amd64.tar.gz",
+  "pc_path": "g3\\turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_linux-amd64.tar.gz",
+  "bytes": 5761640,
+  "sha384": "92e743ea87b3286aad9f24699ef6344f5eb12c9200a55733d4ad174563bc406182f499a8bb8950623d382fdfad504543",
+  "sha256": null,
+  "from": "https://sep.lol/files/releases/v1.3r3/92e743ea87b3286aad9f24699ef6344f5eb12c9200a55733d4ad174563bc406182f499a8bb8950623d382fdfad504543/turdus_m3rula_v1.3_1fc7203b_linux-amd64.tar.gz",
+  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+ },
+ {
+  "asset": "g3__turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_linux-arm64.tar.gz",
+  "pc_path": "g3\\turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_linux-arm64.tar.gz",
+  "bytes": 6351000,
+  "sha384": "22e2a9ebd15824fe0a78db10d47483659b8869ce67add372d2788fe7192370d8841e444803ff744296c3c24b4b361bd2",
+  "sha256": null,
+  "from": "https://sep.lol/files/releases/v1.3r3/22e2a9ebd15824fe0a78db10d47483659b8869ce67add372d2788fe7192370d8841e444803ff744296c3c24b4b361bd2/turdus_m3rula_v1.3_1fc7203b_linux-arm64.tar.gz",
+  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+ },
+ {
+  "asset": "g3__turdusmerula__v1.3r3__resource.tar.zst",
+  "pc_path": "g3\\turdusmerula__v1.3r3__resource.tar.zst",
+  "bytes": 483071,
+  "sha384": "735c0d45a6ceb9f51c160f165c641c39ecbef4374fe0532daae1bdecd666389207918f2f839ada8b340e16a92fec2643",
+  "sha256": null,
+  "from": "https://sep.lol/files/resources/resourcesV3/735c0d45a6ceb9f51c160f165c641c39ecbef4374fe0532daae1bdecd666389207918f2f839ada8b340e16a92fec2643/resource.tar.zst",
+  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+ },
+ {
+  "asset": "deps__apple__itunes__12.3__iTunesSetup.exe",
+  "pc_path": "deps\\apple\\itunes__12.3__iTunesSetup.exe",
+  "bytes": 108771096,
+  "sha256": "ba0806bdec4b68a24890c9494932bc6e7f0569137199473d96ec16b3a0a21e5c",
+  "from": "https://secure-appldnld.apple.com/itunes12/031-34002-20150916-98D32A92-5C11-11E5-80AC-C25A6DA99CB1/iTunesSetup.exe",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apple__itunes__12.3__iTunes6464Setup.exe",
+  "pc_path": "deps\\apple\\itunes__12.3__iTunes6464Setup.exe",
+  "bytes": 152447768,
+  "sha256": "f1a36984c02df41a3cfc6b2a2695fc4fae8b32bb88b4def53193870e462a7ef6",
+  "from": "https://secure-appldnld.apple.com/itunes12/031-34005-20150916-98D38F1E-5C11-11E5-A6AD-C05A6DA99CB1/iTunes6464Setup.exe",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__elucubratus-1443.00__Packages.xz",
+  "pc_path": "deps\\apt\\elucubratus-1443.00\\Packages.xz",
+  "bytes": 66216,
+  "sha256": "be2fd407deb9116679372b17753558025141f9062f1f6505576a5714f2975f53",
+  "from": "https://apt.bingner.com/dists/ios/1443.00/main/binary-iphoneos-arm/Packages.xz",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__elucubratus-1443.00__Release",
+  "pc_path": "deps\\apt\\elucubratus-1443.00\\Release",
+  "bytes": 452,
+  "sha256": "96be1127a2770be0f176d89ae82db3c188ca702172811cda601da9c0b69d4b85",
+  "from": "https://apt.bingner.com/dists/ios/1443.00/main/binary-iphoneos-arm/Release",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__odyssey-repo__Packages.xz",
+  "pc_path": "deps\\apt\\odyssey-repo\\Packages.xz",
+  "bytes": 3116,
+  "sha256": "f3ed8e7bb4de374c2c0dc4b8c412c9f25d4bad5a27b4554e51c02b29a4d4618f",
+  "from": "https://repo.theodyssey.dev/Packages.xz",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__odyssey-repo__Release",
+  "pc_path": "deps\\apt\\odyssey-repo\\Release",
+  "bytes": 1749,
+  "sha256": "6b8a774d4cf2198c863c484166dee13ffd3b3bac771f6e6471bc09f78f784c17",
+  "from": "https://repo.theodyssey.dev/Release",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__chariz__Packages.xz",
+  "pc_path": "deps\\apt\\chariz\\Packages.xz",
+  "bytes": 175688,
+  "sha256": "888201d5bae6fbebd02896d8934a2f5d2b896b21e1bb03f6cc1cc3ffeef5a0be",
+  "from": "https://repo.chariz.com/Packages.xz",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__chariz__Release",
+  "pc_path": "deps\\apt\\chariz\\Release",
+  "bytes": 1084,
+  "sha256": "472564d82311bc4a5e69516009ba6507edfea96bb86332ad892ef26e5354f3cf",
+  "from": "https://repo.chariz.com/Release",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__zebra-repo__Packages.xz",
+  "pc_path": "deps\\apt\\zebra-repo\\Packages.xz",
+  "bytes": 3556,
+  "sha256": "5911a3e46052288017df1beadab5b94a6d68b114aeef5aa89dd8d5a4a0b97833",
+  "from": "https://getzbra.com/repo/Packages.xz",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__zebra-repo__Release",
+  "pc_path": "deps\\apt\\zebra-repo\\Release",
+  "bytes": 2174,
+  "sha256": "3b61909f60056aec8bbe3a5b1f9838a2d5d30a701b53926a34d43964a8b0ce18",
+  "from": "https://getzbra.com/repo/Release",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__sileo-repo__Packages.xz",
+  "pc_path": "deps\\apt\\sileo-repo\\Packages.xz",
+  "bytes": 6524,
+  "sha256": "e72a4b9dbdefe3e3a135f14a0a280f33982762250819ad549e671cef94aab351",
+  "from": "https://repo.getsileo.app/Packages.xz",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__sileo-repo__Release",
+  "pc_path": "deps\\apt\\sileo-repo\\Release",
+  "bytes": 2161,
+  "sha256": "86545cfc691a4b32165a7596515952463f3611878123f9829f3996a18ac7fe1f",
+  "from": "https://repo.getsileo.app/Release",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__sparkdev__Packages.xz",
+  "pc_path": "deps\\apt\\sparkdev\\Packages.xz",
+  "bytes": 55440,
+  "sha256": "d5453773ec037525793732f58f0b9f938714c8620d50ab4ee23675044cff06a4",
+  "from": "https://sparkdev.me/Packages.xz",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__sparkdev__Release",
+  "pc_path": "deps\\apt\\sparkdev\\Release",
+  "bytes": 160,
+  "sha256": "1eb26bd02eaa743e691555c9aaacca6b536f56c865963798ada4096569cc0718",
+  "from": "https://sparkdev.me/Release",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__1conan__Packages.xz",
+  "pc_path": "deps\\apt\\1conan\\Packages.xz",
+  "bytes": 7520,
+  "sha256": "12874e57c73d871d2843c0ebe80c031161af143dbe12f9663bc75253eedd56c1",
+  "from": "https://repo.1conan.com/Packages.xz",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__apt__1conan__Release",
+  "pc_path": "deps\\apt\\1conan\\Release",
+  "bytes": 8938,
+  "sha256": "9849862e9c47b5eb93e3855885e87cc529a634d10c8547818a945f26c08fab72",
+  "from": "https://repo.1conan.com/Release",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__sideload__sideloadly__SideloadlySetup.dmg",
+  "pc_path": "deps\\sideload\\sideloadly__SideloadlySetup.dmg",
+  "bytes": 40593675,
+  "sha256": "c6eed83d4de4446389f6e3d4537007e757888cdb5c7763ad3cbcc7227225d470",
+  "from": "https://sideloadly.io/SideloadlySetup.dmg",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__sideload__sideloadly__SideloadlySetup64.exe",
+  "pc_path": "deps\\sideload\\sideloadly__SideloadlySetup64.exe",
+  "bytes": 51752556,
+  "sha256": "1cce6847671dcdc625e3db17cf57ba0ae9a3788597750b6a7d74e08572acfeb1",
+  "from": "https://sideloadly.io/SideloadlySetup64.exe",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__sideload__sideloadly__SideloadlySetup32.exe",
+  "pc_path": "deps\\sideload\\sideloadly__SideloadlySetup32.exe",
+  "bytes": 47241559,
+  "sha256": "03d13524d9c9fa6feea7d31540d54e92f24410d4f33a95907d2be8c657537a2d",
+  "from": "https://sideloadly.io/SideloadlySetup32.exe",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__sideload__sideloadly__iCloudSetup.exe",
+  "pc_path": "deps\\sideload\\sideloadly__iCloudSetup.exe",
+  "bytes": 161146680,
+  "sha256": "4cfd20d13cdce2b5c435f2ddaf4ee4c81d976461846bf3b954e8af6cbcdeb9f7",
+  "from": "https://updates.cdn-apple.com/2020/windows/001-39935-20200911-1A70AA56-F448-11EA-8CC0-99D41950005E/iCloudSetup.exe",
+  "verify": "sha256 computed on download"
+ },
+ {
+  "asset": "deps__sideload__altstore__altserver.zip",
+  "pc_path": "deps\\sideload\\altstore__altserver.zip",
+  "bytes": 13910687,
+  "sha256": "6de92c06e30c499f812a149909080944dfd36b25f63827894164ab4c2f886fad",
+  "from": "https://cdn.altstore.io/file/altstore/altserver.zip",
+  "verify": "sha256 computed on download"
+ }
+]

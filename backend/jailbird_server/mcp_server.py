@@ -500,6 +500,51 @@ def vault_search(query: str) -> dict[str, Any]:
     return kn.vault_search(query)
 
 
+@mcp.tool(annotations=CHANGE)
+def vault_import(folder: str, accept_unknown: bool = False, dry_run: bool = True) -> dict[str, Any]:
+    """Bring files into the home-server vault: every file in `folder` (on the backend machine) is hashed and checked
+    against toolbox/vault/vault_index.json. verified -> stored by SHA-256; mismatch (name known, hash wrong:
+    truncated/corrupt/replaced) -> refused; unknown -> listed, stored only with accept_unknown. dry_run defaults to
+    true: run it once to see the report, then dry_run=False."""
+    return backend.post("/v1/admin/vault/import", json={"folder": folder, "accept_unknown": accept_unknown,
+                                                        "dry_run": dry_run})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def vault_stored(query: str = "") -> list[dict[str, Any]]:
+    """What the home-server vault actually holds (names, size, sha256, verified how, source). vault_search covers
+    the indexes of what exists anywhere; this is what's on hand."""
+    return backend.get("/v1/admin/vault", q=query)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def vault_verify() -> dict[str, Any]:
+    """Re-hash every stored vault file (corrupt or missing ones are listed) and report which index entries aren't
+    stored yet."""
+    return backend.get("/v1/admin/vault/verify")
+
+
+@mcp.tool(annotations=CHANGE)
+def vault_fetch(sha256: str, dest: str) -> dict[str, Any]:
+    """Copy a vault file to this machine (dest: a folder or file path), re-verifying its SHA-256 on arrival.
+    Use before running a recipe step that needs the tool."""
+    import hashlib
+    r = backend.client().get(f"/v1/admin/vault/blob/{sha256}")
+    if r.status_code != 200:
+        raise RuntimeError(f"{r.status_code}: {r.text[:200]}")
+    if hashlib.sha256(r.content).hexdigest() != sha256:
+        raise RuntimeError("download didn't match its SHA-256; not written")
+    d = os.path.expanduser(dest)
+    if os.path.isdir(d):
+        import re
+        cd = r.headers.get("content-disposition", "")
+        m = re.search(r'filename="?([^";]+)', cd)
+        d = os.path.join(d, m.group(1) if m else sha256)
+    with open(d, "wb") as f:
+        f.write(r.content)
+    return {"path": d, "bytes": len(r.content), "sha256": sha256}
+
+
 @mcp.tool(annotations=READ_ONLY)
 def archive_status() -> dict[str, Any]:
     """Archive completeness by layer (tools, dependencies, every IPSW, every tool version)."""

@@ -31,6 +31,12 @@ MAX_BODY = 1_000_000
 MAX_DEB = 200_000_000
 
 
+class VaultImportIn(BaseModel):
+    folder: str = Field(min_length=1, description="Folder on the backend machine, e.g. the copied vault-upload")
+    accept_unknown: bool = False
+    dry_run: bool = False
+
+
 class PlaybookGenIn(BaseModel):
     target: str = Field(min_length=1, description="Identifier (iPhone8,4), model name, or an enrolled fleet device")
     version: Optional[str] = None
@@ -786,6 +792,43 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
             audit(s, actor, "playbook.retire", playbook_id)
             s.commit()
         return out
+
+    # ---------------- vault (home server store, hash-verified) ----------------
+    from . import vault as vlt
+
+    @app.post("/v1/admin/vault/import")
+    def vault_import(body: VaultImportIn, actor: str = Depends(admin)):
+        try:
+            out = vlt.import_folder(settings, body.folder, body.accept_unknown, body.dry_run)
+        except (vlt.VaultError, kn_error) as e:
+            raise HTTPException(400, str(e))
+        if not body.dry_run:
+            with session(settings) as s:
+                audit(s, actor, "vault.import", body.folder, **out["counts"])
+                s.commit()
+        return out
+
+    @app.get("/v1/admin/vault")
+    def vault_search_api(q: str = "", actor: str = Depends(admin)):
+        return vlt.search(settings, q)
+
+    @app.get("/v1/admin/vault/verify")
+    def vault_verify_api(actor: str = Depends(admin)):
+        try:
+            return vlt.verify(settings)
+        except kn_error as e:
+            raise HTTPException(400, str(e))
+
+    @app.get("/v1/admin/vault/blob/{sha256}")
+    def vault_blob(sha256: str, actor: str = Depends(admin)):
+        import re as _re
+        if not _re.fullmatch(r"[0-9a-f]{64}", sha256):
+            raise HTTPException(404)
+        try:
+            info = vlt.fetch(settings, sha256)
+        except vlt.VaultError as e:
+            raise HTTPException(404, str(e))
+        return FileResponse(info["path"], media_type="application/octet-stream", filename=info["names"][0])
 
     @app.get("/v1/admin/audit")
     def audit_log(limit: int = Query(default=100, ge=1, le=5000), actor: str = Depends(admin)):

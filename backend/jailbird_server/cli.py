@@ -13,6 +13,8 @@
   repo add FILE.deb [--publish]    stage (and publish) a prebuilt .deb
   repo publish [FILE ...]  publish staged packages and regenerate Packages/Release
   repo remove PACKAGE [--version V] [--arch A]   move published .debs to trash/ and regenerate
+  vault import FOLDER [--accept-unknown] [--dry-run]   hash-check files against toolbox/vault/vault_index.json
+  vault search WORDS | vault verify | vault fetch SHA256 DEST
   desktop [--port P] [--no-browser]   ARK Command Center on this machine (local web app, opens your browser)
   cert regen               re-issue the server certificate (e.g. after the machine's IP changes)
   where                    print the data folder
@@ -81,6 +83,17 @@ def main(argv: list[str] | None = None) -> int:
     rr.add_argument("package")
     rr.add_argument("--version")
     rr.add_argument("--arch")
+    vt = sub.add_parser("vault").add_subparsers(dest="vcmd", required=True)
+    vi = vt.add_parser("import")
+    vi.add_argument("folder")
+    vi.add_argument("--accept-unknown", action="store_true")
+    vi.add_argument("--dry-run", action="store_true")
+    vs = vt.add_parser("search")
+    vs.add_argument("words", nargs="*")
+    vt.add_parser("verify")
+    vf = vt.add_parser("fetch")
+    vf.add_argument("sha256")
+    vf.add_argument("dest")
     dk = sub.add_parser("desktop")
     dk.add_argument("--port", type=int, default=8765)
     dk.add_argument("--no-browser", action="store_true")
@@ -163,6 +176,22 @@ def main(argv: list[str] | None = None) -> int:
                     if matches(d, terms):
                         print(f"{d.id}  {d.name:24} {d.product_type or '-':12} iOS {d.os_version or '-':8} "
                               f"last_seen={d.last_seen} revoked={d.revoked}")
+    elif a.cmd == "vault":
+        from . import vault
+        try:
+            if a.vcmd == "import":
+                out = vault.import_folder(settings, a.folder, a.accept_unknown, a.dry_run)
+                out = {"counts": out["counts"], "mismatch": out["mismatch"], "unknown": out["unknown"][:50]}
+            elif a.vcmd == "search":
+                out = vault.search(settings, " ".join(a.words))
+            elif a.vcmd == "verify":
+                out = vault.verify(settings)
+            else:
+                out = vault.fetch(settings, a.sha256, a.dest)
+        except vault.VaultError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        print(json.dumps(out, indent=2))
     elif a.cmd == "desktop":
         from .desktop.server import run as run_desktop
         run_desktop(a.port, not a.no_browser)
