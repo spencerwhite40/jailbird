@@ -1,0 +1,8 @@
+{
+ "label": "Apple Silicon Mac (generic)",
+ "host_os": "macos",
+ "os_version": "14+",
+ "arch": "arm64",
+ "cpu_vendor": "apple",
+ "can_run_i386_mac_apps": false
+}

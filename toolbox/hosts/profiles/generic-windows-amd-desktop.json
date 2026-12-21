@@ -1,0 +1,6 @@
+{
+ "label": "Windows AMD desktop (generic)",
+ "host_os": "windows",
+ "arch": "x64",
+ "cpu_vendor": "amd"
+}

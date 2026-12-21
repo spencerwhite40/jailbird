@@ -1,0 +1,13 @@
+{
+ "label": "MacBook Air 2013/14 (macOS 10.12.6)",
+ "host_os": "macos",
+ "os_version": "10.12.6",
+ "arch": "x86_64",
+ "cpu_vendor": "intel",
+ "can_run_i386_mac_apps": true,
+ "assumed": false,
+ "observed": [
+  "macOS 10.12.6 confirmed",
+  "Mac detected the iPhone 3G in DFU better than Windows (Dec 17-18)"
+ ]
+}

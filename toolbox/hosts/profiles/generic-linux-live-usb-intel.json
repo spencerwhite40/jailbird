@@ -1,0 +1,6 @@
+{
+ "label": "Linux live USB on an Intel PC (generic)",
+ "host_os": "linux",
+ "arch": "x86_64",
+ "cpu_vendor": "intel"
+}

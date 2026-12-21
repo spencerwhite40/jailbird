@@ -1,0 +1,12 @@
+{
+ "label": "Desktop tower (Windows)",
+ "host_os": "windows",
+ "os_version": "assumed Windows 10/11 x64",
+ "arch": "x64",
+ "cpu_vendor": "unknown (run host_probe.ps1: AMD vs Intel decides checkm8)",
+ "itunes_exe_version": "unknown (was swapped to an old version for p0sixspwn, Dec 20)",
+ "assumed": true,
+ "observed": [
+  "p0sixspwn jailbreak of iPod touch 4 on iOS 6.1.6 succeeded here via PowerShell setup (Dec 20, 2026)"
+ ]
+}

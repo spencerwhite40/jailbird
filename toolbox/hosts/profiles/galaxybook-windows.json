@@ -1,0 +1,12 @@
+{
+ "label": "Galaxy Book2 (Windows)",
+ "host_os": "windows",
+ "os_version": "assumed Windows 11 x64",
+ "arch": "x64",
+ "cpu_vendor": "intel",
+ "assumed": true,
+ "observed": [
+  "Used for iMazing and device transfer work",
+  "iPhone 3G DFU detection for redsn0w failed on Windows (Dec 17-18)"
+ ]
+}
