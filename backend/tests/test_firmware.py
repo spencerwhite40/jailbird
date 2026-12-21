@@ -2,6 +2,7 @@
 import asyncio
 import hashlib
 import time
+from pathlib import Path
 
 import httpx
 from fastapi.testclient import TestClient
@@ -56,7 +57,7 @@ def test_list_signing_and_verified_download(settings):
     assert not any(f["archived"] for f in d["firmwares"])
 
     plan = fw.fetch("iPod4,1", "10B500", dry_run=True)
-    assert plan["dry_run"] and plan["dest"].endswith("iPod4,1/iPod4,1_6.1.6_10B500_Restore.ipsw")
+    assert plan["dry_run"] and Path(plan["dest"]).parts[-2:] == ("iPod4,1", "iPod4,1_6.1.6_10B500_Restore.ipsw")
     j = wait(fw, fw.fetch("iPod4,1", "10B500")["job_id"])
     assert j["state"] == "done" and j["sha1"] == GOOD_SHA1
     assert fw.fetch("iPod4,1", "10B500")["already_archived"]
