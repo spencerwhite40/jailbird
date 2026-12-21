@@ -1,0 +1,220 @@
+# Jailbird MCP — complete tool catalog
+
+The Jailbird MCP server is how Claude Code operates the whole project: every device, every host,
+the backend, the vault and the knowledge base. Rule (CLAUDE.md): **every capability ships with
+its MCP tool**. This file is the contract. A feature isn't done until its tools here exist, and a
+scenario isn't covered until the checklist at the bottom maps it to tools.
+
+## Ground rules
+
+- **Transport.** One MCP server (stdio) on the machine running Claude Code, registered in the repo's
+  `.mcp.json`. It reaches targets through: USB (libimobiledevice / irecovery), SSH (jailbroken iOS,
+  Mac, Linux, Windows OpenSSH), the Mac's Screen Sharing (VNC) for GUI-only tools, the backend API,
+  and small host agents where SSH alone can't do the job (USB passthrough into VMs, GUI automation
+  on Windows).
+- **Addressing.** Every target is a fleet-registry record (`device:<name>`, `host:<name>`). Tools take
+  a target or a group selector (`chip=A9`, `tier=32bit`, `all`), never a raw cable or IP.
+- **Risk classes** (enforced by the server, shown to Claude in every tool description):
+  - `read` — no change anywhere. Always runs.
+  - `change` — reversible change (install a package, apply a theme, edit a file with backup).
+    Runs; logged.
+  - `destructive` — data loss possible but recoverable from a backup the tool takes first.
+    Runs after an automatic backup; logged.
+  - `irreversible` — erase, restore, firmware flash, NAND/NVRAM writes, anything that can move a
+    device past its last jailbreakable iOS. Owner-configurable: confirm (default) or automatic,
+    per device or fleet-wide.
+- **Every call** goes to the audit log with target, arguments, output and result. `dry_run: true` is
+  accepted by every non-`read` tool and returns the exact commands without running them.
+- **Kill switch.** `control.stop_all` halts every running action on every target.
+- **Secrets never pass through the model.** Apple ID passwords, signing certificates, SSH keys and
+  API tokens live in the OS keychain / a local vault the server reads directly. Tools take a
+  secret *name*, never a value.
+
+## Tool catalog
+
+### `fleet` — registry and targeting
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `fleet.list` | Every device and host: status, connection (USB/Wi-Fi/SSH/DFU), last check-in, tier | read |
+| `fleet.get` | One record in full: identity, jailbreak state, installed packages, health history, notes | read |
+| `fleet.register` / `fleet.update` / `fleet.retire` | Add, edit or retire a record (incl. `platform`: ios/android) | change |
+| `fleet.select` | Resolve a group selector to targets | read |
+| `fleet.health_history` | Battery/temperature/storage/crash trends over time | read |
+| `fleet.notes` | Per-device pitfalls and history (the playbook's memory), read/append | change |
+
+### `device` — any iOS device over USB, no jailbreak needed
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `device.detect` | What's plugged in and in which mode (normal/recovery/DFU/pwned DFU) | read |
+| `device.info` | All lockdown domains: identity, iOS, baseband, region, activation state, storage | read |
+| `device.pair` / `device.unpair` / `device.trust_status` | Pairing and trust records | change |
+| `device.reboot` / `device.shutdown` | Power control | change |
+| `device.enter_recovery` / `device.exit_recovery` | Recovery mode by software | change |
+| `device.dfu_coach` | Live button-timing coach for DFU entry, confirms the mode by polling (the one physical step) | read |
+| `device.screenshot` / `device.screen_stream` | Capture the screen (mounts the developer disk image when needed) | read |
+| `device.apps` | List, install (.ipa), remove, archive apps | change |
+| `device.profiles` | List, install, remove configuration profiles | change |
+| `device.files` | Browse/pull/push app containers, media (DCIM), crash logs | read/change |
+| `device.backup` / `device.backup_restore` | Full encrypted/unencrypted local backups; restore user data | read / destructive |
+| `device.backup_extract` | Pull photos, messages, notes and other data out of a backup (data recovery) | read |
+| `device.syslog` | Live system log stream with filters | read |
+| `device.wifi_connection` | Enable Wi-Fi sync/pairing so later calls work without the cable | change |
+| `device.location_sim` / `device.battery_sim` | Developer-mode simulations where the iOS allows | change |
+
+### `diag` — hardware diagnostics
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `diag.full` | Everything readable for this device/iOS, stored as a snapshot | read |
+| `diag.battery` | Cycle count, design vs. full-charge capacity, health %, temperature, voltage, current, charger, battery serial/date | read |
+| `diag.components` | Component serials (battery, display, cameras, biometrics) and mismatch flags | read |
+| `diag.storage` | Capacity, usage by category, NAND/storage health where exposed | read |
+| `diag.crashes` | Crash and kernel-panic logs, decoded with known hardware-fault signatures | read |
+| `diag.chip` | CPID, BDID, ECID, bootrom version, checkm8 eligibility (works in DFU on dead devices) | read |
+| `diag.sensors` | All sensors, thermals, CPU/memory load (jailbroken) | read |
+| `diag.stress` | CPU/GPU/battery/storage stress tests with live readings (jailbroken) | change |
+| `diag.compare` | Diff two snapshots or a device against its own history | read |
+
+### `jb` — jailbreak planning and execution
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `jb.plan` | Best route for a device right now (matrix + recipes + host profiles + vault): stay, downgrade, upgrade, tethered fallbacks, with reasons | read |
+| `jb.recipe` | The full step list for a route, with environment setup and per-step checks | read |
+| `jb.prepare` | Fetch and hash-verify every file the recipe needs; prepare the host | change |
+| `jb.run_step` | Run one recipe step, verify its check, report | per step |
+| `jb.run` | Run the whole recipe, pausing only at physical steps and `irreversible` gates | per step |
+| `jb.verify` | Is the device jailbroken now: state, bootstrap, package manager, SSH reachable | read |
+| `jb.rejailbreak` | Restore the jailbreak after a reboot (semi-tethered/semi-untethered) | change |
+| `jb.untether_check` | Confirm a device survives reboot without help | change |
+| `jb.safe_mode` / `jb.disable_tweaks` | Recover from a tweak crash loop | change |
+| `jb.remove` | Remove the jailbreak (rootless removal / restore-rootfs) | irreversible |
+| `jb.update_watch` | Flag devices whose best route improved (new tool or exploit) | read |
+
+### `fw` — firmware, blobs, restores
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `fw.list` | Every IPSW/OTA for a device with signing status | read |
+| `fw.signing_watch` | Watch signing windows, alert when a target version is about to close | read |
+| `fw.fetch` / `fw.verify` | Download (or pull from the archive) and verify an IPSW | change / read |
+| `fw.blobs_save` / `fw.blobs_list` / `fw.blobs_verify` | Save and check SHSH blobs (tsschecker/blobsaver), store per ECID | change / read |
+| `fw.nonce` | Read/set the generator (jailbroken / pwned DFU) | irreversible |
+| `fw.restore` | Restore/upgrade/downgrade (idevicerestore, futurerestore, Legacy iOS Kit routes) | irreversible |
+| `fw.custom_ipsw` | Build a custom/pre-patched IPSW for routes that need one | change |
+
+### `ssh` — shell on anything
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `ssh.exec` | Run a command on a device or host (classified by the server: read/change/destructive) | varies |
+| `ssh.shell` | Interactive session (streamed) | varies |
+| `ssh.files` | Push/pull/edit files, with automatic backup before overwrite | change |
+| `ssh.processes` | List, kill, restart processes and daemons (launchctl) | change |
+| `ssh.tunnel` | USB tunnel (iproxy) or Wi-Fi discovery to reach a device | read |
+| `ssh.keys` | Install/rotate SSH keys on a target (from the local vault) | change |
+| `ssh.change_root_password` | Replace default jailbreak passwords (alpine) | change |
+
+### `pkg` and `repo` — packages and the Jailbird repo
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `pkg.list` / `pkg.search` | Installed and available packages on a device, across its sources | read |
+| `pkg.install` / `pkg.remove` / `pkg.upgrade` | apt/dpkg on the device, dependency-resolved | change |
+| `pkg.sources` | Add/remove repos on a device | change |
+| `repo.build` | Build .debs for every package scheme (iphoneos-arm/arm64/arm64e) from source | change |
+| `repo.publish` | Regenerate Packages/Release and deploy to Spencer's hosting | change |
+| `repo.mirror` | Mirror an external repo or package into the archive | change |
+
+### `dev` — building things that run on devices
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `dev.platform` | Device's dev profile: ARCHS, deployment target, Xcode window, frameworks, package scheme (from `toolbox/devplatform`) | read |
+| `dev.build` | Theos/Xcode/clang builds on the right host for that profile | change |
+| `dev.sign` | ldid/codesign/ad-hoc or Apple ID signing (secret by name) | change |
+| `dev.sideload` | Install an IPA via Sideloadly/AltServer/TrollStore, track the 7-day free-cert expiry | change |
+| `dev.cert_refresh` | Re-sign and reinstall apps before their certificate expires | change |
+| `dev.deploy` | Push a build to one device, a group or the fleet (via `repo` or direct) | change |
+| `dev.debug` | Attach debugger, read console, symbolicate crashes | read |
+
+### `theme` — Hub theming
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `theme.list` / `theme.preview` | Themes and a rendered preview per device era | read |
+| `theme.apply` / `theme.rollback` | Apply to a device/group/fleet through the right engine, respring | change |
+| `theme.build` | Emit WinterBoard, Anemone and SnowBoard packages from one source set | change |
+
+### `mac`, `host`, `vm` — the computers around the fleet
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `mac.exec` / `mac.applescript` | Shell and AppleScript on the MacBook Air | varies |
+| `mac.apps` | Open/quit apps, list running apps | change |
+| `mac.screen` / `mac.click` / `mac.type` | Screen capture and GUI control over Screen Sharing (for PwnageTool, old iTunes, etc.) | change |
+| `mac.settings` | System settings via `defaults`/`systemsetup` (sharing, energy, Gatekeeper) | change |
+| `host.list` / `host.profile` | Every computer with OS, arch, what it can run (feeds `jb.plan`) | read |
+| `host.setup` | Make a host ready for a recipe: right iTunes + Apple Mobile Device Support, drivers, libimobiledevice, Python/toolchains, AV exclusions | change |
+| `host.itunes_swap` | Install the exact iTunes build a tool needs, restore afterwards | change |
+| `host.usb` | List/reset USB devices and drivers (Windows libusbK/WinUSB, Linux udev) | change |
+| `host.exec` / `host.screen` / `host.click` / `host.type` | Shell and GUI control on Windows/Linux hosts | varies |
+| `host.packages` | Install/remove software on a host (winget/apt/brew) | change |
+| `vm.list` / `vm.create` / `vm.start` / `vm.stop` / `vm.snapshot` | VMs for old Windows/macOS hosts | change |
+| `vm.usb_passthrough` | Hand a device's USB connection into a VM (incl. DFU re-enumeration) | change |
+
+### `vault` and `archive` — tools, dependencies, firmware
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `vault.search` | Search every tool, version and dependency (vault + Legacy Archives index + release index) | read |
+| `vault.fetch` | Get any file on demand from wherever it lives, verify its hash | change |
+| `vault.verify` | Re-hash files against the manifest | read |
+| `vault.add` | Add a new tool/version with source, hash and environment_setup | change |
+| `vault.publish` | Upload to the vault's storage (GitHub release today, AI server later) | change |
+| `archive.status` | Completeness per layer (tools, dependencies, every IPSW, every version) | read |
+| `archive.fill` | Run the next archive job (bulk IPSWs, all versions) when storage allows | change |
+
+### `knowledge` — everything the project knows
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `knowledge.matrix` | Query the jailbreak matrix by device/iOS/tool | read |
+| `knowledge.recipes` / `knowledge.devplatform` / `knowledge.sources` | Recipes, dev-platform rules and the archived primary documents behind them | read |
+| `knowledge.web` | Fetch and cite a web page (The Apple Wiki, GitHub, developer sites) | read |
+| `knowledge.watch` | Monitor exploit/tool releases for chips in the fleet | read |
+
+### `backend`, `audit`, `control`, `notify`, `schedule`
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `backend.status` / `backend.deploy` / `backend.logs` | The project's own backend on Hostinger/Render | read / change |
+| `audit.query` / `audit.replay` | Search the action log; repeat a past action | read / per action |
+| `control.stop_all` / `control.autonomy` | Kill switch; set confirm/automatic per risk class and target | change |
+| `notify.send` | Push a message to Spencer (phone) — action done, decision needed, physical step needed | change |
+| `schedule.add` / `schedule.list` / `schedule.remove` | Recurring jobs: blob saving, signing watch, cert refresh, health snapshots, re-jailbreak checks | change |
+
+### `android` (reserved, later)
+`adb.*`, `fastboot.*`, `magisk.*` — same patterns, added when the first Android device joins.
+
+## Deliberately excluded
+
+These stay out no matter the autonomy setting: bypassing Activation Lock or an unknown passcode
+(fleet devices are Spencer's own; a locked one is restored, not bypassed), and running app-cracking
+tools from the archive (Crackulous, Clutch-style decryptors are archived for history only).
+
+## Scenario checklist — every scenario maps to tools
+
+| Scenario | Tools |
+| --- | --- |
+| New device plugged in | `device.detect` → `device.info` → `diag.full` → `fleet.register` → `jb.plan` |
+| Jailbreak it | `jb.plan` → `host.setup` → `jb.prepare` → `device.dfu_coach` (if needed) → `jb.run` → `jb.verify` → `pkg.install` (OpenSSH, Hub) → `fleet.update` |
+| Lost jailbreak after reboot | `device.detect` → `jb.rejailbreak` → `jb.verify` |
+| Tweak crash loop / boot loop | `jb.safe_mode` → `ssh.exec` / `pkg.remove` → `diag.crashes` |
+| Stuck in recovery / dead device | `device.detect` → `diag.chip` → `fw.list` → `fw.restore` (irreversible gate) |
+| Save blobs before Apple stops signing | `fw.signing_watch` → `fw.blobs_save` → `schedule.add` |
+| Downgrade or upgrade to a jailbreakable version | `fw.list` → `fw.blobs_list` → `jb.plan` → `fw.restore` |
+| Battery / hardware health check | `diag.battery` / `diag.components` / `diag.compare` → `fleet.health_history` |
+| Recover photos or data from an old device | `device.backup` → `device.backup_extract` / `device.files` (DCIM) |
+| Build and ship a tweak or app to the fleet | `dev.platform` → `dev.build` → `repo.build` → `repo.publish` → `pkg.install` / `dev.deploy` |
+| Free-cert app about to expire | `schedule` → `dev.cert_refresh` |
+| Push a theme to every device | `theme.build` → `repo.publish` → `theme.apply` (fleet) |
+| A tool needs old iTunes / old Windows / old macOS | `host.profile` → `host.itunes_swap` or `vm.start` + `vm.usb_passthrough` |
+| GUI-only tool on the Mac | `mac.apps` → `mac.screen` / `mac.click` / `mac.type` |
+| Need a tool or version not on disk | `vault.search` → `vault.fetch` → `vault.verify` |
+| New exploit released for a fleet chip | `knowledge.watch` → `jb.update_watch` → `notify.send` |
+| Something went wrong, what happened? | `audit.query` → `device.syslog` / `diag.crashes` |
+| Stop everything now | `control.stop_all` |
+| Physical step needed and Spencer is away | `notify.send` → wait → `device.detect` confirms |
+
+When a new scenario comes up that this table can't cover, the gap is a missing tool: add it here
+and build it, don't work around it.
