@@ -64,7 +64,7 @@ Phase gates in the spec ("Phase 1 live", "Phase 2 live") mean deployed on the ho
 may be built and tested ahead of that, but nothing is called live until it runs there against a real device.
 
 
-**Going live:** `docs/GO_LIVE.md` (server, app packages, vault, first device, theme).
+**Going live:** `docs/GO_LIVE.md` (server, app packages, vault, first device, theme). **Open choices:** `docs/DECISIONS_PENDING.md`.
 
 **Still out of scope until their phase:** feature flags, the playbook executor (needs recorded real-device runs), anything Android.
 
