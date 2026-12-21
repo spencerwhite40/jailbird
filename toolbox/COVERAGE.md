@@ -11,6 +11,37 @@ jailbreak recipe. It is not scoped to devices Spencer owns. The data lives in
 | `jailbreak_matrix.csv` | Same rows, flat, for spreadsheets. |
 | `recipes_by_device.json` / `RECIPES_BY_DEVICE.md` | Readable view: each device collapsed into runs of iOS versions that share a best recipe. |
 | `tools_index.json` | All 121 tools with type, AppleDB priority, website, latest version, notes. |
+| `build_paths.py` | Stage 2. Adds restore routes, plans and firmware links. Run after `build_matrix.py`. |
+| `paths_by_device.json` | Every restore route per device (10,105 options): method, tool, exact target version/build, target IPSW link, whether it boots on its own after, requirements (none / blobs / hardware), caveats, rule source, and the recipe waiting at the destination. |
+| `firmware_links.json` | Device → build → Apple's official IPSW URL(s), SHA-256, size, whether the link is still live; OTA links for the OTA-signed targets (6.1.3, 8.4.1, 10.3.3). Links only, no files. |
+| `BEST_REACHABLE.md` | Readable: per device, the best outcome from staying put vs. the best restore route, with and without blobs/hardware. |
+
+Every row in `jailbreak_matrix.json` also carries `ipsw` (its firmware link) and `plan`:
+`best_no_requirements` and, when better, `best_with_blobs_or_hardware`. Each plan says
+whether to stay or which route to take, the target version/build/IPSW, the recipe there,
+and the overall result (worse of "boots on its own?" and the jailbreak type).
+
+Rebuild: `python3 build_matrix.py <appledb> && python3 build_paths.py <appledb>`.
+
+## Restore routes modeled
+
+| Route | Devices | Targets | Requires | Boots alone after? |
+|---|---|---|---|---|
+| Signed restore | all | whatever Apple signs (snapshot; re-check via TSS) | none | yes |
+| OTA downgrade | A5/A6 → 8.4.1; iPhone 4S + iPad 2 (not 2,4) → 6.1.3; A7 (not iPad4,6 / mini 3) → 10.3.3 | fixed | none | yes |
+| Blobless legacy | iPhone 2G/3G/3GS, iPod touch 1/2 | any version | none | yes |
+| powdersn0w | iPhone 4 GSM/CDMA (≤7.1.1), iPad 1 + touch 3 (≤5.1): no blobs. All A5/A6: ≤9.3.5 with iOS 7 blobs | ranges | none / blobs | yes |
+| DRA v6 | iPad 2 (not 2,4), iPhone 4S (≤9.3.5), iPod touch 4 (≤6.1.5) | ranges | none | yes |
+| iOS 7 on iPod touch 4 | iPod touch 4 | 7.0-7.1.2 (iPhone 4 CDMA firmware) | none | yes |
+| iOS 6/7 on touch 3 / iPad 1 | iPod touch 3 (iOS 6), iPad 1 (iOS 6-7) | donor firmware | none | yes |
+| Tethered 32-bit | iPhone 4 (3,2/3,3), touch 3/4, all A5/A6 | any | none (A5: checkm8-a5 board) | no |
+| SHSH blobs, 32-bit | 3GS through 5C, iPad 1-4, touch 2-5 | any with blobs | blobs | yes |
+| futurerestore | A7/A8 (12.x, unverified window); A11 (14.3-15.x, 16.6+) | ranges | blobs | yes |
+| turdus merula | A9/A9X/A10/A10X | tethered 9.0-18.3.2; untethered 9.0-18.4 with blobs (16+ needs Cryptex1 ticket) | none / blobs | no / yes |
+| A12/A13 tethered | XS, XR, 11 series, SE 2, iPad mini 5, Air 3 | A12 14.0-16.6.1, A13 13.4-16.6.1 | usbliter8 board | no |
+
+Not modeled: A11 tethered restores (surrealra1n); unofficial-upgrade jailbreak support on
+iPod touch 3 / iPad 1 (marked unverified); per-unit hardware-revision limits (see caveats).
 
 ## Ranking rule
 
@@ -54,6 +85,6 @@ iPhone 11 Pro 18.x and 26.0.1 → Dopamine; iPhone 16 Pro → none.
 
 - **Downgrade-then-jailbreak paths.** Example: an iPad 2 on 9.3.5 is best as Carbon
   (semi-untethered), but it can be OTA-downgraded to 8.4.1 (still signed for A5)
-  and then jailbroken untethered. The matrix answers "best jailbreak on the version
+ The matrix answers "best jailbreak on the version
   you're on"; a second layer should answer "best reachable version + jailbreak."
 - **Which files each recipe needs** (ties into `manifest.json` / the toolbox itself).
