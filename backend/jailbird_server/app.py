@@ -86,7 +86,7 @@ class BlobsIn(BaseModel):
 
 
 class ScheduleIn(BaseModel):
-    kind: str = Field(pattern="^(blobs|signing|alerts|routes)$")
+    kind: str = Field(pattern="^(blobs|signing|alerts|routes|tools)$")
     every_minutes: int = Field(default=1440, ge=15, le=60 * 24 * 30)
     select: str = Field(default="all", min_length=1, max_length=500)
 

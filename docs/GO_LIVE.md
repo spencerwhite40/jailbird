@@ -59,6 +59,7 @@ Claude pane):
 | `signing` | 60 min | a closing signing window is recorded and notified |
 | `blobs` | 1440 min | SHSH blobs for every signed version, per device with an ECID on record (one `diag_full` over USB) |
 | `routes` | 1440 min | a better jailbreak route after a toolbox update |
+| `tools` | 720 min | a new release of any archived tool |
 
 Register each computer that runs jailbreak tools with `host_add` (it prints the backend's public key and where
 to put it), then `jb_prepare` can stage verified files on it. Pick a phone notification channel in

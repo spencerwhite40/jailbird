@@ -246,7 +246,7 @@ def fw_blobs_list(device: str) -> dict[str, Any]:
 def schedule_add(kind: str, every_minutes: int = 1440, select: str = "all") -> dict[str, Any]:
     """Add a recurring backend job. kind: blobs (save SHSH blobs for every signed version not yet saved, for
     matching devices with an ECID on record), routes (re-plan devices; a better jailbreak route is recorded and
-    notified), signing (signing snapshot; changes are recorded in the audit log as
+    notified), tools (new releases of the archived tools' GitHub repos, recorded and notified), signing (signing snapshot; changes are recorded in the audit log as
     schedule.signing_changed), alerts (critical fleet alerts recorded as schedule.alert). Runs inside
     `jailbird serve`, at most every 15 minutes, paused while the kill switch is on."""
     return backend.post("/v1/admin/schedules", json={"kind": kind, "every_minutes": every_minutes, "select": select})

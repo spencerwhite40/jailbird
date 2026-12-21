@@ -190,7 +190,7 @@ def main(argv: list[str] | None = None) -> int:
                               f"last_seen={d.last_seen} revoked={d.revoked}")
     elif a.cmd == "schedules":
         from .models import Schedule
-        defaults = [("alerts", 15), ("signing", 60), ("blobs", 1440), ("routes", 1440)]
+        defaults = [("alerts", 15), ("signing", 60), ("blobs", 1440), ("routes", 1440), ("tools", 720)]
         with session(settings) as s:
             have = {x.kind for x in s.exec(select(Schedule).where(Schedule.enabled == True))}  # noqa: E712
             if a.scmd == "defaults":

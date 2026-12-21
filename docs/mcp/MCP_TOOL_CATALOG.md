@@ -180,7 +180,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `knowledge.matrix` | Query the jailbreak matrix by device/iOS/tool (built: `knowledge_matrix`) | read |
 | `knowledge.recipes` / `knowledge.devplatform` / `knowledge.sources` | Recipes, dev-platform rules and the archived primary documents behind them (built) | read |
 | `knowledge.web` | Fetch and cite a web page (The Apple Wiki, GitHub, developer sites) | read |
-| `knowledge.watch` | Monitor exploit/tool releases for chips in the fleet | read |
+| `knowledge.watch` | **Built as schedule kind `tools`**: newest release of every archived tool repo; a new one is audited (`knowledge.tool_release`) and notified, then `archive_fill` picks it up. | read |
 
 ### `backend`, `audit`, `control`, `notify`, `schedule`
 | Tool | What it does | Risk |

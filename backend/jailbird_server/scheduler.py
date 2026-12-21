@@ -8,6 +8,8 @@ Kinds
 - signing  fleet signing snapshot; when what Apple signs for a model changes, it is recorded as a
            `schedule.signing_changed` audit event with what opened and what closed
 - alerts   fleet alerts; critical ones are recorded as a `schedule.alert` audit event
+- tools    newest release tag of every repo in toolbox/vault/github_tool_repos.json; a new release is recorded as
+           `knowledge.tool_release` and notified (then archive_fill kind=github picks it up)
 - routes   re-plan every matching device; a changed best route (new tool/exploit in the toolbox) is recorded
            as `jb.route_changed` and notified
 """
@@ -24,7 +26,7 @@ from .config import Settings
 from .db import session
 from .models import AuditEvent, Device, Schedule, utcnow
 
-KINDS = ("blobs", "signing", "alerts", "routes")
+KINDS = ("blobs", "signing", "alerts", "routes", "tools")
 
 
 def _devices(s, sel: str) -> list[Device]:
@@ -83,6 +85,33 @@ def run_job(settings: Settings, firmware, sch: Schedule) -> dict[str, Any]:
                 s.add(AuditEvent(actor="scheduler", action="fw.blobs_save", detail={"saved": saved}))
                 s.commit()
         return {"saved": saved, "skipped": skipped}
+    if sch.kind == "tools":
+        import json as _json
+        from . import knowledge as kn
+        from .archive import _client
+        repos = _json.loads((kn.repo_root() / "toolbox/vault/github_tool_repos.json").read_text())["repos"]
+        before = (sch.last_result or {}).get("latest", {})
+        latest, new, errors = {}, [], []
+        with (getattr(firmware, "github_client_factory", None) or _client)() as c:
+            for repo in repos:
+                r = c.get(f"https://api.github.com/repos/{repo}/releases", params={"per_page": 1})
+                if r.status_code != 200:
+                    errors.append(f"{repo}: HTTP {r.status_code}")
+                    if repo in before:
+                        latest[repo] = before[repo]
+                    continue
+                rel = r.json()
+                tag = rel[0].get("tag_name") if rel else None
+                latest[repo] = tag
+                if repo in before and tag and tag != before[repo]:
+                    new.append({"repo": repo, "was": before[repo], "now": tag})
+        if new:
+            with session(settings) as s:
+                s.add(AuditEvent(actor="scheduler", action="knowledge.tool_release", detail={"new": new}))
+                s.commit()
+            _notify(settings, "ARK: new tool release", "\n".join(f"{n['repo']}: {n['was']} -> {n['now']}" for n in new),
+                    "info")
+        return {"latest": latest, "new": new, "errors": errors[:20]}
     if sch.kind == "routes":
         from . import routes
         rows = routes.check(devs)

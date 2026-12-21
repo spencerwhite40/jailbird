@@ -89,3 +89,20 @@ def test_alerts_kind(settings, tmp_path, monkeypatch):
     assert out["ok"] and out["counts"]["info"] == 1                     # never checked in
     with session(settings) as s:
         assert s.get(Schedule, sid).next_run > utcnow()
+
+
+def test_tools_release_watch(settings, tmp_path, monkeypatch):
+    tags = {"v": "1.0"}
+
+    def gh(req):
+        return httpx.Response(200, json=[{"tag_name": tags["v"]}]) if "palera1n/palera1n" in req.url.path \
+            else httpx.Response(404, json={})
+    app, c, h = setup(settings, tmp_path, monkeypatch)
+    app.state.firmware.github_client_factory = lambda: httpx.Client(transport=httpx.MockTransport(gh))
+    sid = c.post("/v1/admin/schedules", headers=h, json={"kind": "tools", "every_minutes": 60}).json()["id"]
+    first = c.post(f"/v1/admin/schedules/{sid}/run", headers=h).json()["last_result"]
+    assert first["latest"]["palera1n/palera1n"] == "1.0" and first["new"] == []
+    tags["v"] = "2.0"
+    r = c.post(f"/v1/admin/schedules/{sid}/run", headers=h).json()["last_result"]
+    assert r["new"] == [{"repo": "palera1n/palera1n", "was": "1.0", "now": "2.0"}]
+    assert c.get("/v1/admin/audit", headers=h, params={"action": "knowledge.tool_release"}).json()
