@@ -21,7 +21,7 @@ Every row in `jailbreak_matrix.json` also carries `ipsw` (its firmware link) and
 whether to stay or which route to take, the target version/build/IPSW, the recipe there,
 and the overall result (worse of "boots on its own?" and the jailbreak type).
 
-Rebuild: `python3 build_matrix.py <appledb> && python3 build_paths.py <appledb>`.
+Rebuild: `python3 build_matrix.py <appledb> <ios.cfw.guide> && python3 build_paths.py <appledb>`.
 
 ## Restore routes modeled
 
@@ -66,9 +66,7 @@ table for these. Rows hit by an override carry `recipe_note` with the reason;
 unconfirmed ones carry `recipe_type_verified: false` and are ranked below
 confirmed ones of the same tier.
 
-Overrides so far:
-- **Carbon**: untethered on 8.0-9.3.4 only. Semi-untethered on 9.3.5/9.3.6 (confirmed, ios.cfw.guide).
-- **EverPwnage**: untether confirmed on 8.0-9.0.2 only. Treated as semi-untethered (unverified) beyond that.
+Overrides and the full evidence table: `matrix/UNTETHER_VERIFICATION.md` (1,813 of 1,829 untethered best picks confirmed by the tool's own guide or README; the remaining 16 are redsn0w rows that depend on bootrom revision).
 
 Every other "untethered" row rests on AppleDB's tool-level label. Spot-checked and
 consistent with independent sources: iPhone 3G 4.2.1 → redsn0w; iPod touch 4 6.1.6
