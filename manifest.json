@@ -41,8 +41,8 @@
     },
     {
       "id": "dopamine-1.1.11",
-      "device": "iPhone SE 1st gen / A9-A11 devices generally",
-      "chip": "A9-A11",
+      "device": "A12+ (arm64e) devices only. Dopamine 1.x did not support A9-A11; arm64 support arrived in 2.0",
+      "chip": "A12-A16 (arm64e)",
       "ios_range": "unconfirmed — early Dopamine release, pre-3.0",
       "tool": "Dopamine",
       "version": "1.1.11",
@@ -81,9 +81,9 @@
     },
     {
       "id": "dopamine-3.0.13",
-      "device": "iPhone 11 Pro (A13) and other A12/A13 devices",
+      "device": "iPhone 11 / 11 Pro (A13), iPhone SE 1st gen (A9, on iOS 15.x), other A8-A17 devices in range",
       "chip": "A12-A13",
-      "ios_range": "16.6-18.7.1 native; 18.2 (Spencer's 11 Pro) covered; 26.0-26.0.1 via usbliter8",
+      "ios_range": "A12/A13: 15.0-18.7.1 and 26.0-26.0.1. arm64 (A8-A11): 15.0-18.7.1. A14-A17/M1-M2: 15.0-17.3.1",
       "tool": "Dopamine",
       "version": "3.0.13",
       "kind": "prebuilt-ipa",
@@ -96,7 +96,7 @@
       "untethered": false,
       "environment_setup": "Sideload via Sideloadly/AltStore/TrollStore. This is the direct-install path for Spencer's 11 Pro on iOS 18.2 — no downgrade needed.",
       "automatable": false,
-      "notes": "INCOMPLETE. 8 of 10 chunks pulled; part001 and part010 (first and last) repeatedly failed — same first/last-chunk pattern as dopamine-2.4.9.",
+      "notes": "INCOMPLETE. 8 of 10 chunks pulled; part001 and part010 (first and last) repeatedly failed — same first/last-chunk pattern as dopamine-2.4.9. Same file (55,422,988 bytes) is available directly from the official GitHub release, which bypasses the Drive chunk block.",
       "staging_note": "Partial chunks held outside the repo (not committed) pending the missing pieces — see notes."
     },
     {
@@ -136,7 +136,7 @@
       "untethered": false,
       "environment_setup": "Source builds against checkra1n's own exec code (src/exec_checkra1n.c present) and needs pongoOS as the bootrom-stage payload (see pongoOS-2.6.3-source below) — not standalone. Build toolchain details not yet confirmed.",
       "automatable": false,
-      "notes": "The modern, actively-maintained successor to checkra1n for the same A9-A11 checkm8 chip range. Unlike checkra1n, palera1n supports a semi-untethered re-jailbreak flow (on-device app relaunch after reboot, no computer/DFU needed) on these chips. Recommended over checkra1n for Spencer's iPhone SE 1st gen specifically (see dec-2026 discussion)."
+      "notes": "The actively maintained successor to checkra1n for the A9-A11 checkm8 range. SEMI-TETHERED, same as checkra1n: after every reboot the device needs a computer to re-jailbreak. It is NOT semi-untethered (an earlier note here said it was; that was wrong). For Spencer's SE on iOS 15.x the no-computer option is Dopamine, not palera1n. palera1n is the fallback."
     },
     {
       "id": "palera1n-v1.4.2-source",
