@@ -23,9 +23,13 @@ Download the `ark-repo` artifact from the newest green run on GitHub Actions (ba
 
 ## 3. Vault
 
-Copy the laptop's `jailbird-toolbox\vault-upload` folder to the server, then
+Copy the laptop's whole `Downloads\jailbird-toolbox` folder to the server (it holds `vault-upload`, the Legacy
+Archives zips in `g3`, and the Procursus, Saurik and turdus merula snapshots), then
 `jailbird vault import <folder> --dry-run` (read the report: mismatches are truncated/corrupt files to re-download),
-then without `--dry-run`. **Check:** `jailbird vault verify` → no corrupt blobs.
+then without `--dry-run`. Files are matched by SHA-256, so duplicates across subfolders are stored once.
+**Check:** `jailbird vault verify` shows no corrupt blobs. Then let the server finish what a browser couldn't:
+`repo_mirror` on `https://apt.saurik.com/` (see `toolbox/vault/pending_snapshots.json`) and the folders in
+`toolbox/vault/legacy_archives_missing.json`.
 
 ## 4. First device
 
