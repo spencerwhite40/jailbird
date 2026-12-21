@@ -1,0 +1,64 @@
+name: backend
+on:
+  push:
+    paths: ["backend/**", ".github/workflows/backend.yml"]
+  pull_request:
+    paths: ["backend/**"]
+  workflow_dispatch:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            backend
+            docs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        working-directory: backend
+        run: python -m pip install -e ".[test]"
+      - name: Tests
+        working-directory: backend
+        run: python -m pytest -q
+  windows-setup:
+    # Runs the exact script Spencer runs on a Windows laptop, then starts the server and does a real
+    # signed check-in over HTTPS (home CA) and over the legacy HTTP listener.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            backend
+            docs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Setup script
+        shell: pwsh
+        env:
+          JAILBIRD_DATA: ${{ runner.temp }}\jbdata
+        run: powershell -ExecutionPolicy Bypass -File backend\scripts\setup-windows.ps1
+      - name: Serve + enroll + check in
+        shell: pwsh
+        env:
+          JAILBIRD_DATA: ${{ runner.temp }}\jbdata
+        run: |
+          $jb = "backend\.venv\Scripts\jailbird.exe"
+          $py = "backend\.venv\Scripts\python.exe"
+          $p = Start-Process -FilePath $jb -ArgumentList "serve" -PassThru -NoNewWindow
+          Start-Sleep -Seconds 6
+          $out = & $jb device enroll ci-device --udid CI-UDID | Out-String | ConvertFrom-Json
+          & $py backend\tools\checkin_stub.py --url https://127.0.0.1:8443 --cafile "$env:JAILBIRD_DATA\tls\ca.crt" --device $out.device_id --secret $out.secret --udid CI-UDID --os 15.7 --battery 80
+          if ($LASTEXITCODE -ne 0) { throw "https check-in failed" }
+          & $py backend\tools\checkin_stub.py --url http://127.0.0.1:8080 --device $out.device_id --secret $out.secret --os 6.1.6 --battery 75
+          if ($LASTEXITCODE -ne 0) { throw "legacy check-in failed" }
+          & $jb device list
+          Stop-Process -Id $p.Id
