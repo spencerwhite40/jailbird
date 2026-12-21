@@ -55,10 +55,15 @@ blob storage instead, and for the `environment_setup` field each entry carries.
 | --- | --- |
 | 1. Backend skeleton | **Built.** `backend/`: fleet registry, enrollment, JB1-signed check-in over HTTPS + legacy HTTP, home-network guard, home CA, audit log, `fleet_*` MCP tools. CI green on Windows/macOS/Linux. Goes "live" when `scripts/setup-windows.ps1` (or the Linux equivalent) runs on the home server. |
 | 2. Repo + packaging | **Built.** `backend/jailbird_server/repo/`: pure-Python .deb builder for every scheme, flat APT repo at `/repo/` on both listeners (Cydia on iOS 2–9 over HTTP), one-source theme pipeline (WinterBoard/Anemone/SnowBoard), `repo_*`/`theme_*` MCP tools. Verified against real dpkg-deb and apt. The ARK theme source is `themes/ark`. |
-| 3. ARK Hub v1 | Next: control panel + theme activation, installed from the repo, first-launch enrollment with a pairing code. Re-read the spec before starting. |
+| 3. ARK Hub v1 | **Built, not yet run on a device.** Pairing (JBP1: one-time code proven by HMAC, secret + home CA delivered AES-sealed, safe over the legacy HTTP listener); `hub/agent` = `ark` POSIX-sh agent for every era (enroll, signed check-in, theme sync, respring/safe mode; launchd every 15 min); `hub/app` = ARK UIKit app + setuid `arkhelper` (arm64 rootful/rootless built in CI; armv7/roothide via Theos). MCP `fleet_register`/`fleet_retire`. |
+| 4. Theme manifest + push | **Core built.** Per-scheme manifests + content-addressed `/assets/<sha256>`, assignments by fleet selector (newest wins, rollback restores), signed `GET /v1/device/theme`; the agent applies changes after check-in with every file hash-checked. MCP `theme_push`/`theme_assignments`/`theme_rollback`. Gate: Phase 3 running on a device per era. |
 
 Phase gates in the spec ("Phase 1 live", "Phase 2 live") mean deployed on the home server; code for a later phase
 may be built and tested ahead of that, but nothing is called live until it runs there against a real device.
 
-**Still out of scope until their phase:** feature flags, the theme manifest push (Phase 4), the Desktop Command
-Center UI and remote agent (Phase 5), the jailbreak playbook system (Phase 6), anything Android.
+**Still out of scope until their phase:** feature flags, the Desktop Command Center UI and remote agent (Phase 5),
+the jailbreak playbook system (Phase 6), anything Android.
+
+**Waiting on real hardware (record each run in `toolbox/hosts/test_log.jsonl`):** install the agent + app from the
+repo on one device per era (iOS 6 rootful, iOS 7-14 rootful, iOS 15+ rootless, roothide), pair, check in, push a
+theme, activate it; confirm setuid `arkhelper`, uicache registration, launchd scheduling and SnowBoard enabling.

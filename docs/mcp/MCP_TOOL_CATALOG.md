@@ -141,7 +141,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | Tool | What it does | Risk |
 | --- | --- | --- |
 | `theme.list` / `theme.preview` | Theme sources, what's published, and a rendered preview per device era | read |
-| `theme.apply` / `theme.rollback` | Apply to a device/group/fleet through the right engine, respring | change |
+| `theme.apply` / `theme.rollback` | Apply to a device/group/fleet through the right engine, respring (built: `theme_push` to a fleet selector, devices apply at check-in; `theme_rollback`; `theme_assignments`) | change |
 | `theme.build` | Emit WinterBoard, Anemone and SnowBoard packages from one source set (built: `theme_build`) | change |
 
 ### `mac`, `host`, `vm` — the computers around the fleet
