@@ -6,6 +6,12 @@
   token list | token revoke ID
   device enroll NAME [--udid U] [--platform ios]   enroll a device, print its secret once
   device list [SELECTOR]
+  repo status              published + staged packages
+  repo build SOURCE [--scheme S ...] [--publish] [--dry-run]
+                           build a theme (theme.json) or package (package.json) folder for every scheme
+  repo add FILE.deb [--publish]    stage (and publish) a prebuilt .deb
+  repo publish [FILE ...]  publish staged packages and regenerate Packages/Release
+  repo remove PACKAGE [--version V] [--arch A]   move published .debs to trash/ and regenerate
   cert regen               re-issue the server certificate (e.g. after the machine's IP changes)
   where                    print the data folder
 """
@@ -54,6 +60,22 @@ def main(argv: list[str] | None = None) -> int:
     de.add_argument("--platform", default="ios", choices=["ios", "android"])
     dl = dv.add_parser("list")
     dl.add_argument("selector", nargs="?", default="all")
+    rp = sub.add_parser("repo").add_subparsers(dest="rcmd", required=True)
+    rp.add_parser("status")
+    rb = rp.add_parser("build")
+    rb.add_argument("source")
+    rb.add_argument("--scheme", action="append", choices=["rootful", "rootless", "roothide"])
+    rb.add_argument("--publish", action="store_true")
+    rb.add_argument("--dry-run", action="store_true")
+    ra = rp.add_parser("add")
+    ra.add_argument("file")
+    ra.add_argument("--publish", action="store_true")
+    rpub = rp.add_parser("publish")
+    rpub.add_argument("files", nargs="*")
+    rr = rp.add_parser("remove")
+    rr.add_argument("package")
+    rr.add_argument("--version")
+    rr.add_argument("--arch")
     cr = sub.add_parser("cert").add_subparsers(dest="ccmd", required=True)
     cr.add_parser("regen")
     sub.add_parser("where")
@@ -72,7 +94,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"data folder : {settings.data_dir}")
         print(f"home CA     : {ca}")
         print(f"listeners   : https://<this machine>:{settings.https_port}  (all)")
-        print(f"              http://<this machine>:{settings.http_port}   (legacy check-in only)")
+        print(f"              http://<this machine>:{settings.http_port}   (legacy: check-in + APT repo only)")
+        print(f"APT repo    : https://<this machine>:{settings.https_port}/repo/  (Cydia on iOS 2-9: http://...:{settings.http_port}/repo/)")
         print(f"addresses   : {', '.join(local_ips())}")
         if not has_token:
             tok = _new_token(settings, "owner")
@@ -119,6 +142,32 @@ def main(argv: list[str] | None = None) -> int:
                     if matches(d, terms):
                         print(f"{d.id}  {d.name:24} {d.product_type or '-':12} iOS {d.os_version or '-':8} "
                               f"last_seen={d.last_seen} revoked={d.revoked}")
+    elif a.cmd == "repo":
+        from pathlib import Path
+        from .repo.service import BuildError, RepoService
+        svc = RepoService(settings)
+        try:
+            if a.rcmd == "status":
+                out = svc.summary()
+            elif a.rcmd == "build":
+                out = svc.build(a.source, a.scheme, a.publish, a.dry_run)
+            elif a.rcmd == "add":
+                out = svc.stage_upload(Path(a.file).read_bytes())
+                if a.publish:
+                    out = {"staged": out, **svc.publish([out["file"]])}
+            elif a.rcmd == "publish":
+                out = svc.publish(a.files or None)
+            else:
+                out = svc.remove(a.package, a.version, a.arch)
+        except BuildError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
+        if a.rcmd != "status":
+            with session(settings) as s:
+                s.add(AuditEvent(actor="cli", action=f"repo.{a.rcmd}", target=getattr(a, "source", None)
+                                 or getattr(a, "package", None) or getattr(a, "file", None), detail={}))
+                s.commit()
+        print(json.dumps(out, indent=2))
     elif a.cmd == "cert":
         ensure_certs(settings, regenerate_server=True)
         print("server certificate re-issued")

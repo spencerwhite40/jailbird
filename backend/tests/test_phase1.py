@@ -152,7 +152,7 @@ def test_mcp_fleet_tools(settings, token):
     c.headers["Authorization"] = f"Bearer {token}"   # TestClient is an httpx.Client
     mcp_server.backend._client = c
     names = [t.name for t in asyncio.run(mcp_server.mcp.list_tools())]
-    assert names == ["fleet_list", "fleet_get", "fleet_select", "fleet_health_history"]
+    assert names[:4] == ["fleet_list", "fleet_get", "fleet_select", "fleet_health_history"]
     assert mcp_server.fleet_list("os<10")["count"] == 1
     assert mcp_server.fleet_select("chip=A5")["devices"][0]["name"] == "ipad2"
     assert mcp_server.fleet_get("ipad2")["os_version"] == "9.3.5"

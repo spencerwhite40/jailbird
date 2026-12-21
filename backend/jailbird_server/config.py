@@ -28,6 +28,8 @@ class Settings:
     # Extra CIDRs can be allowed explicitly (e.g. a VPN range decided in Phase 5).
     extra_allowed_cidrs: list[str] = field(default_factory=list)
     clock_skew_seconds: int = 300   # signed requests older/newer than this are rejected
+    # Folders scanned for theme sources (each subfolder with a theme.json). Empty: <data>/themes only.
+    theme_dirs: list[str] = field(default_factory=list)
 
     @property
     def db_path(self) -> Path:
@@ -40,6 +42,13 @@ class Settings:
     @property
     def tls_dir(self) -> Path:
         return self.data_dir / "tls"
+
+    @property
+    def repo_dir(self) -> Path:
+        return self.data_dir / "repo"
+
+    def theme_roots(self) -> list[Path]:
+        return [Path(p).expanduser() for p in self.theme_dirs] or [self.data_dir / "themes"]
 
     @property
     def settings_path(self) -> Path:

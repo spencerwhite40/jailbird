@@ -1,6 +1,6 @@
 """HTTP API. Two listeners share this code:
   https       - everything (admin API for the desktop/MCP + device check-in)
-  http-legacy - only /v1/health and /v1/checkin, for devices that can't validate modern TLS.
+  http-legacy - only /v1/health, /v1/checkin and the APT repo (/repo/), for devices that can't validate modern TLS.
                 Admin tokens never travel over it.
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from typing import Any, Optional
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlmodel import select
 
@@ -19,8 +19,30 @@ from .config import Settings
 from .db import session
 from .models import AdminToken, AuditEvent, CheckIn, Device, Nonce, utcnow
 from .netguard import is_allowed
+from .repo.service import BuildError, RepoService
 
 MAX_BODY = 1_000_000
+MAX_DEB = 200_000_000
+
+
+class BuildIn(BaseModel):
+    source: str = Field(min_length=1, description="Folder on the server with theme.json or package.json")
+    schemes: Optional[list[str]] = Field(default=None, description="rootful / rootless / roothide; default all")
+    publish: bool = False
+    dry_run: bool = False
+    kind: str = Field(default="auto", pattern="^(auto|theme|package)$")
+
+
+class PublishIn(BaseModel):
+    files: Optional[list[str]] = Field(default=None, description="Staged file names; default every staged file")
+    dry_run: bool = False
+
+
+class RemoveIn(BaseModel):
+    package: str
+    version: Optional[str] = None
+    architecture: Optional[str] = None
+    dry_run: bool = False
 
 
 class EnrollIn(BaseModel):
@@ -77,7 +99,7 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         host = request.client.host if request.client else None
         if not is_allowed(host, settings.extra_allowed_cidrs):
             return JSONResponse({"detail": "home network only"}, status_code=403)
-        if legacy and request.url.path not in ("/v1/health", "/v1/checkin"):
+        if legacy and request.url.path not in ("/v1/health", "/v1/checkin") and not request.url.path.startswith("/repo/"):
             return JSONResponse({"detail": "not available on the legacy listener"}, status_code=404)
         return await call_next(request)
 
@@ -244,6 +266,81 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
             audit(s, actor, "device.rotate", d.id, key_version=d.key_version)
             s.commit()
             return {"device_id": d.id, "secret": security.device_secret(master, d.id, d.key_version)}
+
+    # ---------------- APT repo (Phase 2) ----------------
+    repo = RepoService(settings)
+    repo_types = {".deb": "application/vnd.debian.binary-package", ".gz": "application/gzip",
+                  ".bz2": "application/x-bzip2", ".xz": "application/x-xz", ".png": "image/png"}
+
+    @app.get("/repo/{path:path}")
+    def repo_file(path: str):
+        """Served on both listeners: Cydia on iOS 2-9 reads it over plain HTTP, newer clients over HTTPS."""
+        root = settings.repo_dir.resolve()
+        if not (root / "Release").exists():
+            repo.ensure()
+        target = (root / (path or "Release")).resolve()
+        if root not in target.parents or not target.is_file():
+            raise HTTPException(404)
+        media = repo_types.get(target.suffix, "text/plain; charset=utf-8")
+        return FileResponse(target, media_type=media)
+
+    def _repo_call(fn, *a, **kw):
+        try:
+            return fn(*a, **kw)
+        except BuildError as e:
+            raise HTTPException(400, str(e))
+
+    @app.get("/v1/admin/repo")
+    def repo_summary(actor: str = Depends(admin)):
+        return repo.summary()
+
+    @app.get("/v1/admin/themes")
+    def theme_list(actor: str = Depends(admin)):
+        return {"roots": [str(r) for r in settings.theme_roots()], "themes": repo.themes(settings.theme_roots())}
+
+    @app.post("/v1/admin/repo/build")
+    def repo_build(body: BuildIn, actor: str = Depends(admin)):
+        out = _repo_call(repo.build, body.source, body.schemes, body.publish, body.dry_run, body.kind)
+        if not body.dry_run:
+            with session(settings) as s:
+                audit(s, actor, f"{out['kind']}.build", body.source, schemes=body.schemes, publish=body.publish,
+                      built=[b["file"] for b in out["built"]])
+                s.commit()
+        return out
+
+    @app.post("/v1/admin/repo/upload")
+    async def repo_upload(request: Request, actor: str = Depends(admin)):
+        data = await request.body()
+        if len(data) > MAX_DEB:
+            raise HTTPException(413, "package too large")
+        out = _repo_call(repo.stage_upload, data)
+        with session(settings) as s:
+            audit(s, actor, "repo.upload", out["file"], sha256=out["SHA256"])
+            s.commit()
+        return out
+
+    @app.post("/v1/admin/repo/publish")
+    def repo_publish(body: PublishIn, actor: str = Depends(admin)):
+        out = _repo_call(repo.publish, body.files, body.dry_run)
+        if not body.dry_run:
+            with session(settings) as s:
+                audit(s, actor, "repo.publish", None, published=[p["file"] for p in out["published"]],
+                      errors=out["errors"])
+                s.commit()
+        return out
+
+    @app.post("/v1/admin/repo/remove")
+    def repo_remove(body: RemoveIn, actor: str = Depends(admin)):
+        out = _repo_call(repo.remove, body.package, body.version, body.architecture, body.dry_run)
+        if not body.dry_run:
+            with session(settings) as s:
+                audit(s, actor, "repo.remove", body.package, **out)
+                s.commit()
+        return out
+
+    @app.post("/v1/admin/repo/rebuild")
+    def repo_rebuild(actor: str = Depends(admin)):
+        return _repo_call(repo.rebuild)
 
     @app.get("/v1/admin/audit")
     def audit_log(limit: int = Query(default=100, ge=1, le=5000), actor: str = Depends(admin)):
