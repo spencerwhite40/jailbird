@@ -150,7 +150,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `mac`, `host`, `vm` — the computers around the fleet
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `mac.exec` / `mac.applescript` | Shell and AppleScript on any Mac | varies |
+| `mac.exec` / `mac.applescript` | **Built** via `host_exec` on a macOS host (shell or AppleScript through osascript). | varies |
 | `mac.apps` | Open/quit apps, list running apps | change |
 | `mac.screen` / `mac.click` / `mac.type` | Screen capture and GUI control over Screen Sharing (for PwnageTool, old iTunes, etc.) | change |
 | `mac.settings` | System settings via `defaults`/`systemsetup` (sharing, energy, Gatekeeper) | change |
@@ -158,7 +158,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `host.setup` | Make a host ready for a recipe: right iTunes + Apple Mobile Device Support, drivers, libimobiledevice, Python/toolchains, AV exclusions | change |
 | `host.itunes_swap` | Install the exact iTunes build a tool needs, restore afterwards | change |
 | `host.usb` | List/reset USB devices and drivers (Windows libusbK/WinUSB, Linux udev) | change |
-| `host.exec` / `host.screen` / `host.click` / `host.type` | Shell and GUI control on Windows/Linux hosts | varies |
+| `host.exec` / `host.screen` / `host.click` / `host.type` | **exec built** (`host_add`, `host_list`, `host_exec`, `host_retire`: SSH with the backend key, host key pinned, audited); GUI control on the host stays with computer use. | varies |
 | `host.packages` | Install/remove software on a host (winget/apt/brew) | change |
 | `vm.list` / `vm.create` / `vm.start` / `vm.stop` / `vm.snapshot` | VMs for old Windows/macOS hosts | change |
 | `vm.usb_passthrough` | Hand a device's USB connection into a VM (incl. DFU re-enumeration) | change |

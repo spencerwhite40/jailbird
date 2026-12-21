@@ -299,6 +299,38 @@ def backend_logs(lines: int = 200, match: str | None = None) -> dict[str, Any]:
     return backend.get("/v1/admin/logs", lines=lines, match=match)
 
 
+@mcp.tool(annotations=CHANGE)
+def host_add(name: str, address: str, user: str, os: str = "linux", port: int = 22,
+             profile: str | None = None) -> dict[str, Any]:
+    """Register a computer the fleet runs tools on (os: windows | macos | linux; profile: a host_profiles id for
+    jb_plan). Returns the backend's SSH public key and where to put it on that host; nothing is installed on the
+    host by this call."""
+    return backend.post("/v1/admin/hosts", json={"name": name, "address": address, "user": user, "os": os,
+                                                 "port": port, "profile": profile})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def host_list() -> dict[str, Any]:
+    """Registered host computers (address, OS, user, pinned host key, profile) and the backend's public key."""
+    return backend.get("/v1/admin/hosts")
+
+
+@mcp.tool(annotations=DESTRUCTIVE)
+def host_exec(host: str, command: str | None = None, applescript: str | None = None, timeout: float = 120,
+              dry_run: bool = False) -> dict[str, Any]:
+    """Run a shell command on a registered host over SSH (PowerShell/cmd on Windows OpenSSH, sh on macOS/Linux),
+    or on a Mac an AppleScript (osascript) to drive GUI apps such as old iTunes or PwnageTool. Host key pinned on
+    first contact; every call audited. dry_run shows the exact command."""
+    return backend.post(f"/v1/admin/hosts/{host}/exec", json={"command": command, "applescript": applescript,
+                                                              "timeout": timeout, "dry_run": dry_run})
+
+
+@mcp.tool(annotations=CHANGE)
+def host_retire(host: str) -> dict[str, Any]:
+    """Stop using a registered host (kept in history)."""
+    return backend.post(f"/v1/admin/hosts/{host}/retire")
+
+
 @mcp.tool(annotations=READ_ONLY)
 def fleet_alerts() -> dict[str, Any]:
     """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery

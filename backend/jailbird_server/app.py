@@ -95,6 +95,22 @@ class NotifyIn(BaseModel):
     level: str = Field(default="info", pattern="^(info|action|decision|physical|critical)$")
 
 
+class HostIn(BaseModel):
+    name: str = Field(min_length=1, max_length=64, pattern="^[A-Za-z0-9._ -]+$")
+    address: str = Field(min_length=1, max_length=255, pattern="^[A-Za-z0-9.:%_-]+$")
+    port: int = Field(default=22, ge=1, le=65535)
+    user: str = Field(min_length=1, max_length=64, pattern="^[A-Za-z0-9._\\-]+$")
+    os: str = Field(default="linux", pattern="^(windows|macos|linux)$")
+    profile: Optional[str] = Field(default=None, max_length=100, pattern="^[a-z0-9-]+$")
+
+
+class HostExecIn(BaseModel):
+    command: Optional[str] = Field(default=None, max_length=20000)
+    applescript: Optional[str] = Field(default=None, max_length=20000)
+    timeout: float = Field(default=120, gt=0, le=3600)
+    dry_run: bool = False
+
+
 class StopIn(BaseModel):
     reason: str = Field(default="", max_length=500)
 
@@ -909,6 +925,85 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         with p.open(encoding="utf-8", errors="replace") as f:
             tail = deque((ln.rstrip("\n") for ln in f if not match or match.lower() in ln.lower()), maxlen=lines)
         return {"lines": list(tail)}
+
+    def _host(s, name_or_id: str):
+        from .models import Host
+        h = s.get(Host, name_or_id) or s.exec(select(Host).where(Host.name == name_or_id, Host.retired == False)).first()  # noqa: E712
+        if not h or h.retired:
+            raise HTTPException(404, "no such host")
+        return h
+
+    @app.get("/v1/admin/hosts")
+    def hosts_list(actor: str = Depends(admin)):
+        from .models import Host
+        from . import remote
+        with session(settings) as s:
+            rows = [h.model_dump(mode="json") for h in s.exec(select(Host).where(Host.retired == False))]  # noqa: E712
+        return {"backend_public_key": remote.keypair(settings)[1], "hosts": rows}
+
+    @app.post("/v1/admin/hosts")
+    def hosts_add(body: HostIn, actor: str = Depends(admin)):
+        from .models import Host
+        from . import remote
+        with session(settings) as s:
+            if s.exec(select(Host).where(Host.name == body.name, Host.retired == False)).first():  # noqa: E712
+                raise HTTPException(409, "a host with that name exists")
+            h = Host(**body.model_dump())
+            s.add(h)
+            audit(s, actor, "host.add", h.id, **body.model_dump())
+            s.commit()
+            s.refresh(h)
+            out = h.model_dump(mode="json")
+        pub = remote.keypair(settings)[1]
+        where = {"windows": "C:\\ProgramData\\ssh\\administrators_authorized_keys (admin user) or "
+                            "%USERPROFILE%\\.ssh\\authorized_keys; enable OpenSSH Server in Optional Features",
+                 "macos": "~/.ssh/authorized_keys; System Settings > General > Sharing > Remote Login",
+                 "linux": "~/.ssh/authorized_keys; openssh-server running"}[body.os]
+        return {**out, "backend_public_key": pub, "install_key_at": where}
+
+    @app.post("/v1/admin/hosts/{host}/retire")
+    def hosts_retire(host: str, actor: str = Depends(admin)):
+        with session(settings) as s:
+            h = _host(s, host)
+            h.retired = True
+            s.add(h)
+            audit(s, actor, "host.retire", h.id)
+            s.commit()
+        return {"retired": host}
+
+    @app.post("/v1/admin/hosts/{host}/exec")
+    def hosts_exec(host: str, body: HostExecIn, actor: str = Depends(admin)):
+        """Run a command (or, on macOS, an AppleScript via osascript) on a registered host over SSH."""
+        from . import remote
+        if bool(body.command) == bool(body.applescript):
+            raise HTTPException(400, "give exactly one of command or applescript")
+        with session(settings) as s:
+            h = _host(s, host)
+            s.expunge(h)
+        if body.applescript:
+            if h.os != "macos":
+                raise HTTPException(400, "applescript runs on macOS hosts only")
+            cmd = "osascript " + " ".join("-e " + remote.quote([ln]) for ln in body.applescript.splitlines() if ln.strip())
+        else:
+            cmd = body.command
+        target = {"host_id": h.id, "host": h.name, "address": h.address, "os": h.os}
+        if body.dry_run:
+            return {"dry_run": True, **target, "command": cmd, "pinned_host_key": h.hostkey}
+        try:
+            out = remote.run(settings, h.address, h.port, h.user, cmd, body.timeout, h.hostkey)
+        except remote.RemoteError as e:
+            with session(settings) as s:
+                audit(s, actor, "host.exec", h.id, command=cmd, error=str(e))
+                s.commit()
+            raise HTTPException(502, str(e))
+        with session(settings) as s:
+            if not h.hostkey and out.get("host_key"):
+                hh = s.get(type(h), h.id)
+                hh.hostkey = out["host_key"]
+                s.add(hh)
+            audit(s, actor, "host.exec", h.id, command=cmd, exit_status=out["exit_status"])
+            s.commit()
+        return {**target, **{k: v for k, v in out.items() if k != "host_key"}}
 
     @app.get("/v1/admin/control")
     def control_status(actor: str = Depends(admin)):

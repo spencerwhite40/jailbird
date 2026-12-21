@@ -146,3 +146,19 @@ class Schedule(SQLModel, table=True):
     last_run: Optional[datetime] = None
     next_run: datetime = Field(default_factory=utcnow, index=True)
     last_result: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+
+
+class Host(SQLModel, table=True):
+    """A computer the fleet uses to run tools (catalog: host.*, mac.*): the Windows desktop, a Linux box, the
+    MacBook. The backend reaches it over SSH with its own key (shown by host_add for the host's authorized_keys);
+    the host key is pinned on first contact like a device's."""
+    id: str = Field(default_factory=new_id, primary_key=True)
+    name: str = Field(index=True)
+    address: str
+    port: int = 22
+    user: str
+    os: str = "linux"                                # windows | macos | linux
+    profile: Optional[str] = None                    # toolbox/hosts/profiles/<profile>.json, for jb_plan
+    hostkey: Optional[str] = None
+    added_at: datetime = Field(default_factory=utcnow)
+    retired: bool = False
