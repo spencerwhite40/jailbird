@@ -55,7 +55,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `device.enter_recovery` / `device.exit_recovery` | Recovery mode by software (enter built: `device_power recovery`, confirm required) | change |
 | `device.dfu_coach` | Live button-timing coach for DFU entry, confirms the mode by polling (the one physical step) | read |
 | `device.screenshot` / `device.screen_stream` | Capture the screen (mounts the developer disk image when needed) (screenshot built: `device_screenshot`) | read |
-| `device.apps` | List, install (.ipa), remove, archive apps (list built: `device_apps`) | change |
+| `device.apps` | **Built** (`device_apps` list, `device_app_install` .ipa/.tipa over USB with sha256, `device_app_remove` confirm-gated). | change |
 | `device.profiles` | List built (`device_profiles`); install/remove later. | change |
 | `device.files` | **Media partition built** (`device_files_list`, `device_files_pull` over AFC, sha256 returned); app containers later. | read/change |
 | `device.backup` / `device.backup_restore` | Full encrypted/unencrypted local backups; restore user data | read / destructive |

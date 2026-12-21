@@ -68,3 +68,28 @@ def test_files_and_profiles(svcs, tmp_path):
     with pytest.raises(Exception):
         mcp_server.device_files_list("/../../private")
     assert mcp_server.device_profiles()["profiles"][0]["name"] == "Corp MDM"
+
+
+class FakeIP(Svc):
+    done = []
+
+    async def install_from_local(self, path):
+        FakeIP.done.append(("install", path))
+
+    async def uninstall(self, bid):
+        FakeIP.done.append(("remove", bid))
+
+
+def test_apps_install_remove(fake_usb, monkeypatch, tmp_path):  # noqa: F811
+    from pymobiledevice3.services import installation_proxy
+    monkeypatch.setattr(installation_proxy, "InstallationProxyService", FakeIP)
+    ipa = tmp_path / "Odyssey.ipa"
+    ipa.write_bytes(b"PK\x03\x04ipa")
+    out = mcp_server.device_app_install(str(ipa))
+    assert out["sha256"] and FakeIP.done[-1] == ("install", str(ipa))
+    with pytest.raises(Exception):
+        mcp_server.device_app_install(str(tmp_path / "x.txt"))
+    assert mcp_server.device_app_remove("org.coolstar.odyssey")["dry_run"]
+    assert mcp_server.device_app_remove("org.coolstar.odyssey", confirm=True)["removed"] == "org.coolstar.odyssey"
+    with pytest.raises(Exception):
+        mcp_server.device_app_remove("a;b", confirm=True)

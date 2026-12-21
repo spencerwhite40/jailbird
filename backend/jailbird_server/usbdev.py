@@ -238,6 +238,43 @@ async def profiles(udid: str | None = None) -> dict[str, Any]:
                                               "description": v.get("PayloadDescription")} for k, v in meta.items()]}
 
 
+async def app_install(ipa_path: str, udid: str | None = None) -> dict[str, Any]:
+    """Install an .ipa over USB (installation_proxy). Unsigned or ad-hoc IPAs install only where the device
+    accepts them (AppSync Unified on a jailbroken device, or a valid signature)."""
+    import hashlib
+    import os
+    from pymobiledevice3.services.installation_proxy import InstallationProxyService
+    if not os.path.isfile(ipa_path) or not ipa_path.lower().endswith((".ipa", ".tipa")):
+        raise UsbError(f"not an .ipa file on this machine: {ipa_path}")
+    with open(ipa_path, "rb") as f:
+        sha = hashlib.sha256(f.read()).hexdigest()
+    ld = await _lockdown(udid)
+    try:
+        async with InstallationProxyService(ld) as ip:
+            await ip.install_from_local(ipa_path)
+    except UsbError:
+        raise
+    except Exception as e:  # noqa: BLE001
+        raise UsbError(f"install failed: {e}") from None
+    finally:
+        await ld.close()
+    return {"installed": ipa_path, "sha256": sha}
+
+
+async def app_remove(bundle_id: str, udid: str | None = None) -> dict[str, Any]:
+    import re
+    from pymobiledevice3.services.installation_proxy import InstallationProxyService
+    if not re.fullmatch(r"[A-Za-z0-9.\-]{3,200}", bundle_id or ""):
+        raise UsbError("not a bundle identifier")
+    ld = await _lockdown(udid)
+    try:
+        async with InstallationProxyService(ld) as ip:
+            await ip.uninstall(bundle_id)
+    finally:
+        await ld.close()
+    return {"removed": bundle_id}
+
+
 def checkin_payload(identity: dict, batt: dict | None) -> dict:
     """Shape a USB reading like a device check-in, for the fleet registry's health history."""
     b = batt or {}

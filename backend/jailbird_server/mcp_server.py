@@ -526,6 +526,23 @@ def device_profiles(udid: str | None = None) -> dict[str, Any]:
     return _usb(usbdev.profiles(udid))
 
 
+@mcp.tool(annotations=CHANGE)
+def device_app_install(ipa_path: str, udid: str | None = None) -> dict[str, Any]:
+    """Install an .ipa/.tipa from this machine onto a connected device over USB. Signed IPAs install anywhere;
+    unsigned ones need AppSync Unified on a jailbroken device. Check the file against the vault first
+    (vault_search / vault_verify): returns its sha256."""
+    return _usb(usbdev.app_install(ipa_path, udid))
+
+
+@mcp.tool(annotations=DESTRUCTIVE)
+def device_app_remove(bundle_id: str, udid: str | None = None, confirm: bool = False) -> dict[str, Any]:
+    """Uninstall an app (and its data) from a connected device. The app's data is gone unless backed up;
+    confirm must be true, otherwise this only reports what would be removed."""
+    if not confirm:
+        return {"dry_run": True, "would_remove": bundle_id, "warning": "the app's data is deleted with it"}
+    return _usb(usbdev.app_remove(bundle_id, udid))
+
+
 @mcp.tool(annotations=DESTRUCTIVE)
 def device_power(action: str, udid: str | None = None, confirm: bool = False) -> dict[str, Any]:
     """Reboot, shut down or put a connected device into recovery mode. action: reboot | shutdown | recovery.
