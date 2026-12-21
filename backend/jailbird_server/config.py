@@ -30,6 +30,8 @@ class Settings:
     clock_skew_seconds: int = 300   # signed requests older/newer than this are rejected
     # Folders scanned for theme sources (each subfolder with a theme.json). Empty: <data>/themes only.
     theme_dirs: list[str] = field(default_factory=list)
+    # Append playbook runs to the repo's toolbox/hosts/test_log.jsonl (the evidence lives with the code).
+    log_runs_to_repo: bool = True
 
     @property
     def db_path(self) -> Path:

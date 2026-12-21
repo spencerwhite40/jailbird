@@ -108,3 +108,27 @@ class ThemeAssignment(SQLModel, table=True):
     respring: bool = False
     active: bool = Field(default=True, index=True)
     created_at: datetime = Field(default_factory=utcnow, index=True)
+
+
+class Playbook(SQLModel, table=True):
+    """Phase 6: a versioned jailbreak playbook for one device model + iOS build + host computer, generated from the
+    toolbox's own decision path. A new version (content changed) starts untested; only a recorded passing run on
+    a real device marks it tested, and only tested playbooks may run unattended (spec, Phase 6)."""
+    id: str = Field(default_factory=new_id, primary_key=True)
+    key: str = Field(index=True)                    # "<identifier>|<build>|<host profile>"
+    version: int
+    content_sha256: str
+    status: str = Field(default="untested", index=True)   # untested | tested | retired
+    created_at: datetime = Field(default_factory=utcnow)
+    doc: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))
+
+
+class PlaybookRun(SQLModel, table=True):
+    id: str = Field(default_factory=new_id, primary_key=True)
+    playbook_id: str = Field(foreign_key="playbook.id", index=True)
+    device_id: Optional[str] = Field(default=None, index=True)
+    outcome: str                                    # passed | failed | partial
+    at: datetime = Field(default_factory=utcnow)
+    actor: str = "admin"
+    notes: str = ""
+    step_results: list[Any] = Field(default_factory=list, sa_column=Column(JSON))

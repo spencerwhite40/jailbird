@@ -42,6 +42,7 @@ mcp = MCPServer(
         "for a device/iOS/host), knowledge_matrix, dev_platform (mandatory before building for a device), "
         "knowledge_recipes, knowledge_devplatform, knowledge_sources, vault_search, archive_status, host_profiles. "
         "theme_push sends a theme to a fleet selector at runtime (no reinstall); theme_rollback withdraws it. "
+        "Playbooks: jb_playbook (versioned plan for device+iOS+host), jb_playbooks, jb_record_run. "
         "USB (this machine, no jailbreak): device_list, device_info, diag_battery, diag_full (records health "
         "history), device_crash_reports, device_apps, device_screenshot, device_power (confirm required). "
         "ssh_run runs a root command on a device over SSH (audited, host key pinned). Devices: fleet_register makes a pairing code for `ark enroll`; fleet_retire revokes a device."
@@ -158,6 +159,36 @@ def ssh_settings(target: str, host: str | None = None, port: int | None = None, 
     its pinned host key after the device was re-imaged or re-jailbroken (forget_hostkey)."""
     return backend.post(f"/v1/admin/devices/{target}/ssh/settings",
                         json={"ssh_host": host, "ssh_port": port, "ssh_user": user, "forget_hostkey": forget_hostkey})
+
+
+# ---------------- jailbreak playbooks (Phase 6 groundwork) ----------------
+@mcp.tool(annotations=CHANGE)
+def jb_playbook(target: str, version: str | None = None, build: str | None = None,
+                host: str = "generic-windows-amd-desktop", with_requirements: bool = False) -> dict[str, Any]:
+    """Get the versioned jailbreak playbook for a device (identifier, model name or enrolled fleet device) on an
+    iOS version/build with a host computer: every phase (restore route, jailbreak), blockers, host setup, device
+    steps, the recipe's own steps (actor computer/device/either) and the fallback ladder. Same content -> same
+    version; toolbox changes -> a new version, which starts untested. unattended_allowed is true only after a
+    passing real-device run was recorded (jb_record_run)."""
+    return backend.post("/v1/admin/playbooks/generate", json={"target": target, "version": version, "build": build,
+                                                              "host": host, "with_requirements": with_requirements})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def jb_playbooks(identifier: str | None = None) -> list[dict[str, Any]]:
+    """Every playbook version (optionally for one identifier) with status untested/tested/retired and its runs."""
+    return backend.get("/v1/admin/playbooks", identifier=identifier)
+
+
+@mcp.tool(annotations=CHANGE)
+def jb_record_run(playbook_id: str, outcome: str, device: str | None = None, notes: str = "",
+                  step_results: list[Any] | None = None) -> dict[str, Any]:
+    """Record a real-device run of a playbook: outcome passed | failed | partial, the fleet device, notes (exact
+    error text, ladder rung used, cable/port) and per-step results. A passing run marks that version tested.
+    Also appended to toolbox/hosts/test_log.jsonl in the repo."""
+    return backend.post(f"/v1/admin/playbooks/{playbook_id}/runs", json={"outcome": outcome, "device": device,
+                                                                          "notes": notes,
+                                                                          "step_results": step_results or []})
 
 
 # ---------------- USB devices (device.*, diag.*): on this machine, no jailbreak needed ----------------

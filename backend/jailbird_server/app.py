@@ -24,10 +24,26 @@ from . import pairing
 from . import themepush
 from .models import AdminToken, AuditEvent, CheckIn, Device, Nonce, PairingCode, utcnow
 from .netguard import is_allowed
+from .knowledge import KnowledgeError as kn_error
 from .repo.service import BuildError, RepoService
 
 MAX_BODY = 1_000_000
 MAX_DEB = 200_000_000
+
+
+class PlaybookGenIn(BaseModel):
+    target: str = Field(min_length=1, description="Identifier (iPhone8,4), model name, or an enrolled fleet device")
+    version: Optional[str] = None
+    build: Optional[str] = None
+    host: str = "generic-windows-amd-desktop"
+    with_requirements: bool = False
+
+
+class RunIn(BaseModel):
+    outcome: str = Field(pattern="^(passed|failed|partial)$")
+    device: Optional[str] = None
+    notes: str = Field(default="", max_length=20000)
+    step_results: list[Any] = Field(default_factory=list)
 
 
 class SshIn(BaseModel):
@@ -632,6 +648,49 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
             audit(s, actor, "theme.unassign", assignment_id)
             s.commit()
         return {"ok": True}
+
+    # ---------------- playbooks (Phase 6 groundwork) ----------------
+    from . import playbooks as pbk
+
+    def _pb(fn, *a, **kw):
+        try:
+            return fn(*a, **kw)
+        except (pbk.PlaybookError, kn_error) as e:
+            raise HTTPException(400, str(e))
+
+    @app.post("/v1/admin/playbooks/generate")
+    def playbook_generate(body: PlaybookGenIn, actor: str = Depends(admin)):
+        out = _pb(pbk.generate, settings, body.target, body.version, body.build, body.host, body.with_requirements)
+        if not out.get("unchanged"):
+            with session(settings) as s:
+                audit(s, actor, "playbook.generate", out["id"], key=out["key"], version=out["version"])
+                s.commit()
+        return out
+
+    @app.get("/v1/admin/playbooks")
+    def playbook_list(identifier: Optional[str] = None, actor: str = Depends(admin)):
+        return _pb(pbk.listing, settings, identifier)
+
+    @app.get("/v1/admin/playbooks/{playbook_id}")
+    def playbook_get(playbook_id: str, actor: str = Depends(admin)):
+        return _pb(pbk.get, settings, playbook_id)
+
+    @app.post("/v1/admin/playbooks/{playbook_id}/runs")
+    def playbook_run(playbook_id: str, body: RunIn, actor: str = Depends(admin)):
+        out = _pb(pbk.record_run, settings, playbook_id, body.outcome, body.device, body.notes, body.step_results,
+                  actor, settings.log_runs_to_repo)
+        with session(settings) as s:
+            audit(s, actor, "playbook.run", playbook_id, outcome=body.outcome, device=body.device)
+            s.commit()
+        return out
+
+    @app.post("/v1/admin/playbooks/{playbook_id}/retire")
+    def playbook_retire(playbook_id: str, actor: str = Depends(admin)):
+        out = _pb(pbk.retire, settings, playbook_id)
+        with session(settings) as s:
+            audit(s, actor, "playbook.retire", playbook_id)
+            s.commit()
+        return out
 
     @app.get("/v1/admin/audit")
     def audit_log(limit: int = Query(default=100, ge=1, le=5000), actor: str = Depends(admin)):
