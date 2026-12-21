@@ -21,12 +21,20 @@ from . import __version__, security, selectors
 from .config import Settings
 from .db import session
 from . import pairing
+from . import themepush
 from .models import AdminToken, AuditEvent, CheckIn, Device, Nonce, PairingCode, utcnow
 from .netguard import is_allowed
 from .repo.service import BuildError, RepoService
 
 MAX_BODY = 1_000_000
 MAX_DEB = 200_000_000
+
+
+class PushIn(BaseModel):
+    source: str = Field(min_length=1, description="Theme source folder (theme.json) on the server")
+    select: str = Field(default="all", description="Fleet selector: which devices get it")
+    respring: bool = Field(default=False, description="Devices respring as soon as the new files are in place")
+    dry_run: bool = False
 
 
 class PairingIn(BaseModel):
@@ -124,8 +132,8 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         host = request.client.host if request.client else None
         if not is_allowed(host, settings.extra_allowed_cidrs):
             return JSONResponse({"detail": "home network only"}, status_code=403)
-        if legacy and request.url.path not in ("/v1/health", "/v1/checkin", "/v1/enroll") \
-                and not request.url.path.startswith("/repo/"):
+        if legacy and request.url.path not in ("/v1/health", "/v1/checkin", "/v1/enroll", "/v1/device/theme") \
+                and not request.url.path.startswith(("/repo/", "/assets/")):
             return JSONResponse({"detail": "not available on the legacy listener"}, status_code=404)
         return await call_next(request)
 
@@ -211,7 +219,52 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
                           charging=b.charging if b else None,
                           payload=data.model_dump(mode="json", exclude_none=True)))
             s.commit()
-            return {"ok": True, "device_id": dev.id, "server_time": now.isoformat()}
+            out = {"ok": True, "device_id": dev.id, "server_time": now.isoformat()}
+            t = themepush.for_device(settings, s, dev)
+            if t:   # the agent syncs when this differs from what it last applied
+                out.update({"theme_name": t[1]["name"], "theme_version": t[1]["version"], "theme_manifest": t[1]["manifest"]})
+            return out
+
+    def signed_device(s, request: Request, method: str, path: str, body: bytes) -> Device:
+        """JB1 verification for device requests other than check-in (same headers, replay protection)."""
+        h = request.headers
+        dev = s.get(Device, h.get("x-jailbird-device", "")) if h.get("x-jailbird-device") else None
+        if not dev or dev.revoked:
+            raise HTTPException(401, "unknown or revoked device")
+        nonce = h.get("x-jailbird-nonce", "")
+        try:
+            security.check_timestamp(h.get("x-jailbird-timestamp", ""), settings.clock_skew_seconds)
+            security.verify(security.device_secret(master, dev.id, dev.key_version), method, path,
+                            h.get("x-jailbird-timestamp", ""), nonce, body, h.get("x-jailbird-signature", ""))
+        except security.SignatureError as e:
+            raise HTTPException(401, str(e))
+        if s.get(Nonce, (dev.id, nonce.lower())):
+            raise HTTPException(409, "replayed request")
+        s.add(Nonce(device_id=dev.id, nonce=nonce.lower()))
+        return dev
+
+    @app.get("/v1/device/theme")
+    def device_theme(request: Request, format: str = Query(default="text", pattern="^(text|json)$")):
+        """This device's theme manifest (signed GET). 204 when no theme is assigned to it."""
+        from fastapi.responses import PlainTextResponse, Response
+        with session(settings) as s:
+            dev = signed_device(s, request, "GET", "/v1/device/theme", b"")
+            t = themepush.for_device(settings, s, dev)
+            s.commit()
+            if not t:
+                return Response(status_code=204)
+            return t[1] if format == "json" else PlainTextResponse(themepush.manifest_text(*t))
+
+    @app.get("/assets/{sha256}")
+    def asset(sha256: str):
+        """Theme files by content hash (not secret; integrity is the hash the signed manifest names)."""
+        import re as _re
+        if not _re.fullmatch(r"[0-9a-f]{64}", sha256):
+            raise HTTPException(404)
+        p = themepush.store(settings) / "blobs" / sha256
+        if not p.is_file():
+            raise HTTPException(404)
+        return FileResponse(p, media_type="application/octet-stream")
 
     # ---------------- enrollment with a pairing code (JBP1; both listeners) ----------------
     throttle = pairing.Throttle()
@@ -455,6 +508,33 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
     @app.post("/v1/admin/repo/rebuild")
     def repo_rebuild(actor: str = Depends(admin)):
         return _repo_call(repo.rebuild)
+
+    # ---------------- theme push (Phase 4) ----------------
+    @app.post("/v1/admin/themes/push")
+    def theme_push(body: PushIn, actor: str = Depends(admin)):
+        try:
+            out = themepush.push(settings, body.source, body.select, body.respring, body.dry_run)
+        except (themepush.PushError, BuildError) as e:
+            raise HTTPException(400, str(e))
+        if not body.dry_run:
+            with session(settings) as s:
+                audit(s, actor, "theme.push", out.get("theme_id"), selector=body.select, version=out.get("version"),
+                      respring=body.respring, targets=len(out["targets"]))
+                s.commit()
+        return out
+
+    @app.get("/v1/admin/themes/assignments")
+    def theme_assignments(actor: str = Depends(admin)):
+        return themepush.assignments(settings)
+
+    @app.post("/v1/admin/themes/assignments/{assignment_id}/remove")
+    def theme_unassign(assignment_id: str, actor: str = Depends(admin)):
+        if not themepush.unassign(settings, assignment_id):
+            raise HTTPException(404, "no active assignment with that id")
+        with session(settings) as s:
+            audit(s, actor, "theme.unassign", assignment_id)
+            s.commit()
+        return {"ok": True}
 
     @app.get("/v1/admin/audit")
     def audit_log(limit: int = Query(default=100, ge=1, le=5000), actor: str = Depends(admin)):

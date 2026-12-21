@@ -6,6 +6,9 @@
 #   ark enroll <server> <PAIRING-CODE> [name]   pair with the backend (code from `jailbird device pair`,
 #                                              the desktop app or the MCP tool fleet_register)
 #   ark checkin [-q]                           send a signed status report now (launchd runs this every 15 min)
+#   ark theme sync [-q] [--respring]           apply the theme the backend assigns to this device (only changed
+#                                              files; every file hash-checked); also runs after each check-in
+#                                              when the backend reports a new theme
 #   ark status                                 enrollment, transport, last result
 #   ark info                                   the facts this device reports (JSON)
 #   ark respring | ark safemode                restart SpringBoard (normally / into tweak safe mode)
@@ -15,7 +18,7 @@ set -u
 PREFIX="@PREFIX@"
 CONF_DIR="${ARK_CONF_DIR:-$PREFIX/etc/ark}"
 CONF="$CONF_DIR/ark.conf"
-VERSION="1.0.0"
+VERSION="1.1.0"
 PATH="$PREFIX/usr/local/bin:$PREFIX/usr/bin:$PREFIX/bin:$PREFIX/usr/sbin:$PREFIX/sbin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 export PATH
 
@@ -143,11 +146,67 @@ cmd_checkin() {
   if [ "$rc" = 0 ] && [ "$code_http" = 200 ]; then
     echo "$(date +%s) ok $url" > "$CONF_DIR/last"
     [ "$quiet" = -q ] || echo "checked in ($url)"
-    rm -rf "$tmp"; return 0
+    want=$(jget theme_manifest "$tmp/resp")
+    rm -rf "$tmp"
+    if [ -n "$want" ] && [ "$want" != "$(cat "$CONF_DIR/theme.manifest" 2>/dev/null)" ]; then
+      cmd_theme_sync "$quiet" || true
+    fi
+    return 0
   fi
   echo "$(date +%s) fail rc=$rc http=$code_http $url" > "$CONF_DIR/last"
   [ -f "$tmp/resp" ] && cat "$tmp/resp" >&2
   rm -rf "$tmp"; die "check-in failed (curl $rc, HTTP $code_http)"
+}
+
+signed_get() {   # signed_get <path> <outfile> -> prints HTTP status
+  id=$(conf_get DEVICE_ID); secret=$(conf_get SECRET); url=$(base_url)
+  ts=$(date +%s); nonce=$(hex_rand 16); bh=$(printf '' | sha256)
+  sig=$(hmac "$secret" "$(printf 'JB1\nGET\n%s\n%s\n%s\n%s' "$1" "$ts" "$nonce" "$bh")")
+  # shellcheck disable=SC2046
+  curl -s -o "$2" -w '%{http_code}' --max-time 60 $(curl_tls "$url") -H "X-Jailbird-Device: $id" \
+       -H "X-Jailbird-Timestamp: $ts" -H "X-Jailbird-Nonce: $nonce" -H "X-Jailbird-Signature: $sig" "$url$1"
+}
+
+cmd_theme_sync() {
+  quiet=""; force_respring=""
+  for a in "$@"; do case "$a" in -q) quiet=-q;; --respring) force_respring=1;; esac; done
+  [ -f "$CONF" ] || die "not enrolled: run 'ark enroll <server> <PAIRING-CODE>'"
+  need curl curl; need openssl openssl
+  tmp=$(mktemp -d 2>/dev/null || echo "/tmp/ark.$$"); mkdir -p "$tmp"; chmod 700 "$tmp"
+  st=$(signed_get /v1/device/theme "$tmp/manifest") || { rm -rf "$tmp"; die "can't reach the backend"; }
+  if [ "$st" = 204 ]; then [ "$quiet" = -q ] || echo "no theme assigned to this device"; rm -rf "$tmp"; return 0; fi
+  [ "$st" = 200 ] || { cat "$tmp/manifest" >&2; rm -rf "$tmp"; die "theme manifest refused (HTTP $st)"; }
+  m() { sed -n "s/^$1=//p" "$tmp/manifest" | head -n 1; }
+  name=$(m NAME); manifest=$(m MANIFEST); respring=$(m RESPRING)
+  case "$name" in ""|*/*|*..*) rm -rf "$tmp"; die "bad theme name in manifest";; esac
+  dir="${ARK_THEMES_DIR:-$PREFIX/Library/Themes}/$name.theme"
+  mkdir -p "$dir"
+  base=$(base_url); changed=0; failed=0
+  grep '^F ' "$tmp/manifest" | sed 's/^F //' > "$tmp/files"
+  while read -r sha size path; do
+    case "$path" in ""|/*|..|../*|*/../*|*/..) failed=$((failed+1)); continue;; esac
+    [ -f "$dir/$path" ] && [ "$(sha256 < "$dir/$path")" = "$sha" ] && continue
+    # shellcheck disable=SC2046
+    curl -s -f -o "$tmp/blob" --max-time 120 $(curl_tls "$base") "$base/assets/$sha" || { failed=$((failed+1)); continue; }
+    [ "$(sha256 < "$tmp/blob")" = "$sha" ] || { failed=$((failed+1)); continue; }
+    mkdir -p "$(dirname "$dir/$path")"
+    mv -f "$tmp/blob" "$dir/$path" && chmod 644 "$dir/$path"
+    changed=$((changed+1))
+  done < "$tmp/files"
+  # remove files the previous version of this theme had and this one doesn't
+  if [ -f "$CONF_DIR/theme.files" ] && [ "$(cat "$CONF_DIR/theme.name" 2>/dev/null)" = "$name" ]; then
+    cut -d' ' -f3- "$tmp/files" > "$tmp/new"
+    while read -r old; do
+      grep -qxF "$old" "$tmp/new" || { case "$old" in *..*|/*) ;; *) rm -f "$dir/$old"; changed=$((changed+1));; esac; }
+    done < "$CONF_DIR/theme.files"
+  fi
+  if [ "$failed" -gt 0 ]; then rm -rf "$tmp"; die "theme sync: $failed file(s) failed; nothing marked as applied"; fi
+  cut -d' ' -f3- "$tmp/files" > "$CONF_DIR/theme.files"
+  echo "$name" > "$CONF_DIR/theme.name"; echo "$manifest" > "$CONF_DIR/theme.manifest"
+  rm -rf "$tmp"
+  [ "$quiet" = -q ] || echo "theme $name: $changed file(s) changed"
+  if [ "$changed" -gt 0 ] && { [ "$respring" = 1 ] || [ -n "$force_respring" ]; }; then cmd_respring; fi
+  return 0
 }
 
 cmd_status() {
@@ -155,6 +214,7 @@ cmd_status() {
   if [ -f "$CONF" ]; then
     echo "device:    $(conf_get NAME) ($(conf_get DEVICE_ID))"; echo "backend:   $(base_url)"
     [ -f "$CONF_DIR/last" ] && echo "last:      $(cat "$CONF_DIR/last")"
+    [ -f "$CONF_DIR/theme.name" ] && echo "theme:     $(cat "$CONF_DIR/theme.name") ($(cut -c1-12 "$CONF_DIR/theme.manifest"))"
   else echo "not enrolled"; fi
 }
 
@@ -167,6 +227,7 @@ cmd_respring() {
 case "${1:-}" in
   enroll) shift; cmd_enroll "$@";;
   checkin) shift; cmd_checkin "${1:-}";;
+  theme) shift; [ "${1:-}" = sync ] || die "usage: ark theme sync [-q] [--respring]"; shift; cmd_theme_sync "$@";;
   status) cmd_status;;
   info) info_json; echo;;
   respring) cmd_respring;;

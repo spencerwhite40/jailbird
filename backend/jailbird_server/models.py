@@ -95,3 +95,16 @@ class PairingCode(SQLModel, table=True):
     expires_at: datetime
     used_at: Optional[datetime] = None
     device_id: Optional[str] = None
+
+
+class ThemeAssignment(SQLModel, table=True):
+    """Which theme a group of devices runs (Phase 4: pushed at runtime, no reinstall). The newest active
+    assignment whose selector matches a device wins; a device-specific selector (`name=...`) beats `all` when newer."""
+    id: str = Field(default_factory=new_id, primary_key=True)
+    selector: str = Field(default="all")
+    theme_id: str
+    name: str
+    version: str
+    respring: bool = False
+    active: bool = Field(default=True, index=True)
+    created_at: datetime = Field(default_factory=utcnow, index=True)

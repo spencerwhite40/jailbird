@@ -41,6 +41,7 @@ mcp = MCPServer(
         "accepts dry_run and is written to the audit log. Knowledge (no device needed): jb_plan (best jailbreak route "
         "for a device/iOS/host), knowledge_matrix, dev_platform (mandatory before building for a device), "
         "knowledge_recipes, knowledge_devplatform, knowledge_sources, vault_search, archive_status, host_profiles. "
+        "theme_push sends a theme to a fleet selector at runtime (no reinstall); theme_rollback withdraws it. "
         "Devices: fleet_register makes a pairing code for `ark enroll`; fleet_retire revokes a device."
     ),
 )
@@ -205,6 +206,31 @@ def theme_build(source: str, schemes: list[str] | None = None, publish: bool = F
     (IconBundles/, depends com.spark.snowboard). Same as repo_build on a theme.json folder."""
     return backend.post("/v1/admin/repo/build", json={"source": source, "schemes": schemes, "publish": publish,
                                                       "dry_run": dry_run, "kind": "theme"})
+
+
+@mcp.tool(annotations=CHANGE)
+def theme_push(source: str, select: str = "all", respring: bool = False, dry_run: bool = False) -> dict[str, Any]:
+    """Push a theme to devices at runtime, no reinstall (Phase 4). source: theme folder (theme.json) on the backend
+    machine. select: fleet selector for which devices get it ('all', 'os<10', 'name=ipad2'). The newest matching
+    assignment wins per device. Devices apply it at their next check-in (every 15 min) or `ark theme sync`:
+    only changed files are fetched, every file is hash-checked, files the theme dropped are removed.
+    respring: devices respring as soon as the files are in place (otherwise the change shows at the next respring).
+    The theme must have been enabled once in the device's engine (WinterBoard/Anemone/SnowBoard)."""
+    return backend.post("/v1/admin/themes/push", json={"source": source, "select": select, "respring": respring,
+                                                      "dry_run": dry_run})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def theme_assignments() -> list[dict[str, Any]]:
+    """Every theme push: selector, theme, version, respring, active or replaced, when."""
+    return backend.get("/v1/admin/themes/assignments")
+
+
+@mcp.tool(annotations=CHANGE)
+def theme_rollback(assignment_id: str) -> dict[str, Any]:
+    """Withdraw a theme push. Devices then follow the next-newest matching assignment (the previous theme)
+    at their next sync; devices with none left keep the files they have."""
+    return backend.post(f"/v1/admin/themes/assignments/{assignment_id}/remove")
 
 
 # ---------------- knowledge, dev, jb, vault, host (local repo data; no device needed) ----------------

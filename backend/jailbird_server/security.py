@@ -45,6 +45,7 @@ def device_secret(master_key: bytes, device_id: str, key_version: int) -> str:
     return hmac.new(master_key, f"device:{device_id}:{key_version}".encode(), hashlib.sha256).hexdigest()
 
 
+# PATH is the request path without the query string (e.g. /v1/device/theme, even when ?format=json is sent).
 def string_to_sign(method: str, path: str, timestamp: str, nonce: str, body: bytes) -> str:
     return "\n".join([SCHEME, method.upper(), path, timestamp, nonce, hashlib.sha256(body).hexdigest()])
 
