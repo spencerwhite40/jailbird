@@ -829,54 +829,54 @@
   "pc_path": "g3\\turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_legacymacosx.tar.gz",
   "bytes": 4742975,
   "sha384": "7f515b94cb1eee041c383e1a33b66c2ca4382432ace66eb50a1d50677ea2226b4147dd9f8f0fa10f0a5eeddea66eaa25",
-  "sha256": null,
+  "sha256": "ad3a5d1b6d02b0b0c955bd23e5d7965850d7ccfadef02788f1074f9b26cf21ed",
   "from": "https://sep.lol/files/releases/v1.3r3/7f515b94cb1eee041c383e1a33b66c2ca4382432ace66eb50a1d50677ea2226b4147dd9f8f0fa10f0a5eeddea66eaa25/turdus_m3rula_v1.3_1fc7203b_legacymacosx.tar.gz",
-  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+  "verify": "SHA-384 in publisher URL matches (re-downloaded 2026-12-21)"
  },
  {
   "asset": "g3__turdusmerula__v1.3r3__lol.sep.turdusmerula_v1.3_1fc7203b_iphoneos-arm.deb",
   "pc_path": "g3\\turdusmerula__v1.3r3__lol.sep.turdusmerula_v1.3_1fc7203b_iphoneos-arm.deb",
   "bytes": 2623538,
   "sha384": "d56095dcb7f8abdba5417a825c9b0831e8411fcf73139ee8dd5ceb4e78a3868161a41f791bd50ea766ad65c4fdc7cdb2",
-  "sha256": null,
+  "sha256": "5f8dfdde9bdafae58872df37280088d67fe7ed5ba4b41406a41fd1d5848c2cd6",
   "from": "https://sep.lol/files/releases/v1.3r3/d56095dcb7f8abdba5417a825c9b0831e8411fcf73139ee8dd5ceb4e78a3868161a41f791bd50ea766ad65c4fdc7cdb2/lol.sep.turdusmerula_v1.3_1fc7203b_iphoneos-arm.deb",
-  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+  "verify": "SHA-384 in publisher URL matches (re-downloaded 2026-12-21)"
  },
  {
   "asset": "g3__turdusmerula__v1.3r3__lol.sep.turdusmerula_v1.3_1fc7203b_iphoneos-arm64.deb",
   "pc_path": "g3\\turdusmerula__v1.3r3__lol.sep.turdusmerula_v1.3_1fc7203b_iphoneos-arm64.deb",
   "bytes": 2158416,
   "sha384": "3e29e0766731b6ad0aa33d101cfc07b97d6b28fc87cab6e4d4b634a03256db7d881907e8da768f431fcfa5bcfdab40d1",
-  "sha256": null,
+  "sha256": "884a30897413accb9655fed3c2e7832ef35feb31a72d93075a79852cbaa0938c",
   "from": "https://sep.lol/files/releases/v1.3r3/3e29e0766731b6ad0aa33d101cfc07b97d6b28fc87cab6e4d4b634a03256db7d881907e8da768f431fcfa5bcfdab40d1/lol.sep.turdusmerula_v1.3_1fc7203b_iphoneos-arm64.deb",
-  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+  "verify": "SHA-384 in publisher URL matches (re-downloaded 2026-12-21)"
  },
  {
   "asset": "g3__turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_linux-amd64.tar.gz",
   "pc_path": "g3\\turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_linux-amd64.tar.gz",
   "bytes": 5761640,
   "sha384": "92e743ea87b3286aad9f24699ef6344f5eb12c9200a55733d4ad174563bc406182f499a8bb8950623d382fdfad504543",
-  "sha256": null,
+  "sha256": "e3f760caf4d4abdc94179cc46397c79b0cf92f6ee1790cdbf1433615adc3b8da",
   "from": "https://sep.lol/files/releases/v1.3r3/92e743ea87b3286aad9f24699ef6344f5eb12c9200a55733d4ad174563bc406182f499a8bb8950623d382fdfad504543/turdus_m3rula_v1.3_1fc7203b_linux-amd64.tar.gz",
-  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+  "verify": "SHA-384 in publisher URL matches (re-downloaded 2026-12-21)"
  },
  {
   "asset": "g3__turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_linux-arm64.tar.gz",
   "pc_path": "g3\\turdusmerula__v1.3r3__turdus_m3rula_v1.3_1fc7203b_linux-arm64.tar.gz",
   "bytes": 6351000,
   "sha384": "22e2a9ebd15824fe0a78db10d47483659b8869ce67add372d2788fe7192370d8841e444803ff744296c3c24b4b361bd2",
-  "sha256": null,
+  "sha256": "743ce6e251280654d67010161061316b577bb46108cdf4de791f5550e057c6cc",
   "from": "https://sep.lol/files/releases/v1.3r3/22e2a9ebd15824fe0a78db10d47483659b8869ce67add372d2788fe7192370d8841e444803ff744296c3c24b4b361bd2/turdus_m3rula_v1.3_1fc7203b_linux-arm64.tar.gz",
-  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+  "verify": "SHA-384 in publisher URL matches (re-downloaded 2026-12-21)"
  },
  {
   "asset": "g3__turdusmerula__v1.3r3__resource.tar.zst",
   "pc_path": "g3\\turdusmerula__v1.3r3__resource.tar.zst",
   "bytes": 483071,
   "sha384": "735c0d45a6ceb9f51c160f165c641c39ecbef4374fe0532daae1bdecd666389207918f2f839ada8b340e16a92fec2643",
-  "sha256": null,
+  "sha256": "f057d6063f195a0b6819fab50f8671505686f7f4533bc353c5a5e048cd379cae",
   "from": "https://sep.lol/files/resources/resourcesV3/735c0d45a6ceb9f51c160f165c641c39ecbef4374fe0532daae1bdecd666389207918f2f839ada8b340e16a92fec2643/resource.tar.zst",
-  "verify": "publisher SHA-384 (in the download URL) matched in-browser; sha256 to compute on the PC"
+  "verify": "SHA-384 in publisher URL matches (re-downloaded 2026-12-21)"
  },
  {
   "asset": "deps__apple__itunes__12.3__iTunesSetup.exe",
@@ -2773,5 +2773,13 @@
   "sha256": "0299d09048053a5dfa320bf9414ad7ef7b12ff0e3f97edfa6addd22119cadb84",
   "from": "mega:TheLegacyArchives (k4FAXCIB)",
   "verify": "zip integrity test passed on the laptop 2026-12-21; no published checksum"
+ },
+ {
+  "asset": "g3__procursus-repo-indexes-bootstraps-2026-12-21.zip",
+  "pc_path": "g3\\procursus-repo-indexes-bootstraps-2026-12-21.zip",
+  "bytes": 1564223833,
+  "sha256": "c6893a632efbaf1fe1253836f50c6ff6ade41e67301457af31e6d46e616e56f3",
+  "from": "https://apt.procurs.us/ (every file outside /pool/: dists indexes for 1800/1900/2000/3000/appletvos/big_sur/iphoneos, bootstraps, binpacks, configs, Toolchain12_5.tzst), snapshot 2026-12-21",
+  "verify": "store-only zip with procursus/MANIFEST.sha256 of all 497 files; testzip clean and every manifest hash re-checked on the laptop"
  }
 ]
