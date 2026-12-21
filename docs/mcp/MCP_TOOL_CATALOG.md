@@ -75,7 +75,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `diag.chip` | CPID, BDID, ECID, bootrom version, checkm8 eligibility (works in DFU on dead devices) | read |
 | `diag.sensors` | All sensors, thermals, CPU/memory load (jailbroken) | read |
 | `diag.stress` | CPU/GPU/battery/storage stress tests with live readings (jailbroken) | change |
-| `diag.compare` | Diff two snapshots or a device against its own history | read |
+| `diag.compare` | **Built** (`diag_compare`: first vs latest reading in a window, health loss per 30 days, temperature range, iOS change). | read |
 
 ### `jb` — jailbreak planning and execution
 | Tool | What it does | Risk |

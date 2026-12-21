@@ -575,6 +575,33 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         with session(settings) as s:
             return alerts.evaluate(s, settings.alerts)
 
+    @app.get("/v1/admin/devices/{device_id}/compare")
+    def diag_compare(device_id: str, days: int = Query(default=90, ge=1, le=3650), actor: str = Depends(admin)):
+        """A device against its own history: first vs latest reading in the window, with the change per field."""
+        from datetime import timedelta
+        with session(settings) as s:
+            d = _get(s, device_id)
+            rows = s.exec(select(CheckIn).where(CheckIn.device_id == d.id,
+                                                CheckIn.received_at >= utcnow() - timedelta(days=days))
+                          .order_by(CheckIn.received_at)).all()
+            if len(rows) < 2:
+                return {"device_id": d.id, "name": d.name, "readings": len(rows), "note": "need two readings in the window"}
+            first, last = rows[0], rows[-1]
+            fields = ("battery_health", "battery_cycles", "battery_temperature_c", "os_version", "os_build")
+            out = {f: {"was": getattr(first, f), "now": getattr(last, f)} for f in fields}
+            for f in ("battery_health", "battery_cycles", "battery_temperature_c"):
+                a, b = out[f]["was"], out[f]["now"]
+                out[f]["change"] = round(b - a, 2) if a is not None and b is not None else None
+            span = (last.received_at - first.received_at).total_seconds() / 86400
+            h = out["battery_health"]
+            if h["change"] is not None and span >= 1:
+                out["battery_health"]["per_30_days"] = round(h["change"] / span * 30, 2)
+            temps = [r.battery_temperature_c for r in rows if r.battery_temperature_c is not None]
+            return {"device_id": d.id, "name": d.name, "readings": len(rows), "from": first.received_at.isoformat(),
+                    "to": last.received_at.isoformat(), "days": round(span, 1), "fields": out,
+                    "temperature_c": {"min": min(temps), "max": max(temps)} if temps else None,
+                    "ios_changed": first.os_build != last.os_build}
+
     @app.post("/v1/admin/usb-reading")
     def usb_reading(body: CheckInIn, actor: str = Depends(admin)):
         """A USB read (identity, battery, diagnostics) from the machine the device is plugged into. Stored as a

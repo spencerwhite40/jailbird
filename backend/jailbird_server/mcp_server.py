@@ -392,6 +392,13 @@ def archive_jobs() -> list[dict[str, Any]]:
 
 
 @mcp.tool(annotations=READ_ONLY)
+def diag_compare(device: str, days: int = 90) -> dict[str, Any]:
+    """A device against its own history over the last `days`: battery health, cycles and temperature then vs now
+    (with health loss per 30 days), temperature range, and whether iOS changed. Spots a battery wearing fast."""
+    return backend.get(f"/v1/admin/devices/{device}/compare", days=days)
+
+
+@mcp.tool(annotations=READ_ONLY)
 def fleet_alerts() -> dict[str, Any]:
     """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery
     worn below the health threshold, held on charge at full for days (always-plugged nodes: swelling risk),

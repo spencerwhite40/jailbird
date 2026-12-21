@@ -92,3 +92,22 @@ def test_api_and_mcp_tool(settings):
     from jailbird_server import mcp_server
     tools = {t.name: t for t in asyncio.run(mcp_server.mcp.list_tools())}
     assert tools["fleet_alerts"].annotations.read_only_hint
+
+
+def test_diag_compare(settings):
+    ensure_certs(settings)
+    c = TestClient(create_app(settings, "https"), client=("192.168.1.20", 50000))
+    tok = _new_token(settings, "t")
+    h = {"Authorization": f"Bearer {tok}"}
+    now = utcnow()
+    with session(settings) as s:
+        d = _dev(s, "aging", last_seen=now)
+        s.add(CheckIn(device_id=d.id, received_at=now - timedelta(days=60), transport="https", battery_health=92,
+                      battery_cycles=300, battery_temperature_c=29, os_build="19H370"))
+        s.add(CheckIn(device_id=d.id, received_at=now, transport="https", battery_health=88, battery_cycles=360,
+                      battery_temperature_c=34, os_build="19H370"))
+        s.commit()
+    r = c.get("/v1/admin/devices/aging/compare", headers=h).json()
+    assert r["fields"]["battery_health"]["change"] == -4 and r["fields"]["battery_health"]["per_30_days"] == -2.0
+    assert r["fields"]["battery_cycles"]["change"] == 60 and r["temperature_c"] == {"min": 29, "max": 34}
+    assert r["ios_changed"] is False
