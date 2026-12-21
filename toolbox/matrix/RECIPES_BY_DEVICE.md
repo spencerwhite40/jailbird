@@ -1,0 +1,1143 @@
+# Jailbreak recipes by device (release builds)
+
+Generated from AppleDB @ 034f0e54f8b6a7da2a4a9b8437722ce8692fbc84 2026-12-20. Ranking: untethered > semi-untethered > semi-tethered > tethered.
+Each line is a run of consecutive iOS versions that share the same best recipe. Full detail and alternatives: `jailbreak_matrix.json`.
+
+
+## iPad
+
+**iPad** (iPad1,1, A4)
+- 3.2 - 3.2.1: JailbreakMe 2.0 (untethered)
+- 3.2.2 - 4.2.1: greenpois0n (untethered)
+- 4.3 - 4.3.2: JailbreakMe 3.0 (untethered)
+- 4.3.3 - 5.1.1: Aquila (untethered)
+
+**iPad mini (5th generation) Wi-Fi** (iPad11,1, A12)
+- 12.2 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad mini (5th generation) Wi-Fi + Cellular** (iPad11,2, A12)
+- 12.2 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad Air (3rd generation) Wi-Fi** (iPad11,3, A12)
+- 12.2 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad Air (3rd generation) Wi-Fi + Cellular** (iPad11,4, A12)
+- 12.2 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad (8th generation) Wi-Fi** (iPad11,6, A12)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.9: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad (8th generation) Wi-Fi + Cellular** (iPad11,7, A12)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.9: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad (9th generation) Wi-Fi** (iPad12,1, A13)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 27.3: no public jailbreak
+
+**iPad (9th generation) Wi-Fi + Cellular** (iPad12,2, A13)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 27.3: no public jailbreak
+
+**iPad Air (4th generation) Wi-Fi** (iPad13,1, A14)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular** (iPad13,10, M1)
+- 14.5 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular (1 or 2 TB)** (iPad13,11, M1)
+- 14.5 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Air (5th generation) Wi-Fi** (iPad13,16, M1)
+- 15.4 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Air (5th generation) Wi-Fi + Cellular** (iPad13,17, M1)
+- 15.4 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad (10th generation) Wi-Fi** (iPad13,18, A14)
+- 16.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad (10th generation) Wi-Fi + Cellular** (iPad13,19, A14)
+- 16.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Air (4th generation) Wi-Fi + Cellular** (iPad13,2, A14)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 11-inch (3rd generation) Wi-Fi** (iPad13,4, M1)
+- 14.5 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 11-inch (3rd generation) Wi-Fi (1 or 2 TB)** (iPad13,5, M1)
+- 14.5 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular** (iPad13,6, M1)
+- 14.5 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular (1 or 2 TB)** (iPad13,7, M1)
+- 14.5 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 12.9-inch (5th generation) Wi-Fi** (iPad13,8, M1)
+- 14.5 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 12.9-inch (5th generation) Wi-Fi (1 or 2 TB)** (iPad13,9, M1)
+- 14.5 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad mini (6th generation) Wi-Fi** (iPad14,1, A15)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Air 13-inch (M2) Wi-Fi** (iPad14,10, M2)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Air 13-inch (M2) Wi-Fi + Cellular** (iPad14,11, M2)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad mini (6th generation) Wi-Fi + Cellular** (iPad14,2, A15)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 11-inch (4th generation) Wi-Fi** (iPad14,3, M2)
+- 16.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 11-inch (4th generation) Wi-Fi + Cellular** (iPad14,4, M2)
+- 16.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 12.9-inch (6th generation) Wi-Fi** (iPad14,5, M2)
+- 16.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 12.9-inch (6th generation) Wi-Fi + Cellular** (iPad14,6, M2)
+- 16.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Air 11-inch (M2) Wi-Fi** (iPad14,8, M2)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Air 11-inch (M2) Wi-Fi + Cellular** (iPad14,9, M2)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Air 11-inch (M3) Wi-Fi** (iPad15,3, M3)
+- 18.3 - 27.3: no public jailbreak
+
+**iPad Air 11-inch (M3) Wi-Fi + Cellular** (iPad15,4, M3)
+- 18.3 - 27.3: no public jailbreak
+
+**iPad Air 13-inch (M3) Wi-Fi** (iPad15,5, M3)
+- 18.3 - 27.3: no public jailbreak
+
+**iPad Air 13-inch (M3) Wi-Fi + Cellular** (iPad15,6, M3)
+- 18.3 - 27.3: no public jailbreak
+
+**iPad (A16) Wi-Fi** (iPad15,7, A16)
+- 18.3 - 27.3: no public jailbreak
+
+**iPad (A16) Wi-Fi + Cellular** (iPad15,8, A16)
+- 18.3 - 27.3: no public jailbreak
+
+**iPad mini (A17 Pro) Wi-Fi** (iPad16,1, A17 Pro)
+- 18.0 - 27.3: no public jailbreak
+
+**iPad Air 13-inch (M4) Wi-Fi** (iPad16,10, M4)
+- 26.3 - 27.3: no public jailbreak
+
+**iPad Air 13-inch (M4) Wi-Fi + Cellular** (iPad16,11, M4)
+- 26.3 - 27.3: no public jailbreak
+
+**iPad mini (A17 Pro) Wi-Fi + Cellular** (iPad16,2, A17 Pro)
+- 18.0 - 27.3: no public jailbreak
+
+**iPad Pro 11-inch (M4) Wi-Fi** (iPad16,3, M4)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 11-inch (M4) Wi-Fi + Cellular** (iPad16,4, M4)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 13-inch (M4) Wi-Fi** (iPad16,5, M4)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Pro 13-inch (M4) Wi-Fi + Cellular** (iPad16,6, M4)
+- 17.4 - 27.3: no public jailbreak
+
+**iPad Air 11-inch (M4) Wi-Fi** (iPad16,8, M4)
+- 26.3 - 27.3: no public jailbreak
+
+**iPad Air 11-inch (M4) Wi-Fi + Cellular** (iPad16,9, M4)
+- 26.3 - 27.3: no public jailbreak
+
+**iPad Pro 11-inch Wi-Fi (M5)** (iPad17,1, M5)
+- 26.0 - 27.3: no public jailbreak
+
+**iPad Pro 11-inch Wi-Fi + Cellular (M5)** (iPad17,2, M5)
+- 26.0 - 27.3: no public jailbreak
+
+**iPad Pro 13-inch Wi-Fi (M5)** (iPad17,3, M5)
+- 26.0 - 27.3: no public jailbreak
+
+**iPad Pro 13-inch Wi-Fi + Cellular (M5)** (iPad17,4, M5)
+- 26.0 - 27.3: no public jailbreak
+
+**iPad mini (A20 Pro) Wi-Fi** (iPad19,1, A20 Pro)
+- 27.0 - 27.3: no public jailbreak
+
+**iPad mini (A20 Pro) Wi-Fi + Cellular** (iPad19,2, A20 Pro)
+- 27.0 - 27.3: no public jailbreak
+
+**iPad 2 Wi-Fi** (iPad2,1, A5)
+- 4.3 - 4.3.2: Aquila (untethered)
+- 4.3.3: JailbreakMe 3.0 (untethered)
+- 4.3.4 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+
+**iPad 2 Wi-Fi + 3G (GSM)** (iPad2,2, A5)
+- 4.3 - 4.3.2: Aquila (untethered)
+- 4.3.3: JailbreakMe 3.0 (untethered)
+- 4.3.4 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+
+**iPad 2 Wi-Fi + 3G (CDMA)** (iPad2,3, A5)
+- 4.3 - 4.3.2: Aquila (untethered)
+- 4.3.3: JailbreakMe 3.0 (untethered)
+- 4.3.4 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5 - 9.3.6: Carbon (semi-untethered)
+
+**iPad 2 Wi-Fi (Mid 2012)** (iPad2,4, A5)
+- 5.1 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+
+**iPad mini Wi-Fi** (iPad2,5, A5)
+- 6.0 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+
+**iPad mini Wi-Fi + Cellular** (iPad2,6, A5)
+- 6.0.1 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5 - 9.3.6: Carbon (semi-untethered)
+
+**iPad mini Wi-Fi + Cellular (MM)** (iPad2,7, A5)
+- 6.0.1 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5 - 9.3.6: Carbon (semi-untethered)
+
+**iPad (3rd generation) Wi-Fi** (iPad3,1, A5X)
+- 5.1 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+
+**iPad (3rd generation) Wi-Fi + Cellular (VZ)** (iPad3,2, A5X)
+- 5.1 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5 - 9.3.6: Carbon (semi-untethered)
+
+**iPad (3rd generation) Wi-Fi + Cellular** (iPad3,3, A5X)
+- 5.1 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5 - 9.3.6: Carbon (semi-untethered)
+
+**iPad (4th generation) Wi-Fi** (iPad3,4, A6X)
+- 6.0 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+- 10.0 - 10.3.4: Socket (untethered)
+
+**iPad (4th generation) Wi-Fi + Cellular** (iPad3,5, A6X)
+- 6.0.1 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+- 10.0 - 10.3.4: Socket (untethered)
+
+**iPad (4th generation) Wi-Fi + Cellular (MM)** (iPad3,6, A6X)
+- 6.0.1 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+- 10.0 - 10.3.4: Socket (untethered)
+
+**iPad Air Wi-Fi** (iPad4,1, A7)
+- 7.0.3 - 7.0.6: evasi0n7 (untethered)
+- 7.1 - 7.1.2: Pangu (untethered)
+- 8.0 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPad Air Wi-Fi + Cellular** (iPad4,2, A7)
+- 7.0.3 - 7.0.6: evasi0n7 (untethered)
+- 7.1 - 7.1.2: Pangu (untethered)
+- 8.0 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPad Air Wi-Fi + Cellular (TD-LTE)** (iPad4,3, A7)
+- 7.1 - 7.1.2: Pangu (untethered)
+- 8.0 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPad mini 2 Wi-Fi** (iPad4,4, A7)
+- 7.0.3 - 7.0.6: evasi0n7 (untethered)
+- 7.1 - 7.1.2: Pangu (untethered)
+- 8.0 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPad mini 2 Wi-Fi + Cellular** (iPad4,5, A7)
+- 7.0.3 - 7.0.6: evasi0n7 (untethered)
+- 7.1 - 7.1.2: Pangu (untethered)
+- 8.0 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPad mini 2 Wi-Fi + Cellular (TD-LTE)** (iPad4,6, A7)
+- 7.1 - 7.1.2: Pangu (untethered)
+- 8.0 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPad mini 3 Wi-Fi** (iPad4,7, A7)
+- 8.0.2 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPad mini 3 Wi-Fi + Cellular** (iPad4,8, A7)
+- 8.1 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPad mini 3 Wi-Fi + Cellular (TD-LTE)** (iPad4,9, A7)
+- 8.1 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPad mini 4 Wi-Fi** (iPad5,1, A8)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 15.8.8: Dopamine (semi-untethered)
+
+**iPad mini 4 Wi-Fi + Cellular** (iPad5,2, A8)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 15.8.8: Dopamine (semi-untethered)
+
+**iPad Air 2 Wi-Fi** (iPad5,3, A8X)
+- 8.1 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 15.8.8: Dopamine (semi-untethered)
+
+**iPad Air 2 Wi-Fi + Cellular** (iPad5,4, A8X)
+- 8.1 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 15.8.8: Dopamine (semi-untethered)
+
+**iPad (5th generation) Wi-Fi** (iPad6,11, A9)
+- 10.3 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 16.7.16: Dopamine (semi-untethered)
+
+**iPad (5th generation) Wi-Fi + Cellular** (iPad6,12, A9)
+- 10.3 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 16.7.16: Dopamine (semi-untethered)
+
+**iPad Pro (9.7-inch) Wi-Fi** (iPad6,3, A9X)
+- 9.3 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 16.7.16: Dopamine (semi-untethered)
+
+**iPad Pro (9.7-inch) Wi-Fi + Cellular** (iPad6,4, A9X)
+- 9.3 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 16.7.16: Dopamine (semi-untethered)
+
+**iPad Pro (12.9-inch) (1st generation) Wi-Fi** (iPad6,7, A9X)
+- 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 16.7.16: Dopamine (semi-untethered)
+
+**iPad Pro (12.9-inch) (1st generation) Wi-Fi + Cellular** (iPad6,8, A9X)
+- 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 16.7.16: Dopamine (semi-untethered)
+
+**iPad Pro (12.9-inch) (2nd generation) Wi-Fi** (iPad7,1, A10X)
+- 10.3 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.7.11: Dopamine (semi-untethered)
+
+**iPad (7th generation) Wi-Fi** (iPad7,11, A10)
+- 13.1 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.12: palera1n (semi-tethered)
+
+**iPad (7th generation) Wi-Fi + Cellular** (iPad7,12, A10)
+- 13.1 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.12: palera1n (semi-tethered)
+
+**iPad Pro (12.9-inch) (2nd generation) Wi-Fi + Cellular** (iPad7,2, A10X)
+- 10.3 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.7.11: Dopamine (semi-untethered)
+
+**iPad Pro (10.5-inch) Wi-Fi** (iPad7,3, A10X)
+- 10.3 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.7.11: Dopamine (semi-untethered)
+
+**iPad Pro (10.5-inch) Wi-Fi + Cellular** (iPad7,4, A10X)
+- 10.3 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.7.11: Dopamine (semi-untethered)
+
+**iPad (6th generation) Wi-Fi** (iPad7,5, A10)
+- 11.3 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.7.11: Dopamine (semi-untethered)
+
+**iPad (6th generation) Wi-Fi + Cellular** (iPad7,6, A10)
+- 11.3 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.7.11: Dopamine (semi-untethered)
+
+**iPad Pro 11-inch (1st generation) Wi-Fi** (iPad8,1, A12X)
+- 12.1 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad Pro 11-inch (2nd generation) Wi-Fi + Cellular** (iPad8,10, A12Z)
+- 13.4 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 27.3: no public jailbreak
+
+**iPad Pro 12.9-inch (4th generation) Wi-Fi** (iPad8,11, A12Z)
+- 13.4 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 27.3: no public jailbreak
+
+**iPad Pro 12.9-inch (4th generation) Wi-Fi + Cellular** (iPad8,12, A12Z)
+- 13.4 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 27.3: no public jailbreak
+
+**iPad Pro 11-inch (1st generation) Wi-Fi (1TB)** (iPad8,2, A12X)
+- 12.1 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad Pro 11-inch (1st generation) Wi-Fi + Cellular** (iPad8,3, A12X)
+- 12.1 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad Pro 11-inch (1st generation) Wi-Fi + Cellular (1TB)** (iPad8,4, A12X)
+- 12.1 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad Pro 12.9-inch (3rd generation) Wi-Fi** (iPad8,5, A12X)
+- 12.1 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad Pro 12.9-inch (3rd generation) Wi-Fi (1TB)** (iPad8,6, A12X)
+- 12.1 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad Pro 12.9-inch (3rd generation) Wi-Fi + Cellular** (iPad8,7, A12X)
+- 12.1 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad Pro 12.9-inch (3rd generation) Wi-Fi + Cellular (1TB)** (iPad8,8, A12X)
+- 12.1 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 26.7.4: no public jailbreak
+
+**iPad Pro 11-inch (2nd generation) Wi-Fi** (iPad8,9, A12Z)
+- 13.4 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 27.3: no public jailbreak
+
+
+## iPhone
+
+**iPhone** (iPhone1,1, Samsung S5L8900)
+- 1.0 - 1.1.3: Antares (untethered)
+- 1.1.3: no public jailbreak
+- 1.1.4: Antares (untethered)
+- 2.0: PwnageTool (untethered)
+- 2.0: no public jailbreak
+- 2.0.1 - 2.2.1: PwnageTool (untethered)
+- 3.0 - 3.1: redsn0w (untethered)
+- 3.1.2 - 3.1.3: JailbreakMe 2.0 (untethered)
+
+**iPhone 3G** (iPhone1,2, Samsung S5L8900)
+- 2.0: no public jailbreak
+- 2.0 - 2.2.1: PwnageTool (untethered)
+- 3.0 - 3.1: redsn0w (untethered)
+- 3.1.2 - 3.1.3: JailbreakMe 2.0 (untethered)
+- 4.0 - 4.2.1: redsn0w (untethered)
+
+**iPhone 8 (CDMA)** (iPhone10,1, A11)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 16.7.16: Dopamine (semi-untethered)
+
+**iPhone 8 Plus (CDMA)** (iPhone10,2, A11)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 16.7.16: Dopamine (semi-untethered)
+
+**iPhone X (CDMA)** (iPhone10,3, A11)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 16.7.16: Dopamine (semi-untethered)
+
+**iPhone 8 (GSM)** (iPhone10,4, A11)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 16.7.16: Dopamine (semi-untethered)
+
+**iPhone 8 Plus (GSM)** (iPhone10,5, A11)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 16.7.16: Dopamine (semi-untethered)
+
+**iPhone X (GSM)** (iPhone10,6, A11)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 16.7.16: Dopamine (semi-untethered)
+
+**iPhone XS** (iPhone11,2, A12)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.12: no public jailbreak
+
+**iPhone XS Max (China mainland)** (iPhone11,4, A12)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.12: no public jailbreak
+
+**iPhone XS Max** (iPhone11,6, A12)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.12: no public jailbreak
+
+**iPhone XR** (iPhone11,8, A12)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.12: no public jailbreak
+
+**iPhone 11** (iPhone12,1, A13)
+- 13.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 27.3: no public jailbreak
+
+**iPhone 11 Pro** (iPhone12,3, A13)
+- 13.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 27.3: no public jailbreak
+
+**iPhone 11 Pro Max** (iPhone12,5, A13)
+- 13.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 27.3: no public jailbreak
+
+**iPhone SE (2nd generation)** (iPhone12,8, A13)
+- 13.4 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.2: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 18.7.1: Dopamine (semi-untethered)
+- 18.7.2 - 18.7.8: no public jailbreak
+- 26.0 - 26.0.1: Dopamine (semi-untethered)
+- 26.1 - 27.3: no public jailbreak
+
+**iPhone 12 mini** (iPhone13,1, A14)
+- 14.1 - 14.2.1: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 12** (iPhone13,2, A14)
+- 14.1 - 14.2.1: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 12 Pro** (iPhone13,3, A14)
+- 14.1 - 14.2.1: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 12 Pro Max** (iPhone13,4, A14)
+- 14.1 - 14.2.1: Taurine (semi-untethered)
+- 14.3 - 14.5.1: Fugu14 (untethered)
+- 14.6 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 13 Pro** (iPhone14,2, A15)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 13 Pro Max** (iPhone14,3, A15)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 13 mini** (iPhone14,4, A15)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 13** (iPhone14,5, A15)
+- 15.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone SE (3rd generation)** (iPhone14,6, A15)
+- 15.4 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 14** (iPhone14,7, A15)
+- 16.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 14 Plus** (iPhone14,8, A15)
+- 16.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 14 Pro** (iPhone15,2, A16)
+- 16.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 14 Pro Max** (iPhone15,3, A16)
+- 16.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 15** (iPhone15,4, A16)
+- 17.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 15 Plus** (iPhone15,5, A16)
+- 17.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 15 Pro** (iPhone16,1, A17 Pro)
+- 17.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 15 Pro Max** (iPhone16,2, A17 Pro)
+- 17.0 - 17.3.1: Dopamine (semi-untethered)
+- 17.4 - 27.3: no public jailbreak
+
+**iPhone 16 Pro** (iPhone17,1, A18 Pro)
+- 18.0 - 27.3: no public jailbreak
+
+**iPhone 16 Pro Max** (iPhone17,2, A18 Pro)
+- 18.0 - 27.3: no public jailbreak
+
+**iPhone 16** (iPhone17,3, A18)
+- 18.0 - 27.3: no public jailbreak
+
+**iPhone 16 Plus** (iPhone17,4, A18)
+- 18.0 - 27.3: no public jailbreak
+
+**iPhone 16e** (iPhone17,5, A18)
+- 18.3 - 27.3: no public jailbreak
+
+**iPhone 17 Pro** (iPhone18,1, A19 Pro)
+- 26.0 - 27.3: no public jailbreak
+
+**iPhone 17 Pro Max** (iPhone18,2, A19 Pro)
+- 26.0 - 27.3: no public jailbreak
+
+**iPhone 17** (iPhone18,3, A19)
+- 26.0 - 27.3: no public jailbreak
+
+**iPhone Air** (iPhone18,4, A19 Pro)
+- 26.0 - 27.3: no public jailbreak
+
+**iPhone 17e** (iPhone18,5, A19)
+- 26.3 - 27.3: no public jailbreak
+
+**iPhone 18 Pro** (iPhone19,2, A20 Pro)
+- 27.0 - 27.3: no public jailbreak
+
+**iPhone 18 Pro Max (US)** (iPhone19,3, A20 Pro)
+- 27.0 - 27.3: no public jailbreak
+
+**iPhone Duo** (iPhone19,4, A20 Pro)
+- 27.1 - 27.3: no public jailbreak
+
+**iPhone 18 Pro Max (Global)** (iPhone19,7, A20 Pro)
+- 27.0 - 27.3: no public jailbreak
+
+**iPhone 3GS** (iPhone2,1, Samsung S5L8920)
+- 3.0 - 3.1: redsn0w (untethered)
+- 3.1.2 - 3.1.3: JailbreakMe 2.0 (untethered)
+- 4.0 - 4.0.2: limera1n (untethered)
+- 4.1 - 4.2.1: greenpois0n (untethered)
+- 4.3 - 4.3.3: JailbreakMe 3.0 (untethered)
+- 4.3.4 - 6.1.6: Aquila (untethered)
+
+**iPhone 4 (GSM)** (iPhone3,1, A4)
+- 4.0 - 4.0.2: limera1n (untethered)
+- 4.1 - 4.2.1: greenpois0n (untethered)
+- 4.3 - 4.3.3: JailbreakMe 3.0 (untethered)
+- 4.3.4 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+
+**iPhone 4 (GSM, 2012)** (iPhone3,2, A4)
+- 6.0 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+
+**iPhone 4 (CDMA)** (iPhone3,3, A4)
+- 4.2.5: Legacy iOS Kit (untethered)
+- 4.2.6 - 4.2.8: JailbreakMe 3.0 (untethered)
+- 4.2.9 - 4.2.10: redsn0w (untethered)
+- 5.0 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+
+**iPhone 4S** (iPhone4,1, A5)
+- 5.0 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5 - 9.3.6: Carbon (semi-untethered)
+
+**iPhone 5 (GSM)** (iPhone5,1, A6)
+- 6.0 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+- 10.0 - 10.3.4: Socket (untethered)
+
+**iPhone 5 (CDMA)** (iPhone5,2, A6)
+- 6.0 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+- 10.0 - 10.3.4: Socket (untethered)
+
+**iPhone 5c (GSM)** (iPhone5,3, A6)
+- 7.0 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+- 10.0 - 10.3.4: Socket (untethered)
+
+**iPhone 5c (CDMA)** (iPhone5,4, A6)
+- 7.0 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+- 10.0 - 10.3.4: Socket (untethered)
+
+**iPhone 5s (GSM)** (iPhone6,1, A7)
+- 7.0 - 7.0.6: evasi0n7 (untethered)
+- 7.1 - 7.1.2: Pangu (untethered)
+- 8.0 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPhone 5s (CDMA)** (iPhone6,2, A7)
+- 7.0 - 7.0.6: evasi0n7 (untethered)
+- 7.1 - 7.1.2: Pangu (untethered)
+- 8.0 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPhone 6 Plus** (iPhone7,1, A8)
+- 8.0 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPhone 6** (iPhone7,2, A8)
+- 8.0 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPhone 6s** (iPhone8,1, A9)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 15.8.8: Dopamine (semi-untethered)
+
+**iPhone 6s Plus** (iPhone8,2, A9)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 15.8.8: Dopamine (semi-untethered)
+
+**iPhone SE (1st generation)** (iPhone8,4, A9)
+- 9.3 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 15.8.8: Dopamine (semi-untethered)
+
+**iPhone 7 (CDMA)** (iPhone9,1, A10)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 15.8.8: Dopamine (semi-untethered)
+
+**iPhone 7 Plus (CDMA)** (iPhone9,2, A10)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 15.8.8: Dopamine (semi-untethered)
+
+**iPhone 7 (GSM)** (iPhone9,3, A10)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 15.8.8: Dopamine (semi-untethered)
+
+**iPhone 7 Plus (GSM)** (iPhone9,4, A10)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 15.8.8: Dopamine (semi-untethered)
+
+
+## iPod touch
+
+**iPod touch (1st generation)** (iPod1,1, Samsung S5L8900)
+- 1.1 - 1.1.3: Antares (untethered)
+- 1.1.3: no public jailbreak
+- 1.1.4 - 1.1.5: Antares (untethered)
+- 2.0: PwnageTool (untethered)
+- 2.0: no public jailbreak
+- 2.0.1 - 2.2.1: PwnageTool (untethered)
+- 3.0 - 3.1.1: redsn0w (untethered)
+- 3.1.2 - 3.1.3: JailbreakMe 2.0 (untethered)
+
+**iPod touch (2nd generation)** (iPod2,1, Samsung S5L8720)
+- 2.1.1: no public jailbreak
+- 2.2 - 3.1.1: redsn0w (untethered)
+- 3.1.2 - 3.1.3: JailbreakMe 2.0 (untethered)
+- 4.0 - 4.0.2: redsn0w (untethered)
+- 4.1 - 4.2.1: greenpois0n (untethered)
+
+**iPod touch (3rd generation)** (iPod3,1, Samsung S5L8922)
+- 3.1.1: redsn0w (untethered)
+- 3.1.2 - 3.1.3: JailbreakMe 2.0 (untethered)
+- 4.0 - 4.0.2: limera1n (untethered)
+- 4.1 - 4.2.1: greenpois0n (untethered)
+- 4.3 - 4.3.3: JailbreakMe 3.0 (untethered)
+- 4.3.4 - 5.1.1: Aquila (untethered)
+
+**iPod touch (4th generation)** (iPod4,1, A4)
+- 4.1 - 4.2.1: greenpois0n (untethered)
+- 4.3 - 4.3.3: JailbreakMe 3.0 (untethered)
+- 4.3.4 - 6.1.6: Aquila (untethered)
+
+**iPod touch (5th generation)** (iPod5,1, A5)
+- 6.0 - 7.0.6: Aquila (untethered)
+- 7.1 - 7.1.2: Lyncis (untethered)
+- 8.0 - 9.3.4: Carbon (untethered)
+- 9.3.5: Carbon (semi-untethered)
+
+**iPod touch (6th generation)** (iPod7,1, A8)
+- 8.4 - 8.4.1: wtfis (untethered)
+- 9.0 - 9.1: Pangu9 (untethered)
+- 9.2 - 9.3.5: kok3shi9 (semi-untethered)
+- 10.0 - 10.3.3: TotallyNotSpyware (semi-untethered)
+- 11.0 - 11.4.1: Electra (semi-untethered)
+- 12.0 - 12.5.8: Amethyst (semi-untethered)
+
+**iPod touch (7th generation)** (iPod9,1, A10)
+- 12.3 - 13.7: Amethyst (semi-untethered)
+- 14.0 - 14.8.1: Taurine (semi-untethered)
+- 15.0 - 15.8.8: Dopamine (semi-untethered)
+

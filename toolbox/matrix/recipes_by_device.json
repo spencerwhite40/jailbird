@@ -1,0 +1,5871 @@
+[
+ {
+  "device": "iPad1,1",
+  "name": "iPad",
+  "soc": "A4",
+  "ranges": [
+   {
+    "from": "3.2",
+    "to": "3.2.1",
+    "recipe": "JailbreakMe 2.0",
+    "type": "untethered"
+   },
+   {
+    "from": "3.2.2",
+    "to": "4.2.1",
+    "recipe": "greenpois0n",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3",
+    "to": "4.3.2",
+    "recipe": "JailbreakMe 3.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3.3",
+    "to": "5.1.1",
+    "recipe": "Aquila",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad11,1",
+  "name": "iPad mini (5th generation) Wi-Fi",
+  "soc": "A12",
+  "ranges": [
+   {
+    "from": "12.2",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad11,2",
+  "name": "iPad mini (5th generation) Wi-Fi + Cellular",
+  "soc": "A12",
+  "ranges": [
+   {
+    "from": "12.2",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad11,3",
+  "name": "iPad Air (3rd generation) Wi-Fi",
+  "soc": "A12",
+  "ranges": [
+   {
+    "from": "12.2",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad11,4",
+  "name": "iPad Air (3rd generation) Wi-Fi + Cellular",
+  "soc": "A12",
+  "ranges": [
+   {
+    "from": "12.2",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad11,6",
+  "name": "iPad (8th generation) Wi-Fi",
+  "soc": "A12",
+  "ranges": [
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.9",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad11,7",
+  "name": "iPad (8th generation) Wi-Fi + Cellular",
+  "soc": "A12",
+  "ranges": [
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.9",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad12,1",
+  "name": "iPad (9th generation) Wi-Fi",
+  "soc": "A13",
+  "ranges": [
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad12,2",
+  "name": "iPad (9th generation) Wi-Fi + Cellular",
+  "soc": "A13",
+  "ranges": [
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,1",
+  "name": "iPad Air (4th generation) Wi-Fi",
+  "soc": "A14",
+  "ranges": [
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,10",
+  "name": "iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular",
+  "soc": "M1",
+  "ranges": [
+   {
+    "from": "14.5",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,11",
+  "name": "iPad Pro 12.9-inch (5th generation) Wi-Fi + Cellular (1 or 2 TB)",
+  "soc": "M1",
+  "ranges": [
+   {
+    "from": "14.5",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,16",
+  "name": "iPad Air (5th generation) Wi-Fi",
+  "soc": "M1",
+  "ranges": [
+   {
+    "from": "15.4",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,17",
+  "name": "iPad Air (5th generation) Wi-Fi + Cellular",
+  "soc": "M1",
+  "ranges": [
+   {
+    "from": "15.4",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,18",
+  "name": "iPad (10th generation) Wi-Fi",
+  "soc": "A14",
+  "ranges": [
+   {
+    "from": "16.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,19",
+  "name": "iPad (10th generation) Wi-Fi + Cellular",
+  "soc": "A14",
+  "ranges": [
+   {
+    "from": "16.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,2",
+  "name": "iPad Air (4th generation) Wi-Fi + Cellular",
+  "soc": "A14",
+  "ranges": [
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,4",
+  "name": "iPad Pro 11-inch (3rd generation) Wi-Fi",
+  "soc": "M1",
+  "ranges": [
+   {
+    "from": "14.5",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,5",
+  "name": "iPad Pro 11-inch (3rd generation) Wi-Fi (1 or 2 TB)",
+  "soc": "M1",
+  "ranges": [
+   {
+    "from": "14.5",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,6",
+  "name": "iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular",
+  "soc": "M1",
+  "ranges": [
+   {
+    "from": "14.5",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,7",
+  "name": "iPad Pro 11-inch (3rd generation) Wi-Fi + Cellular (1 or 2 TB)",
+  "soc": "M1",
+  "ranges": [
+   {
+    "from": "14.5",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,8",
+  "name": "iPad Pro 12.9-inch (5th generation) Wi-Fi",
+  "soc": "M1",
+  "ranges": [
+   {
+    "from": "14.5",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad13,9",
+  "name": "iPad Pro 12.9-inch (5th generation) Wi-Fi (1 or 2 TB)",
+  "soc": "M1",
+  "ranges": [
+   {
+    "from": "14.5",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad14,1",
+  "name": "iPad mini (6th generation) Wi-Fi",
+  "soc": "A15",
+  "ranges": [
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad14,10",
+  "name": "iPad Air 13-inch (M2) Wi-Fi",
+  "soc": "M2",
+  "ranges": [
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad14,11",
+  "name": "iPad Air 13-inch (M2) Wi-Fi + Cellular",
+  "soc": "M2",
+  "ranges": [
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad14,2",
+  "name": "iPad mini (6th generation) Wi-Fi + Cellular",
+  "soc": "A15",
+  "ranges": [
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad14,3",
+  "name": "iPad Pro 11-inch (4th generation) Wi-Fi",
+  "soc": "M2",
+  "ranges": [
+   {
+    "from": "16.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad14,4",
+  "name": "iPad Pro 11-inch (4th generation) Wi-Fi + Cellular",
+  "soc": "M2",
+  "ranges": [
+   {
+    "from": "16.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad14,5",
+  "name": "iPad Pro 12.9-inch (6th generation) Wi-Fi",
+  "soc": "M2",
+  "ranges": [
+   {
+    "from": "16.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad14,6",
+  "name": "iPad Pro 12.9-inch (6th generation) Wi-Fi + Cellular",
+  "soc": "M2",
+  "ranges": [
+   {
+    "from": "16.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad14,8",
+  "name": "iPad Air 11-inch (M2) Wi-Fi",
+  "soc": "M2",
+  "ranges": [
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad14,9",
+  "name": "iPad Air 11-inch (M2) Wi-Fi + Cellular",
+  "soc": "M2",
+  "ranges": [
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad15,3",
+  "name": "iPad Air 11-inch (M3) Wi-Fi",
+  "soc": "M3",
+  "ranges": [
+   {
+    "from": "18.3",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad15,4",
+  "name": "iPad Air 11-inch (M3) Wi-Fi + Cellular",
+  "soc": "M3",
+  "ranges": [
+   {
+    "from": "18.3",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad15,5",
+  "name": "iPad Air 13-inch (M3) Wi-Fi",
+  "soc": "M3",
+  "ranges": [
+   {
+    "from": "18.3",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad15,6",
+  "name": "iPad Air 13-inch (M3) Wi-Fi + Cellular",
+  "soc": "M3",
+  "ranges": [
+   {
+    "from": "18.3",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad15,7",
+  "name": "iPad (A16) Wi-Fi",
+  "soc": "A16",
+  "ranges": [
+   {
+    "from": "18.3",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad15,8",
+  "name": "iPad (A16) Wi-Fi + Cellular",
+  "soc": "A16",
+  "ranges": [
+   {
+    "from": "18.3",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad16,1",
+  "name": "iPad mini (A17 Pro) Wi-Fi",
+  "soc": "A17 Pro",
+  "ranges": [
+   {
+    "from": "18.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad16,10",
+  "name": "iPad Air 13-inch (M4) Wi-Fi",
+  "soc": "M4",
+  "ranges": [
+   {
+    "from": "26.3",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad16,11",
+  "name": "iPad Air 13-inch (M4) Wi-Fi + Cellular",
+  "soc": "M4",
+  "ranges": [
+   {
+    "from": "26.3",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad16,2",
+  "name": "iPad mini (A17 Pro) Wi-Fi + Cellular",
+  "soc": "A17 Pro",
+  "ranges": [
+   {
+    "from": "18.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad16,3",
+  "name": "iPad Pro 11-inch (M4) Wi-Fi",
+  "soc": "M4",
+  "ranges": [
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad16,4",
+  "name": "iPad Pro 11-inch (M4) Wi-Fi + Cellular",
+  "soc": "M4",
+  "ranges": [
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad16,5",
+  "name": "iPad Pro 13-inch (M4) Wi-Fi",
+  "soc": "M4",
+  "ranges": [
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad16,6",
+  "name": "iPad Pro 13-inch (M4) Wi-Fi + Cellular",
+  "soc": "M4",
+  "ranges": [
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad16,8",
+  "name": "iPad Air 11-inch (M4) Wi-Fi",
+  "soc": "M4",
+  "ranges": [
+   {
+    "from": "26.3",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad16,9",
+  "name": "iPad Air 11-inch (M4) Wi-Fi + Cellular",
+  "soc": "M4",
+  "ranges": [
+   {
+    "from": "26.3",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad17,1",
+  "name": "iPad Pro 11-inch Wi-Fi (M5)",
+  "soc": "M5",
+  "ranges": [
+   {
+    "from": "26.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad17,2",
+  "name": "iPad Pro 11-inch Wi-Fi + Cellular (M5)",
+  "soc": "M5",
+  "ranges": [
+   {
+    "from": "26.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad17,3",
+  "name": "iPad Pro 13-inch Wi-Fi (M5)",
+  "soc": "M5",
+  "ranges": [
+   {
+    "from": "26.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad17,4",
+  "name": "iPad Pro 13-inch Wi-Fi + Cellular (M5)",
+  "soc": "M5",
+  "ranges": [
+   {
+    "from": "26.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad19,1",
+  "name": "iPad mini (A20 Pro) Wi-Fi",
+  "soc": "A20 Pro",
+  "ranges": [
+   {
+    "from": "27.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad19,2",
+  "name": "iPad mini (A20 Pro) Wi-Fi + Cellular",
+  "soc": "A20 Pro",
+  "ranges": [
+   {
+    "from": "27.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad2,1",
+  "name": "iPad 2 Wi-Fi",
+  "soc": "A5",
+  "ranges": [
+   {
+    "from": "4.3",
+    "to": "4.3.2",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3.3",
+    "to": "4.3.3",
+    "recipe": "JailbreakMe 3.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3.4",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad2,2",
+  "name": "iPad 2 Wi-Fi + 3G (GSM)",
+  "soc": "A5",
+  "ranges": [
+   {
+    "from": "4.3",
+    "to": "4.3.2",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3.3",
+    "to": "4.3.3",
+    "recipe": "JailbreakMe 3.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3.4",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad2,3",
+  "name": "iPad 2 Wi-Fi + 3G (CDMA)",
+  "soc": "A5",
+  "ranges": [
+   {
+    "from": "4.3",
+    "to": "4.3.2",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3.3",
+    "to": "4.3.3",
+    "recipe": "JailbreakMe 3.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3.4",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.6",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad2,4",
+  "name": "iPad 2 Wi-Fi (Mid 2012)",
+  "soc": "A5",
+  "ranges": [
+   {
+    "from": "5.1",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad2,5",
+  "name": "iPad mini Wi-Fi",
+  "soc": "A5",
+  "ranges": [
+   {
+    "from": "6.0",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad2,6",
+  "name": "iPad mini Wi-Fi + Cellular",
+  "soc": "A5",
+  "ranges": [
+   {
+    "from": "6.0.1",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.6",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad2,7",
+  "name": "iPad mini Wi-Fi + Cellular (MM)",
+  "soc": "A5",
+  "ranges": [
+   {
+    "from": "6.0.1",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.6",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad3,1",
+  "name": "iPad (3rd generation) Wi-Fi",
+  "soc": "A5X",
+  "ranges": [
+   {
+    "from": "5.1",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad3,2",
+  "name": "iPad (3rd generation) Wi-Fi + Cellular (VZ)",
+  "soc": "A5X",
+  "ranges": [
+   {
+    "from": "5.1",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.6",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad3,3",
+  "name": "iPad (3rd generation) Wi-Fi + Cellular",
+  "soc": "A5X",
+  "ranges": [
+   {
+    "from": "5.1",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.6",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad3,4",
+  "name": "iPad (4th generation) Wi-Fi",
+  "soc": "A6X",
+  "ranges": [
+   {
+    "from": "6.0",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.4",
+    "recipe": "Socket",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad3,5",
+  "name": "iPad (4th generation) Wi-Fi + Cellular",
+  "soc": "A6X",
+  "ranges": [
+   {
+    "from": "6.0.1",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.4",
+    "recipe": "Socket",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad3,6",
+  "name": "iPad (4th generation) Wi-Fi + Cellular (MM)",
+  "soc": "A6X",
+  "ranges": [
+   {
+    "from": "6.0.1",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.4",
+    "recipe": "Socket",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad4,1",
+  "name": "iPad Air Wi-Fi",
+  "soc": "A7",
+  "ranges": [
+   {
+    "from": "7.0.3",
+    "to": "7.0.6",
+    "recipe": "evasi0n7",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Pangu",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad4,2",
+  "name": "iPad Air Wi-Fi + Cellular",
+  "soc": "A7",
+  "ranges": [
+   {
+    "from": "7.0.3",
+    "to": "7.0.6",
+    "recipe": "evasi0n7",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Pangu",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad4,3",
+  "name": "iPad Air Wi-Fi + Cellular (TD-LTE)",
+  "soc": "A7",
+  "ranges": [
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Pangu",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad4,4",
+  "name": "iPad mini 2 Wi-Fi",
+  "soc": "A7",
+  "ranges": [
+   {
+    "from": "7.0.3",
+    "to": "7.0.6",
+    "recipe": "evasi0n7",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Pangu",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad4,5",
+  "name": "iPad mini 2 Wi-Fi + Cellular",
+  "soc": "A7",
+  "ranges": [
+   {
+    "from": "7.0.3",
+    "to": "7.0.6",
+    "recipe": "evasi0n7",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Pangu",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad4,6",
+  "name": "iPad mini 2 Wi-Fi + Cellular (TD-LTE)",
+  "soc": "A7",
+  "ranges": [
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Pangu",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad4,7",
+  "name": "iPad mini 3 Wi-Fi",
+  "soc": "A7",
+  "ranges": [
+   {
+    "from": "8.0.2",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad4,8",
+  "name": "iPad mini 3 Wi-Fi + Cellular",
+  "soc": "A7",
+  "ranges": [
+   {
+    "from": "8.1",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad4,9",
+  "name": "iPad mini 3 Wi-Fi + Cellular (TD-LTE)",
+  "soc": "A7",
+  "ranges": [
+   {
+    "from": "8.1",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad5,1",
+  "name": "iPad mini 4 Wi-Fi",
+  "soc": "A8",
+  "ranges": [
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "15.8.8",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad5,2",
+  "name": "iPad mini 4 Wi-Fi + Cellular",
+  "soc": "A8",
+  "ranges": [
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "15.8.8",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad5,3",
+  "name": "iPad Air 2 Wi-Fi",
+  "soc": "A8X",
+  "ranges": [
+   {
+    "from": "8.1",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "15.8.8",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad5,4",
+  "name": "iPad Air 2 Wi-Fi + Cellular",
+  "soc": "A8X",
+  "ranges": [
+   {
+    "from": "8.1",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "15.8.8",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad6,11",
+  "name": "iPad (5th generation) Wi-Fi",
+  "soc": "A9",
+  "ranges": [
+   {
+    "from": "10.3",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "16.7.16",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad6,12",
+  "name": "iPad (5th generation) Wi-Fi + Cellular",
+  "soc": "A9",
+  "ranges": [
+   {
+    "from": "10.3",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "16.7.16",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad6,3",
+  "name": "iPad Pro (9.7-inch) Wi-Fi",
+  "soc": "A9X",
+  "ranges": [
+   {
+    "from": "9.3",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "16.7.16",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad6,4",
+  "name": "iPad Pro (9.7-inch) Wi-Fi + Cellular",
+  "soc": "A9X",
+  "ranges": [
+   {
+    "from": "9.3",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "16.7.16",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad6,7",
+  "name": "iPad Pro (12.9-inch) (1st generation) Wi-Fi",
+  "soc": "A9X",
+  "ranges": [
+   {
+    "from": "9.1",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "16.7.16",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad6,8",
+  "name": "iPad Pro (12.9-inch) (1st generation) Wi-Fi + Cellular",
+  "soc": "A9X",
+  "ranges": [
+   {
+    "from": "9.1",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "16.7.16",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad7,1",
+  "name": "iPad Pro (12.9-inch) (2nd generation) Wi-Fi",
+  "soc": "A10X",
+  "ranges": [
+   {
+    "from": "10.3",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.7.11",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad7,11",
+  "name": "iPad (7th generation) Wi-Fi",
+  "soc": "A10",
+  "ranges": [
+   {
+    "from": "13.1",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.12",
+    "recipe": "palera1n",
+    "type": "semi-tethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad7,12",
+  "name": "iPad (7th generation) Wi-Fi + Cellular",
+  "soc": "A10",
+  "ranges": [
+   {
+    "from": "13.1",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.12",
+    "recipe": "palera1n",
+    "type": "semi-tethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad7,2",
+  "name": "iPad Pro (12.9-inch) (2nd generation) Wi-Fi + Cellular",
+  "soc": "A10X",
+  "ranges": [
+   {
+    "from": "10.3",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.7.11",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad7,3",
+  "name": "iPad Pro (10.5-inch) Wi-Fi",
+  "soc": "A10X",
+  "ranges": [
+   {
+    "from": "10.3",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.7.11",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad7,4",
+  "name": "iPad Pro (10.5-inch) Wi-Fi + Cellular",
+  "soc": "A10X",
+  "ranges": [
+   {
+    "from": "10.3",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.7.11",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad7,5",
+  "name": "iPad (6th generation) Wi-Fi",
+  "soc": "A10",
+  "ranges": [
+   {
+    "from": "11.3",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.7.11",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad7,6",
+  "name": "iPad (6th generation) Wi-Fi + Cellular",
+  "soc": "A10",
+  "ranges": [
+   {
+    "from": "11.3",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.7.11",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPad8,1",
+  "name": "iPad Pro 11-inch (1st generation) Wi-Fi",
+  "soc": "A12X",
+  "ranges": [
+   {
+    "from": "12.1",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad8,10",
+  "name": "iPad Pro 11-inch (2nd generation) Wi-Fi + Cellular",
+  "soc": "A12Z",
+  "ranges": [
+   {
+    "from": "13.4",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad8,11",
+  "name": "iPad Pro 12.9-inch (4th generation) Wi-Fi",
+  "soc": "A12Z",
+  "ranges": [
+   {
+    "from": "13.4",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad8,12",
+  "name": "iPad Pro 12.9-inch (4th generation) Wi-Fi + Cellular",
+  "soc": "A12Z",
+  "ranges": [
+   {
+    "from": "13.4",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad8,2",
+  "name": "iPad Pro 11-inch (1st generation) Wi-Fi (1TB)",
+  "soc": "A12X",
+  "ranges": [
+   {
+    "from": "12.1",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad8,3",
+  "name": "iPad Pro 11-inch (1st generation) Wi-Fi + Cellular",
+  "soc": "A12X",
+  "ranges": [
+   {
+    "from": "12.1",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad8,4",
+  "name": "iPad Pro 11-inch (1st generation) Wi-Fi + Cellular (1TB)",
+  "soc": "A12X",
+  "ranges": [
+   {
+    "from": "12.1",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad8,5",
+  "name": "iPad Pro 12.9-inch (3rd generation) Wi-Fi",
+  "soc": "A12X",
+  "ranges": [
+   {
+    "from": "12.1",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad8,6",
+  "name": "iPad Pro 12.9-inch (3rd generation) Wi-Fi (1TB)",
+  "soc": "A12X",
+  "ranges": [
+   {
+    "from": "12.1",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad8,7",
+  "name": "iPad Pro 12.9-inch (3rd generation) Wi-Fi + Cellular",
+  "soc": "A12X",
+  "ranges": [
+   {
+    "from": "12.1",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad8,8",
+  "name": "iPad Pro 12.9-inch (3rd generation) Wi-Fi + Cellular (1TB)",
+  "soc": "A12X",
+  "ranges": [
+   {
+    "from": "12.1",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "26.7.4",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPad8,9",
+  "name": "iPad Pro 11-inch (2nd generation) Wi-Fi",
+  "soc": "A12Z",
+  "ranges": [
+   {
+    "from": "13.4",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone1,1",
+  "name": "iPhone",
+  "soc": "Samsung S5L8900",
+  "ranges": [
+   {
+    "from": "1.0",
+    "to": "1.1.3",
+    "recipe": "Antares",
+    "type": "untethered"
+   },
+   {
+    "from": "1.1.3",
+    "to": "1.1.3",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "1.1.4",
+    "to": "1.1.4",
+    "recipe": "Antares",
+    "type": "untethered"
+   },
+   {
+    "from": "2.0",
+    "to": "2.0",
+    "recipe": "PwnageTool",
+    "type": "untethered"
+   },
+   {
+    "from": "2.0",
+    "to": "2.0",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "2.0.1",
+    "to": "2.2.1",
+    "recipe": "PwnageTool",
+    "type": "untethered"
+   },
+   {
+    "from": "3.0",
+    "to": "3.1",
+    "recipe": "redsn0w",
+    "type": "untethered"
+   },
+   {
+    "from": "3.1.2",
+    "to": "3.1.3",
+    "recipe": "JailbreakMe 2.0",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone1,2",
+  "name": "iPhone 3G",
+  "soc": "Samsung S5L8900",
+  "ranges": [
+   {
+    "from": "2.0",
+    "to": "2.0",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "2.0",
+    "to": "2.2.1",
+    "recipe": "PwnageTool",
+    "type": "untethered"
+   },
+   {
+    "from": "3.0",
+    "to": "3.1",
+    "recipe": "redsn0w",
+    "type": "untethered"
+   },
+   {
+    "from": "3.1.2",
+    "to": "3.1.3",
+    "recipe": "JailbreakMe 2.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.0",
+    "to": "4.2.1",
+    "recipe": "redsn0w",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone10,1",
+  "name": "iPhone 8 (CDMA)",
+  "soc": "A11",
+  "ranges": [
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "16.7.16",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone10,2",
+  "name": "iPhone 8 Plus (CDMA)",
+  "soc": "A11",
+  "ranges": [
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "16.7.16",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone10,3",
+  "name": "iPhone X (CDMA)",
+  "soc": "A11",
+  "ranges": [
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "16.7.16",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone10,4",
+  "name": "iPhone 8 (GSM)",
+  "soc": "A11",
+  "ranges": [
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "16.7.16",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone10,5",
+  "name": "iPhone 8 Plus (GSM)",
+  "soc": "A11",
+  "ranges": [
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "16.7.16",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone10,6",
+  "name": "iPhone X (GSM)",
+  "soc": "A11",
+  "ranges": [
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "16.7.16",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone11,2",
+  "name": "iPhone XS",
+  "soc": "A12",
+  "ranges": [
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.12",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone11,4",
+  "name": "iPhone XS Max (China mainland)",
+  "soc": "A12",
+  "ranges": [
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.12",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone11,6",
+  "name": "iPhone XS Max",
+  "soc": "A12",
+  "ranges": [
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.12",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone11,8",
+  "name": "iPhone XR",
+  "soc": "A12",
+  "ranges": [
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.12",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone12,1",
+  "name": "iPhone 11",
+  "soc": "A13",
+  "ranges": [
+   {
+    "from": "13.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone12,3",
+  "name": "iPhone 11 Pro",
+  "soc": "A13",
+  "ranges": [
+   {
+    "from": "13.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone12,5",
+  "name": "iPhone 11 Pro Max",
+  "soc": "A13",
+  "ranges": [
+   {
+    "from": "13.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone12,8",
+  "name": "iPhone SE (2nd generation)",
+  "soc": "A13",
+  "ranges": [
+   {
+    "from": "13.4",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.2",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "18.7.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "18.7.2",
+    "to": "18.7.8",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "26.0",
+    "to": "26.0.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "26.1",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone13,1",
+  "name": "iPhone 12 mini",
+  "soc": "A14",
+  "ranges": [
+   {
+    "from": "14.1",
+    "to": "14.2.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone13,2",
+  "name": "iPhone 12",
+  "soc": "A14",
+  "ranges": [
+   {
+    "from": "14.1",
+    "to": "14.2.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone13,3",
+  "name": "iPhone 12 Pro",
+  "soc": "A14",
+  "ranges": [
+   {
+    "from": "14.1",
+    "to": "14.2.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone13,4",
+  "name": "iPhone 12 Pro Max",
+  "soc": "A14",
+  "ranges": [
+   {
+    "from": "14.1",
+    "to": "14.2.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.3",
+    "to": "14.5.1",
+    "recipe": "Fugu14",
+    "type": "untethered"
+   },
+   {
+    "from": "14.6",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone14,2",
+  "name": "iPhone 13 Pro",
+  "soc": "A15",
+  "ranges": [
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone14,3",
+  "name": "iPhone 13 Pro Max",
+  "soc": "A15",
+  "ranges": [
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone14,4",
+  "name": "iPhone 13 mini",
+  "soc": "A15",
+  "ranges": [
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone14,5",
+  "name": "iPhone 13",
+  "soc": "A15",
+  "ranges": [
+   {
+    "from": "15.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone14,6",
+  "name": "iPhone SE (3rd generation)",
+  "soc": "A15",
+  "ranges": [
+   {
+    "from": "15.4",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone14,7",
+  "name": "iPhone 14",
+  "soc": "A15",
+  "ranges": [
+   {
+    "from": "16.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone14,8",
+  "name": "iPhone 14 Plus",
+  "soc": "A15",
+  "ranges": [
+   {
+    "from": "16.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone15,2",
+  "name": "iPhone 14 Pro",
+  "soc": "A16",
+  "ranges": [
+   {
+    "from": "16.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone15,3",
+  "name": "iPhone 14 Pro Max",
+  "soc": "A16",
+  "ranges": [
+   {
+    "from": "16.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone15,4",
+  "name": "iPhone 15",
+  "soc": "A16",
+  "ranges": [
+   {
+    "from": "17.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone15,5",
+  "name": "iPhone 15 Plus",
+  "soc": "A16",
+  "ranges": [
+   {
+    "from": "17.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone16,1",
+  "name": "iPhone 15 Pro",
+  "soc": "A17 Pro",
+  "ranges": [
+   {
+    "from": "17.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone16,2",
+  "name": "iPhone 15 Pro Max",
+  "soc": "A17 Pro",
+  "ranges": [
+   {
+    "from": "17.0",
+    "to": "17.3.1",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "17.4",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone17,1",
+  "name": "iPhone 16 Pro",
+  "soc": "A18 Pro",
+  "ranges": [
+   {
+    "from": "18.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone17,2",
+  "name": "iPhone 16 Pro Max",
+  "soc": "A18 Pro",
+  "ranges": [
+   {
+    "from": "18.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone17,3",
+  "name": "iPhone 16",
+  "soc": "A18",
+  "ranges": [
+   {
+    "from": "18.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone17,4",
+  "name": "iPhone 16 Plus",
+  "soc": "A18",
+  "ranges": [
+   {
+    "from": "18.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone17,5",
+  "name": "iPhone 16e",
+  "soc": "A18",
+  "ranges": [
+   {
+    "from": "18.3",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone18,1",
+  "name": "iPhone 17 Pro",
+  "soc": "A19 Pro",
+  "ranges": [
+   {
+    "from": "26.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone18,2",
+  "name": "iPhone 17 Pro Max",
+  "soc": "A19 Pro",
+  "ranges": [
+   {
+    "from": "26.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone18,3",
+  "name": "iPhone 17",
+  "soc": "A19",
+  "ranges": [
+   {
+    "from": "26.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone18,4",
+  "name": "iPhone Air",
+  "soc": "A19 Pro",
+  "ranges": [
+   {
+    "from": "26.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone18,5",
+  "name": "iPhone 17e",
+  "soc": "A19",
+  "ranges": [
+   {
+    "from": "26.3",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone19,2",
+  "name": "iPhone 18 Pro",
+  "soc": "A20 Pro",
+  "ranges": [
+   {
+    "from": "27.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone19,3",
+  "name": "iPhone 18 Pro Max (US)",
+  "soc": "A20 Pro",
+  "ranges": [
+   {
+    "from": "27.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone19,4",
+  "name": "iPhone Duo",
+  "soc": "A20 Pro",
+  "ranges": [
+   {
+    "from": "27.1",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone19,7",
+  "name": "iPhone 18 Pro Max (Global)",
+  "soc": "A20 Pro",
+  "ranges": [
+   {
+    "from": "27.0",
+    "to": "27.3",
+    "recipe": null,
+    "type": null
+   }
+  ]
+ },
+ {
+  "device": "iPhone2,1",
+  "name": "iPhone 3GS",
+  "soc": "Samsung S5L8920",
+  "ranges": [
+   {
+    "from": "3.0",
+    "to": "3.1",
+    "recipe": "redsn0w",
+    "type": "untethered"
+   },
+   {
+    "from": "3.1.2",
+    "to": "3.1.3",
+    "recipe": "JailbreakMe 2.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.0",
+    "to": "4.0.2",
+    "recipe": "limera1n",
+    "type": "untethered"
+   },
+   {
+    "from": "4.1",
+    "to": "4.2.1",
+    "recipe": "greenpois0n",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3",
+    "to": "4.3.3",
+    "recipe": "JailbreakMe 3.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3.4",
+    "to": "6.1.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone3,1",
+  "name": "iPhone 4 (GSM)",
+  "soc": "A4",
+  "ranges": [
+   {
+    "from": "4.0",
+    "to": "4.0.2",
+    "recipe": "limera1n",
+    "type": "untethered"
+   },
+   {
+    "from": "4.1",
+    "to": "4.2.1",
+    "recipe": "greenpois0n",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3",
+    "to": "4.3.3",
+    "recipe": "JailbreakMe 3.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3.4",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone3,2",
+  "name": "iPhone 4 (GSM, 2012)",
+  "soc": "A4",
+  "ranges": [
+   {
+    "from": "6.0",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone3,3",
+  "name": "iPhone 4 (CDMA)",
+  "soc": "A4",
+  "ranges": [
+   {
+    "from": "4.2.5",
+    "to": "4.2.5",
+    "recipe": "Legacy iOS Kit",
+    "type": "untethered"
+   },
+   {
+    "from": "4.2.6",
+    "to": "4.2.8",
+    "recipe": "JailbreakMe 3.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.2.9",
+    "to": "4.2.10",
+    "recipe": "redsn0w",
+    "type": "untethered"
+   },
+   {
+    "from": "5.0",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone4,1",
+  "name": "iPhone 4S",
+  "soc": "A5",
+  "ranges": [
+   {
+    "from": "5.0",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.6",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone5,1",
+  "name": "iPhone 5 (GSM)",
+  "soc": "A6",
+  "ranges": [
+   {
+    "from": "6.0",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.4",
+    "recipe": "Socket",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone5,2",
+  "name": "iPhone 5 (CDMA)",
+  "soc": "A6",
+  "ranges": [
+   {
+    "from": "6.0",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.4",
+    "recipe": "Socket",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone5,3",
+  "name": "iPhone 5c (GSM)",
+  "soc": "A6",
+  "ranges": [
+   {
+    "from": "7.0",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.4",
+    "recipe": "Socket",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone5,4",
+  "name": "iPhone 5c (CDMA)",
+  "soc": "A6",
+  "ranges": [
+   {
+    "from": "7.0",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.4",
+    "recipe": "Socket",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone6,1",
+  "name": "iPhone 5s (GSM)",
+  "soc": "A7",
+  "ranges": [
+   {
+    "from": "7.0",
+    "to": "7.0.6",
+    "recipe": "evasi0n7",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Pangu",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone6,2",
+  "name": "iPhone 5s (CDMA)",
+  "soc": "A7",
+  "ranges": [
+   {
+    "from": "7.0",
+    "to": "7.0.6",
+    "recipe": "evasi0n7",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Pangu",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone7,1",
+  "name": "iPhone 6 Plus",
+  "soc": "A8",
+  "ranges": [
+   {
+    "from": "8.0",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone7,2",
+  "name": "iPhone 6",
+  "soc": "A8",
+  "ranges": [
+   {
+    "from": "8.0",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone8,1",
+  "name": "iPhone 6s",
+  "soc": "A9",
+  "ranges": [
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "15.8.8",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone8,2",
+  "name": "iPhone 6s Plus",
+  "soc": "A9",
+  "ranges": [
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "15.8.8",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone8,4",
+  "name": "iPhone SE (1st generation)",
+  "soc": "A9",
+  "ranges": [
+   {
+    "from": "9.3",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "15.8.8",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone9,1",
+  "name": "iPhone 7 (CDMA)",
+  "soc": "A10",
+  "ranges": [
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "15.8.8",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone9,2",
+  "name": "iPhone 7 Plus (CDMA)",
+  "soc": "A10",
+  "ranges": [
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "15.8.8",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone9,3",
+  "name": "iPhone 7 (GSM)",
+  "soc": "A10",
+  "ranges": [
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "15.8.8",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPhone9,4",
+  "name": "iPhone 7 Plus (GSM)",
+  "soc": "A10",
+  "ranges": [
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "15.8.8",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPod1,1",
+  "name": "iPod touch (1st generation)",
+  "soc": "Samsung S5L8900",
+  "ranges": [
+   {
+    "from": "1.1",
+    "to": "1.1.3",
+    "recipe": "Antares",
+    "type": "untethered"
+   },
+   {
+    "from": "1.1.3",
+    "to": "1.1.3",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "1.1.4",
+    "to": "1.1.5",
+    "recipe": "Antares",
+    "type": "untethered"
+   },
+   {
+    "from": "2.0",
+    "to": "2.0",
+    "recipe": "PwnageTool",
+    "type": "untethered"
+   },
+   {
+    "from": "2.0",
+    "to": "2.0",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "2.0.1",
+    "to": "2.2.1",
+    "recipe": "PwnageTool",
+    "type": "untethered"
+   },
+   {
+    "from": "3.0",
+    "to": "3.1.1",
+    "recipe": "redsn0w",
+    "type": "untethered"
+   },
+   {
+    "from": "3.1.2",
+    "to": "3.1.3",
+    "recipe": "JailbreakMe 2.0",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPod2,1",
+  "name": "iPod touch (2nd generation)",
+  "soc": "Samsung S5L8720",
+  "ranges": [
+   {
+    "from": "2.1.1",
+    "to": "2.1.1",
+    "recipe": null,
+    "type": null
+   },
+   {
+    "from": "2.2",
+    "to": "3.1.1",
+    "recipe": "redsn0w",
+    "type": "untethered"
+   },
+   {
+    "from": "3.1.2",
+    "to": "3.1.3",
+    "recipe": "JailbreakMe 2.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.0",
+    "to": "4.0.2",
+    "recipe": "redsn0w",
+    "type": "untethered"
+   },
+   {
+    "from": "4.1",
+    "to": "4.2.1",
+    "recipe": "greenpois0n",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPod3,1",
+  "name": "iPod touch (3rd generation)",
+  "soc": "Samsung S5L8922",
+  "ranges": [
+   {
+    "from": "3.1.1",
+    "to": "3.1.1",
+    "recipe": "redsn0w",
+    "type": "untethered"
+   },
+   {
+    "from": "3.1.2",
+    "to": "3.1.3",
+    "recipe": "JailbreakMe 2.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.0",
+    "to": "4.0.2",
+    "recipe": "limera1n",
+    "type": "untethered"
+   },
+   {
+    "from": "4.1",
+    "to": "4.2.1",
+    "recipe": "greenpois0n",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3",
+    "to": "4.3.3",
+    "recipe": "JailbreakMe 3.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3.4",
+    "to": "5.1.1",
+    "recipe": "Aquila",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPod4,1",
+  "name": "iPod touch (4th generation)",
+  "soc": "A4",
+  "ranges": [
+   {
+    "from": "4.1",
+    "to": "4.2.1",
+    "recipe": "greenpois0n",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3",
+    "to": "4.3.3",
+    "recipe": "JailbreakMe 3.0",
+    "type": "untethered"
+   },
+   {
+    "from": "4.3.4",
+    "to": "6.1.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPod5,1",
+  "name": "iPod touch (5th generation)",
+  "soc": "A5",
+  "ranges": [
+   {
+    "from": "6.0",
+    "to": "7.0.6",
+    "recipe": "Aquila",
+    "type": "untethered"
+   },
+   {
+    "from": "7.1",
+    "to": "7.1.2",
+    "recipe": "Lyncis",
+    "type": "untethered"
+   },
+   {
+    "from": "8.0",
+    "to": "9.3.4",
+    "recipe": "Carbon",
+    "type": "untethered"
+   },
+   {
+    "from": "9.3.5",
+    "to": "9.3.5",
+    "recipe": "Carbon",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPod7,1",
+  "name": "iPod touch (6th generation)",
+  "soc": "A8",
+  "ranges": [
+   {
+    "from": "8.4",
+    "to": "8.4.1",
+    "recipe": "wtfis",
+    "type": "untethered"
+   },
+   {
+    "from": "9.0",
+    "to": "9.1",
+    "recipe": "Pangu9",
+    "type": "untethered"
+   },
+   {
+    "from": "9.2",
+    "to": "9.3.5",
+    "recipe": "kok3shi9",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "10.0",
+    "to": "10.3.3",
+    "recipe": "TotallyNotSpyware",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "11.0",
+    "to": "11.4.1",
+    "recipe": "Electra",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "12.0",
+    "to": "12.5.8",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   }
+  ]
+ },
+ {
+  "device": "iPod9,1",
+  "name": "iPod touch (7th generation)",
+  "soc": "A10",
+  "ranges": [
+   {
+    "from": "12.3",
+    "to": "13.7",
+    "recipe": "Amethyst",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "14.0",
+    "to": "14.8.1",
+    "recipe": "Taurine",
+    "type": "semi-untethered"
+   },
+   {
+    "from": "15.0",
+    "to": "15.8.8",
+    "recipe": "Dopamine",
+    "type": "semi-untethered"
+   }
+  ]
+ }
+]
