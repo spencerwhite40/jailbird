@@ -325,7 +325,14 @@ ALIASES = {
                                  "Only for A12/A13 devices on Legacy iOS Kit tethered restores (iOS 15-16); regular Dopamine crashes there."),
     "Taurine 1.1.3": ("A12-A13-Tethered", "lik", "Only Taurine 1.1.3 on A12/A13 tethered restores, iOS 14.0-14.3."),
     "Legacy iOS Kit (custom IPSW jailbreak)": ("touch4-ios7", "lik", "Jailbreak is built into the custom IPSW for iPod touch 4 on iOS 7."),
+    "Seas0nPass": ("Apple-TV-2-and-3", "lik", "Apple TV 2/3: Legacy iOS Kit performs this jailbreak today (uses blackb0x resources); the original tool isn't needed."),
+    "EtasonATV": ("Apple-TV-2-and-3", "lik", "Apple TV 2/3: Legacy iOS Kit performs this jailbreak today; the original tool isn't needed."),
+    "unthredeh4il": ("Apple-TV-2-and-3", "lik", "Apple TV 2/3: Legacy iOS Kit performs this jailbreak today; the original tool isn't needed."),
+    "opensn0w": ("Apple-TV-2-and-3", "lik", "Apple TV 2/3: Legacy iOS Kit performs this jailbreak today; the original tool isn't needed."),
 }
+# checkra1n: English guides were removed from ios.cfw.guide; recovered from its git history (commit c030da0, 2026-06-24)
+RECOVERED = os.path.join(OUT, "recovered", "checkra1n")
+CHECKRA1N_PAGES = [("ra1n-macos.md", "macOS"), ("ra1n-linux.md", "Linux")]
 EXTRA_NOTICES = {
     "Fugu14": [{"level": "danger", "text": "Recovery if the untether bootloops (Fugu14 README): boot to Recovery, `irecovery -s`, then `setenv boot-args no_untether`, `saveenv`, `reboot`. If still stuck: `setenv boot-args untether_force_restore`, `saveenv`, `reboot`. Never enable the 'fast untether'."}],
 }
@@ -338,6 +345,33 @@ for tool, (page, origin, note) in ALIASES.items():
     recipes.append({"id": rid("jb", tool, page), "kind": "jailbreak", "tool": tool, "alias_note": note,
                     "status": "parsed_from_guide" if parsed["variants"] else "guide_has_no_numbered_steps",
                     "applies_to": {"scope": "tool_compatibility"}, **parsed})
+
+recipes = [r for r in recipes if r.get("tool") != "checkra1n" or r["status"] == "parsed_from_guide"]
+for fname, label in CHECKRA1N_PAGES:
+    parsed = parse_page(os.path.join(RECOVERED, fname), CFW_BASE + "/installing-odysseyra1n/" + label.lower(), "ios.cfw.guide (recovered from git history c030da0, 2026-06-24)")
+    for v in parsed["variants"]:
+        if v["name"] == "default":
+            v["name"] = label
+            v["host_os"] = [label.lower()]
+    recipes.append({"id": rid("jb", "checkra1n", "odysseyra1n", label), "kind": "jailbreak", "tool": "checkra1n",
+                    "jailbreak_type": "semi-tethered", "status": "parsed_from_guide" if parsed["variants"] else "guide_has_no_numbered_steps",
+                    "applies_to": {"scope": "tool_compatibility"}, "alias_note": "iOS devices; for Apple TV use the installing-checkra1n-tv guides", **parsed})
+for page, label in (("/installing-checkra1n-tv/macos", "macOS"), ("/installing-checkra1n-tv/linux", "Linux")):
+    if page in cfw_pages:
+        parsed = parse_page(cfw_pages[page], CFW_BASE + page, "ios.cfw.guide")
+        for v in parsed["variants"]:
+            if v["name"] == "default":
+                v["name"] = label; v["host_os"] = [label.lower()]
+        recipes.append({"id": rid("jb", "checkra1n", "tv", label), "kind": "jailbreak", "tool": "checkra1n", "jailbreak_type": "semi-tethered",
+                        "status": "parsed_from_guide" if parsed["variants"] else "guide_has_no_numbered_steps",
+                        "applies_to": {"scope": "family", "family": "Apple TV"}, **parsed})
+
+# Apple Watch proof-of-concept tools: catalogued, never run by the hub
+for tool in ("OverCl0ck", "jelbrekTime"):
+    recipes = [r for r in recipes if r.get("tool") != tool]
+    recipes.append({"id": rid("jb", tool), "kind": "jailbreak", "tool": tool, "status": "research_only",
+                    "status_reason": "Proof-of-concept for early watchOS; no usable public jailbreak. Catalogued for completeness; the hub must not attempt it.",
+                    "applies_to": {"scope": "tool_compatibility"}, "variants": [], "requirements": [], "notices": []})
 
 # A12/A13 tethered jailbreaks: the Legacy iOS Kit page uses bullets, so its documented steps are structured here.
 A12_SRC = {"url": LIK_BASE + "A12-A13-Tethered", "origin": "Legacy iOS Kit wiki (documented; structured by hand)"}

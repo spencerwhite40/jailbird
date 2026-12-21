@@ -38,9 +38,13 @@ def find_row(rows, ident, build, version):
     return None
 
 
-def pick_recipe(recipes, tool, ident, build):
-    """Most specific recipe for this tool: guide scoped to this device+build first, then the tool's general one."""
+def pick_recipe(recipes, tool, ident, build, family=None):
+    """Most specific recipe for this tool: guide scoped to this device+build, then this device family, then the tool's general one."""
     cands = [r for r in recipes if r.get("tool") == tool]
+    fam = [r for r in cands if r["applies_to"].get("scope") == "family" and r["applies_to"].get("family") == family]
+    if fam:
+        return fam[0]
+    cands = [r for r in cands if r["applies_to"].get("scope") != "family"] or cands
     scoped = [r for r in cands if r["applies_to"].get("scope") == "guide_scoped"
               and (not r["applies_to"].get("devices") or ident in r["applies_to"]["devices"])
               and (not r["applies_to"].get("firmwares") or build in r["applies_to"]["firmwares"])]
@@ -114,14 +118,14 @@ def plan(state, host, with_requirements=False):
         return out
     choice = row["plan"].get("best_with_blobs_or_hardware") if with_requirements else None
     choice = choice or row["plan"]["best_no_requirements"]
-    out["matrix_row"] = {k: row[k] for k in ("device_name", "soc", "version", "build", "recipe", "recipe_type", "alternatives", "ipsw")}
+    out["matrix_row"] = {k: row.get(k) for k in ("device_name", "family", "soc", "version", "build", "recipe", "recipe_type", "recipe_type_verified", "recipe_note", "recipe_extra_step", "alternatives", "ipsw")}
     out["plan"] = choice
 
     if choice["action"] != "stay":
         # A5(X) restore routes need kDFU (from a jailbroken device) unless a Pi Pico is used.
         # If the device isn't jailbroken but its CURRENT iOS has a recipe, jailbreak it first.
         if traits.get("bootrom_class") == "checkm8_a5_hw" and not state.get("jailbreak_apps_found") and row.get("recipe"):
-            pre = pick_recipe(recipes, row["recipe"], ident, build)
+            pre = pick_recipe(recipes, row["recipe"], ident, build, row.get("family"))
             out["steps"].append({"phase": "pre-jailbreak (to reach kDFU, no Pi Pico needed)", "tool": row["recipe"],
                                  "recipe": pre["id"] if pre else None,
                                  "env": RE.resolve(host, pre, traits) if pre else None,
@@ -135,7 +139,7 @@ def plan(state, host, with_requirements=False):
     else:
         target_build = build
     if choice.get("recipe"):
-        rec = pick_recipe(recipes, choice["recipe"], ident, target_build)
+        rec = pick_recipe(recipes, choice["recipe"], ident, target_build, row.get("family"))
         if rec:
             out["steps"].append({"phase": "jailbreak", "tool": choice["recipe"], "recipe": rec["id"],
                                  "recipe_status": rec["status"], "env": RE.resolve(host, rec, traits)})

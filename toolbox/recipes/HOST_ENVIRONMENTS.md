@@ -66,13 +66,33 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Source: https://ios.cfw.guide/using-carbon
 - Variant **default**: flags: needs_32bit_or_old_os, safari_on_device; steps: 0 computer / 3 at device / 4 either
 
-## checkra1n  `jb-checkra1n-installing-odysseyra1n`
-- Status: guide_has_no_numbered_steps
-- Source: https://ios.cfw.guide/installing-odysseyra1n
+## checkra1n  `jb-checkra1n-odysseyra1n-linux`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-odysseyra1n/linux
+- Variant **Linux**: host: linux; flags: needs_32bit_or_old_os, virtual_machine, linux_live_usb; steps: 3 computer / 6 at device / 8 either
 
-## checkra1n  `jb-checkra1n-installing-odysseyra1n-a8x-a9x`
-- Status: guide_has_no_numbered_steps
-- Source: https://ios.cfw.guide/installing-odysseyra1n-a8x-a9x
+## checkra1n  `jb-checkra1n-odysseyra1n-macos`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-odysseyra1n/macos
+- Variant **macOS**: host: macos; steps: 3 computer / 6 at device / 10 either
+
+## checkra1n  `jb-checkra1n-tv-linux`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-checkra1n-tv/linux
+- Variant **Apple TV HD**: host: windows/linux; flags: virtual_machine, linux_live_usb; steps: 1 computer / 1 at device / 3 either
+- Variant **Apple TV 4K (1st generation)**: host: windows/linux; flags: virtual_machine, linux_live_usb; steps: 1 computer / 1 at device / 4 either
+
+## checkra1n  `jb-checkra1n-tv-macos`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-checkra1n-tv/macos
+- Variant **Apple TV HD**: steps: 0 computer / 1 at device / 4 either
+- Variant **Apple TV 4K (1st generation)**: steps: 1 computer / 1 at device / 5 either
+  - Requirement: The latest release of [checkra1n](https://checkra.in)
+  - Requirement: An Apple TV Siri remote (any generation)
+  - Requirement: If you have an Apple TV 4K, you will also need two cables:
+  - Requirement: A GoldenEye or Foxlink X892 cable
+  - Requirement: An Alex DCSD cable
+  - Requirement: It is recommended to purchase these from AliExpress for the best prices. Note that they typically take about a month to arrive.
 
 ## Chimera  `jb-chimera-installing-chimera`
 - Status: parsed_from_guide
@@ -149,8 +169,10 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Source: https://ios.cfw.guide/installing-electratv
 - Variant **default**: flags: sideloader; steps: 2 computer / 1 at device / 5 either
 
-## EtasonATV  `jb-etasonatv`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+## EtasonATV  `jb-etasonatv-apple-tv-2-and-3`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Apple-TV-2-and-3
+- Variant **default**: steps: 1 computer / 8 at device / 31 either
 
 ## etasonJB  `jb-etasonjb-installing-etasonjb`
 - Status: parsed_from_guide
@@ -262,7 +284,7 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
 
 ## jelbrekTime  `jb-jelbrektime`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (Proof-of-concept for early watchOS; no usable public jailbreak. Catalogued for completeness; the hub must not attempt it.)
 
 ## kfund  `jb-kfund`
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
@@ -358,14 +380,16 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Variant **default**: flags: sideloader, safari_on_device; steps: 2 computer / 7 at device / 4 either
   - Requirement: Note that the openpwnage jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
 
-## opensn0w  `jb-opensn0w`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+## opensn0w  `jb-opensn0w-apple-tv-2-and-3`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Apple-TV-2-and-3
+- Variant **default**: steps: 1 computer / 8 at device / 31 either
 
 ## orangesn0w  `jb-orangesn0w`
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
 
 ## OverCl0ck  `jb-overcl0ck`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+- Status: research_only (Proof-of-concept for early watchOS; no usable public jailbreak. Catalogued for completeness; the hub must not attempt it.)
 
 ## p0insettia  `jb-p0insettia`
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
@@ -484,8 +508,10 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 ## Saïgon  `jb-sa-gon`
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
 
-## Seas0nPass  `jb-seas0npass`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+## Seas0nPass  `jb-seas0npass-apple-tv-2-and-3`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Apple-TV-2-and-3
+- Variant **default**: steps: 1 computer / 8 at device / 31 either
 
 ## sn0wbreeze  `jb-sn0wbreeze`
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
@@ -585,8 +611,10 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 ## Untetherizer  `jb-untetherizer`
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
 
-## unthredeh4il  `jb-unthredeh4il`
-- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+## unthredeh4il  `jb-unthredeh4il-apple-tv-2-and-3`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Apple-TV-2-and-3
+- Variant **default**: steps: 1 computer / 8 at device / 31 either
 
 ## unthredera1n  `jb-unthredera1n`
 - Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)

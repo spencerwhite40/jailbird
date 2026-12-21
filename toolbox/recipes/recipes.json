@@ -2997,134 +2997,6 @@
    ]
   },
   {
-   "id": "jb-checkra1n-installing-odysseyra1n",
-   "kind": "jailbreak",
-   "tool": "checkra1n",
-   "jailbreak_type": "semi-tethered",
-   "via_safari": false,
-   "website": "https://checkra.in/",
-   "latest_version": "0.12.4",
-   "appledb_notes": "Compatible with A7 - A11 devices. A11 devices on iOS 14 cannot use a passcode, Touch ID, Face ID, or Apple Pay in a jailbroken state.",
-   "guide_name": "Installing Odysseyra1n",
-   "applies_to": {
-    "scope": "tool_compatibility"
-   },
-   "post_install_package_manager": "sileo",
-   "status": "guide_has_no_numbered_steps",
-   "title": "Installing Odysseyra1n",
-   "source": {
-    "url": "https://ios.cfw.guide/installing-odysseyra1n",
-    "origin": "ios.cfw.guide"
-   },
-   "package_manager": "sileo",
-   "requirements": [],
-   "notices": [
-    {
-     "level": "warning",
-     "text": "If you are already jailbroken with another jailbreak (besides Chimera, Odyssey, or Taurine), make sure to properly remove it before proceeding."
-    },
-    {
-     "level": "danger",
-     "text": "If you have a ChromeOS device, you can attempt to follow Installing Odysseyra1n (ChromeOS), however, do note that it is not recommended due to the fact that it is both more time-consuming and more prone to user error"
-    }
-   ],
-   "host_env_page": {
-    "flags": [
-     "needs_32bit_or_old_os",
-     "linux_live_usb"
-    ]
-   },
-   "variants": []
-  },
-  {
-   "id": "jb-checkra1n-installing-odysseyra1n-a8x-a9x",
-   "kind": "jailbreak",
-   "tool": "checkra1n",
-   "jailbreak_type": "semi-tethered",
-   "via_safari": false,
-   "website": "https://checkra.in/",
-   "latest_version": "0.12.4",
-   "appledb_notes": "Compatible with A7 - A11 devices. A11 devices on iOS 14 cannot use a passcode, Touch ID, Face ID, or Apple Pay in a jailbroken state.",
-   "guide_name": "Installing Odysseyra1n (A8X/A9X)",
-   "applies_to": {
-    "scope": "guide_scoped",
-    "devices": [
-     "iPad5,3",
-     "iPad5,4",
-     "iPad6,3",
-     "iPad6,4",
-     "iPad6,7",
-     "iPad6,8"
-    ],
-    "firmwares": [
-     "18E5140j",
-     "18E5140k",
-     "18E5154f",
-     "18E5164h",
-     "18E5178a",
-     "18E5186a",
-     "18E5194a",
-     "18E5198a",
-     "18E5199a",
-     "18E198",
-     "18E199-RC",
-     "18E199",
-     "18E212",
-     "18F5046e",
-     "18F5046f",
-     "18F5055b",
-     "18F5065a",
-     "18F71",
-     "18F72-RC",
-     "18F72",
-     "18G5023c",
-     "18G5033e",
-     "18G5042c",
-     "18G5052d",
-     "18G5063a",
-     "18G68",
-     "18G69",
-     "18G82",
-     "18H17",
-     "18H107"
-    ]
-   },
-   "post_install_package_manager": "sileo",
-   "status": "guide_has_no_numbered_steps",
-   "title": "Installing Odysseyra1n (A8X/A9X)",
-   "source": {
-    "url": "https://ios.cfw.guide/installing-odysseyra1n-a8x-a9x",
-    "origin": "ios.cfw.guide"
-   },
-   "package_manager": "sileo",
-   "requirements": [],
-   "notices": [
-    {
-     "level": "tip",
-     "text": "If you are using an A8X or A9X device running iOS 14.4.2 or earlier, you should follow Installing Odysseyra1n and use checkra1n version 0.12.2 instead."
-    },
-    {
-     "level": "warning",
-     "text": "You do not need to use a special build of Odysseyn1x in order to follow this, the normal Odysseyn1x guide is linked below as a result."
-    },
-    {
-     "level": "warning",
-     "text": "If you are already jailbroken with regular checkra1n, make sure to properly remove it before proceeding."
-    },
-    {
-     "level": "danger",
-     "text": "If you have a ChromeOS device, you can attempt to follow Installing Odysseyra1n (A8X/A9X) (ChromeOS), however, do note that it is not recommended due to the fact that it is both more time-consuming and more prone to user error."
-    }
-   ],
-   "host_env_page": {
-    "flags": [
-     "needs_32bit_or_old_os",
-     "linux_live_usb"
-    ]
-   },
-   "variants": []
-  },
-  {
    "id": "jb-chimera-installing-chimera",
    "kind": "jailbreak",
    "tool": "Chimera",
@@ -4153,24 +4025,6 @@
      }
     }
    ]
-  },
-  {
-   "id": "jb-etasonatv",
-   "kind": "jailbreak",
-   "tool": "EtasonATV",
-   "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": "https://etasonatv.tihmstar.net/",
-   "latest_version": "RC1",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
-   "applies_to": {
-    "scope": "tool_compatibility"
-   },
-   "variants": [],
-   "requirements": [],
-   "notices": []
   },
   {
    "id": "jb-etasonjb-installing-etasonjb",
@@ -6309,24 +6163,6 @@
    "notices": []
   },
   {
-   "id": "jb-jelbrektime",
-   "kind": "jailbreak",
-   "tool": "jelbrekTime",
-   "jailbreak_type": null,
-   "via_safari": false,
-   "website": "https://github.com/tihmstar/jelbrekTime",
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
-   "applies_to": {
-    "scope": "tool_compatibility"
-   },
-   "variants": [],
-   "requirements": [],
-   "notices": []
-  },
-  {
    "id": "jb-kok3shi9-installing-kok3shi9",
    "kind": "jailbreak",
    "tool": "kok3shi9",
@@ -7564,24 +7400,6 @@
    ]
   },
   {
-   "id": "jb-opensn0w",
-   "kind": "jailbreak",
-   "tool": "opensn0w",
-   "jailbreak_type": "tethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": null,
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
-   "applies_to": {
-    "scope": "tool_compatibility"
-   },
-   "variants": [],
-   "requirements": [],
-   "notices": []
-  },
-  {
    "id": "jb-orangesn0w",
    "kind": "jailbreak",
    "tool": "orangesn0w",
@@ -7590,24 +7408,6 @@
    "website": "https://sites.google.com/site/iostechhelping/ios/downloads",
    "latest_version": null,
    "appledb_notes": "iPhone 4 only",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
-   "applies_to": {
-    "scope": "tool_compatibility"
-   },
-   "variants": [],
-   "requirements": [],
-   "notices": []
-  },
-  {
-   "id": "jb-overcl0ck",
-   "kind": "jailbreak",
-   "tool": "OverCl0ck",
-   "jailbreak_type": null,
-   "via_safari": false,
-   "website": "https://github.com/PsychoTea/OverCl0ck",
-   "latest_version": null,
-   "appledb_notes": null,
    "status": "needs_authoring",
    "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
    "applies_to": {
@@ -9638,24 +9438,6 @@
    "via_safari": false,
    "website": "https://web.archive.org/web/20180708221035/https://iabem97.github.io/saigon_website/",
    "latest_version": "Beta 3",
-   "appledb_notes": null,
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
-   "applies_to": {
-    "scope": "tool_compatibility"
-   },
-   "variants": [],
-   "requirements": [],
-   "notices": []
-  },
-  {
-   "id": "jb-seas0npass",
-   "kind": "jailbreak",
-   "tool": "Seas0nPass",
-   "jailbreak_type": "tethered",
-   "via_safari": false,
-   "website": "https://support.firecore.com/hc/en-us/articles/215090347-Jailbreaking-101-Seas0nPass",
-   "latest_version": "0.9.8",
    "appledb_notes": null,
    "status": "needs_authoring",
    "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
@@ -11850,24 +11632,6 @@
    "website": "https://web.archive.org/web/20090519061823/http://www.ipodtouchfans.com/forums/showthread.php?t=157735",
    "latest_version": "1.1",
    "appledb_notes": "Only supports iPod touch (2nd generation)",
-   "status": "needs_authoring",
-   "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
-   "applies_to": {
-    "scope": "tool_compatibility"
-   },
-   "variants": [],
-   "requirements": [],
-   "notices": []
-  },
-  {
-   "id": "jb-unthredeh4il",
-   "kind": "jailbreak",
-   "tool": "unthredeh4il",
-   "jailbreak_type": "untethered",
-   "via_safari": false,
-   "website": null,
-   "latest_version": "1.0",
-   "appledb_notes": null,
    "status": "needs_authoring",
    "status_reason": "No install guide on ios.cfw.guide; steps must be written from the tool's own docs",
    "applies_to": {
@@ -18542,6 +18306,1875 @@
      }
     }
    ]
+  },
+  {
+   "id": "jb-seas0npass-apple-tv-2-and-3",
+   "kind": "jailbreak",
+   "tool": "Seas0nPass",
+   "alias_note": "Apple TV 2/3: Legacy iOS Kit performs this jailbreak today (uses blackb0x resources); the original tool isn't needed.",
+   "status": "parsed_from_guide",
+   "applies_to": {
+    "scope": "tool_compatibility"
+   },
+   "title": "Apple-TV-2-and-3.md",
+   "source": {
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Apple-TV-2-and-3",
+    "origin": "Legacy iOS Kit wiki"
+   },
+   "package_manager": null,
+   "requirements": [],
+   "notices": [],
+   "host_env_page": {},
+   "variants": [
+    {
+     "name": "default",
+     "host_os": [],
+     "host_env": {},
+     "steps": [
+      {
+       "n": 1,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 2,
+       "text": "Select **Jailbreak Device** from the main menu.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "Follow the instructions to enter DFU mode and pwned DFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 4,
+       "text": "Wait for Legacy iOS Kit to complete the jailbreak. The device will reboot once the process is finished.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 5,
+       "text": "Disconnect the USB cable to allow the Apple TV to boot normally.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 6,
+       "text": "Connect the Apple TV to your computer using a micro-USB cable.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 7,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 8,
+       "text": "Navigate to **Data Management -> Connect to SSH**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 9,
+       "text": "If the device is jailbroken and SSH is accessible, Legacy iOS Kit should proceed to an SSH shell.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 10,
+       "text": "Launch Legacy iOS Kit without connecting a device:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 11,
+       "text": "Navigate to **Data Management -> Connect to SSH**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 12,
+       "text": "Enter the SSH password and the Apple TV's IP address when prompted.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 13,
+       "text": "If the device is jailbroken and SSH is accessible over the network, Legacy iOS Kit should proceed to an SSH shell.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 14,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 15,
+       "text": "Select **Restore/Downgrade**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 16,
+       "text": "Choose the appropriate firmware for your device:",
+       "details": [
+        "**Apple TV 2:** 6.1.4",
+        "**Apple TV 3:** Latest iOS (8.4.4)"
+       ],
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 17,
+       "text": "Download and select the corresponding IPSW.",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 18,
+       "text": "Select **Start Restore**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 19,
+       "text": "Follow the instructions to enter DFU mode and pwned DFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 20,
+       "text": "Wait for the restore process to complete.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 21,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 22,
+       "text": "Select **Restore/Downgrade**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 23,
+       "text": "Select **DFU IPSW**.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 24,
+       "text": "Confirm that you want to restore the DFU IPSW and enter recovery mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 25,
+       "text": "Wait for the restore attempt to finish.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 26,
+       "text": "Connect to the device via SSH over USB or Wi-Fi using the instructions above.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 27,
+       "text": "Once connected to the SSH shell, run:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 28,
+       "text": "Wait for the setup script to finish. Kodi should then be available on the Apple TV home screen.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 29,
+       "text": "Connect the Apple TV 2 to your computer via USB.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 30,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 31,
+       "text": "Select **Attempt Activation** from the main menu.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 32,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 33,
+       "text": "Navigate to **Useful Utilities -> Enter kDFU Mode**.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 34,
+       "text": "Enter the SSH password when prompted.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 35,
+       "text": "Disconnect and reconnect the USB cable when instructed.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 36,
+       "text": "The device should now be in kDFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 37,
+       "text": "Put the device into DFU, pwned DFU, or kDFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 38,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 39,
+       "text": "Navigate to **Useful Utilities -> SSH Ramdisk**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 40,
+       "text": "Follow the on-screen instructions to boot the ramdisk and connect to the device.",
+       "links": [],
+       "actor": "either"
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 8,
+      "either": 31
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-etasonatv-apple-tv-2-and-3",
+   "kind": "jailbreak",
+   "tool": "EtasonATV",
+   "alias_note": "Apple TV 2/3: Legacy iOS Kit performs this jailbreak today; the original tool isn't needed.",
+   "status": "parsed_from_guide",
+   "applies_to": {
+    "scope": "tool_compatibility"
+   },
+   "title": "Apple-TV-2-and-3.md",
+   "source": {
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Apple-TV-2-and-3",
+    "origin": "Legacy iOS Kit wiki"
+   },
+   "package_manager": null,
+   "requirements": [],
+   "notices": [],
+   "host_env_page": {},
+   "variants": [
+    {
+     "name": "default",
+     "host_os": [],
+     "host_env": {},
+     "steps": [
+      {
+       "n": 1,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 2,
+       "text": "Select **Jailbreak Device** from the main menu.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "Follow the instructions to enter DFU mode and pwned DFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 4,
+       "text": "Wait for Legacy iOS Kit to complete the jailbreak. The device will reboot once the process is finished.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 5,
+       "text": "Disconnect the USB cable to allow the Apple TV to boot normally.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 6,
+       "text": "Connect the Apple TV to your computer using a micro-USB cable.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 7,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 8,
+       "text": "Navigate to **Data Management -> Connect to SSH**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 9,
+       "text": "If the device is jailbroken and SSH is accessible, Legacy iOS Kit should proceed to an SSH shell.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 10,
+       "text": "Launch Legacy iOS Kit without connecting a device:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 11,
+       "text": "Navigate to **Data Management -> Connect to SSH**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 12,
+       "text": "Enter the SSH password and the Apple TV's IP address when prompted.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 13,
+       "text": "If the device is jailbroken and SSH is accessible over the network, Legacy iOS Kit should proceed to an SSH shell.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 14,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 15,
+       "text": "Select **Restore/Downgrade**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 16,
+       "text": "Choose the appropriate firmware for your device:",
+       "details": [
+        "**Apple TV 2:** 6.1.4",
+        "**Apple TV 3:** Latest iOS (8.4.4)"
+       ],
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 17,
+       "text": "Download and select the corresponding IPSW.",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 18,
+       "text": "Select **Start Restore**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 19,
+       "text": "Follow the instructions to enter DFU mode and pwned DFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 20,
+       "text": "Wait for the restore process to complete.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 21,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 22,
+       "text": "Select **Restore/Downgrade**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 23,
+       "text": "Select **DFU IPSW**.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 24,
+       "text": "Confirm that you want to restore the DFU IPSW and enter recovery mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 25,
+       "text": "Wait for the restore attempt to finish.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 26,
+       "text": "Connect to the device via SSH over USB or Wi-Fi using the instructions above.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 27,
+       "text": "Once connected to the SSH shell, run:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 28,
+       "text": "Wait for the setup script to finish. Kodi should then be available on the Apple TV home screen.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 29,
+       "text": "Connect the Apple TV 2 to your computer via USB.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 30,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 31,
+       "text": "Select **Attempt Activation** from the main menu.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 32,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 33,
+       "text": "Navigate to **Useful Utilities -> Enter kDFU Mode**.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 34,
+       "text": "Enter the SSH password when prompted.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 35,
+       "text": "Disconnect and reconnect the USB cable when instructed.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 36,
+       "text": "The device should now be in kDFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 37,
+       "text": "Put the device into DFU, pwned DFU, or kDFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 38,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 39,
+       "text": "Navigate to **Useful Utilities -> SSH Ramdisk**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 40,
+       "text": "Follow the on-screen instructions to boot the ramdisk and connect to the device.",
+       "links": [],
+       "actor": "either"
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 8,
+      "either": 31
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-unthredeh4il-apple-tv-2-and-3",
+   "kind": "jailbreak",
+   "tool": "unthredeh4il",
+   "alias_note": "Apple TV 2/3: Legacy iOS Kit performs this jailbreak today; the original tool isn't needed.",
+   "status": "parsed_from_guide",
+   "applies_to": {
+    "scope": "tool_compatibility"
+   },
+   "title": "Apple-TV-2-and-3.md",
+   "source": {
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Apple-TV-2-and-3",
+    "origin": "Legacy iOS Kit wiki"
+   },
+   "package_manager": null,
+   "requirements": [],
+   "notices": [],
+   "host_env_page": {},
+   "variants": [
+    {
+     "name": "default",
+     "host_os": [],
+     "host_env": {},
+     "steps": [
+      {
+       "n": 1,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 2,
+       "text": "Select **Jailbreak Device** from the main menu.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "Follow the instructions to enter DFU mode and pwned DFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 4,
+       "text": "Wait for Legacy iOS Kit to complete the jailbreak. The device will reboot once the process is finished.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 5,
+       "text": "Disconnect the USB cable to allow the Apple TV to boot normally.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 6,
+       "text": "Connect the Apple TV to your computer using a micro-USB cable.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 7,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 8,
+       "text": "Navigate to **Data Management -> Connect to SSH**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 9,
+       "text": "If the device is jailbroken and SSH is accessible, Legacy iOS Kit should proceed to an SSH shell.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 10,
+       "text": "Launch Legacy iOS Kit without connecting a device:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 11,
+       "text": "Navigate to **Data Management -> Connect to SSH**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 12,
+       "text": "Enter the SSH password and the Apple TV's IP address when prompted.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 13,
+       "text": "If the device is jailbroken and SSH is accessible over the network, Legacy iOS Kit should proceed to an SSH shell.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 14,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 15,
+       "text": "Select **Restore/Downgrade**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 16,
+       "text": "Choose the appropriate firmware for your device:",
+       "details": [
+        "**Apple TV 2:** 6.1.4",
+        "**Apple TV 3:** Latest iOS (8.4.4)"
+       ],
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 17,
+       "text": "Download and select the corresponding IPSW.",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 18,
+       "text": "Select **Start Restore**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 19,
+       "text": "Follow the instructions to enter DFU mode and pwned DFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 20,
+       "text": "Wait for the restore process to complete.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 21,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 22,
+       "text": "Select **Restore/Downgrade**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 23,
+       "text": "Select **DFU IPSW**.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 24,
+       "text": "Confirm that you want to restore the DFU IPSW and enter recovery mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 25,
+       "text": "Wait for the restore attempt to finish.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 26,
+       "text": "Connect to the device via SSH over USB or Wi-Fi using the instructions above.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 27,
+       "text": "Once connected to the SSH shell, run:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 28,
+       "text": "Wait for the setup script to finish. Kodi should then be available on the Apple TV home screen.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 29,
+       "text": "Connect the Apple TV 2 to your computer via USB.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 30,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 31,
+       "text": "Select **Attempt Activation** from the main menu.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 32,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 33,
+       "text": "Navigate to **Useful Utilities -> Enter kDFU Mode**.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 34,
+       "text": "Enter the SSH password when prompted.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 35,
+       "text": "Disconnect and reconnect the USB cable when instructed.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 36,
+       "text": "The device should now be in kDFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 37,
+       "text": "Put the device into DFU, pwned DFU, or kDFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 38,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 39,
+       "text": "Navigate to **Useful Utilities -> SSH Ramdisk**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 40,
+       "text": "Follow the on-screen instructions to boot the ramdisk and connect to the device.",
+       "links": [],
+       "actor": "either"
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 8,
+      "either": 31
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-opensn0w-apple-tv-2-and-3",
+   "kind": "jailbreak",
+   "tool": "opensn0w",
+   "alias_note": "Apple TV 2/3: Legacy iOS Kit performs this jailbreak today; the original tool isn't needed.",
+   "status": "parsed_from_guide",
+   "applies_to": {
+    "scope": "tool_compatibility"
+   },
+   "title": "Apple-TV-2-and-3.md",
+   "source": {
+    "url": "https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Apple-TV-2-and-3",
+    "origin": "Legacy iOS Kit wiki"
+   },
+   "package_manager": null,
+   "requirements": [],
+   "notices": [],
+   "host_env_page": {},
+   "variants": [
+    {
+     "name": "default",
+     "host_os": [],
+     "host_env": {},
+     "steps": [
+      {
+       "n": 1,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 2,
+       "text": "Select **Jailbreak Device** from the main menu.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "Follow the instructions to enter DFU mode and pwned DFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 4,
+       "text": "Wait for Legacy iOS Kit to complete the jailbreak. The device will reboot once the process is finished.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 5,
+       "text": "Disconnect the USB cable to allow the Apple TV to boot normally.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 6,
+       "text": "Connect the Apple TV to your computer using a micro-USB cable.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 7,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 8,
+       "text": "Navigate to **Data Management -> Connect to SSH**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 9,
+       "text": "If the device is jailbroken and SSH is accessible, Legacy iOS Kit should proceed to an SSH shell.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 10,
+       "text": "Launch Legacy iOS Kit without connecting a device:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 11,
+       "text": "Navigate to **Data Management -> Connect to SSH**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 12,
+       "text": "Enter the SSH password and the Apple TV's IP address when prompted.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 13,
+       "text": "If the device is jailbroken and SSH is accessible over the network, Legacy iOS Kit should proceed to an SSH shell.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 14,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 15,
+       "text": "Select **Restore/Downgrade**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 16,
+       "text": "Choose the appropriate firmware for your device:",
+       "details": [
+        "**Apple TV 2:** 6.1.4",
+        "**Apple TV 3:** Latest iOS (8.4.4)"
+       ],
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 17,
+       "text": "Download and select the corresponding IPSW.",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 18,
+       "text": "Select **Start Restore**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 19,
+       "text": "Follow the instructions to enter DFU mode and pwned DFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 20,
+       "text": "Wait for the restore process to complete.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 21,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 22,
+       "text": "Select **Restore/Downgrade**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 23,
+       "text": "Select **DFU IPSW**.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 24,
+       "text": "Confirm that you want to restore the DFU IPSW and enter recovery mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 25,
+       "text": "Wait for the restore attempt to finish.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 26,
+       "text": "Connect to the device via SSH over USB or Wi-Fi using the instructions above.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 27,
+       "text": "Once connected to the SSH shell, run:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 28,
+       "text": "Wait for the setup script to finish. Kodi should then be available on the Apple TV home screen.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 29,
+       "text": "Connect the Apple TV 2 to your computer via USB.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 30,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 31,
+       "text": "Select **Attempt Activation** from the main menu.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 32,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 33,
+       "text": "Navigate to **Useful Utilities -> Enter kDFU Mode**.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 34,
+       "text": "Enter the SSH password when prompted.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 35,
+       "text": "Disconnect and reconnect the USB cable when instructed.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 36,
+       "text": "The device should now be in kDFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 37,
+       "text": "Put the device into DFU, pwned DFU, or kDFU mode.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 38,
+       "text": "Launch Legacy iOS Kit:",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 39,
+       "text": "Navigate to **Useful Utilities -> SSH Ramdisk**.",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 40,
+       "text": "Follow the on-screen instructions to boot the ramdisk and connect to the device.",
+       "links": [],
+       "actor": "either"
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 8,
+      "either": 31
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-checkra1n-odysseyra1n-macos",
+   "kind": "jailbreak",
+   "tool": "checkra1n",
+   "jailbreak_type": "semi-tethered",
+   "status": "parsed_from_guide",
+   "applies_to": {
+    "scope": "tool_compatibility"
+   },
+   "alias_note": "iOS devices; for Apple TV use the installing-checkra1n-tv guides",
+   "title": "Installing Odysseyra1n (macOS)",
+   "source": {
+    "url": "https://ios.cfw.guide/installing-odysseyra1n/macos",
+    "origin": "ios.cfw.guide (recovered from git history c030da0, 2026-06-24)"
+   },
+   "package_manager": null,
+   "requirements": [],
+   "notices": [
+    {
+     "level": "tip",
+     "text": "If you're using an Apple Silicon Mac and are attempting to jailbreak on A7 device or an A9X (not A9) to A10(X) device, you will be prompted during the process to unplug and replug the device and will need to do so."
+    },
+    {
+     "level": "warning",
+     "text": "If you are using iOS 12.0 or 12.0.1, follow Installing Amethyst instead."
+    },
+    {
+     "level": "warning",
+     "text": "If you are using a USB-C to Lightning cable to do this process, you may run into issues entering into DFU mode If you do have issues, get a USB-A to Lightning cable and, if necessary, also get a USB-C to USB-A adapter."
+    },
+    {
+     "level": "tip",
+     "text": "While you could, at this stage, install Cydia instead of continuing with the Odysseyra1n steps, we don't recommend it because of the fact that: - People generally tend to have more stability when using Odysseyra1n instead of installing Cydia - Certain ease-of-use functionality (such as shshd, which automatically saves blobs for you when jailbroken) is not available - Some tweaks may require or be better tested with software that Odysseyra1n utilizes, rather than the software that is used when you choose to install Cydia"
+    },
+    {
+     "level": "tip",
+     "text": "If you would prefer to do so, instead of running the script on your computer, you can run the Odysseyra1n script using the [shortcut](https://www.icloud.com/shortcuts/8d4e206d568d4aadb624b2a6191a3771) by opening this page on your device and then clicking the shortcut hyperlink."
+    }
+   ],
+   "host_env_page": {},
+   "variants": [
+    {
+     "name": "macOS",
+     "host_os": [
+      "macos"
+     ],
+     "host_env": {},
+     "steps": [
+      {
+       "n": 1,
+       "text": "Open checkra1n on your computer",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 2,
+       "text": "Plug your iOS device into your computer",
+       "details": [
+        "If you're on an A11 device, you will need to head into `Options`, then enable the `Skip A11 BPR Check` option once it runs",
+        "If you're on iOS 14.6 or later, you will need to head into `Options`, then enable the `Allow Untested Versions` option once it runs",
+        "If you're on an A8X or A9X device and are on iOS 14.4 to 14.4.2, you will need to head into `Options`, then enable the `Allow Untested Versions` option once it runs"
+       ],
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "Click `Start` -> `Next` on checkra1n",
+       "details": [
+        "Your device will be put into recovery mode automatically"
+       ],
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 4,
+       "text": "You will now be presented with instructions in how to reboot your device into DFU mode, click `Start` to begin",
+       "details": [
+        "Follow the instructions until your device shows a black screen"
+       ],
+       "links": [
+        {
+         "label": "DFU mode",
+         "url": "https://ios.cfw.guide/faq/#what-is-dfu-mode"
+        }
+       ],
+       "actor": "device_user"
+      },
+      {
+       "n": 5,
+       "text": "After this, checkra1n should automatically install",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 6,
+       "text": "Open the terminal app on your computer",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 7,
+       "text": "Ensure that your computer is trusted by your device",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 8,
+       "text": "Install \"homebrew\" by pasting and executing the following command: `/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)\"`",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 9,
+       "text": "Install \"iproxy\" by pasting and executing the following command: `brew install libusbmuxd`",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 10,
+       "text": "Install the Odysseyra1n script by pasting and executing the following command: `/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/coolstar/Odyssey-bootstrap/master/procursus-deploy-linux-macos.sh)\"`",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 11,
+       "text": "Open the newly installed Sileo application",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 12,
+       "text": "Go to the \"Packages\" tab",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 13,
+       "text": "Tap \"Upgrade All\" if there are any updates",
+       "details": [
+        "Do not install yet"
+       ],
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 14,
+       "text": "Go to the \"Search\" tab",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 15,
+       "text": "Search for the \"libhooker\" package",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 16,
+       "text": "Tap the \"Get\" button",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 17,
+       "text": "Tap on the \"Queued\" bar at the bottom of your screen",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 18,
+       "text": "Tap \"Confirm\"",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 19,
+       "text": "Once finished, tap 'Restart SpringBoard'",
+       "links": [],
+       "actor": "device_user"
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 6,
+      "either": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-checkra1n-odysseyra1n-linux",
+   "kind": "jailbreak",
+   "tool": "checkra1n",
+   "jailbreak_type": "semi-tethered",
+   "status": "parsed_from_guide",
+   "applies_to": {
+    "scope": "tool_compatibility"
+   },
+   "alias_note": "iOS devices; for Apple TV use the installing-checkra1n-tv guides",
+   "title": "Installing Odysseyra1n (Linux)",
+   "source": {
+    "url": "https://ios.cfw.guide/installing-odysseyra1n/linux",
+    "origin": "ios.cfw.guide (recovered from git history c030da0, 2026-06-24)"
+   },
+   "package_manager": null,
+   "requirements": [],
+   "notices": [
+    {
+     "level": "danger",
+     "text": "If you are trying to use a Virtual Machine software of some sort from Windows (e.g. Virtualbox, VMWare, Windows Subsystem for Linux, etc.) this guide will not work, and you should follow Using Odysseyn1x instead."
+    },
+    {
+     "level": "warning",
+     "text": "If you are using iOS 12.0 or 12.0.1, follow Installing Amethyst instead."
+    },
+    {
+     "level": "warning",
+     "text": "If you are using a computer with an AMD Ryzen CPU, you will likely run into issues. If you do run into issues, you should use a Mac or a computer with an Intel CPU to follow this guide."
+    },
+    {
+     "level": "warning",
+     "text": "If you are using a USB-C to Lightning cable to do this process, you may run into issues entering into DFU mode If you do have issues, get a USB-A to Lightning cable and, if necessary, also get a USB-C to USB-A adapter."
+    },
+    {
+     "level": "warning",
+     "text": "A7 devices will likely fail to successfully jailbreak with checkra1n on Linux, as a result, you'll need to use an older checkra1n version and quickly unplug and replug your device once you see `Right Before Trigger`. It is highly recommended to follow Installing Chimera instead."
+    },
+    {
+     "level": "tip",
+     "text": "checkra1n provides native support to machines running a Debian-based distro (e.g Ubuntu). It's recommended that you follow [specific instructions](https://checkra.in/linux) provided by the checkra1n team themselves."
+    },
+    {
+     "level": "tip",
+     "text": "While you could, at this stage, install Cydia instead of continuing with the Odysseyra1n steps, we don't recommend it because of the fact that: - People generally tend to have more stability when using Odysseyra1n instead of installing Cydia - Certain ease-of-use functionality (such as shshd, which automatically saves blobs for you when jailbroken) is not available - Some tweaks may require or be better tested with software that Odysseyra1n utilizes, rather than the software that is used when you choose to install Cydia"
+    },
+    {
+     "level": "tip",
+     "text": "If you would prefer to do so, instead of running the script on your computer, you can run the Odysseyra1n script using the [shortcut](https://www.icloud.com/shortcuts/8d4e206d568d4aadb624b2a6191a3771) by opening this page on your device and then clicking the shortcut hyperlink."
+    }
+   ],
+   "host_env_page": {
+    "flags": [
+     "needs_32bit_or_old_os",
+     "virtual_machine",
+     "linux_live_usb"
+    ]
+   },
+   "variants": [
+    {
+     "name": "Linux",
+     "host_os": [
+      "linux"
+     ],
+     "host_env": {
+      "flags": [
+       "needs_32bit_or_old_os",
+       "virtual_machine",
+       "linux_live_usb"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Run the `checkra1n` binary in the terminal using `./checkra1n`",
+       "details": [
+        "You may need to run `sudo chmod a+x ./checkra1n` if the binary doesn't run",
+        "If you're on an A11 device, you will need to head into `Options`, then enable the `Skip A11 BPR Check` option once it runs",
+        "If you're on iOS 14.6 or later, you will need to head into `Options`, then enable the `Allow Untested Versions` option once it runs",
+        "If you're on an A8X or A9X device and are on iOS 14.4 to 14.4.2, you will need to head into `Options`, then enable the `Allow Untested Versions` option once it runs"
+       ],
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 2,
+       "text": "Click `Start` and follow all onscreen prompts",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "You will now be presented with instructions in how to reboot your device into DFU mode, click `Start` to begin",
+       "details": [
+        "Follow the instructions until your device shows a black screen"
+       ],
+       "links": [
+        {
+         "label": "DFU mode",
+         "url": "https://ios.cfw.guide/faq/#what-is-dfu-mode"
+        }
+       ],
+       "actor": "device_user"
+      },
+      {
+       "n": 4,
+       "text": "After this, checkra1n should automatically install",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 5,
+       "text": "Open the terminal app on your computer",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 6,
+       "text": "Ensure that your computer is trusted by your device",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 7,
+       "text": "Install \"iproxy\" by pasting and executing the following command:",
+       "details": [
+        "Ubuntu/Debian: `sudo apt install libusbmuxd-tools`",
+        "Arch Linux: `pacman -S libusbmuxd`"
+       ],
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 8,
+       "text": "Install the Odysseyra1n script by pasting and executing the following command: `/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/coolstar/Odyssey-bootstrap/master/procursus-deploy-linux-macos.sh)\"`",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 9,
+       "text": "Open the newly installed Sileo application",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 10,
+       "text": "Go to the \"Packages\" tab",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 11,
+       "text": "Tap \"Upgrade All\" if there are any updates",
+       "details": [
+        "Do not install yet"
+       ],
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 12,
+       "text": "Go to the \"Search\" tab",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 13,
+       "text": "Search for the \"libhooker\" package",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 14,
+       "text": "Tap the \"Get\" button",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 15,
+       "text": "Tap on the \"Queued\" bar at the bottom of your screen",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 16,
+       "text": "Tap \"Confirm\"",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 17,
+       "text": "Once finished, tap 'Restart SpringBoard'",
+       "links": [],
+       "actor": "device_user"
+      }
+     ],
+     "step_actors": {
+      "computer": 3,
+      "device_user": 6,
+      "either": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-checkra1n-tv-macos",
+   "kind": "jailbreak",
+   "tool": "checkra1n",
+   "jailbreak_type": "semi-tethered",
+   "status": "parsed_from_guide",
+   "applies_to": {
+    "scope": "family",
+    "family": "Apple TV"
+   },
+   "title": "Installing checkra1n for Apple TV (macOS)",
+   "source": {
+    "url": "https://ios.cfw.guide/installing-checkra1n-tv/macos",
+    "origin": "ios.cfw.guide"
+   },
+   "package_manager": null,
+   "requirements": [
+    {
+     "text": "The latest release of [checkra1n](https://checkra.in)",
+     "links": [
+      {
+       "label": "checkra1n",
+       "url": "https://checkra.in"
+      }
+     ]
+    },
+    {
+     "text": "An Apple TV Siri remote (any generation)",
+     "links": []
+    },
+    {
+     "text": "If you have an Apple TV 4K, you will also need two cables:",
+     "links": []
+    },
+    {
+     "text": "A GoldenEye or Foxlink X892 cable",
+     "links": []
+    },
+    {
+     "text": "An Alex DCSD cable",
+     "links": []
+    },
+    {
+     "text": "It is recommended to purchase these from AliExpress for the best prices. Note that they typically take about a month to arrive.",
+     "links": []
+    }
+   ],
+   "notices": [
+    {
+     "level": "warning",
+     "text": "If you have an Apple TV HD and are using a USB-C to USB-C to do this process, you may run into issues entering into DFU mode If you do have issues, get a USB-A to USB-C cable and, if necessary, a USB-C to USB-A adapter."
+    }
+   ],
+   "host_env_page": {},
+   "variants": [
+    {
+     "name": "Apple TV HD",
+     "host_os": [],
+     "host_env": {},
+     "steps": [
+      {
+       "n": 1,
+       "text": "Open checkra1n on your Mac",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 2,
+       "text": "Plug your Apple TV device into your Mac",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "Click `Start` -> `Next` on checkra1n",
+       "details": [
+        "If you're on tvOS 14.6 or later, you will need to head into `Options`, then enable the `Allow Untested Versions` option before clicking Start",
+        "Your device will be put into recovery mode automatically"
+       ],
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 4,
+       "text": "You will now be presented with instructions in how to reboot your device into DFU mode, click `Start` to begin",
+       "details": [
+        "Follow the instructions until your device shows a black screen"
+       ],
+       "links": [
+        {
+         "label": "DFU mode",
+         "url": "https://ios.cfw.guide/faq/#what-is-dfu-mode"
+        }
+       ],
+       "actor": "device_user"
+      },
+      {
+       "n": 5,
+       "text": "After this, checkra1n should automatically install to your Apple TV",
+       "links": [],
+       "actor": "either"
+      }
+     ],
+     "step_actors": {
+      "computer": 0,
+      "device_user": 1,
+      "either": 4
+     }
+    },
+    {
+     "name": "Apple TV 4K (1st generation)",
+     "host_os": [],
+     "host_env": {},
+     "steps": [
+      {
+       "n": 1,
+       "text": "Connect the GoldenEye to your Apple TV's Ethernet port",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 2,
+       "text": "The Alex cable will have text that says \"Bacon Side Up\" on it; orient this to face towards the side of the Lightning port farthest from the edge of the GoldenEye, then connect the two",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "Connect the other end of the Alex cable to your Mac, and then power cycle the Apple TV",
+       "details": [
+        "You can do this by unplugging the power cord or by holding the Menu and TV buttons"
+       ],
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 4,
+       "text": "The Apple TV should automatically enter DFU.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 5,
+       "text": "Ensure the checkra1n app is in `/Applications`",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 6,
+       "text": "Open a Terminal window and run the command `/Applications/checkra1n.app/Contents/MacOS/checkra1n -c`",
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 7,
+       "text": "After this, checkra1n will run",
+       "links": [],
+       "actor": "either"
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 1,
+      "either": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-checkra1n-tv-linux",
+   "kind": "jailbreak",
+   "tool": "checkra1n",
+   "jailbreak_type": "semi-tethered",
+   "status": "parsed_from_guide",
+   "applies_to": {
+    "scope": "family",
+    "family": "Apple TV"
+   },
+   "title": "Installing checkra1n for Apple TV (Linux)",
+   "source": {
+    "url": "https://ios.cfw.guide/installing-checkra1n-tv/linux",
+    "origin": "ios.cfw.guide"
+   },
+   "package_manager": null,
+   "requirements": [],
+   "notices": [
+    {
+     "level": "danger",
+     "text": "If you are trying to use a Virtual Machine software of some sort from Windows (e.g. Virtualbox, VMWare, Windows Subsystem for Linux, etc.) this guide will not work, and you should follow Using Odysseyn1x instead."
+    },
+    {
+     "level": "warning",
+     "text": "If you are using a computer with an AMD Ryzen CPU, you will likely run into issues. If you do run into issues, you should use a Mac or a computer with an Intel CPU to follow this guide."
+    },
+    {
+     "level": "warning",
+     "text": "If you have an Apple TV HD and are using a USB-C to USB-C to do this process, you may run into issues entering into DFU mode If you do have issues, get a USB-A to USB-C cable and, if necessary, also get a USB-C to USB-A adapter."
+    },
+    {
+     "level": "tip",
+     "text": "checkra1n provides native support to machines running a Debian-based distro (e.g Ubuntu). It's recommended that you follow [specific instructions](https://checkra.in/linux) provided by the checkra1n team themselves."
+    }
+   ],
+   "host_env_page": {
+    "flags": [
+     "virtual_machine",
+     "linux_live_usb"
+    ]
+   },
+   "variants": [
+    {
+     "name": "Apple TV HD",
+     "host_os": [
+      "windows",
+      "linux"
+     ],
+     "host_env": {
+      "flags": [
+       "virtual_machine",
+       "linux_live_usb"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Run the `checkra1n` binary in the terminal using `./checkra1n`",
+       "details": [
+        "You may need to run `sudo chmod a+x ./checkra1n` if the binary doesn't run",
+        "If you're on tvOS 14.6 or later, you will need to head into `Options`, then enable the `Allow Untested Versions` option once it runs"
+       ],
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 2,
+       "text": "Plug your Apple TV device into your computer",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "Click `Start` -> `Next` on checkra1n",
+       "details": [
+        "If you're on tvOS 14.6 or later, you will need to head into `Options`, then enable the `Allow Untested Versions` option before clicking Start",
+        "Your device will be put into recovery mode automatically"
+       ],
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 4,
+       "text": "You will now be presented with instructions in how to reboot your device into DFU mode, click `Start` to begin",
+       "details": [
+        "Follow the instructions until your device shows a black screen"
+       ],
+       "links": [
+        {
+         "label": "DFU mode",
+         "url": "https://ios.cfw.guide/faq/#what-is-dfu-mode"
+        }
+       ],
+       "actor": "device_user"
+      },
+      {
+       "n": 5,
+       "text": "After this, checkra1n should automatically install to your Apple TV",
+       "links": [],
+       "actor": "either"
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 1,
+      "either": 3
+     }
+    },
+    {
+     "name": "Apple TV 4K (1st generation)",
+     "host_os": [
+      "windows",
+      "linux"
+     ],
+     "host_env": {
+      "flags": [
+       "virtual_machine",
+       "linux_live_usb"
+      ]
+     },
+     "steps": [
+      {
+       "n": 1,
+       "text": "Connect the GoldenEye to your Apple TV's Ethernet port",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 2,
+       "text": "The Alex cable will have text that says \"Bacon Side Up\" on it; orient this to face towards the side of the Lightning port farthest from the edge of the GoldenEye, then connect the two",
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 3,
+       "text": "Connect the other end of the Alex cable to your computer, and then power cycle the Apple TV",
+       "details": [
+        "You can do this by unplugging the power cord or by holding the Menu and TV buttons"
+       ],
+       "links": [],
+       "actor": "either"
+      },
+      {
+       "n": 4,
+       "text": "The Apple TV should automatically enter DFU.",
+       "links": [],
+       "actor": "device_user"
+      },
+      {
+       "n": 5,
+       "text": "Run the `checkra1n` binary in the terminal using `./checkra1n -c`",
+       "details": [
+        "You may need to run `sudo chmod a+x ./checkra1n` if the binary doesn't run",
+        "If you're on tvOS 14.6 or later, you will need to head into `Options`, then enable the `Allow Untested Versions` option once it runs"
+       ],
+       "links": [],
+       "actor": "computer"
+      },
+      {
+       "n": 6,
+       "text": "After this, checkra1n should automatically install.",
+       "links": [],
+       "actor": "either"
+      }
+     ],
+     "step_actors": {
+      "computer": 1,
+      "device_user": 1,
+      "either": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "jb-overcl0ck",
+   "kind": "jailbreak",
+   "tool": "OverCl0ck",
+   "status": "research_only",
+   "status_reason": "Proof-of-concept for early watchOS; no usable public jailbreak. Catalogued for completeness; the hub must not attempt it.",
+   "applies_to": {
+    "scope": "tool_compatibility"
+   },
+   "variants": [],
+   "requirements": [],
+   "notices": []
+  },
+  {
+   "id": "jb-jelbrektime",
+   "kind": "jailbreak",
+   "tool": "jelbrekTime",
+   "status": "research_only",
+   "status_reason": "Proof-of-concept for early watchOS; no usable public jailbreak. Catalogued for completeness; the hub must not attempt it.",
+   "applies_to": {
+    "scope": "tool_compatibility"
+   },
+   "variants": [],
+   "requirements": [],
+   "notices": []
   },
   {
    "id": "jb-dopamine-pwnerblu-fork-a12-a13-tethered",
