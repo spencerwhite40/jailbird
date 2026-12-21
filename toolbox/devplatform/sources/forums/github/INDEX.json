@@ -1,0 +1,566 @@
+[
+ {
+  "issue": "https://github.com/theos/theos/issues/563",
+  "title": "Xcode 12 toolchain generated binary for arm64e is not compatible lower than iOS 14.",
+  "file": "forums/github/theos_theos_563.md",
+  "rules": [
+   "ARCH-32BIT-END",
+   "ARCH-ARM64E-ABI-SPLIT",
+   "ARCH-ARMV6",
+   "LANG-SWIFT-FLOOR",
+   "TOOL-HOST-MACOS",
+   "TWEAK-ROOTLESS"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/146",
+  "title": "iOS SDK9.3 - PrivateFrameworks issues",
+  "file": "forums/github/theos_theos_146.md",
+  "rules": [
+   "ARCH-32BIT-END"
+  ],
+  "comments": 31,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/467",
+  "title": "Theos on checkra1n iOS 13.2.3 broken",
+  "file": "forums/github/theos_theos_467.md",
+  "rules": [
+   "ARCH-32BIT-END"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/80",
+  "title": "Makefile error on iOS 7.0.4 and iPhone 5S",
+  "file": "forums/github/theos_theos_80.md",
+  "rules": [
+   "ARCH-32BIT-END",
+   "ARCH-ARMV6"
+  ],
+  "comments": 24,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/752",
+  "title": "Add C++ makefile flags support.",
+  "file": "forums/github/theos_theos_752.md",
+  "rules": [
+   "ARCH-32BIT-END",
+   "ARCH-ARM64E-ABI-SPLIT",
+   "LANG-SWIFT-FLOOR",
+   "TOOL-HOST-MACOS"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/528",
+  "title": "Theos uses /usr/bin/ld instead of the ld in the toolchain (WSL)",
+  "file": "forums/github/theos_theos_528.md",
+  "rules": [
+   "ARCH-32BIT-END",
+   "LANG-SWIFT-FLOOR"
+  ],
+  "comments": 20,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/palera1n/palera1n/issues/422",
+  "title": "iPhone X ( ios 16.7.8 ) rootful jailbreak is not working.",
+  "file": "forums/github/palera1n_palera1n_422.md",
+  "rules": [
+   "TWEAK-SCHEMES-IOS15"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/palera1n/palera1n/issues/494",
+  "title": "Download Mode Timed Out",
+  "file": "forums/github/palera1n_palera1n_494.md",
+  "rules": [
+   "TWEAK-SCHEMES-IOS15"
+  ],
+  "comments": 10,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/palera1n/palera1n/issues/462",
+  "title": "palera1n v2.0+ botches rootful fakefs reboot",
+  "file": "forums/github/palera1n_palera1n_462.md",
+  "rules": [
+   "TWEAK-SCHEMES-IOS15"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/palera1n/palera1n/issues/427",
+  "title": "no \"SMS\" or iMessage can be received or sent",
+  "file": "forums/github/palera1n_palera1n_427.md",
+  "rules": [
+   "TWEAK-SCHEMES-IOS15"
+  ],
+  "comments": 6,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/palera1n/palera1n/issues/471",
+  "title": "Rootful jailbreak not applied on iPad 7th gen A10 on latest version",
+  "file": "forums/github/palera1n_palera1n_471.md",
+  "rules": [
+   "TWEAK-SCHEMES-IOS15"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/palera1n/palera1n/issues/476",
+  "title": "issue with iphone 8 plus",
+  "file": "forums/github/palera1n_palera1n_476.md",
+  "rules": [
+   "TWEAK-SCHEMES-IOS15"
+  ],
+  "comments": 4,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/opa334/Dopamine/issues/274",
+  "title": "Random Reboots (Spinlock Timeout Panic) on iOS 15 arm64e",
+  "file": "forums/github/opa334_Dopamine_274.md",
+  "rules": [
+   "TWEAK-SCHEMES-IOS15"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/opa334/Dopamine/issues/241",
+  "title": "Cannot jailbreak with tweak injection",
+  "file": "forums/github/opa334_Dopamine_241.md",
+  "rules": [
+   "TWEAK-SCHEMES-IOS15"
+  ],
+  "comments": 53,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/opa334/Dopamine/issues/375",
+  "title": "Unable to ping iPhone from Apple Watch after jailbreaking with Dopamine 2.0.5",
+  "file": "forums/github/opa334_Dopamine_375.md",
+  "rules": [
+   "TWEAK-SCHEMES-IOS15"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/opa334/Dopamine/issues/296",
+  "title": "arm64: Touch broken on non Apple screens",
+  "file": "forums/github/opa334_Dopamine_296.md",
+  "rules": [
+   "TWEAK-SCHEMES-IOS15"
+  ],
+  "comments": 38,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/opa334/Dopamine/issues/359",
+  "title": "Battery loading and nothing show",
+  "file": "forums/github/opa334_Dopamine_359.md",
+  "rules": [
+   "TWEAK-SCHEMES-IOS15"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/opa334/Dopamine/issues/533",
+  "title": "Cannot enable Tweak Injection - continuous Watchdog errors",
+  "file": "forums/github/opa334_Dopamine_533.md",
+  "rules": [
+   "TWEAK-SCHEMES-IOS15"
+  ],
+  "comments": 29,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/roothide/Bootstrap/issues/335",
+  "title": "App crashes on launch when bootstrap tweak injection is enabled (SIGSEGV after CFPrefs error)",
+  "file": "forums/github/roothide_Bootstrap_335.md",
+  "rules": [
+   "TWEAK-ROOTHIDE"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/roothide/Bootstrap/issues/276",
+  "title": "Overheating and Sileo issues",
+  "file": "forums/github/roothide_Bootstrap_276.md",
+  "rules": [
+   "TWEAK-ROOTHIDE"
+  ],
+  "comments": 36,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/roothide/Bootstrap/issues/48",
+  "title": "Jailbreak Detection Megaissue",
+  "file": "forums/github/roothide_Bootstrap_48.md",
+  "rules": [
+   "TWEAK-ROOTHIDE"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/roothide/Bootstrap/issues/278",
+  "title": "Failure on Updating Symlinks after several reboots post initial bootstrap",
+  "file": "forums/github/roothide_Bootstrap_278.md",
+  "rules": [
+   "TWEAK-ROOTHIDE"
+  ],
+  "comments": 26,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/roothide/Bootstrap/issues/325",
+  "title": "bootstrap \u6ce8\u5165\u8bbe\u7f6e\u95ee\u9898\u4e0e\u5176\u4ed6\u95ee\u9898",
+  "file": "forums/github/roothide_Bootstrap_325.md",
+  "rules": [
+   "TWEAK-ROOTHIDE"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/roothide/Bootstrap/issues/277",
+  "title": "Code 255 ui cache doesnt exist what should i do",
+  "file": "forums/github/roothide_Bootstrap_277.md",
+  "rules": [
+   "TWEAK-ROOTHIDE"
+  ],
+  "comments": 22,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/ProcursusTeam/Procursus/issues/1378",
+  "title": "The Future of the /var/jb Root Path",
+  "file": "forums/github/ProcursusTeam_Procursus_1378.md",
+  "rules": [
+   "TWEAK-ROOTLESS"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/ProcursusTeam/Procursus/issues/1232",
+  "title": "`ld: library not found for -liosexec` error on iOS 13.7",
+  "file": "forums/github/ProcursusTeam_Procursus_1232.md",
+  "rules": [
+   "TWEAK-ROOTLESS"
+  ],
+  "comments": 15,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/ProcursusTeam/Procursus/issues/1397",
+  "title": "system-cmds breaks passwd / PAM",
+  "file": "forums/github/ProcursusTeam_Procursus_1397.md",
+  "rules": [
+   "TWEAK-ROOTLESS"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/ProcursusTeam/Procursus/issues/1445",
+  "title": "TigerVNC depends on xserver-xorg-core (doesn't exist)",
+  "file": "forums/github/ProcursusTeam_Procursus_1445.md",
+  "rules": [
+   "TWEAK-ROOTLESS"
+  ],
+  "comments": 3,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/ProcursusTeam/Procursus/issues/1396",
+  "title": "libpython3.9.dylib uses _mkfifoat (Symbol not found)",
+  "file": "forums/github/ProcursusTeam_Procursus_1396.md",
+  "rules": [
+   "TWEAK-ROOTLESS"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/ProcursusTeam/Procursus/issues/1432",
+  "title": "automake looks for /opt/procursus/bin/perl instead of $(prefix)/usr/bin/perl on iphoneos",
+  "file": "forums/github/ProcursusTeam_Procursus_1432.md",
+  "rules": [
+   "TWEAK-ROOTLESS"
+  ],
+  "comments": 2,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/opa334/Dopamine/issues/577",
+  "title": "Dopamine 2.1.4 crashes",
+  "file": "forums/github/opa334_Dopamine_577.md",
+  "rules": [
+   "THEME-ENGINES"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/opa334/Dopamine/issues/16",
+  "title": "CarPlay causes panic.",
+  "file": "forums/github/opa334_Dopamine_16.md",
+  "rules": [
+   "THEME-ENGINES"
+  ],
+  "comments": 8,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/opa334/Dopamine/issues/315",
+  "title": "Safe mode when using a keyboard",
+  "file": "forums/github/opa334_Dopamine_315.md",
+  "rules": [
+   "THEME-ENGINES"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/opa334/Dopamine/issues/175",
+  "title": "cant't process jailbreak",
+  "file": "forums/github/opa334_Dopamine_175.md",
+  "rules": [
+   "THEME-ENGINES"
+  ],
+  "comments": 4,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/opa334/Dopamine/issues/530",
+  "title": "Latest version of dopamine breaks apple pay",
+  "file": "forums/github/opa334_Dopamine_530.md",
+  "rules": [
+   "THEME-ENGINES"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/opa334/Dopamine/issues/104",
+  "title": "CarPlay connection issues when jailbroken",
+  "file": "forums/github/opa334_Dopamine_104.md",
+  "rules": [
+   "THEME-ENGINES"
+  ],
+  "comments": 3,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/ProcursusTeam/Procursus/issues/1171",
+  "title": "m4: Segmentation fault in posix_spawn",
+  "file": "forums/github/ProcursusTeam_Procursus_1171.md",
+  "rules": [
+   "NET-TLS-ROOTS"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/ProcursusTeam/Procursus/issues/1109",
+  "title": "[Server BUG] Error 526: Invalid SSL Certificate",
+  "file": "forums/github/ProcursusTeam_Procursus_1109.md",
+  "rules": [
+   "NET-TLS-ROOTS"
+  ],
+  "comments": 0,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/293",
+  "title": "git issue: error:1407742E:SSL routines:SSL23_GET_SERVER_HELLO:tlsv1",
+  "file": "forums/github/theos_theos_293.md",
+  "rules": [
+   "ARCH-ARMV6"
+  ],
+  "comments": 17,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/99",
+  "title": "theos setup",
+  "file": "forums/github/theos_theos_99.md",
+  "rules": [
+   "ARCH-ARMV6"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/18",
+  "title": "Make error",
+  "file": "forums/github/theos_theos_18.md",
+  "rules": [
+   "ARCH-ARMV6"
+  ],
+  "comments": 8,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/67",
+  "title": "Support on-device clang, and restructure Darwin-arm target to allow multiple sdks and automatically pick the latest one if not directed to",
+  "file": "forums/github/theos_theos_67.md",
+  "rules": [
+   "ARCH-ARMV6"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/551",
+  "title": "Update Install Steps for Linux, WSL, and iOS on Wiki",
+  "file": "forums/github/theos_theos_551.md",
+  "rules": [
+   "ARCH-ARM64E-ABI-SPLIT",
+   "LANG-SWIFT-FLOOR"
+  ],
+  "comments": 20,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/778",
+  "title": "[Bug]: Swift - error: unable to load standard library for target",
+  "file": "forums/github/theos_theos_778.md",
+  "rules": [
+   "ARCH-ARM64E-ABI-SPLIT",
+   "LANG-SWIFT-FLOOR"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/613",
+  "title": "Commit 6c5bdda broke building for arm64e on Linux/iOS",
+  "file": "forums/github/theos_theos_613.md",
+  "rules": [
+   "ARCH-ARM64E-ABI-SPLIT"
+  ],
+  "comments": 16,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/745",
+  "title": "[Bug]: Non-Apple clang doesn't have proper Module support and should be disabled",
+  "file": "forums/github/theos_theos_745.md",
+  "rules": [
+   "ARCH-ARM64E-ABI-SPLIT",
+   "TOOL-HOST-MACOS"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/854",
+  "title": "[Bug]: Having trouble hooking up with iPhone SE2 CHIP A13 Bionic",
+  "file": "forums/github/theos_theos_854.md",
+  "rules": [
+   "ARCH-ARM64E-ABI-SPLIT"
+  ],
+  "comments": 1,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/774",
+  "title": "[Bug]: Stage contains empty directories when building for rootless",
+  "file": "forums/github/theos_theos_774.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR",
+   "TWEAK-ROOTLESS"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/685",
+  "title": "Rootless (iphoneos-arm64) is not available",
+  "file": "forums/github/theos_theos_685.md",
+  "rules": [
+   "TWEAK-ROOTLESS"
+  ],
+  "comments": 11,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/895",
+  "title": "[Bug]:installation on rootless ios",
+  "file": "forums/github/theos_theos_895.md",
+  "rules": [
+   "TWEAK-ROOTLESS"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/848",
+  "title": "[Bug]: \"ROOTLESS\" target unsupported on \"iphone\"; \"linux\"; \"macos\" platforms when trying to build a .deb tweak.",
+  "file": "forums/github/theos_theos_848.md",
+  "rules": [
+   "TWEAK-ROOTLESS"
+  ],
+  "comments": 5,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/742",
+  "title": "[Bug]: Can't compile tweaks after updating to macOS Sonoma + Xcode 15",
+  "file": "forums/github/theos_theos_742.md",
+  "rules": [
+   "TWEAK-ROOTLESS"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/531",
+  "title": "Zebra build fails with theos next branch changes",
+  "file": "forums/github/theos_theos_531.md",
+  "rules": [
+   "TOOL-HOST-MACOS"
+  ],
+  "comments": 27,
+  "comments_complete": true
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/141",
+  "title": "Use of undeclared identifier 'HBLogError' when trying to build using Xcode",
+  "file": "forums/github/theos_theos_141.md",
+  "rules": [
+   "TOOL-HOST-MACOS"
+  ],
+  "comments": 0,
+  "comments_complete": false
+ },
+ {
+  "issue": "https://github.com/theos/theos/issues/418",
+  "title": "Missing libswift when linking swift frameworks",
+  "file": "forums/github/theos_theos_418.md",
+  "rules": [
+   "TOOL-HOST-MACOS"
+  ],
+  "comments": 16,
+  "comments_complete": true
+ }
+]

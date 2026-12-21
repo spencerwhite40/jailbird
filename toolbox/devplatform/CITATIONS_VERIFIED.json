@@ -84,6 +84,69 @@
   "origin": "https://developer.apple.com/library/archive/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html"
  },
  {
+  "rule": "DEPLOY-RANGE-XCODE14PLUS",
+  "file": "apple/support-xcode.md",
+  "line": 35,
+  "quote": "| Xcode 14.0.x | macOS Monterey 12.5 - macOS Ventura 13.x | iOS 16 tvOS 16 watchOS 9 macOS 12.3 DriverKit 22 | iOS 11\u201316 iPadOS 13\u201316 tvOS 11\u201316 watchOS 4\u20139 macOS 10.13\u201312.5 DriverKit 19\u201322 | iOS 11 - 16 tvOS 11 - 16 watchOS 4 - 9 | iOS 12.4-16 tvOS 12.4-16 watchOS 7-9 | Compiler: Swift 5.7 Language mode: Swift 5 Swift 4.2 Swift 4 |",
+  "origin": "https://developer.apple.com/support/xcode/"
+ },
+ {
+  "rule": "DEPLOY-RANGE-XCODE14PLUS",
+  "file": "apple/support-xcode.md",
+  "line": 35,
+  "quote": "| Xcode 14.0.x | macOS Monterey 12.5 - macOS Ventura 13.x | iOS 16 tvOS 16 watchOS 9 macOS 12.3 DriverKit 22 | iOS 11\u201316 iPadOS 13\u201316 tvOS 11\u201316 watchOS 4\u20139 macOS 10.13\u201312.5 DriverKit 19\u201322 | iOS 11 - 16 tvOS 11 - 16 watchOS 4 - 9 | iOS 12.4-16 tvOS 12.4-16 watchOS 7-9 | Compiler: Swift 5.7 Language mode: Swift 5 Swift 4.2 Swift 4 |",
+  "origin": "https://developer.apple.com/support/xcode/"
+ },
+ {
+  "rule": "DEPLOY-RANGE-XCODE14PLUS",
+  "file": "apple/support-xcode.md",
+  "line": 26,
+  "quote": "| Xcode 15.4 | macOS Sonoma 14.x | iOS 17.5 tvOS 17.5 watchOS 10.5 visionOS 1.2 macOS 14.5 DriverKit 23.5 | iOS 12\u201317.5 iPadOS 13\u201317.5 tvOS 12\u201317.5 watchOS 4\u201310.5 visionOS 1\u20131.2 macOS 10.13\u201314.5 DriverKit 19\u201323.5 | iOS 12 or later tvOS 12 or later watchOS 4 or later visionOS 1 or later | iOS 15-17.5 tvOS 15-17.5 watchOS 8-10.5 visionOS 1-1.2 | Compiler: Swift 5.10 Language mode: Swift 5 Swift 4.2 ",
+  "origin": "https://developer.apple.com/support/xcode/"
+ },
+ {
+  "rule": "DEPLOY-RANGE-XCODE14PLUS",
+  "file": "apple/support-xcode.md",
+  "line": 26,
+  "quote": "| Xcode 15.4 | macOS Sonoma 14.x | iOS 17.5 tvOS 17.5 watchOS 10.5 visionOS 1.2 macOS 14.5 DriverKit 23.5 | iOS 12\u201317.5 iPadOS 13\u201317.5 tvOS 12\u201317.5 watchOS 4\u201310.5 visionOS 1\u20131.2 macOS 10.13\u201314.5 DriverKit 19\u201323.5 | iOS 12 or later tvOS 12 or later watchOS 4 or later visionOS 1 or later | iOS 15-17.5 tvOS 15-17.5 watchOS 8-10.5 visionOS 1-1.2 | Compiler: Swift 5.10 Language mode: Swift 5 Swift 4.2 ",
+  "origin": "https://developer.apple.com/support/xcode/"
+ },
+ {
+  "rule": "DEPLOY-RANGE-XCODE14PLUS",
+  "file": "apple/support-xcode.md",
+  "line": 21,
+  "quote": "| Xcode 16.4 | macOS Sequoia 15.3 - macOS Tahoe 26.1.x | iOS 18.5 tvOS 18.5 watchOS 11.5 visionOS 2.5 macOS 15.5 DriverKit 24.5 | iOS 15\u201318 iPadOS 15\u201318 tvOS 15\u201318 watchOS 7\u201311 visionOS 1\u20132 macOS 10.13\u201315 DriverKit 19\u201324 | iOS 15 or later tvOS 15 or later watchOS 7 or later visionOS 1 or later | iOS 15 or later tvOS 15 or later watchOS 8 or later visionOS 1 or later | Compiler: Swift 6.1 Language ",
+  "origin": "https://developer.apple.com/support/xcode/"
+ },
+ {
+  "rule": "DEPLOY-RANGE-XCODE14PLUS",
+  "file": "apple/support-xcode.md",
+  "line": 21,
+  "quote": "| Xcode 16.4 | macOS Sequoia 15.3 - macOS Tahoe 26.1.x | iOS 18.5 tvOS 18.5 watchOS 11.5 visionOS 2.5 macOS 15.5 DriverKit 24.5 | iOS 15\u201318 iPadOS 15\u201318 tvOS 15\u201318 watchOS 7\u201311 visionOS 1\u20132 macOS 10.13\u201315 DriverKit 19\u201324 | iOS 15 or later tvOS 15 or later watchOS 7 or later visionOS 1 or later | iOS 15 or later tvOS 15 or later watchOS 8 or later visionOS 1 or later | Compiler: Swift 6.1 Language ",
+  "origin": "https://developer.apple.com/support/xcode/"
+ },
+ {
+  "rule": "DEPLOY-RANGE-XCODE14PLUS",
+  "file": "forums/apple/777027.md",
+  "line": 26,
+  "quote": "Xcode 16 supports deployment targets down to iOS 12 as mentioned in [Minimum requirements and supported SDKs](https://developer.apple.com/support/xcode/).",
+  "origin": "https://developer.apple.com/forums/thread/777027"
+ },
+ {
+  "rule": "DEPLOY-RANGE-XCODE14PLUS",
+  "file": "forums/apple/777027.md",
+  "line": 34,
+  "quote": "I noticed that the [site](https://developer.apple.com/support/xcode/) sates iOS 15 as the minimum deployment target, whereas here it is mentioned that iOS 12 is the minimum supported version.",
+  "origin": "https://developer.apple.com/forums/thread/777027"
+ },
+ {
+  "rule": "DEPLOY-RANGE-XCODE14PLUS",
+  "file": "forums/apple/845219.md",
+  "line": 19,
+  "quote": "This bundle is invalid. The value provided for the key MinimumOSVersion '12.0' is not acceptable.",
+  "origin": "https://developer.apple.com/forums/thread/845219"
+ },
+ {
   "rule": "ARCH-ARM64-MIN",
   "file": "apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md",
   "line": 12148,
@@ -232,10 +295,10 @@
  },
  {
   "rule": "LANG-SWIFT-FLOOR",
-  "file": "secondary/swift-1.0-deployment-target.md",
-  "line": 5,
-  "quote": "- 9to5mac (https://9to5mac.com/?p=331728) quotes Apple's Swift blog: \"you can target back to OS X Mavericks or iOS 7 with that same app. This is possible because Xcode embeds a small Swift runtime library within your app's bundle.\"",
-  "origin": null
+  "file": "apple/swift-blog-2014-id2-compatibility.md",
+  "line": 30,
+  "quote": "Simply put, if you write a Swift app today and submit it to the App Store this Fall when iOS 8 and OS X Yosemite are released, you can trust that your app will work well into the future. In fact, you can target back to OS X Mavericks or iOS 7 with that same app. This is possible because Xcode embeds a small Swift runtime library within your app\u2019s bundle. Because the library is embedded, your app u",
+  "origin": "https://developer.apple.com/swift/blog/?id=2"
  },
  {
   "rule": "LANG-SWIFT-FLOOR",
@@ -250,6 +313,13 @@
   "line": 9,
   "quote": "In order to run Swift binaries built with Theos, you must have the Swift runtime installed on your iOS device. The runtime is bundled with iOS as of iOS 12.2. If your device is on an older version, however, you'll have to install the runtime. It can be found on BigBoss under the `org.swift.libswift` package (Swift 5+) or the `com.modmyi.libswift4` package (Swift 4). It is recommended that you add ",
   "origin": null
+ },
+ {
+  "rule": "LANG-SWIFT-FLOOR",
+  "file": "forums/apple/12611.md",
+  "line": 14,
+  "quote": "iOS 7 / OS X 10.9, same as Swift 1.0.",
+  "origin": "https://developer.apple.com/forums/thread/12611"
  },
  {
   "rule": "LANG-SWIFT-ARMV7-XCODE13",
@@ -509,6 +579,48 @@
   "line": 27,
   "quote": "WinterBoard themes are installed to [[Filesystem:/Library/Themes|/Library/Themes]].",
   "origin": "https://theapplewiki.com/wiki/WinterBoard"
+ },
+ {
+  "rule": "THEME-ENGINES",
+  "file": "theme-engines/anemone-repo-Packages.txt",
+  "line": 9,
+  "quote": "Depends: firmware (>=6.0), mobilesubstrate, com.rpetrich.rocketbootstrap, pincrush",
+  "origin": "https://github.com/AnemoneTeam/anemone (repo/Packages.bz2, Anemone's official APT repo)"
+ },
+ {
+  "rule": "THEME-ENGINES",
+  "file": "theme-engines/anemone-oss-README.md",
+  "line": 4,
+  "quote": "Open Source components from Anemone, a theming engine for iOS 7 - 10",
+  "origin": "https://github.com/AnemoneTeam/Anemone-OSS/blob/master/README.md"
+ },
+ {
+  "rule": "THEME-ENGINES",
+  "file": "theme-engines/odyssey-repo-Packages.txt",
+  "line": 8,
+  "quote": "Depends: firmware (>=11.0), org.coolstar.libhooker, firmware (>=12.2) | org.swift.libswift (>=5.0)",
+  "origin": "https://repo.theodyssey.dev/Packages (Anemone 3's publishing repo)"
+ },
+ {
+  "rule": "THEME-ENGINES",
+  "file": "theme-engines/chariz-snowboard.md",
+  "line": 55,
+  "quote": "Supports iPhone, iPad, and iPod touch running iOS 13.0 to 26.0. Jailbreak required.",
+  "origin": "https://chariz.com/get/snowboard"
+ },
+ {
+  "rule": "THEME-ENGINES",
+  "file": "theme-engines/chariz-snowboard.md",
+  "line": 27,
+  "quote": "* Supports iOS 16 to 26 on both rootless and rootful jailbreaks",
+  "origin": "https://chariz.com/get/snowboard"
+ },
+ {
+  "rule": "THEME-ENGINES",
+  "file": "theme-engines/canister-index.json",
+  "line": 7,
+  "quote": "\"package_id\": \"com.spark.snowboard\",",
+  "origin": null
  },
  {
   "rule": "NET-TLS-ROOTS",

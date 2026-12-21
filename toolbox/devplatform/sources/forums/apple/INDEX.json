@@ -1,0 +1,1127 @@
+[
+ {
+  "thread": "3904",
+  "title": "Swift 2 compatibility",
+  "file": "forums/apple/3904.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 1
+ },
+ {
+  "thread": "4651",
+  "title": "What platforms can we target with Swift 2.0?",
+  "file": "forums/apple/4651.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "12161",
+  "title": "Digital signing in objective-c using xcode 3.2.5",
+  "file": "forums/apple/12161.md",
+  "rules": [
+   "TOOL-HOST-MACOS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "12611",
+  "title": "Swift 2.0 Minimum Target on Mac OS",
+  "file": "forums/apple/12611.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 3,
+  "accepted_by_apple": true,
+  "posts": 16
+ },
+ {
+  "thread": "12993",
+  "title": "Best way to test iOS 8.4 build on iOS 9 device?",
+  "file": "forums/apple/12993.md",
+  "rules": [
+   "TOOL-ONDEVICE-DEBUG"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "13795",
+  "title": "ld error in Xcode 7 beta 5: \"building for OS X, but linking in object file built for (unknown)\"",
+  "file": "forums/apple/13795.md",
+  "rules": [
+   "ARCH-ARMV6"
+  ],
+  "apple_posts": 3,
+  "accepted_by_apple": false,
+  "posts": 26
+ },
+ {
+  "thread": "14254",
+  "title": "ios9 beta 5openurl for http not work",
+  "file": "forums/apple/14254.md",
+  "rules": [
+   "DEPLOY-MIN"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 5
+ },
+ {
+  "thread": "14376",
+  "title": "Application Transport Security (ATS) and app submission",
+  "file": "forums/apple/14376.md",
+  "rules": [
+   "ARCH-ARMV6"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": true,
+  "posts": 7
+ },
+ {
+  "thread": "15392",
+  "title": "Develop for client having devices running ios 6",
+  "file": "forums/apple/15392.md",
+  "rules": [
+   "DEPLOY-MIN",
+   "UI-IB-IOS6"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 8
+ },
+ {
+  "thread": "15447",
+  "title": "Swift 1.2 to deploy on iOS 7 and above",
+  "file": "forums/apple/15447.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "15786",
+  "title": "NSAllowsArbitraryLoads is not disabling the App Transport Security for the Watch",
+  "file": "forums/apple/15786.md",
+  "rules": [
+   "NET-ATS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "16666",
+  "title": "Learning to Code for Older Devices",
+  "file": "forums/apple/16666.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 11
+ },
+ {
+  "thread": "17113",
+  "title": "Xcode cannot compile Metal shaders with iOS 7 deployment target",
+  "file": "forums/apple/17113.md",
+  "rules": [
+   "UI-EMBEDDED-FRAMEWORKS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 7
+ },
+ {
+  "thread": "17456",
+  "title": "CoreBluetooth app 0x3D error requesting encryption in iOS 9 GM",
+  "file": "forums/apple/17456.md",
+  "rules": [
+   "NET-TLS-ROOTS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "18196",
+  "title": "Code injection on Mac OS X 10.11",
+  "file": "forums/apple/18196.md",
+  "rules": [
+   "TOOL-HOST-MACOS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "19283",
+  "title": "Why the libstdc++.6.0.9.tbd of xcode 7.0 (7A220) does not support arm64 arch?",
+  "file": "forums/apple/19283.md",
+  "rules": [
+   "UI-EMBEDDED-FRAMEWORKS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "20003",
+  "title": "IOS9 and Fairplay SDK",
+  "file": "forums/apple/20003.md",
+  "rules": [
+   "NET-ATS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "22608",
+  "title": "iPhone 6 running iOS 9 (as peripheral) terminates encryption request with 0x3D",
+  "file": "forums/apple/22608.md",
+  "rules": [
+   "NET-TLS-ROOTS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "22749",
+  "title": "Xcode 7.0.1, iOS 9 debug area warnings",
+  "file": "forums/apple/22749.md",
+  "rules": [
+   "TOOL-ONDEVICE-DEBUG"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 1
+ },
+ {
+  "thread": "23459",
+  "title": "iOS 9 devices are \"unavailable\" in Xcode 7.0.1",
+  "file": "forums/apple/23459.md",
+  "rules": [
+   "TOOL-ONDEVICE-DEBUG"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 6
+ },
+ {
+  "thread": "26862",
+  "title": "How to import a dynamic framework to existing Project",
+  "file": "forums/apple/26862.md",
+  "rules": [
+   "UI-EMBEDDED-FRAMEWORKS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 7
+ },
+ {
+  "thread": "35280",
+  "title": "X-Code crash",
+  "file": "forums/apple/35280.md",
+  "rules": [
+   "ARCH-ARMV6"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "48893",
+  "title": "Xcode 8 and iOS 9.3.2",
+  "file": "forums/apple/48893.md",
+  "rules": [
+   "TOOL-ONDEVICE-DEBUG"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "51237",
+  "title": "Debugging Today extension with Xcode 8 on an iOS 9 device",
+  "file": "forums/apple/51237.md",
+  "rules": [
+   "TOOL-ONDEVICE-DEBUG"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "51612",
+  "title": "App Transport Security Exception for AVFoundation",
+  "file": "forums/apple/51612.md",
+  "rules": [
+   "NET-ATS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "52848",
+  "title": "Xcode 8: IOS minimum deployment target 8.0",
+  "file": "forums/apple/52848.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "63222",
+  "title": "XCode 8: Compiling from the command-line for arm32 - ld: library not found for -lcrt1.3.1.o",
+  "file": "forums/apple/63222.md",
+  "rules": [
+   "ARCH-32BIT-END"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "64091",
+  "title": "Older iOS versions?",
+  "file": "forums/apple/64091.md",
+  "rules": [
+   "NET-TLS-ROOTS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "67748",
+  "title": "minimum deployment target warnings",
+  "file": "forums/apple/67748.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "67789",
+  "title": "Sharing swift runtime libraries",
+  "file": "forums/apple/67789.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 3,
+  "accepted_by_apple": false,
+  "posts": 9
+ },
+ {
+  "thread": "68470",
+  "title": "Code signature invalid on Mac OS X 10.10.x",
+  "file": "forums/apple/68470.md",
+  "rules": [
+   "TOOL-HOST-MACOS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 6
+ },
+ {
+  "thread": "69205",
+  "title": "Xcode deployment targets",
+  "file": "forums/apple/69205.md",
+  "rules": [
+   "ARCH-32BIT-END",
+   "DEPLOY-MIN",
+   "UI-IB-IOS6"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "73004",
+  "title": "clang: warning: libstdc++ is deprecated; move to libc++ with a minimum deployment target of OS X 10.9",
+  "file": "forums/apple/73004.md",
+  "rules": [
+   "LANG-OBJC-CXX"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 1
+ },
+ {
+  "thread": "73336",
+  "title": "App Transport Security exceptions",
+  "file": "forums/apple/73336.md",
+  "rules": [
+   "NET-ATS"
+  ],
+  "apple_posts": 4,
+  "accepted_by_apple": false,
+  "posts": 9
+ },
+ {
+  "thread": "75014",
+  "title": "Library with weak symbols",
+  "file": "forums/apple/75014.md",
+  "rules": [
+   "LINK-CHAINED-FIXUPS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 1
+ },
+ {
+  "thread": "76718",
+  "title": "Could not locate device support files.",
+  "file": "forums/apple/76718.md",
+  "rules": [
+   "TOOL-ONDEVICE-DEBUG"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "77936",
+  "title": "iOS 7.1 it's supported by AppStore?",
+  "file": "forums/apple/77936.md",
+  "rules": [
+   "DEPLOY-MIN"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "79025",
+  "title": "BoringSSL debug error xcode 9 ios 11 swift4",
+  "file": "forums/apple/79025.md",
+  "rules": [
+   "TOOL-ONDEVICE-DEBUG"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 20
+ },
+ {
+  "thread": "80689",
+  "title": "Swift 4 minimal macOS compatibility",
+  "file": "forums/apple/80689.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 7
+ },
+ {
+  "thread": "81178",
+  "title": "X-Code",
+  "file": "forums/apple/81178.md",
+  "rules": [
+   "ARCH-ARMV6"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "82042",
+  "title": "XCODE 9 and IOS 11 - archive errors",
+  "file": "forums/apple/82042.md",
+  "rules": [
+   "ARCH-32BIT-END"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "84484",
+  "title": "what is highest version of osx I can develop on to target ios 5",
+  "file": "forums/apple/84484.md",
+  "rules": [
+   "DEPLOY-MIN"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "85010",
+  "title": "iOS 10 backward compatibility",
+  "file": "forums/apple/85010.md",
+  "rules": [
+   "UI-IB-IOS6"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "87824",
+  "title": "How to detect iPhone X through code",
+  "file": "forums/apple/87824.md",
+  "rules": [
+   "ARCH-ARMV6"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 6
+ },
+ {
+  "thread": "90066",
+  "title": "Publish app using xCode 9 with deployment target 6.0",
+  "file": "forums/apple/90066.md",
+  "rules": [
+   "UI-IB-IOS6"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "90091",
+  "title": "rooting iOS 11.1",
+  "file": "forums/apple/90091.md",
+  "rules": [
+   "NET-TLS-ROOTS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "96361",
+  "title": "change minimum deployment target in xcode",
+  "file": "forums/apple/96361.md",
+  "rules": [
+   "DEPLOY-MIN"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 9
+ },
+ {
+  "thread": "97533",
+  "title": "sample source code for mac os x",
+  "file": "forums/apple/97533.md",
+  "rules": [
+   "TOOL-HOST-MACOS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 1
+ },
+ {
+  "thread": "103386",
+  "title": "Embedded Frameworks in Swift 4.1",
+  "file": "forums/apple/103386.md",
+  "rules": [
+   "UI-EMBEDDED-FRAMEWORKS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "106942",
+  "title": "Minimum Deployment Target after release of iOS12?",
+  "file": "forums/apple/106942.md",
+  "rules": [
+   "DEPLOY-MIN"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "111956",
+  "title": "Problems porting NSURLConnection code",
+  "file": "forums/apple/111956.md",
+  "rules": [
+   "NET-ATS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "113242",
+  "title": "iOS 12.2 target still adds Swift librairies",
+  "file": "forums/apple/113242.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 1
+ },
+ {
+  "thread": "113746",
+  "title": "clang: warning: libstdc++ is deprecated; move to libc++ [-Wdeprecated] ld: library not found for -lstdc++ clang: error: linker command failed with exit code 1 (use -v to see invocation)",
+  "file": "forums/apple/113746.md",
+  "rules": [
+   "LANG-OBJC-CXX"
+  ],
+  "apple_posts": 3,
+  "accepted_by_apple": true,
+  "posts": 6
+ },
+ {
+  "thread": "115563",
+  "title": "Convert framework to Swift5 but the framework size did not reduce",
+  "file": "forums/apple/115563.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": true,
+  "posts": 3
+ },
+ {
+  "thread": "116136",
+  "title": "I cant create my IKEv2 ConnectionApp",
+  "file": "forums/apple/116136.md",
+  "rules": [
+   "NET-TLS-ROOTS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "117126",
+  "title": "Can you roll back from iOS 13 BETA back to iOS 12?",
+  "file": "forums/apple/117126.md",
+  "rules": [
+   "LANG-SWIFT-CONCURRENCY"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "123591",
+  "title": "Thread 1: signal SIGABRT",
+  "file": "forums/apple/123591.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 6,
+  "accepted_by_apple": false,
+  "posts": 17
+ },
+ {
+  "thread": "125056",
+  "title": "Update minimum deployment target",
+  "file": "forums/apple/125056.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "128631",
+  "title": "How to verify Let's Encrypt Cert with PersonalVPN",
+  "file": "forums/apple/128631.md",
+  "rules": [
+   "NET-TLS-ROOTS"
+  ],
+  "apple_posts": 4,
+  "accepted_by_apple": false,
+  "posts": 9
+ },
+ {
+  "thread": "131697",
+  "title": "Providing apps for older devices",
+  "file": "forums/apple/131697.md",
+  "rules": [
+   "TOOL-ONDEVICE-DEBUG"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "133589",
+  "title": "Need list of root certs on iOS",
+  "file": "forums/apple/133589.md",
+  "rules": [
+   "NET-TLS-ROOTS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "134146",
+  "title": "Lets Encrypt Cert Issues",
+  "file": "forums/apple/134146.md",
+  "rules": [
+   "NET-TLS-ROOTS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "656937",
+  "title": "Xcode version and iOS Deployment Target mapping",
+  "file": "forums/apple/656937.md",
+  "rules": [
+   "LANG-OBJC-CXX"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 1
+ },
+ {
+  "thread": "664498",
+  "title": "iPhone/iPad Not available error when running app from xcode",
+  "file": "forums/apple/664498.md",
+  "rules": [
+   "TOOL-ONDEVICE-DEBUG"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "664578",
+  "title": "Safari on iOS 14 terrible performance",
+  "file": "forums/apple/664578.md",
+  "rules": [
+   "LINK-CHAINED-FIXUPS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 5
+ },
+ {
+  "thread": "670573",
+  "title": "Pointer Authentication Codes vs OpenSSL",
+  "file": "forums/apple/670573.md",
+  "rules": [
+   "ARCH-ARM64E"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 1
+ },
+ {
+  "thread": "681980",
+  "title": "Can I use async/await under iOS15.0?",
+  "file": "forums/apple/681980.md",
+  "rules": [
+   "LANG-SWIFT-CONCURRENCY"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 5
+ },
+ {
+  "thread": "683596",
+  "title": "Any reason not to use dyld fixups on iOS 13+?",
+  "file": "forums/apple/683596.md",
+  "rules": [
+   "LINK-CHAINED-FIXUPS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 1
+ },
+ {
+  "thread": "691010",
+  "title": "Debugging on newer Xcode",
+  "file": "forums/apple/691010.md",
+  "rules": [
+   "TOOL-ONDEVICE-DEBUG"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "691201",
+  "title": "Minimum iOS Deployment Target in Xcode 13",
+  "file": "forums/apple/691201.md",
+  "rules": [
+   "DEPLOY-MIN"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "694551",
+  "title": "Xcode 13  - CompileSwift normal armv7 (in target 'AMPopTip' from project 'Pods')",
+  "file": "forums/apple/694551.md",
+  "rules": [
+   "ARCH-32BIT-END"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 1
+ },
+ {
+  "thread": "696590",
+  "title": "App Store Connect does not accept back-deploy concurrency macOS App that build by Xcode 13.2",
+  "file": "forums/apple/696590.md",
+  "rules": [
+   "LANG-SWIFT-CONCURRENCY"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 26
+ },
+ {
+  "thread": "696960",
+  "title": "After upgrading to Xcode 13.2.1, debugging with a lower version of the iOS device still crashes at launching",
+  "file": "forums/apple/696960.md",
+  "rules": [
+   "LANG-SWIFT-CONCURRENCY"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 14
+ },
+ {
+  "thread": "698125",
+  "title": "Use embedded framework in WatchKit extension",
+  "file": "forums/apple/698125.md",
+  "rules": [
+   "UI-EMBEDDED-FRAMEWORKS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 1
+ },
+ {
+  "thread": "698210",
+  "title": "Can I submit 32-bit (Universal) apps to iOS App Store",
+  "file": "forums/apple/698210.md",
+  "rules": [
+   "ARCH-32BIT-END"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "700456",
+  "title": "When will trigger 'Pointer authentication' crash?",
+  "file": "forums/apple/700456.md",
+  "rules": [
+   "ARCH-ARM64E"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "702028",
+  "title": "DYDL error for iOS app on mac running on Big Sur archived with Xcode 13.3 RC",
+  "file": "forums/apple/702028.md",
+  "rules": [
+   "LINK-CHAINED-FIXUPS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 9
+ },
+ {
+  "thread": "703101",
+  "title": "Xcode 13.3: dependent dylib '@rpath/Alamofire.framework/Alamofire' not found on iOS 14 only",
+  "file": "forums/apple/703101.md",
+  "rules": [
+   "LINK-CHAINED-FIXUPS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "711222",
+  "title": "Xcode 14.0 beta 4 minimum Project iOS Deployment Target is 11.0",
+  "file": "forums/apple/711222.md",
+  "rules": [
+   "ARCH-32BIT-END"
+  ],
+  "apple_posts": 2,
+  "accepted_by_apple": true,
+  "posts": 5
+ },
+ {
+  "thread": "714210",
+  "title": "Pointer Authentication and dispatch_queue_t",
+  "file": "forums/apple/714210.md",
+  "rules": [
+   "ARCH-ARM64E"
+  ],
+  "apple_posts": 2,
+  "accepted_by_apple": false,
+  "posts": 7
+ },
+ {
+  "thread": "718302",
+  "title": "Xcode 14 Archive Build always crashes on iOS 11",
+  "file": "forums/apple/718302.md",
+  "rules": [
+   "ARCH-32BIT-END"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "719961",
+  "title": "(CPython) Warning about chained fixups when using ``-undefined dynamic_lookup``",
+  "file": "forums/apple/719961.md",
+  "rules": [
+   "LINK-CHAINED-FIXUPS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "724253",
+  "title": "Memeory leaks in regular expressions",
+  "file": "forums/apple/724253.md",
+  "rules": [
+   "LANG-SWIFT-CONCURRENCY"
+  ],
+  "apple_posts": 2,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "728021",
+  "title": "error in Xcode File not found: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/arc/libarclite_iphonesimulator.a",
+  "file": "forums/apple/728021.md",
+  "rules": [
+   "DEPLOY-MIN"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 19
+ },
+ {
+  "thread": "730777",
+  "title": "SwiftUI Pointer Authentication Failures (arm64e PAC crash)",
+  "file": "forums/apple/730777.md",
+  "rules": [
+   "ARCH-ARM64E"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "736203",
+  "title": "C++ crash on iOS 13 built with Xcode 15 beta 7",
+  "file": "forums/apple/736203.md",
+  "rules": [
+   "LINK-CHAINED-FIXUPS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 5
+ },
+ {
+  "thread": "737854",
+  "title": "Command Line Tools Linker does not work for linking assembly and C code",
+  "file": "forums/apple/737854.md",
+  "rules": [
+   "LINK-CHAINED-FIXUPS"
+  ],
+  "apple_posts": 3,
+  "accepted_by_apple": false,
+  "posts": 6
+ },
+ {
+  "thread": "738532",
+  "title": "App Crashes On Launch in some iphone(iOS 17)",
+  "file": "forums/apple/738532.md",
+  "rules": [
+   "UI-IB-IOS6"
+  ],
+  "apple_posts": 3,
+  "accepted_by_apple": false,
+  "posts": 7
+ },
+ {
+  "thread": "743117",
+  "title": "How do I view the contents of a Mac OS X Detached Code Signature?",
+  "file": "forums/apple/743117.md",
+  "rules": [
+   "TOOL-HOST-MACOS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 1
+ },
+ {
+  "thread": "744814",
+  "title": "Xcode 15.2 built app crashes during launch on iOS 16 but no issue with iOS 17",
+  "file": "forums/apple/744814.md",
+  "rules": [
+   "DEPLOY-MIN"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "749644",
+  "title": "Apply Fixups taking too long during iOS app launch",
+  "file": "forums/apple/749644.md",
+  "rules": [
+   "LINK-CHAINED-FIXUPS"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "761926",
+  "title": "Kext run well on Xcode but kextload failed after archive to others",
+  "file": "forums/apple/761926.md",
+  "rules": [
+   "ARCH-ARM64E"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "777027",
+  "title": "Xcode 16 Supports iOS 12 Deployment Despite Official iOS 13 Minimum - Will This Continue?",
+  "file": "forums/apple/777027.md",
+  "rules": [
+   "DEPLOY-MIN"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "786189",
+  "title": "Minimum macOS Deployment target on Xcode 16.4",
+  "file": "forums/apple/786189.md",
+  "rules": [
+   "DEPLOY-MIN"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 3
+ },
+ {
+  "thread": "788064",
+  "title": "Xcode 26 Link Error",
+  "file": "forums/apple/788064.md",
+  "rules": [
+   "LINK-CHAINED-FIXUPS"
+  ],
+  "apple_posts": 6,
+  "accepted_by_apple": false,
+  "posts": 18
+ },
+ {
+  "thread": "799576",
+  "title": "What will be the minimum iOS deployment target for Xcode 26?",
+  "file": "forums/apple/799576.md",
+  "rules": [
+   "DEPLOY-MIN"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "802309",
+  "title": "iOS 26 - S/MIME Encryption / Certificates",
+  "file": "forums/apple/802309.md",
+  "rules": [
+   "NET-TLS-ROOTS"
+  ],
+  "apple_posts": 0,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "816820",
+  "title": "What Should the iOS Deployment Target Be Set to?",
+  "file": "forums/apple/816820.md",
+  "rules": [
+   "LANG-OBJC-CXX"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 2
+ },
+ {
+  "thread": "816831",
+  "title": "What Should the iOS Deployment Target Be?",
+  "file": "forums/apple/816831.md",
+  "rules": [
+   "LANG-OBJC-CXX"
+  ],
+  "apple_posts": 3,
+  "accepted_by_apple": false,
+  "posts": 5
+ },
+ {
+  "thread": "820721",
+  "title": "Choosing Minimum Deployment Targets",
+  "file": "forums/apple/820721.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 4
+ },
+ {
+  "thread": "834522",
+  "title": "Embedded Swift",
+  "file": "forums/apple/834522.md",
+  "rules": [
+   "LANG-SWIFT-FLOOR"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": true,
+  "posts": 2
+ },
+ {
+  "thread": "845219",
+  "title": "App Store Connect validation failed: MinimumOSVersion 12.0 is not acceptable",
+  "file": "forums/apple/845219.md",
+  "rules": [
+   "DEPLOY-MIN"
+  ],
+  "apple_posts": 1,
+  "accepted_by_apple": false,
+  "posts": 6
+ }
+]

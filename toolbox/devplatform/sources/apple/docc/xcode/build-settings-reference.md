@@ -1,5 +1,5 @@
 Source: https://developer.apple.com/documentation/xcode/build-settings-reference
-Retrieved: 2026-12-21T04:18:50.370Z
+Retrieved: 2026-12-21T05:00:19.196Z
 
 # Build settings reference
 

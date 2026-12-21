@@ -28,6 +28,16 @@ Require: `{"ARCHS": "armv6", "xcode_max": "4.4.1", "deployment_target_max_suppor
 - `sources/apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md:12862` (https://developer.apple.com/library/archive/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html) — * The minimum deployment target is iOS 4.3. 12282166
 - `sources/theos.dev/32-bit-Deployment.md:15` — * `armv6` is no longer supported by the linker.
 
+Developer discussion (archived; context, not authority):
+- Apple Forums 14376: Application Transport Security (ATS) and app submission — `sources/forums/apple/14376.md` · Apple answer accepted
+- Apple Forums 13795: ld error in Xcode 7 beta 5: "building for OS X, but linking in object file built for (unkn — `sources/forums/apple/13795.md` · 3 Apple post(s)
+- Apple Forums 35280: X-Code crash — `sources/forums/apple/35280.md`
+- Apple Forums 81178: X-Code — `sources/forums/apple/81178.md`
+- Apple Forums 87824: How to detect iPhone X through code — `sources/forums/apple/87824.md`
+- GitHub theos/theos/issues/80: Makefile error on iOS 7.0.4 and iPhone 5S — `sources/forums/github/theos_theos_80.md` (24 comments)
+- GitHub theos/theos/issues/293: git issue: error:1407742E:SSL routines:SSL23_GET_SERVER_HELLO:tlsv1 — `sources/forums/github/theos_theos_293.md` (17 comments)
+- GitHub theos/theos/issues/18: Make error — `sources/forums/github/theos_theos_18.md` (8 comments)
+
 ### ARCH-ARMV6-SLICE-IOS41 — architecture
 
 On iOS 4.1 and older, binaries must contain an armv6 slice even when the device is armv7-capable. iOS 4.2 dropped that requirement.
@@ -60,6 +70,16 @@ Require: `{"ARCHS": "armv7 (+armv7s on A6)", "deployment_target_max": "10.3.4", 
 - `sources/theos.dev/32-bit-Deployment.md:28` — * **Use Xcode 26.6 or earlier:** If you need to build `armv6`, `armv7`, or `armv7s` binaries, use Xcode 26.6 (which still includes `ld-classic`) or earlier.
 - `sources/theos.dev/32-bit-Deployment.md:16` — * `armv7` and `armv7s` binaries are linked without classic lazy binding (`__picsymbolstub5` / `__nl_symbol_ptr` instead of `__stub_helper` / `__lazy_symbol`), which crashes on older iOS versions (such as iOS 5 and 6).
 
+Developer discussion (archived; context, not authority):
+- Apple Forums 711222: Xcode 14.0 beta 4 minimum Project iOS Deployment Target is 11.0 — `sources/forums/apple/711222.md` · Apple answer accepted
+- Apple Forums 698210: Can I submit 32-bit (Universal) apps to iOS App Store — `sources/forums/apple/698210.md` · 1 Apple post(s)
+- Apple Forums 63222: XCode 8: Compiling from the command-line for arm32 - ld: library not found for -lcrt1.3.1. — `sources/forums/apple/63222.md`
+- Apple Forums 69205: Xcode deployment targets — `sources/forums/apple/69205.md`
+- Apple Forums 82042: XCODE 9 and IOS 11 - archive errors — `sources/forums/apple/82042.md`
+- Apple Forums 694551: Xcode 13  - CompileSwift normal armv7 (in target 'AMPopTip' from project 'Pods') — `sources/forums/apple/694551.md`
+- Apple Forums 718302: Xcode 14 Archive Build always crashes on iOS 11 — `sources/forums/apple/718302.md`
+- GitHub theos/theos/issues/146: iOS SDK9.3 - PrivateFrameworks issues — `sources/forums/github/theos_theos_146.md` (31 comments)
+
 ### DEPLOY-MIN-XCODE45 — toolchain
 
 Xcode 4.5 and later accept iOS 4.3 as the lowest deployment target. Anything that must run on iOS 3.0–4.2.x (any CPU) is built with Xcode 4.4.1 or older.
@@ -68,6 +88,32 @@ Applies when: `{"ios_max": "4.2.10"}`
 Require: `{"xcode_max": "4.4.1"}`
 
 - `sources/apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md:12862` (https://developer.apple.com/library/archive/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html) — * The minimum deployment target is iOS 4.3. 12282166
+
+### DEPLOY-RANGE-XCODE14PLUS — toolchain
+
+Apple's official table gives each Xcode's iOS deployment-target range: Xcode 14.x iOS 11–16.x, 15.x iOS 12–17.x, 16.x iOS 15–18, 26.x iOS 15–26.x, 27.x iOS 15–27. Code that must run below a version's floor needs an older Xcode: iOS 11 → Xcode ≤ 14.3.1, iOS 12–14 → ≤ 15.4. For iOS ≤ 10, Apple's table has no row, so use Xcode ≤ 13.4.1 (bounded by ARCH-32BIT-END for 32-bit). Apple has revised this table: in March 2025 an Apple DTS engineer stated Xcode 16 supported deployment down to iOS 12 'as mentioned in' this page, which now says iOS 15–18. By September 2026 App Store Connect rejected MinimumOSVersion 12.0. Jailbreak and sideloaded builds skip App Store validation, so an older floor may still compile and run, but only the current table is Apple-supported. For iOS 12–14 targets, use Xcode 15.4.
+
+Require: `{"see": "profile.build.xcode_deployment_ok (computed from sources/apple/support-xcode.json)"}`
+
+- `sources/apple/support-xcode.md:35` (https://developer.apple.com/support/xcode/) — / Xcode 14.0.x / macOS Monterey 12.5 - macOS Ventura 13.x / iOS 16 tvOS 16 watchOS 9 macOS 12.3 DriverKit 22 / iOS 11–16 iPadOS 13–16 tvOS 11–16 watchOS 4–9 macOS 10.13–12.5 DriverKit 19–22 / iOS 11 - 16 tvOS 11 - 16 watchOS 4 - 9 / iOS 12.4-16 tvOS 12.4-16 watchOS 7-9 / Compiler: Swift 5.7 Language…
+- `sources/apple/support-xcode.md:35` (https://developer.apple.com/support/xcode/) — / Xcode 14.0.x / macOS Monterey 12.5 - macOS Ventura 13.x / iOS 16 tvOS 16 watchOS 9 macOS 12.3 DriverKit 22 / iOS 11–16 iPadOS 13–16 tvOS 11–16 watchOS 4–9 macOS 10.13–12.5 DriverKit 19–22 / iOS 11 - 16 tvOS 11 - 16 watchOS 4 - 9 / iOS 12.4-16 tvOS 12.4-16 watchOS 7-9 / Compiler: Swift 5.7 Language…
+- `sources/apple/support-xcode.md:26` (https://developer.apple.com/support/xcode/) — / Xcode 15.4 / macOS Sonoma 14.x / iOS 17.5 tvOS 17.5 watchOS 10.5 visionOS 1.2 macOS 14.5 DriverKit 23.5 / iOS 12–17.5 iPadOS 13–17.5 tvOS 12–17.5 watchOS 4–10.5 visionOS 1–1.2 macOS 10.13–14.5 DriverKit 19–23.5 / iOS 12 or later tvOS 12 or later watchOS 4 or later visionOS 1 or later / iOS 15-17.5…
+- `sources/apple/support-xcode.md:26` (https://developer.apple.com/support/xcode/) — / Xcode 15.4 / macOS Sonoma 14.x / iOS 17.5 tvOS 17.5 watchOS 10.5 visionOS 1.2 macOS 14.5 DriverKit 23.5 / iOS 12–17.5 iPadOS 13–17.5 tvOS 12–17.5 watchOS 4–10.5 visionOS 1–1.2 macOS 10.13–14.5 DriverKit 19–23.5 / iOS 12 or later tvOS 12 or later watchOS 4 or later visionOS 1 or later / iOS 15-17.5…
+- `sources/apple/support-xcode.md:21` (https://developer.apple.com/support/xcode/) — / Xcode 16.4 / macOS Sequoia 15.3 - macOS Tahoe 26.1.x / iOS 18.5 tvOS 18.5 watchOS 11.5 visionOS 2.5 macOS 15.5 DriverKit 24.5 / iOS 15–18 iPadOS 15–18 tvOS 15–18 watchOS 7–11 visionOS 1–2 macOS 10.13–15 DriverKit 19–24 / iOS 15 or later tvOS 15 or later watchOS 7 or later visionOS 1 or later / iOS…
+- `sources/apple/support-xcode.md:21` (https://developer.apple.com/support/xcode/) — / Xcode 16.4 / macOS Sequoia 15.3 - macOS Tahoe 26.1.x / iOS 18.5 tvOS 18.5 watchOS 11.5 visionOS 2.5 macOS 15.5 DriverKit 24.5 / iOS 15–18 iPadOS 15–18 tvOS 15–18 watchOS 7–11 visionOS 1–2 macOS 10.13–15 DriverKit 19–24 / iOS 15 or later tvOS 15 or later watchOS 7 or later visionOS 1 or later / iOS…
+- `sources/forums/apple/777027.md:26` (https://developer.apple.com/forums/thread/777027) — Xcode 16 supports deployment targets down to iOS 12 as mentioned in [Minimum requirements and supported SDKs](https://developer.apple.com/support/xcode/).
+- `sources/forums/apple/777027.md:34` (https://developer.apple.com/forums/thread/777027) — I noticed that the [site](https://developer.apple.com/support/xcode/) sates iOS 15 as the minimum deployment target, whereas here it is mentioned that iOS 12 is the minimum supported version.
+- `sources/forums/apple/845219.md:19` (https://developer.apple.com/forums/thread/845219) — This bundle is invalid. The value provided for the key MinimumOSVersion '12.0' is not acceptable.
+
+Developer discussion (archived; context, not authority):
+- Apple Forums 728021: error in Xcode File not found: /Applications/Xcode.app/Contents/Developer/Toolchains/Xcode — `sources/forums/apple/728021.md` · 1 Apple post(s)
+- Apple Forums 744814: Xcode 15.2 built app crashes during launch on iOS 16 but no issue with iOS 17 — `sources/forums/apple/744814.md` · 1 Apple post(s)
+- Apple Forums 777027: Xcode 16 Supports iOS 12 Deployment Despite Official iOS 13 Minimum - Will This Continue? — `sources/forums/apple/777027.md` · 1 Apple post(s)
+- Apple Forums 799576: What will be the minimum iOS deployment target for Xcode 26? — `sources/forums/apple/799576.md` · 1 Apple post(s)
+- Apple Forums 845219: App Store Connect validation failed: MinimumOSVersion 12.0 is not acceptable — `sources/forums/apple/845219.md` · 1 Apple post(s)
+- Apple Forums 14254: ios9 beta 5openurl for http not work — `sources/forums/apple/14254.md`
+- Apple Forums 15392: Develop for client having devices running ios 6 — `sources/forums/apple/15392.md`
+- Apple Forums 69205: Xcode deployment targets — `sources/forums/apple/69205.md`
 
 ### ARCH-ARM64-MIN — architecture
 
@@ -91,6 +137,13 @@ Require: `{"tweaks_into_system_processes_ARCHS": "arm64 arm64e", "apps_and_cli_A
 - `sources/theos.dev/Rootless.md:66` — - **Please note**: this only applies to arm64e binaries (i.e., system binaries and libraries). It does not apply to App Store apps or regular CLI binaries where arm64e is unused due to its unstable ABI. That is, you can continue compiling tweaks for non-system apps with any toolchain and do not need…
 - `sources/apple/docc/security/preparing-your-app-to-work-with-pointer-authentication.md:6` (https://developer.apple.com/documentation/security/preparing-your-app-to-work-with-pointer-authentication) — Test your app against the arm64e architecture to ensure that it works seamlessly with enhanced security features.
 
+Developer discussion (archived; context, not authority):
+- Apple Forums 714210: Pointer Authentication and dispatch_queue_t — `sources/forums/apple/714210.md` · 2 Apple post(s)
+- Apple Forums 730777: SwiftUI Pointer Authentication Failures (arm64e PAC crash) — `sources/forums/apple/730777.md` · 1 Apple post(s)
+- Apple Forums 761926: Kext run well on Xcode but kextload failed after archive to others — `sources/forums/apple/761926.md` · 1 Apple post(s)
+- Apple Forums 670573: Pointer Authentication Codes vs OpenSSL — `sources/forums/apple/670573.md`
+- Apple Forums 700456: When will trigger 'Pointer authentication' crash? — `sources/forums/apple/700456.md`
+
 ### ARCH-ARM64E-ABI-SPLIT — architecture
 
 The arm64e ABI changed with iOS 14 / Xcode 12 (clang 12). arm64e built with Xcode 12+ does NOT run on iOS 12.0–13.7. For arm64e code that must run on iOS 12–13, build with Xcode 11.7 (old ABI), or use allemande or oldabi as a last resort. Rootless (iOS 15+) requires the new ABI.
@@ -102,6 +155,15 @@ Require: `{"xcode_for_arm64e": "11.7 (old ABI)", "theos_TARGET": "iphone:clang:<
 - `sources/theos.dev/arm64e-Deployment.md:29` — * **Install Xcode 11.7:** If you still plan to support versions of iOS earlier than 14.0, you will need to downgrade to Xcode 11.7.
 - `sources/theos.dev/Rootless.md:52` — - The iOS 14 arm64e ABI mentioned in [arm64e Deployment](arm64e-Deployment.html) is now *required* for the relevant devices
 - `sources/allemande/README.md:1` — # allemande
+
+Developer discussion (archived; context, not authority):
+- GitHub theos/theos/issues/551: Update Install Steps for Linux, WSL, and iOS on Wiki — `sources/forums/github/theos_theos_551.md` (20 comments)
+- GitHub theos/theos/issues/613: Commit 6c5bdda broke building for arm64e on Linux/iOS — `sources/forums/github/theos_theos_613.md` (16 comments)
+- GitHub theos/theos/issues/854: [Bug]: Having trouble hooking up with iPhone SE2 CHIP A13 Bionic — `sources/forums/github/theos_theos_854.md` (1 comments)
+- GitHub theos/theos/issues/563: Xcode 12 toolchain generated binary for arm64e is not compatible lower than iOS 14. — `sources/forums/github/theos_theos_563.md` (0 comments)
+- GitHub theos/theos/issues/752: Add C++ makefile flags support. — `sources/forums/github/theos_theos_752.md` (0 comments)
+- GitHub theos/theos/issues/778: [Bug]: Swift - error: unable to load standard library for target — `sources/forums/github/theos_theos_778.md` (0 comments)
+- GitHub theos/theos/issues/745: [Bug]: Non-Apple clang doesn't have proper Module support and should be disabled — `sources/forums/github/theos_theos_745.md` (0 comments)
 
 ### TOOL-ONDEVICE-DEBUG — toolchain
 
@@ -116,6 +178,16 @@ Require: `{"see": "xcode_debug_floor table in DEV_PLATFORM_BY_DEVICE"}`
 - `sources/apple/docc/xcode-release-notes/xcode-16-release-notes.md:10` (https://developer.apple.com/documentation/xcode-release-notes/xcode-16-release-notes) — Xcode 16 includes SDKs for iOS 18, iPadOS 18, tvOS 18, watchOS 11, macOS Sequoia 15, and visionOS 2. The Xcode 16 release supports on-device debugging in iOS 15 and later, tvOS 15 and later, watchOS 7 and later, and visionOS. Xcode 16 requires a Mac running macOS Sonoma 14.5 or later.
 - `sources/apple/docc/xcode-release-notes/xcode-27-release-notes.md:10` (https://developer.apple.com/documentation/xcode-release-notes/xcode-27-release-notes) — Xcode 27 includes Swift 6.4 and SDKs for iOS 27, iPadOS 27, tvOS 27, watchOS 27, macOS 27, and visionOS 27. Xcode 27 supports on-device debugging in iOS 17 and later, tvOS 17 and later, watchOS 10 and later, and visionOS. Xcode 27 requires a Mac running macOS Tahoe 26.6 or later.
 
+Developer discussion (archived; context, not authority):
+- Apple Forums 48893: Xcode 8 and iOS 9.3.2 — `sources/forums/apple/48893.md` · 1 Apple post(s)
+- Apple Forums 12993: Best way to test iOS 8.4 build on iOS 9 device? — `sources/forums/apple/12993.md`
+- Apple Forums 22749: Xcode 7.0.1, iOS 9 debug area warnings — `sources/forums/apple/22749.md`
+- Apple Forums 23459: iOS 9 devices are "unavailable" in Xcode 7.0.1 — `sources/forums/apple/23459.md`
+- Apple Forums 51237: Debugging Today extension with Xcode 8 on an iOS 9 device — `sources/forums/apple/51237.md`
+- Apple Forums 76718: Could not locate device support files. — `sources/forums/apple/76718.md`
+- Apple Forums 79025: BoringSSL debug error xcode 9 ios 11 swift4 — `sources/forums/apple/79025.md`
+- Apple Forums 131697: Providing apps for older devices — `sources/forums/apple/131697.md`
+
 ### TOOL-HOST-MACOS — toolchain
 
 Every Xcode has a minimum macOS. Old Xcodes needed for old targets (4.4.1, 11.7, 13.4.1) need an older Mac/macOS or their toolchain extracted. Xcode 11.7 won't launch as an app on macOS 12+, but its toolchain still works.
@@ -124,6 +196,16 @@ Require: `{"see": "sources/xcodereleases_xcode_releases.json requires_macos per 
 
 - `sources/theos.dev/arm64e-Deployment.md:55` — Note: On macOS Monterey (12.0) and newer, Xcode 11.7 will have a no-sign 🚫 displayed on top of its icon, and when you double-click it, the error message “In order to use “Xcode-11.7.app”, you need to update to the latest version.” appears. While you won’t be able to use the Xcode app itself, its too…
 - `sources/apple/docc/xcode-release-notes/xcode-14-release-notes.md:12` (https://developer.apple.com/documentation/xcode-release-notes/xcode-14-release-notes) — Xcode 14 includes Swift 5.7 and SDKs for iOS 16, iPadOS 16, tvOS 16, watchOS 9, and macOS Monterey 12.3. The Xcode 14 release supports on-device debugging in iOS 11 and later, tvOS 11 and later, and watchOS 4 and later. Xcode 14 requires a Mac running macOS Monterey 12.5 or later.
+
+Developer discussion (archived; context, not authority):
+- Apple Forums 12161: Digital signing in objective-c using xcode 3.2.5 — `sources/forums/apple/12161.md` · 1 Apple post(s)
+- Apple Forums 18196: Code injection on Mac OS X 10.11 — `sources/forums/apple/18196.md`
+- Apple Forums 68470: Code signature invalid on Mac OS X 10.10.x — `sources/forums/apple/68470.md`
+- Apple Forums 97533: sample source code for mac os x — `sources/forums/apple/97533.md`
+- Apple Forums 743117: How do I view the contents of a Mac OS X Detached Code Signature? — `sources/forums/apple/743117.md`
+- GitHub theos/theos/issues/531: Zebra build fails with theos next branch changes — `sources/forums/github/theos_theos_531.md` (27 comments)
+- GitHub theos/theos/issues/418: Missing libswift when linking swift frameworks — `sources/forums/github/theos_theos_418.md` (16 comments)
+- GitHub theos/theos/issues/563: Xcode 12 toolchain generated binary for arm64e is not compatible lower than iOS 14. — `sources/forums/github/theos_theos_563.md` (0 comments)
 
 ### TOOL-NO-WINDOWS-NEW-ABI — toolchain
 
@@ -143,15 +225,33 @@ Require: `{"cxx_stdlib": "libc++ if iOS >= 5.0; libstdc++ (Xcode <= 9) if iOS < 
 - `sources/apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md:12882` (https://developer.apple.com/library/archive/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html) — * Projects created using this Xcode release use the new libc++ implementation of the standard C++ library. The libc++ library is available only on iOS 5.0 and later and OS X 10.7 and later. 12221787
 - `sources/apple/docc/xcode-release-notes/xcode-10-release-notes.md:129` (https://developer.apple.com/documentation/xcode-release-notes/xcode-10-release-notes) — - Building with libstdc++ was deprecated with Xcode 8 and is not supported in Xcode 10 when targeting iOS. C++ projects must now migrate to libc++ and are recommended to set a deployment target of macOS 10.9 or later, or iOS 7 or later. Besides changing the C++ Standard Library build setting, develo…
 
+Developer discussion (archived; context, not authority):
+- Apple Forums 113746: clang: warning: libstdc++ is deprecated; move to libc++ [-Wdeprecated] ld: library not fou — `sources/forums/apple/113746.md` · Apple answer accepted
+- Apple Forums 816831: What Should the iOS Deployment Target Be? — `sources/forums/apple/816831.md` · 3 Apple post(s)
+- Apple Forums 816820: What Should the iOS Deployment Target Be Set to? — `sources/forums/apple/816820.md` · 1 Apple post(s)
+- Apple Forums 73004: clang: warning: libstdc++ is deprecated; move to libc++ with a minimum deployment target o — `sources/forums/apple/73004.md`
+- Apple Forums 656937: Xcode version and iOS Deployment Target mapping — `sources/forums/apple/656937.md`
+
 ### LANG-SWIFT-FLOOR — language
 
-Swift's floor is iOS 7. On iOS 7 through 12.1, Swift needs its runtime embedded in the app, or for tweaks the libswift package as a dependency (Theos: Depends: firmware (>= 12.2) | ${LIBSWIFT}). iOS 12.2+ ships the Swift runtime. Below iOS 7, Swift is impossible: use Objective-C.
+Swift's floor is iOS 7 (Apple, Swift blog, July 2014; reconfirmed for Swift 2 by an Apple engineer's accepted forum answer). On iOS 7 through 12.1, Swift needs its runtime embedded in the app, or for tweaks the libswift package as a dependency (Theos: Depends: firmware (>= 12.2) | ${LIBSWIFT}). iOS 12.2+ ships the Swift runtime. Below iOS 7, Swift is impossible: use Objective-C.
 
 Require: `{"swift_allowed_if_ios_min": "7.0", "swift_runtime_bundled_from": "12.2"}`
 
-- `sources/secondary/swift-1.0-deployment-target.md:5` — - 9to5mac (https://9to5mac.com/?p=331728) quotes Apple's Swift blog: "you can target back to OS X Mavericks or iOS 7 with that same app. This is possible because Xcode embeds a small Swift runtime library within your app's bundle."
+- `sources/apple/swift-blog-2014-id2-compatibility.md:30` (https://developer.apple.com/swift/blog/?id=2) — Simply put, if you write a Swift app today and submit it to the App Store this Fall when iOS 8 and OS X Yosemite are released, you can trust that your app will work well into the future. In fact, you can target back to OS X Mavericks or iOS 7 with that same app. This is possible because Xcode embeds…
 - `sources/swift.org/abi-stability-and-apple.md:43` (https://www.swift.org/blog/abi-stability-and-apple/) — Apps deploying back to earlier OS releases will have a copy of the Swift runtime embedded inside them. Those copies of the runtime will be ignored — essentially inert — when running on OS releases that ship with the Swift runtime.
 - `sources/theos.dev/Swift.md:9` — In order to run Swift binaries built with Theos, you must have the Swift runtime installed on your iOS device. The runtime is bundled with iOS as of iOS 12.2. If your device is on an older version, however, you'll have to install the runtime. It can be found on BigBoss under the `org.swift.libswift`…
+- `sources/forums/apple/12611.md:14` (https://developer.apple.com/forums/thread/12611) — iOS 7 / OS X 10.9, same as Swift 1.0.
+
+Developer discussion (archived; context, not authority):
+- Apple Forums 12611: Swift 2.0 Minimum Target on Mac OS — `sources/forums/apple/12611.md` · Apple answer accepted
+- Apple Forums 115563: Convert framework to Swift5 but the framework size did not reduce — `sources/forums/apple/115563.md` · Apple answer accepted
+- Apple Forums 834522: Embedded Swift — `sources/forums/apple/834522.md` · Apple answer accepted
+- Apple Forums 123591: Thread 1: signal SIGABRT — `sources/forums/apple/123591.md` · 6 Apple post(s)
+- Apple Forums 67789: Sharing swift runtime libraries — `sources/forums/apple/67789.md` · 3 Apple post(s)
+- Apple Forums 80689: Swift 4 minimal macOS compatibility — `sources/forums/apple/80689.md` · 1 Apple post(s)
+- Apple Forums 820721: Choosing Minimum Deployment Targets — `sources/forums/apple/820721.md` · 1 Apple post(s)
+- Apple Forums 3904: Swift 2 compatibility — `sources/forums/apple/3904.md`
 
 ### LANG-SWIFT-ARMV7-XCODE13 — language
 
@@ -172,6 +272,13 @@ Require: `{"concurrency_ios_min": "13.0", "xcode_min_for_back_deploy": "13.2"}`
 - `sources/apple/docc/xcode-release-notes/xcode-13-release-notes.md:951` (https://developer.apple.com/documentation/xcode-release-notes/xcode-13-release-notes) — - Swift Concurrency requires a deployment target of macOS 12, iOS 15, tvOS 15, and watchOS 8 or newer. (70738378)
 - `sources/apple/docc/xcode-release-notes/xcode-13_2-release-notes.md:149` (https://developer.apple.com/documentation/xcode-release-notes/xcode-13_2-release-notes) — - You can now use Swift Concurrency in applications that deploy to macOS Catalina 10.15, iOS 13, tvOS 13, and watchOS 6 or newer. This support includes `async`/`await`, actors, global actors, structured concurrency, and the task APIs. (70738378)
 
+Developer discussion (archived; context, not authority):
+- Apple Forums 724253: Memeory leaks in regular expressions — `sources/forums/apple/724253.md` · 2 Apple post(s)
+- Apple Forums 117126: Can you roll back from iOS 13 BETA back to iOS 12? — `sources/forums/apple/117126.md`
+- Apple Forums 681980: Can I use async/await under iOS15.0? — `sources/forums/apple/681980.md`
+- Apple Forums 696590: App Store Connect does not accept back-deploy concurrency macOS App that build by Xcode 13 — `sources/forums/apple/696590.md`
+- Apple Forums 696960: After upgrading to Xcode 13.2.1, debugging with a lower version of the iOS device still cr — `sources/forums/apple/696960.md`
+
 ### UI-FRAMEWORK-AVAILABILITY — frameworks
 
 A framework can only be used on iOS at or above its introducedAt. Examples: UIKit 2.0, SwiftUI 13.0, Combine 13.0, WidgetKit 14.0, SwiftData 17.0, Network.framework 12.0. The full table is generated per device.
@@ -190,6 +297,13 @@ Require: `{"ui_construction": "programmatic UIKit, or Xcode <= 8 for IB"}`
 
 - `sources/apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md:2038` (https://developer.apple.com/library/archive/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html) — * Interface Builder no longer compiles for targets targeting iOS 6 or earlier. Opening an Interface Builder document with an older deployment target converts them to iOS 7 and later. (28726486)
 
+Developer discussion (archived; context, not authority):
+- Apple Forums 738532: App Crashes On Launch in some iphone(iOS 17) — `sources/forums/apple/738532.md` · 3 Apple post(s)
+- Apple Forums 15392: Develop for client having devices running ios 6 — `sources/forums/apple/15392.md`
+- Apple Forums 69205: Xcode deployment targets — `sources/forums/apple/69205.md`
+- Apple Forums 85010: iOS 10 backward compatibility — `sources/forums/apple/85010.md`
+- Apple Forums 90066: Publish app using xCode 9 with deployment target 6.0 — `sources/forums/apple/90066.md`
+
 ### UI-EMBEDDED-FRAMEWORKS — frameworks
 
 Embedded frameworks/dylibs inside an app bundle are supported only on iOS 8+. Below iOS 8, link libraries statically. Jailbreak tweaks/libraries installed in the filesystem are a separate mechanism.
@@ -199,6 +313,13 @@ Require: `{"linking": "static libraries inside apps"}`
 
 - `sources/apple/archive/releasenotes_DeveloperTools_RN-Xcode_Chapters_Introduction.md:11107` (https://developer.apple.com/library/archive/releasenotes/DeveloperTools/RN-Xcode/Chapters/Introduction.html) — * Embedded frameworks and dylibs are supported only on iOS 8 and later.
 
+Developer discussion (archived; context, not authority):
+- Apple Forums 17113: Xcode cannot compile Metal shaders with iOS 7 deployment target — `sources/forums/apple/17113.md` · 1 Apple post(s)
+- Apple Forums 19283: Why the libstdc++.6.0.9.tbd of xcode 7.0 (7A220) does not support arm64 arch? — `sources/forums/apple/19283.md`
+- Apple Forums 26862: How to import a dynamic framework to existing Project — `sources/forums/apple/26862.md`
+- Apple Forums 103386: Embedded Frameworks in Swift 4.1 — `sources/forums/apple/103386.md`
+- Apple Forums 698125: Use embedded framework in WatchKit extension — `sources/forums/apple/698125.md`
+
 ### LINK-CHAINED-FIXUPS — toolchain
 
 Binaries built with deployment target iOS 15+ use chained fixups and won't load on older iOS. Xcode 15's new linker also miscompiles weak symbols for iOS 14 and older (workaround: -Wl,-ld_classic, which Xcode 27 removed). Set the deployment target to the oldest iOS you actually run on.
@@ -207,6 +328,16 @@ Require: `{"rule": "IPHONEOS_DEPLOYMENT_TARGET = oldest iOS in your device set"}
 
 - `sources/apple/docc/xcode-release-notes/xcode-13-release-notes.md:302` (https://developer.apple.com/documentation/xcode-release-notes/xcode-13-release-notes) — - All programs and `dylibs` built with a deployment target of  macOS 12 or iOS 15 or later now use the chained fixups format. This uses different load commands and LINKEDIT data, and won’t run or load on older OS versions. (49851380)
 - `sources/apple/docc/xcode-release-notes/xcode-15-release-notes.md:407` (https://developer.apple.com/documentation/xcode-release-notes/xcode-15-release-notes) — - Binaries using symbols with a weak definition crash at runtime on iOS 14/macOS 12 or older. This impacts primarily C++ projects due to their extensive use of weak symbols.  (114813650) (FB13097713)
+
+Developer discussion (archived; context, not authority):
+- Apple Forums 788064: Xcode 26 Link Error — `sources/forums/apple/788064.md` · 6 Apple post(s)
+- Apple Forums 737854: Command Line Tools Linker does not work for linking assembly and C code — `sources/forums/apple/737854.md` · 3 Apple post(s)
+- Apple Forums 664578: Safari on iOS 14 terrible performance — `sources/forums/apple/664578.md` · 1 Apple post(s)
+- Apple Forums 702028: DYDL error for iOS app on mac running on Big Sur archived with Xcode 13.3 RC — `sources/forums/apple/702028.md` · 1 Apple post(s)
+- Apple Forums 703101: Xcode 13.3: dependent dylib '@rpath/Alamofire.framework/Alamofire' not found on iOS 14 onl — `sources/forums/apple/703101.md` · 1 Apple post(s)
+- Apple Forums 719961: (CPython) Warning about chained fixups when using ``-undefined dynamic_lookup`` — `sources/forums/apple/719961.md` · 1 Apple post(s)
+- Apple Forums 749644: Apply Fixups taking too long during iOS app launch — `sources/forums/apple/749644.md` · 1 Apple post(s)
+- Apple Forums 75014: Library with weak symbols — `sources/forums/apple/75014.md`
 
 ### TWEAK-HOOK-API — tweak
 
@@ -244,6 +375,16 @@ Require: `{"THEOS_PACKAGE_SCHEME": "rootless", "deb_Architecture": "iphoneos-arm
 - `sources/theapplewiki/main/Rootless.wiki:21` (https://theapplewiki.com/wiki/Rootless) — Architecture: iphoneos-arm iphoneos-arm64
 - `sources/dopamine/README.md:5` — A rootless semi-untethered jailbreak for iOS 15.0 - 17.3.1 (arm64e), iOS 15.0 - 18.7.1, 26.0 - 26.0.1 (A12/A13) and iOS 15.0 - 18.7.1 (arm64). More details will follow here soon.
 
+Developer discussion (archived; context, not authority):
+- GitHub ProcursusTeam/Procursus/issues/1232: `ld: library not found for -liosexec` error on iOS 13.7 — `sources/forums/github/ProcursusTeam_Procursus_1232.md` (15 comments)
+- GitHub theos/theos/issues/685: Rootless (iphoneos-arm64) is not available — `sources/forums/github/theos_theos_685.md` (11 comments)
+- GitHub theos/theos/issues/848: [Bug]: "ROOTLESS" target unsupported on "iphone"; "linux"; "macos" platforms when trying t — `sources/forums/github/theos_theos_848.md` (5 comments)
+- GitHub ProcursusTeam/Procursus/issues/1445: TigerVNC depends on xserver-xorg-core (doesn't exist) — `sources/forums/github/ProcursusTeam_Procursus_1445.md` (3 comments)
+- GitHub ProcursusTeam/Procursus/issues/1432: automake looks for /opt/procursus/bin/perl instead of $(prefix)/usr/bin/perl on iphoneos — `sources/forums/github/ProcursusTeam_Procursus_1432.md` (2 comments)
+- GitHub theos/theos/issues/563: Xcode 12 toolchain generated binary for arm64e is not compatible lower than iOS 14. — `sources/forums/github/theos_theos_563.md` (0 comments)
+- GitHub ProcursusTeam/Procursus/issues/1378: The Future of the /var/jb Root Path — `sources/forums/github/ProcursusTeam_Procursus_1378.md` (0 comments)
+- GitHub ProcursusTeam/Procursus/issues/1397: system-cmds breaks passwd / PAM — `sources/forums/github/ProcursusTeam_Procursus_1397.md` (0 comments)
+
 ### TWEAK-ROOTHIDE — packaging
 
 Roothide (Dopamine-roothide): the bootstrap path is randomized and must never be hardcoded. Use jbroot() from roothide.h. Debian architecture iphoneos-arm64e, which has nothing to do with the arm64e CPU. Build with roothide/theos and THEOS_PACKAGE_SCHEME=roothide.
@@ -254,6 +395,14 @@ Require: `{"THEOS_PACKAGE_SCHEME": "roothide", "deb_Architecture": "iphoneos-arm
 - `sources/theapplewiki/main/Roothide.wiki:8` (https://theapplewiki.com/wiki/Roothide) — In roothide, the location of a bootstrap is an implementation detail, and is always randomized, so it should not be hardcoded. Currently, existing implementations uses a path under <code>/var/containers/Bundle</code> since it allows non-platform binaries to be executed, and does not cause detection …
 - `sources/theapplewiki/main/Roothide.wiki:37` (https://theapplewiki.com/wiki/Roothide) — Roothide packages uses a [[Dev:Packaging/deb]] <code>Architecture</code> value of <code>iphoneos-arm'''64e'''</code>. Despite its name, it has nothing to do with arm64e. The package structure is same as a rootful package, and dpkg will automatically install the files into the randomized bootstrap pa…
 - `sources/roothide/README.md:14` — ```make package``` with ```THEOS_PACKAGE_SCHEME=roothide```
+
+Developer discussion (archived; context, not authority):
+- GitHub roothide/Bootstrap/issues/276: Overheating and Sileo issues — `sources/forums/github/roothide_Bootstrap_276.md` (36 comments)
+- GitHub roothide/Bootstrap/issues/278: Failure on Updating Symlinks after several reboots post initial bootstrap — `sources/forums/github/roothide_Bootstrap_278.md` (26 comments)
+- GitHub roothide/Bootstrap/issues/277: Code 255 ui cache doesnt exist what should i do — `sources/forums/github/roothide_Bootstrap_277.md` (22 comments)
+- GitHub roothide/Bootstrap/issues/335: App crashes on launch when bootstrap tweak injection is enabled (SIGSEGV after CFPrefs err — `sources/forums/github/roothide_Bootstrap_335.md` (0 comments)
+- GitHub roothide/Bootstrap/issues/48: Jailbreak Detection Megaissue — `sources/forums/github/roothide_Bootstrap_48.md` (0 comments)
+- GitHub roothide/Bootstrap/issues/325: bootstrap 注入设置问题与其他问题 — `sources/forums/github/roothide_Bootstrap_325.md` (0 comments)
 
 ### TWEAK-SCHEMES-IOS15 — packaging
 
@@ -266,6 +415,16 @@ Require: `{"arm64": "rootless | rootful (palera1n fakefs) | roothide", "arm64e":
 - `sources/ellekit/README.md:23` — - palera1n (jailbreak for A8-A11 on iOS 15.0+)
 - `sources/dopamine/README.md:5` — A rootless semi-untethered jailbreak for iOS 15.0 - 17.3.1 (arm64e), iOS 15.0 - 18.7.1, 26.0 - 26.0.1 (A12/A13) and iOS 15.0 - 18.7.1 (arm64). More details will follow here soon.
 - `sources/theapplewiki/main/Roothide.wiki:97` (https://theapplewiki.com/wiki/Roothide) — / Currently based on [[Dopamine]] 2.x
+
+Developer discussion (archived; context, not authority):
+- GitHub opa334/Dopamine/issues/241: Cannot jailbreak with tweak injection — `sources/forums/github/opa334_Dopamine_241.md` (53 comments)
+- GitHub opa334/Dopamine/issues/296: arm64: Touch broken on non Apple screens — `sources/forums/github/opa334_Dopamine_296.md` (38 comments)
+- GitHub opa334/Dopamine/issues/533: Cannot enable Tweak Injection - continuous Watchdog errors — `sources/forums/github/opa334_Dopamine_533.md` (29 comments)
+- GitHub palera1n/palera1n/issues/494: Download Mode Timed Out — `sources/forums/github/palera1n_palera1n_494.md` (10 comments)
+- GitHub palera1n/palera1n/issues/427: no "SMS" or iMessage can be received or sent — `sources/forums/github/palera1n_palera1n_427.md` (6 comments)
+- GitHub palera1n/palera1n/issues/476: issue with iphone 8 plus — `sources/forums/github/palera1n_palera1n_476.md` (4 comments)
+- GitHub palera1n/palera1n/issues/422: iPhone X ( ios 16.7.8 ) rootful jailbreak is not working. — `sources/forums/github/palera1n_palera1n_422.md` (0 comments)
+- GitHub palera1n/palera1n/issues/462: palera1n v2.0+ botches rootful fakefs reboot — `sources/forums/github/palera1n_palera1n_462.md` (0 comments)
 
 ### PKG-MANAGERS — packaging
 
@@ -280,13 +439,27 @@ Require: `{"see": "sources/package-managers/deployment_targets.json"}`
 
 ### THEME-ENGINES — theming
 
-Theme engines: WinterBoard covers iOS 2.0–9.3.6 (themes in /Library/Themes). Anemone and SnowBoard replace it from iOS 7.0. One source asset set gets packaged per engine (per CLAUDE.md).
+Theme engines, each taken from its own repo or package index. WinterBoard: iOS 2.0–9.3.6. Anemone 2 (official repo, Depends firmware >= 6.0; developer describes it as an iOS 7–10 engine): rootful, Substrate. Anemone 3 (Odyssey repo): iOS 11+, needs libhooker (Chimera/Odyssey/Taurine-era jailbreaks), rootful iphoneos-arm only. SnowBoard 2.0.6 (Chariz, current): iPhone/iPad/iPod touch on iOS 13.0–26.0, rootless and rootful builds; the latest version notes say iOS 16–26. Earlier SnowBoard releases for older iOS are not archived. One source asset set is packaged per engine (per CLAUDE.md).
 
-Require: `{"engine_by_ios": "<=6.x WinterBoard; 7.0-9.3.6 WinterBoard or Anemone/SnowBoard; >=10 Anemone/SnowBoard"}`
+Require: `{"engine_by_ios": "<=5.x WinterBoard; 6.x WinterBoard (Anemone 2 installable); 7.0-9.3.6 WinterBoard or Anemone 2; 10.x Anemone 2; 11-12.x Anemone 3 (libhooker jailbreak); 13-14.x Anemone 3 (libhooker) or SnowBoard; >=15 SnowBoard"}`
 
 - `sources/theapplewiki/main/WinterBoard.wiki:31` (https://theapplewiki.com/wiki/WinterBoard) — WinterBoard supports iOS between 2.0 and 9.3.6. While it somewhat works on iOS 10, the [[Anemone]] project, and later [[SnowBoard]], replace it. Both projects initially supported iOS 7.0 and later. WinterBoard's final release was 0.9.3919 on {{date/2015/10/31}}.
 - `sources/theapplewiki/main/WinterBoard.wiki:31` (https://theapplewiki.com/wiki/WinterBoard) — WinterBoard supports iOS between 2.0 and 9.3.6. While it somewhat works on iOS 10, the [[Anemone]] project, and later [[SnowBoard]], replace it. Both projects initially supported iOS 7.0 and later. WinterBoard's final release was 0.9.3919 on {{date/2015/10/31}}.
 - `sources/theapplewiki/main/WinterBoard.wiki:27` (https://theapplewiki.com/wiki/WinterBoard) — WinterBoard themes are installed to [[Filesystem:/Library/Themes//Library/Themes]].
+- `sources/theme-engines/anemone-repo-Packages.txt:9` (https://github.com/AnemoneTeam/anemone (repo/Packages.bz2, Anemone's official APT repo)) — Depends: firmware (>=6.0), mobilesubstrate, com.rpetrich.rocketbootstrap, pincrush
+- `sources/theme-engines/anemone-oss-README.md:4` (https://github.com/AnemoneTeam/Anemone-OSS/blob/master/README.md) — Open Source components from Anemone, a theming engine for iOS 7 - 10
+- `sources/theme-engines/odyssey-repo-Packages.txt:8` (https://repo.theodyssey.dev/Packages (Anemone 3's publishing repo)) — Depends: firmware (>=11.0), org.coolstar.libhooker, firmware (>=12.2) / org.swift.libswift (>=5.0)
+- `sources/theme-engines/chariz-snowboard.md:55` (https://chariz.com/get/snowboard) — Supports iPhone, iPad, and iPod touch running iOS 13.0 to 26.0. Jailbreak required.
+- `sources/theme-engines/chariz-snowboard.md:27` (https://chariz.com/get/snowboard) — * Supports iOS 16 to 26 on both rootless and rootful jailbreaks
+- `sources/theme-engines/canister-index.json:7` — "package_id": "com.spark.snowboard",
+
+Developer discussion (archived; context, not authority):
+- GitHub opa334/Dopamine/issues/16: CarPlay causes panic. — `sources/forums/github/opa334_Dopamine_16.md` (8 comments)
+- GitHub opa334/Dopamine/issues/175: cant't process jailbreak — `sources/forums/github/opa334_Dopamine_175.md` (4 comments)
+- GitHub opa334/Dopamine/issues/104: CarPlay connection issues when jailbroken — `sources/forums/github/opa334_Dopamine_104.md` (3 comments)
+- GitHub opa334/Dopamine/issues/577: Dopamine 2.1.4 crashes — `sources/forums/github/opa334_Dopamine_577.md` (0 comments)
+- GitHub opa334/Dopamine/issues/315: Safe mode when using a keyboard — `sources/forums/github/opa334_Dopamine_315.md` (0 comments)
+- GitHub opa334/Dopamine/issues/530: Latest version of dopamine breaks apple pay — `sources/forums/github/opa334_Dopamine_530.md` (0 comments)
 
 ### NET-TLS-ROOTS — networking
 
@@ -298,6 +471,16 @@ Require: `{"checkin_transport": "HTTP (LAN) or legacy-trusted chain; never Let's
 - `sources/letsencrypt/certificate-compatibility.md:18` (https://letsencrypt.org/docs/certificate-compatibility/) — * iOS >= [10](https://support.apple.com/en-us/HT207177)
 - `sources/letsencrypt/certificate-compatibility.md:35` (https://letsencrypt.org/docs/certificate-compatibility/) — * iOS >= [16](https://support.apple.com/en-us/103100)
 
+Developer discussion (archived; context, not authority):
+- Apple Forums 128631: How to verify Let's Encrypt Cert with PersonalVPN — `sources/forums/apple/128631.md` · 4 Apple post(s)
+- Apple Forums 17456: CoreBluetooth app 0x3D error requesting encryption in iOS 9 GM — `sources/forums/apple/17456.md` · 1 Apple post(s)
+- Apple Forums 22608: iPhone 6 running iOS 9 (as peripheral) terminates encryption request with 0x3D — `sources/forums/apple/22608.md` · 1 Apple post(s)
+- Apple Forums 116136: I cant create my IKEv2 ConnectionApp — `sources/forums/apple/116136.md` · 1 Apple post(s)
+- Apple Forums 133589: Need list of root certs on iOS — `sources/forums/apple/133589.md` · 1 Apple post(s)
+- Apple Forums 134146: Lets Encrypt Cert Issues — `sources/forums/apple/134146.md` · 1 Apple post(s)
+- Apple Forums 64091: Older iOS versions? — `sources/forums/apple/64091.md`
+- Apple Forums 90091: rooting iOS 11.1 — `sources/forums/apple/90091.md`
+
 ### NET-ATS — networking
 
 App Transport Security (blocks plain HTTP) applies to apps linked against the iOS 9.0 SDK or later. A Hub client that talks HTTP to the backend needs NSAppTransportSecurity exceptions when built with SDK 9+.
@@ -305,6 +488,13 @@ App Transport Security (blocks plain HTTP) applies to apps linked against the iO
 Require: `{"Info.plist": "NSAppTransportSecurity exception for the backend host if HTTP"}`
 
 - `sources/apple/docc/bundleresources/information-property-list/nsapptransportsecurity.md:26` (https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity) — ATS operates by default for apps linked against the iOS 9.0 or macOS 10.11 SDKs or later. When you link your app against an older SDK, ATS is disabled no matter which version of operating system your app runs on.
+
+Developer discussion (archived; context, not authority):
+- Apple Forums 73336: App Transport Security exceptions — `sources/forums/apple/73336.md` · 4 Apple post(s)
+- Apple Forums 20003: IOS9 and Fairplay SDK — `sources/forums/apple/20003.md` · 1 Apple post(s)
+- Apple Forums 15786: NSAllowsArbitraryLoads is not disabling the App Transport Security for the Watch — `sources/forums/apple/15786.md`
+- Apple Forums 51612: App Transport Security Exception for AVFoundation — `sources/forums/apple/51612.md`
+- Apple Forums 111956: Problems porting NSURLConnection code — `sources/forums/apple/111956.md`
 
 ### PORT-PER-ERA — porting
 
@@ -359,8 +549,7 @@ Require: `{"see": "sources/theapplewiki/dev/Updating_extensions_for_iOS_*.wiki"}
 
 ## Known gaps (not yet sourced)
 
-- Anemone and SnowBoard upper iOS limits and rootless support: their own docs are not captured (The Apple Wiki has no page for either).
-- Swift's iOS 7 floor rests on a secondary source until Apple's 2014 Swift blog page is captured (`sources/secondary/`).
-- The lowest deployment target each Xcode 14+ accepts for arm64 (commonly said to be iOS 11/12) is not asserted: no captured Apple text states it. Until sourced, build old-iOS arm64 targets with an Xcode whose notes debug that iOS.
+- SnowBoard releases before the current 2.x (for iOS below 13) are not archived; the current package supports iOS 13.0–26.0.
+- Apple's support table starts at Xcode 14; deployment floors for Xcode 4.5–13 come from their release notes where stated (4.5: iOS 4.3; 5.0.1 arm64: 5.1.1; 9: no 32-bit slice at iOS 11).
 - Dopamine's README (current main) lists arm64 support for iOS 15–18.7.1; older Dopamine releases were A12+ only. Check the release you install.
 - tvOS, watchOS, audioOS (Apple TV, Watch, HomePod) profiles are not generated yet; this layer covers iPhone, iPad and iPod touch.

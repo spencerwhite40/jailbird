@@ -5616,6 +5616,1572 @@
   "bytes": 348
  },
  {
+  "file": "apple/support-xcode.md",
+  "origin": "https://developer.apple.com/support/xcode/",
+  "retrieved": "2026-12-21T05:00:19.196Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "4e1d4c9533aa25cc37cad8de7aefe98838b21b4397a5730d911f58753e12fdcc",
+  "bytes": 27034
+ },
+ {
+  "file": "apple/support-xcode.json",
+  "origin": "https://developer.apple.com/support/xcode/",
+  "retrieved": "2026-12-21T05:00:19.196Z",
+  "commit": null,
+  "kind": "data",
+  "sha256": "0e08c9c2f9bfc59c2c65c752f49798111f496ff6f4ba66827b084695eb3c75fa",
+  "bytes": 15862
+ },
+ {
+  "file": "apple/docc/xcode/build-settings-reference.md",
+  "origin": "https://developer.apple.com/documentation/xcode/build-settings-reference",
+  "retrieved": "2026-12-21T05:00:19.196Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "18360d6400ddcf312817f207aec35bc62b379bcea60cd7255d473b621ab18f39",
+  "bytes": 211952
+ },
+ {
+  "file": "apple/docc/xcode/configuring-a-new-target-in-your-project.md",
+  "origin": "https://developer.apple.com/documentation/xcode/configuring-a-new-target-in-your-project",
+  "retrieved": "2026-12-21T05:00:19.196Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "9d17c1184180c649496a1b77c60566af9541328baba01bfbcde1b8d6f645fee1",
+  "bytes": 5274
+ },
+ {
+  "file": "apple/docc/bundleresources/information-property-list/minimumosversion.md",
+  "origin": "https://developer.apple.com/documentation/bundleresources/information-property-list/minimumosversion",
+  "retrieved": "2026-12-21T05:00:19.196Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "25c8b90aad4e0d69b758b74fc3cbe9a0b8a1b4f631d24b77cf4b4f42dd975160",
+  "bytes": 759
+ },
+ {
+  "file": "apple/docc/bundleresources/information-property-list/uirequireddevicecapabilities.md",
+  "origin": "https://developer.apple.com/documentation/bundleresources/information-property-list/uirequireddevicecapabilities",
+  "retrieved": "2026-12-21T05:00:19.196Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "37c629d7612268885fdc46e08d06897b3e956738ba5a19509d7bd46de42bfc94",
+  "bytes": 2303
+ },
+ {
+  "file": "apple/docc/bundleresources/information-property-list/lsrequiresiphoneos.md",
+  "origin": "https://developer.apple.com/documentation/bundleresources/information-property-list/lsrequiresiphoneos",
+  "retrieved": "2026-12-21T05:00:19.196Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "69fd6235027c47e2e8a184ac1cb55104e29cd59d4ff77d39b3ebe570c5785e24",
+  "bytes": 267
+ },
+ {
+  "file": "apple/swift-blog-2014-id2-compatibility.md",
+  "origin": "https://developer.apple.com/swift/blog/?id=2",
+  "retrieved": "2014-07-23 (Wayback snapshot)",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "fce3e8251e93848a9110b14eee51398301c28a95896584aceb88c3729c3aa394",
+  "bytes": 3155
+ },
+ {
+  "file": "forums/apple/3904.md",
+  "origin": "https://developer.apple.com/forums/thread/3904",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "e8db8eaf9cb72cd4c308c0c86450abfdcf6986c2fe14b58a5406029276246cf9",
+  "bytes": 774
+ },
+ {
+  "file": "forums/apple/4651.md",
+  "origin": "https://developer.apple.com/forums/thread/4651",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "b3e6cd1906083e654f66cdd33a3ab4f414ede81b3997aeb8d8eef66c0d31bb83",
+  "bytes": 2598
+ },
+ {
+  "file": "forums/apple/12161.md",
+  "origin": "https://developer.apple.com/forums/thread/12161",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "56e6abbb89a2621b5834dd9e19c4f669574dfa4c12842a35a17976caf0403764",
+  "bytes": 2274
+ },
+ {
+  "file": "forums/apple/12611.md",
+  "origin": "https://developer.apple.com/forums/thread/12611",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "592839aad3f6861c47f4433e4599775c4a9af5e85c9fea04acdc45d457457127",
+  "bytes": 6114
+ },
+ {
+  "file": "forums/apple/12993.md",
+  "origin": "https://developer.apple.com/forums/thread/12993",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "ba74f387afaec78069fb4c03090ff2681a59b48d12eaf768d40beda3c0b620a6",
+  "bytes": 1441
+ },
+ {
+  "file": "forums/apple/13795.md",
+  "origin": "https://developer.apple.com/forums/thread/13795",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "8f9a125af5f1bef2fb3ce330333c0969270ee6d25f484a0f5caa9d3758eb4eaa",
+  "bytes": 12679
+ },
+ {
+  "file": "forums/apple/14254.md",
+  "origin": "https://developer.apple.com/forums/thread/14254",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "3d3f34cdf98e1efac83c891e24c607d6a8b286ea01306f18b8e904bd59b2765c",
+  "bytes": 1458
+ },
+ {
+  "file": "forums/apple/14376.md",
+  "origin": "https://developer.apple.com/forums/thread/14376",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "cdb81fea3b9766b28a36539a9a1a35d342ed94181795db329110f22ecf034f11",
+  "bytes": 3994
+ },
+ {
+  "file": "forums/apple/15392.md",
+  "origin": "https://developer.apple.com/forums/thread/15392",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "5d24cb4393ea18396a0ecbd035dc4699c2437b4230447cc7ee89614c8cef6946",
+  "bytes": 2642
+ },
+ {
+  "file": "forums/apple/15447.md",
+  "origin": "https://developer.apple.com/forums/thread/15447",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "54733050ec3c8287f91c963feb4c04af93cbc0de046d7e9dfd21d02dac2273e6",
+  "bytes": 2007
+ },
+ {
+  "file": "forums/apple/15786.md",
+  "origin": "https://developer.apple.com/forums/thread/15786",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "769e95c5ee2c9b8a4b10e13c4ca9197d45b891d4d608a1cbba18143feda9cc27",
+  "bytes": 3627
+ },
+ {
+  "file": "forums/apple/16666.md",
+  "origin": "https://developer.apple.com/forums/thread/16666",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "14f68381c4d5cc5cc7c4cb9c3e987b513f25c32e3df1f173560328046838309a",
+  "bytes": 5574
+ },
+ {
+  "file": "forums/apple/17113.md",
+  "origin": "https://developer.apple.com/forums/thread/17113",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "234942ce73cd559c46e1b967a9a0a353b92ea480510e85f84fff158c04c58df6",
+  "bytes": 3357
+ },
+ {
+  "file": "forums/apple/17456.md",
+  "origin": "https://developer.apple.com/forums/thread/17456",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "ae4884deb423330c366f27055bde9a322f7bebbd5b2123912113e81fda0873ee",
+  "bytes": 1572
+ },
+ {
+  "file": "forums/apple/18196.md",
+  "origin": "https://developer.apple.com/forums/thread/18196",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "9bdee207b9c07cf6be5071ebf71a777cba2fea8a0c26b7b8eb9c99ffd5a24f72",
+  "bytes": 794
+ },
+ {
+  "file": "forums/apple/19283.md",
+  "origin": "https://developer.apple.com/forums/thread/19283",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "7699ee378ceebf55ffdffa16a40977edfe1f2bd103d4a81a57e9c7eb9be16dc0",
+  "bytes": 1498
+ },
+ {
+  "file": "forums/apple/20003.md",
+  "origin": "https://developer.apple.com/forums/thread/20003",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "9f177306475f3f9654c7b0e138be09a22ebada52a5548ed58e7ab0fbb7b4da8d",
+  "bytes": 1889
+ },
+ {
+  "file": "forums/apple/22608.md",
+  "origin": "https://developer.apple.com/forums/thread/22608",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "b0aa3b5db3b41fc3e642f47287628b282f388fd20b42aade94c325793b3da5e9",
+  "bytes": 26512
+ },
+ {
+  "file": "forums/apple/22749.md",
+  "origin": "https://developer.apple.com/forums/thread/22749",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "04b21c3dfad38f23a5e15dcdbcce21711000fd1945f47a769720e0993d72d451",
+  "bytes": 1288
+ },
+ {
+  "file": "forums/apple/23459.md",
+  "origin": "https://developer.apple.com/forums/thread/23459",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "8eba1feb5724d36aee1c310dbe2c352ff5c2dcf2a5a97c5f4d1923391deb7650",
+  "bytes": 1613
+ },
+ {
+  "file": "forums/apple/26862.md",
+  "origin": "https://developer.apple.com/forums/thread/26862",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "93a974afc029cefe43759a03ada9db640d534b1ef0fc9cf64d701f13bd3be37d",
+  "bytes": 5213
+ },
+ {
+  "file": "forums/apple/35280.md",
+  "origin": "https://developer.apple.com/forums/thread/35280",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "21cdd265009e5d9f4c4bf22c0c8e7651148ad95e575a0e2ab6dd9822d2566256",
+  "bytes": 437
+ },
+ {
+  "file": "forums/apple/48893.md",
+  "origin": "https://developer.apple.com/forums/thread/48893",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "f1543189d6fe329ad4009ebe663766045b7343af61634bf6714c11d2de44e48d",
+  "bytes": 1091
+ },
+ {
+  "file": "forums/apple/51237.md",
+  "origin": "https://developer.apple.com/forums/thread/51237",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "3895d550668cec154a52d28f7384f77ba283ba7f1e785cecbd4fa951021a0252",
+  "bytes": 1120
+ },
+ {
+  "file": "forums/apple/51612.md",
+  "origin": "https://developer.apple.com/forums/thread/51612",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "c4f407c1e272cf9a830b3abd2eb7eb106d05c85b4b6bc3d2c7c97d55d46618fa",
+  "bytes": 1859
+ },
+ {
+  "file": "forums/apple/52848.md",
+  "origin": "https://developer.apple.com/forums/thread/52848",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "b7fefef77b54bbeb9e0586459ce188f8df81da71414b6e52101fa05128a141eb",
+  "bytes": 1051
+ },
+ {
+  "file": "forums/apple/63222.md",
+  "origin": "https://developer.apple.com/forums/thread/63222",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "0e2f482fa6864833607a26f049f54d10ce94651a63c9d174ad902d89d8dbec58",
+  "bytes": 940
+ },
+ {
+  "file": "forums/apple/64091.md",
+  "origin": "https://developer.apple.com/forums/thread/64091",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "dfda36c6154b722e9e56d6e01c3c78d006b1130353ac6139d3388db1d1c79a81",
+  "bytes": 1017
+ },
+ {
+  "file": "forums/apple/67748.md",
+  "origin": "https://developer.apple.com/forums/thread/67748",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "3557defad7b770b8cd56a26a765db694bc9fe6eea0267c513cb43ff22ce991e8",
+  "bytes": 1221
+ },
+ {
+  "file": "forums/apple/67789.md",
+  "origin": "https://developer.apple.com/forums/thread/67789",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "9caad7474f090ec7ba826e1b8f7bfe97d5967390c76114e9fb884a4a91c4a066",
+  "bytes": 5697
+ },
+ {
+  "file": "forums/apple/68470.md",
+  "origin": "https://developer.apple.com/forums/thread/68470",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "5f9791695f023bbfc70911c50b2c568633f3fbf4bca7f724119527743e7d3922",
+  "bytes": 2806
+ },
+ {
+  "file": "forums/apple/69205.md",
+  "origin": "https://developer.apple.com/forums/thread/69205",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "cc70879b8dd947c2caeaf8044316e4ab916eae80d462beebab3f6fddd052e269",
+  "bytes": 656
+ },
+ {
+  "file": "forums/apple/73004.md",
+  "origin": "https://developer.apple.com/forums/thread/73004",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "fb45c56c40c2317003c95d77681e35bfecdae6a86f349b02333203f6c2f4691b",
+  "bytes": 828
+ },
+ {
+  "file": "forums/apple/73336.md",
+  "origin": "https://developer.apple.com/forums/thread/73336",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "9a0178e92dfe209de3c22590c89a2f9d32f8dcd2728d1f87c7fdb6f9c1facd43",
+  "bytes": 9473
+ },
+ {
+  "file": "forums/apple/75014.md",
+  "origin": "https://developer.apple.com/forums/thread/75014",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "1f551b5196dbd2e182039f63c46e088cfb8815db2330af296dc7378fb921fcfc",
+  "bytes": 895
+ },
+ {
+  "file": "forums/apple/76718.md",
+  "origin": "https://developer.apple.com/forums/thread/76718",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "10198b55dd51544ef4e8cb5710d54b723d6a701465aaf900dae402d177efa155",
+  "bytes": 2549
+ },
+ {
+  "file": "forums/apple/77936.md",
+  "origin": "https://developer.apple.com/forums/thread/77936",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "78d48f04d57407888fdd4f6ccb75e6025af21e66c617b9d73390c885139e5a68",
+  "bytes": 843
+ },
+ {
+  "file": "forums/apple/79025.md",
+  "origin": "https://developer.apple.com/forums/thread/79025",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "dc7449d65f808151563452f4e52fc2c78bd72483cc29aeb1b70e607f4d1f1c6c",
+  "bytes": 10194
+ },
+ {
+  "file": "forums/apple/80689.md",
+  "origin": "https://developer.apple.com/forums/thread/80689",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "40dbc0ce277ee76ff36b840ab369312b6011e7390f629315521492e11dcf342e",
+  "bytes": 3500
+ },
+ {
+  "file": "forums/apple/81178.md",
+  "origin": "https://developer.apple.com/forums/thread/81178",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "d7e553c66bd00dc765f7af88549bc62c173269dc03a86ec298b9fb3764a3dbfe",
+  "bytes": 830
+ },
+ {
+  "file": "forums/apple/82042.md",
+  "origin": "https://developer.apple.com/forums/thread/82042",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "a90be929962885e133d1915305a759e4b8caf5bb358e9d2f1c41077140f67488",
+  "bytes": 3630
+ },
+ {
+  "file": "forums/apple/84484.md",
+  "origin": "https://developer.apple.com/forums/thread/84484",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "3eedb816c3742eb2e89980a85dd150b9cca6a062ef23e280ebc4f9654ec4c8e1",
+  "bytes": 1127
+ },
+ {
+  "file": "forums/apple/85010.md",
+  "origin": "https://developer.apple.com/forums/thread/85010",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "27d4b7d60e7dcc47b572d6f1f97389be45c3245c32a9234990901abc978565e2",
+  "bytes": 1003
+ },
+ {
+  "file": "forums/apple/87824.md",
+  "origin": "https://developer.apple.com/forums/thread/87824",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "d41f52fb0532c968e2c091e4f67f2d867deaa827502ad4c4371cf0d9fe39b998",
+  "bytes": 2220
+ },
+ {
+  "file": "forums/apple/90066.md",
+  "origin": "https://developer.apple.com/forums/thread/90066",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "f9e0f679301f6683426fca3b25fcd9b8e84e3e82808854f77fdd1fef3784950e",
+  "bytes": 2261
+ },
+ {
+  "file": "forums/apple/90091.md",
+  "origin": "https://developer.apple.com/forums/thread/90091",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "40c9176fbd71514fa8974392d4d2cdb68bd9e76fc625e398af462d597dc97c2b",
+  "bytes": 372
+ },
+ {
+  "file": "forums/apple/96361.md",
+  "origin": "https://developer.apple.com/forums/thread/96361",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "79aa8d4877763ddb168849e781c757095ffdb4262d14ae352fd9f08655b44206",
+  "bytes": 5871
+ },
+ {
+  "file": "forums/apple/97533.md",
+  "origin": "https://developer.apple.com/forums/thread/97533",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "68cf94071eda20305e4f85902f8c121cc29b547ebdc0220894d92413d4227d5f",
+  "bytes": 569
+ },
+ {
+  "file": "forums/apple/103386.md",
+  "origin": "https://developer.apple.com/forums/thread/103386",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "b6f8e55b5102b4b23570ab4815a3e229422b5a54fda83314691868e97e2a403b",
+  "bytes": 1230
+ },
+ {
+  "file": "forums/apple/106942.md",
+  "origin": "https://developer.apple.com/forums/thread/106942",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "1b44bdcfa999e34a8ef2ca68579111619460a6f7d3284b226ec6a8385ab20602",
+  "bytes": 879
+ },
+ {
+  "file": "forums/apple/111956.md",
+  "origin": "https://developer.apple.com/forums/thread/111956",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "313890aefc5ca528734a51f083590031df886970283602b98fbad4f5f661b79d",
+  "bytes": 4875
+ },
+ {
+  "file": "forums/apple/113242.md",
+  "origin": "https://developer.apple.com/forums/thread/113242",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "4734370e06880c013db56f537e31d5b4692705365a5c4d1c17fb778f72462a3d",
+  "bytes": 488
+ },
+ {
+  "file": "forums/apple/113746.md",
+  "origin": "https://developer.apple.com/forums/thread/113746",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "1ada2d78f18b5fd95639e1f0b2784ed07b8a589db11317cf470be5256dab99e6",
+  "bytes": 3177
+ },
+ {
+  "file": "forums/apple/115563.md",
+  "origin": "https://developer.apple.com/forums/thread/115563",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "9ddd2d9a7832e82bade81b110415085b0fe451f2029dda15853dbbfad2aa21a0",
+  "bytes": 2397
+ },
+ {
+  "file": "forums/apple/116136.md",
+  "origin": "https://developer.apple.com/forums/thread/116136",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "d444bf38890d46a3472966f7de8ec405fb7b026411308f8050e24c72069dd380",
+  "bytes": 5773
+ },
+ {
+  "file": "forums/apple/117126.md",
+  "origin": "https://developer.apple.com/forums/thread/117126",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "baeea142d83595c5cce5491f84ec854021114870037c7c99573e9f43137464d5",
+  "bytes": 683
+ },
+ {
+  "file": "forums/apple/123591.md",
+  "origin": "https://developer.apple.com/forums/thread/123591",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "dc35b71d6cf058c103969cb89ad197c4a1d0779588f445a6fa1d516824226d30",
+  "bytes": 15772
+ },
+ {
+  "file": "forums/apple/125056.md",
+  "origin": "https://developer.apple.com/forums/thread/125056",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "dab2e44a5fb83c9b9ffe1846d03e49629a84f98b8d930a1e2c93dd0f90231e63",
+  "bytes": 872
+ },
+ {
+  "file": "forums/apple/128631.md",
+  "origin": "https://developer.apple.com/forums/thread/128631",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "dffb41903ed81f797f06749d5728750532a8ebb8652c0b196f0da64119a1bfcf",
+  "bytes": 6669
+ },
+ {
+  "file": "forums/apple/131697.md",
+  "origin": "https://developer.apple.com/forums/thread/131697",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "450939b87217c89d217831f30d258012465abd87b56d2b5ec5320b6de3610ac0",
+  "bytes": 2923
+ },
+ {
+  "file": "forums/apple/133589.md",
+  "origin": "https://developer.apple.com/forums/thread/133589",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "4a8245567c3868e420baf7999131aaee923356a125064fe9847358bde3d37a83",
+  "bytes": 3177
+ },
+ {
+  "file": "forums/apple/134146.md",
+  "origin": "https://developer.apple.com/forums/thread/134146",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "54235c643a4c5cbf346d8447a54e8797c07817ef27adc2003d34810aa2b10270",
+  "bytes": 27136
+ },
+ {
+  "file": "forums/apple/656937.md",
+  "origin": "https://developer.apple.com/forums/thread/656937",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "7d58189b0be3253a094b8159fc2ca894a2836cbfbb37f5bb35874b823f209a70",
+  "bytes": 515
+ },
+ {
+  "file": "forums/apple/664498.md",
+  "origin": "https://developer.apple.com/forums/thread/664498",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "3742ff1bb36786cdcba890c2309a59d62066b72ffa7cd8d4e6c17ee7805fa31c",
+  "bytes": 908
+ },
+ {
+  "file": "forums/apple/664578.md",
+  "origin": "https://developer.apple.com/forums/thread/664578",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "019c3cb82547c89ad22d9566df0ac174a1bd54bf6c24093f55fd8cd8dbc7b0f3",
+  "bytes": 1523
+ },
+ {
+  "file": "forums/apple/670573.md",
+  "origin": "https://developer.apple.com/forums/thread/670573",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "f6f0df9f3c971e5c94c85a5f8ad9d62ba1fc3e555c49df4a3b73fbe938356ad6",
+  "bytes": 484
+ },
+ {
+  "file": "forums/apple/681980.md",
+  "origin": "https://developer.apple.com/forums/thread/681980",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "0b3ae1512f519851caa32014c081ab777a3df6f35b32ec86780ac581103a4726",
+  "bytes": 2940
+ },
+ {
+  "file": "forums/apple/683596.md",
+  "origin": "https://developer.apple.com/forums/thread/683596",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "47ed99ce2b56d25a7ce7d05b4b84825110a2be7f86b015a7826dea67bcda2cd0",
+  "bytes": 986
+ },
+ {
+  "file": "forums/apple/691010.md",
+  "origin": "https://developer.apple.com/forums/thread/691010",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "179be01cdd572347fc744d307c7528c398c959bc46246ee9a8d16f442e3e1321",
+  "bytes": 1113
+ },
+ {
+  "file": "forums/apple/691201.md",
+  "origin": "https://developer.apple.com/forums/thread/691201",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "3b5b471f742fa818b7784c761cb8c76905e2366e3e65da5ceef55378f6005ae4",
+  "bytes": 1327
+ },
+ {
+  "file": "forums/apple/694551.md",
+  "origin": "https://developer.apple.com/forums/thread/694551",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "cefbc6d1e052cb554a5f66f08ba642c23e34e9353e58662feb8ce966895df262",
+  "bytes": 850
+ },
+ {
+  "file": "forums/apple/696590.md",
+  "origin": "https://developer.apple.com/forums/thread/696590",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "952459072a3b4b6324e810431157e740b13a20a78db21f2d7db7cc55ceb7a566",
+  "bytes": 6986
+ },
+ {
+  "file": "forums/apple/696960.md",
+  "origin": "https://developer.apple.com/forums/thread/696960",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "1072be1c8e138e159a8bfe563375480dc037d5eb8453f3147ebb690d4e66dbe6",
+  "bytes": 3007
+ },
+ {
+  "file": "forums/apple/698125.md",
+  "origin": "https://developer.apple.com/forums/thread/698125",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "24da4098e0cf23ccb27de55f1755078031d42115068e87115640201029b59476",
+  "bytes": 788
+ },
+ {
+  "file": "forums/apple/698210.md",
+  "origin": "https://developer.apple.com/forums/thread/698210",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "ac5d8c1135297c54c615b1550c63a97156625b84d6fb4959d2c9176ce92d13eb",
+  "bytes": 1105
+ },
+ {
+  "file": "forums/apple/700456.md",
+  "origin": "https://developer.apple.com/forums/thread/700456",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "67cba2efc9eed8c034dc5ab37df9452fe07a7aec6498ff4a4112ea18cdde28f1",
+  "bytes": 1274
+ },
+ {
+  "file": "forums/apple/702028.md",
+  "origin": "https://developer.apple.com/forums/thread/702028",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "26d2122e4931832daacc258211ba689765fa9900f4180c45afafe766cde1209c",
+  "bytes": 5481
+ },
+ {
+  "file": "forums/apple/703101.md",
+  "origin": "https://developer.apple.com/forums/thread/703101",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "49f0f199b9ca5861d40abf9df584ac392a9c4e7540387079a3bfeebd56bb928f",
+  "bytes": 3161
+ },
+ {
+  "file": "forums/apple/711222.md",
+  "origin": "https://developer.apple.com/forums/thread/711222",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "1dadd3011f468fd536c7953dcf9863bb1c430ac52e0c91799bb5893b58c526ff",
+  "bytes": 1428
+ },
+ {
+  "file": "forums/apple/714210.md",
+  "origin": "https://developer.apple.com/forums/thread/714210",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "3068dfbf0c69a25df4615ff24889cc3d1bf62d44e8301b0c487aeeb1c1e7271f",
+  "bytes": 3461
+ },
+ {
+  "file": "forums/apple/718302.md",
+  "origin": "https://developer.apple.com/forums/thread/718302",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "bde86a7c08e40765b37650ac75ed59558416a2f28cd1b1f2a8cb53c44a679f67",
+  "bytes": 2824
+ },
+ {
+  "file": "forums/apple/719961.md",
+  "origin": "https://developer.apple.com/forums/thread/719961",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "adf5d2bf0d7d5ca1378a282649e75578ec677b31218c1447ef38ff86660a88d8",
+  "bytes": 3186
+ },
+ {
+  "file": "forums/apple/724253.md",
+  "origin": "https://developer.apple.com/forums/thread/724253",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "81bdc3669e4ce815eafa218df75e32d0d22e8b4bb219ae4d051742b49f2a7f1b",
+  "bytes": 3370
+ },
+ {
+  "file": "forums/apple/728021.md",
+  "origin": "https://developer.apple.com/forums/thread/728021",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "ead842175df7e7493e000e5d21bf41d7df6be99ee14f7a7c14f6f98e875dd7e2",
+  "bytes": 6580
+ },
+ {
+  "file": "forums/apple/730777.md",
+  "origin": "https://developer.apple.com/forums/thread/730777",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "d0a125e4521b742ebb9f67b2bf5e145abdb88342d2df017f53e01ad01073d221",
+  "bytes": 7498
+ },
+ {
+  "file": "forums/apple/736203.md",
+  "origin": "https://developer.apple.com/forums/thread/736203",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "9697d28a6e30a626686a5cb9885c79f136fa9da0c4ab85bed7c2bb1c5a36d079",
+  "bytes": 6999
+ },
+ {
+  "file": "forums/apple/737854.md",
+  "origin": "https://developer.apple.com/forums/thread/737854",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "4a03d52f96092cfe64cd00106509955721a0e7dde44e0656f5f5160c82d36624",
+  "bytes": 4854
+ },
+ {
+  "file": "forums/apple/738532.md",
+  "origin": "https://developer.apple.com/forums/thread/738532",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "7cdc1ccea991354a57b634ceeb80471cb847f50e64de53f029d45f95134c3ba2",
+  "bytes": 14620
+ },
+ {
+  "file": "forums/apple/743117.md",
+  "origin": "https://developer.apple.com/forums/thread/743117",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "97fa35c3b80d5fdc23ce05cee888a68e16aecc973d17d5d2b05b2dd4f4dd0357",
+  "bytes": 593
+ },
+ {
+  "file": "forums/apple/744814.md",
+  "origin": "https://developer.apple.com/forums/thread/744814",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "ab3e731892eb1d6febb772fd92e18ac759e15fe0b23b7825f03079b16c2bb98a",
+  "bytes": 1637
+ },
+ {
+  "file": "forums/apple/749644.md",
+  "origin": "https://developer.apple.com/forums/thread/749644",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "9057876de24fa943c1b866043da427f5dc7702af429a248506288a2be0e6f369",
+  "bytes": 1690
+ },
+ {
+  "file": "forums/apple/761926.md",
+  "origin": "https://developer.apple.com/forums/thread/761926",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "9d4856292d47c945739619c8b37141a2e0a92a1d80dc617c5a905a39e9d667c5",
+  "bytes": 2170
+ },
+ {
+  "file": "forums/apple/777027.md",
+  "origin": "https://developer.apple.com/forums/thread/777027",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "ff4bd1623fa0e5d4f22b196f3d6e4624a0b0d9b6ef41d1c956b95803bd8794fc",
+  "bytes": 1880
+ },
+ {
+  "file": "forums/apple/786189.md",
+  "origin": "https://developer.apple.com/forums/thread/786189",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "a6411e59343bc74396fe0eca4753c6eb926cae85641aac083ae18a5f716abe75",
+  "bytes": 987
+ },
+ {
+  "file": "forums/apple/788064.md",
+  "origin": "https://developer.apple.com/forums/thread/788064",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "39fa3838c97ff89843141af1bd3f8ec6e1a8e12f2d80526b5aa0854460d3a275",
+  "bytes": 11411
+ },
+ {
+  "file": "forums/apple/799576.md",
+  "origin": "https://developer.apple.com/forums/thread/799576",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "d6e1a3f3058c8c95ca40e14e125284ccd820d24e2a909d48dccedf139b539c07",
+  "bytes": 1312
+ },
+ {
+  "file": "forums/apple/802309.md",
+  "origin": "https://developer.apple.com/forums/thread/802309",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "6aaf4f1c7effd3c166159c0ca0bd3b10f2665c694e08e82a4da766a2ac6b5dd7",
+  "bytes": 2163
+ },
+ {
+  "file": "forums/apple/816820.md",
+  "origin": "https://developer.apple.com/forums/thread/816820",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "ca78743fc6abe707d2675fb3d16b474c38770501ffe884e238822a0ceb2fe7ef",
+  "bytes": 748
+ },
+ {
+  "file": "forums/apple/816831.md",
+  "origin": "https://developer.apple.com/forums/thread/816831",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "a8285c4d6c027a8c74dc6a6d795a5f4a46a593c54ea9a55b0aec6677af56e998",
+  "bytes": 1980
+ },
+ {
+  "file": "forums/apple/820721.md",
+  "origin": "https://developer.apple.com/forums/thread/820721",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "3bf7460e22b1446b1f11536bf46c9a4c4360da56b5865ec24233b9f2ba3db7f2",
+  "bytes": 1579
+ },
+ {
+  "file": "forums/apple/834522.md",
+  "origin": "https://developer.apple.com/forums/thread/834522",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "099311efb40e015cef68b15768ac0813859a2643150b8e863a66ab80cec198f5",
+  "bytes": 1232
+ },
+ {
+  "file": "forums/apple/845219.md",
+  "origin": "https://developer.apple.com/forums/thread/845219",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "7eff3b9286f41bbf3fc759dcd3c767ed7f8e7c9da18768a3ddf63912351c50f5",
+  "bytes": 3753
+ },
+ {
+  "file": "forums/apple/INDEX.json",
+  "origin": "https://developer.apple.com/forums",
+  "retrieved": "2026-12-21T05:05:15.304Z",
+  "commit": null,
+  "kind": "data",
+  "sha256": "10b9bf331c611b594cd1edb8c53fbdad5af418d62442ccebbd38017fd45829d5",
+  "bytes": 23550
+ },
+ {
+  "file": "forums/github/theos_theos_563.md",
+  "origin": "https://github.com/theos/theos/issues/563",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "da630123950766cb26c1a4eaf880c404ba8994953b1721b89dc2fbf121a0bc95",
+  "bytes": 3447
+ },
+ {
+  "file": "forums/github/theos_theos_146.md",
+  "origin": "https://github.com/theos/theos/issues/146",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "2228037e80ea36cbfba97cfff4c4a045c7164acb7dcfe07d0516aa74f6b2423d",
+  "bytes": 10548
+ },
+ {
+  "file": "forums/github/theos_theos_467.md",
+  "origin": "https://github.com/theos/theos/issues/467",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "ec479c953343055ea58354014cbd35c353eb7e6107d0682b10809828352ce878",
+  "bytes": 2319
+ },
+ {
+  "file": "forums/github/theos_theos_80.md",
+  "origin": "https://github.com/theos/theos/issues/80",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "40f464f6479a5aa7896857c3cbb407ca87ee9b80aff70c00471eee629f47c8f7",
+  "bytes": 5598
+ },
+ {
+  "file": "forums/github/theos_theos_752.md",
+  "origin": "https://github.com/theos/theos/issues/752",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "82c15713f084d7c9fa11641770ec39037fa1ca0b1fda323f525b1ff44122c3b3",
+  "bytes": 1023
+ },
+ {
+  "file": "forums/github/theos_theos_528.md",
+  "origin": "https://github.com/theos/theos/issues/528",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "d51e264feb7a4fe0a376c1775ae7d225c64fa06f1a8d41027fc836aa4827dd6d",
+  "bytes": 10001
+ },
+ {
+  "file": "forums/github/palera1n_palera1n_422.md",
+  "origin": "https://github.com/palera1n/palera1n/issues/422",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "e49acf613d65a107e80088859ede630752507bade8ad5d787d641d132ceaac39",
+  "bytes": 1730
+ },
+ {
+  "file": "forums/github/palera1n_palera1n_494.md",
+  "origin": "https://github.com/palera1n/palera1n/issues/494",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "cd8fc6887f06a2d8ebae157cf1e31022281f673322948ebc94417a05fdad9f09",
+  "bytes": 5577
+ },
+ {
+  "file": "forums/github/palera1n_palera1n_462.md",
+  "origin": "https://github.com/palera1n/palera1n/issues/462",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "da80ba8a50428deec286e08d68087008187cd566e579cae1d10046bd6e348241",
+  "bytes": 940
+ },
+ {
+  "file": "forums/github/palera1n_palera1n_427.md",
+  "origin": "https://github.com/palera1n/palera1n/issues/427",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "dfbedcf145930fd634c122206344925c74ba48fde55ca8ecc4fe83a2362ace66",
+  "bytes": 2271
+ },
+ {
+  "file": "forums/github/palera1n_palera1n_471.md",
+  "origin": "https://github.com/palera1n/palera1n/issues/471",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "c921aac56c6ee0919d1bfb45f2119a2f65db1847834fb3fb8f7d71c822423ada",
+  "bytes": 876
+ },
+ {
+  "file": "forums/github/palera1n_palera1n_476.md",
+  "origin": "https://github.com/palera1n/palera1n/issues/476",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "e6235eb4747124f7d0ca3840baeafa101862760f12eeef54ef8bf79297e67708",
+  "bytes": 1575
+ },
+ {
+  "file": "forums/github/opa334_Dopamine_274.md",
+  "origin": "https://github.com/opa334/Dopamine/issues/274",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "64b770338ee7745d3554e7c8a07dec0ad82e12aa050d1ad1b6e2a892868f5c9d",
+  "bytes": 813
+ },
+ {
+  "file": "forums/github/opa334_Dopamine_241.md",
+  "origin": "https://github.com/opa334/Dopamine/issues/241",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "fd48615d16900c77098de95da98ba9fe2b4a207cbf2738c517292dea7b612641",
+  "bytes": 21715
+ },
+ {
+  "file": "forums/github/opa334_Dopamine_375.md",
+  "origin": "https://github.com/opa334/Dopamine/issues/375",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "65ae56d58decde92ff6be91aeaf685ab961a7bcc40cb6df8dc12eadd873e5dd2",
+  "bytes": 799
+ },
+ {
+  "file": "forums/github/opa334_Dopamine_296.md",
+  "origin": "https://github.com/opa334/Dopamine/issues/296",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "508370434ac65ae1cffade7e4b41210e00a1388451ca1cb9b2bd239295084c7f",
+  "bytes": 11287
+ },
+ {
+  "file": "forums/github/opa334_Dopamine_359.md",
+  "origin": "https://github.com/opa334/Dopamine/issues/359",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "a8dd7bdf15937ab1fe5c76b1e82ff78c74bc61d3793a397cebaec36cfa744362",
+  "bytes": 378
+ },
+ {
+  "file": "forums/github/opa334_Dopamine_533.md",
+  "origin": "https://github.com/opa334/Dopamine/issues/533",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "103f8e37a2e821d99123798c6b7375308d5fb68affc4d7b359c3a0933bf304fa",
+  "bytes": 19239
+ },
+ {
+  "file": "forums/github/roothide_Bootstrap_335.md",
+  "origin": "https://github.com/roothide/Bootstrap/issues/335",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "7292c10a81430b18f74fc92cccd13b5e16b9bd97ba40ce8264c6c3c32723bafe",
+  "bytes": 2157
+ },
+ {
+  "file": "forums/github/roothide_Bootstrap_276.md",
+  "origin": "https://github.com/roothide/Bootstrap/issues/276",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "17bb84581a92371fa382429fc148137661615b90608be0f3c2d91082d09d5254",
+  "bytes": 24967
+ },
+ {
+  "file": "forums/github/roothide_Bootstrap_48.md",
+  "origin": "https://github.com/roothide/Bootstrap/issues/48",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "3c55e826e55677ed97a5de7b2a712c42e53f9991e20a192c9e090f313f555048",
+  "bytes": 1144
+ },
+ {
+  "file": "forums/github/roothide_Bootstrap_278.md",
+  "origin": "https://github.com/roothide/Bootstrap/issues/278",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "5af5455b30ca7a27d50871fa8e61aba9af99526594f36dbf4a3b3861a5873957",
+  "bytes": 11913
+ },
+ {
+  "file": "forums/github/roothide_Bootstrap_325.md",
+  "origin": "https://github.com/roothide/Bootstrap/issues/325",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "7c11de2ebc25e5f69be647bcb414679c7696ac45c18a98dd9a41584760070c1d",
+  "bytes": 989
+ },
+ {
+  "file": "forums/github/roothide_Bootstrap_277.md",
+  "origin": "https://github.com/roothide/Bootstrap/issues/277",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "3b9257567094de5c417b87a0a0ee0b76786e12202167d136478e8665e658f48c",
+  "bytes": 29297
+ },
+ {
+  "file": "forums/github/ProcursusTeam_Procursus_1378.md",
+  "origin": "https://github.com/ProcursusTeam/Procursus/issues/1378",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "af1140c4261e84e3670b37c1e4a92a37d7a8295a8e49c7592d9bd78122ef8821",
+  "bytes": 4242
+ },
+ {
+  "file": "forums/github/ProcursusTeam_Procursus_1232.md",
+  "origin": "https://github.com/ProcursusTeam/Procursus/issues/1232",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "86fc0661974a46630ca5fd600648def9ba12e01f62a68146bafc7dd4cd12d2e0",
+  "bytes": 9599
+ },
+ {
+  "file": "forums/github/ProcursusTeam_Procursus_1397.md",
+  "origin": "https://github.com/ProcursusTeam/Procursus/issues/1397",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "235f866ff2b60c4c9d857ef3320994c62117b2ef846932830ef6cd4c1804181d",
+  "bytes": 373
+ },
+ {
+  "file": "forums/github/ProcursusTeam_Procursus_1445.md",
+  "origin": "https://github.com/ProcursusTeam/Procursus/issues/1445",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "6c826f14ef34d7fb2f9a9c4d6753dbf3e2ba1077567a3988be6f1a52a9f9a36f",
+  "bytes": 1001
+ },
+ {
+  "file": "forums/github/ProcursusTeam_Procursus_1396.md",
+  "origin": "https://github.com/ProcursusTeam/Procursus/issues/1396",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "25342665c859970225358d30d0aa5d343b86933e522fcab1a925d38b48077259",
+  "bytes": 933
+ },
+ {
+  "file": "forums/github/ProcursusTeam_Procursus_1432.md",
+  "origin": "https://github.com/ProcursusTeam/Procursus/issues/1432",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "71b0499e9d040cd8d9b2d875186fb073f8a5faee3df82a75186235bd09013e30",
+  "bytes": 970
+ },
+ {
+  "file": "forums/github/opa334_Dopamine_577.md",
+  "origin": "https://github.com/opa334/Dopamine/issues/577",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "8b5ed6b2be0c5311a0bd32b5a055b8b6f4bff3cc26f9737111b7ba1b05f9adf6",
+  "bytes": 442
+ },
+ {
+  "file": "forums/github/opa334_Dopamine_16.md",
+  "origin": "https://github.com/opa334/Dopamine/issues/16",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "c23160fa528c971083050d4894d9e693be9a73c632edb0ab680230ec0d72fe1b",
+  "bytes": 1638
+ },
+ {
+  "file": "forums/github/opa334_Dopamine_315.md",
+  "origin": "https://github.com/opa334/Dopamine/issues/315",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "189ededc60ad682c9318fe1ed87c69f7d6cbcbaeeedc2347ba6f792702190592",
+  "bytes": 601
+ },
+ {
+  "file": "forums/github/opa334_Dopamine_175.md",
+  "origin": "https://github.com/opa334/Dopamine/issues/175",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "74f3986b87e7cabfbad3c36b3d652e0270266bb5b8620c73caadc242af600783",
+  "bytes": 1571
+ },
+ {
+  "file": "forums/github/opa334_Dopamine_530.md",
+  "origin": "https://github.com/opa334/Dopamine/issues/530",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "83273c83c7d32d9144c56d392eb2b0bae591c07233bc8869bba6ad2159991a7d",
+  "bytes": 6054
+ },
+ {
+  "file": "forums/github/opa334_Dopamine_104.md",
+  "origin": "https://github.com/opa334/Dopamine/issues/104",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "577f6a535cc2c6c73da0443a3cc1550930ae1e016a737d9e8a9da13fffb25a97",
+  "bytes": 903
+ },
+ {
+  "file": "forums/github/ProcursusTeam_Procursus_1171.md",
+  "origin": "https://github.com/ProcursusTeam/Procursus/issues/1171",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "e89b8bbed840a78073d84dcee1a8db7e66d1ab96fbbff636e24dc9e0f9a5c879",
+  "bytes": 1813
+ },
+ {
+  "file": "forums/github/ProcursusTeam_Procursus_1109.md",
+  "origin": "https://github.com/ProcursusTeam/Procursus/issues/1109",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "24be811e7715e3353cc31286b97266176d8ae116f5aa484eedd988c2c84aa350",
+  "bytes": 383
+ },
+ {
+  "file": "forums/github/theos_theos_293.md",
+  "origin": "https://github.com/theos/theos/issues/293",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "d26c0f013b219885ba95f1b309fb301a9a8a36d57a440895d15d08136536d369",
+  "bytes": 4744
+ },
+ {
+  "file": "forums/github/theos_theos_99.md",
+  "origin": "https://github.com/theos/theos/issues/99",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "6c0f9996f5bb7118df976cd2325f6ed7cd36a5892017c6afebf75db583760e3c",
+  "bytes": 2581
+ },
+ {
+  "file": "forums/github/theos_theos_18.md",
+  "origin": "https://github.com/theos/theos/issues/18",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "1effb21ba7d07c4f71f9c913033e2587b2b2c9f4906afcd8f062c3431d97c4cf",
+  "bytes": 1306
+ },
+ {
+  "file": "forums/github/theos_theos_67.md",
+  "origin": "https://github.com/theos/theos/issues/67",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "16c392eb7e798d2f04d63f4a6e9f117b9aacef63d5012807ac9abba1f21dbd62",
+  "bytes": 814
+ },
+ {
+  "file": "forums/github/theos_theos_551.md",
+  "origin": "https://github.com/theos/theos/issues/551",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "641a7e9f29a89f7747995ae37760e3f8060ff034305933f22eb95d0c1f8dc9ec",
+  "bytes": 14058
+ },
+ {
+  "file": "forums/github/theos_theos_778.md",
+  "origin": "https://github.com/theos/theos/issues/778",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "ef980452d498e4a48d1fd9120b442689e8a204fd3bf1c3c66109ac5d84d2dc19",
+  "bytes": 1571
+ },
+ {
+  "file": "forums/github/theos_theos_613.md",
+  "origin": "https://github.com/theos/theos/issues/613",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "8bf72d688b3d602d26a60320e21190b153321ec1af12b93fbeaea7cb09b91951",
+  "bytes": 8428
+ },
+ {
+  "file": "forums/github/theos_theos_745.md",
+  "origin": "https://github.com/theos/theos/issues/745",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "290d74b487619f39791c378a5e55ceb573abee5c8dec4c4729b5e9080492b8aa",
+  "bytes": 5986
+ },
+ {
+  "file": "forums/github/theos_theos_854.md",
+  "origin": "https://github.com/theos/theos/issues/854",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "84ba4ff91d3256598412a70ec445b51b793160bbd35733d882eda45b6a953e88",
+  "bytes": 2218
+ },
+ {
+  "file": "forums/github/theos_theos_774.md",
+  "origin": "https://github.com/theos/theos/issues/774",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "b4aa91d51acddc79963f7cc3a581d034d4529ba98c9741ebc9b9525b4e08df10",
+  "bytes": 1713
+ },
+ {
+  "file": "forums/github/theos_theos_685.md",
+  "origin": "https://github.com/theos/theos/issues/685",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "52d3d552f9c83bfc90a93a88adef6670da7e425e7fca60e4f6f70133c09b9626",
+  "bytes": 2836
+ },
+ {
+  "file": "forums/github/theos_theos_895.md",
+  "origin": "https://github.com/theos/theos/issues/895",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "897609ef6b9af2efeddd7d7f1d1d76deefdf7501ffd4302ed8bfda28ca2cdecc",
+  "bytes": 1127
+ },
+ {
+  "file": "forums/github/theos_theos_848.md",
+  "origin": "https://github.com/theos/theos/issues/848",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "b808e1822208ce2592d3b1c8d927ab66bf09eb8079e52adcce7394c2f01c5999",
+  "bytes": 3199
+ },
+ {
+  "file": "forums/github/theos_theos_742.md",
+  "origin": "https://github.com/theos/theos/issues/742",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "251d33d1722823fc9cff212aba077b87fbf518f40e5a0e0823a3d4534515c8bc",
+  "bytes": 4139
+ },
+ {
+  "file": "forums/github/theos_theos_531.md",
+  "origin": "https://github.com/theos/theos/issues/531",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "3d9cef8a44903b1270886e6daa90c3911024fdd32c2139f659505dca3a30b455",
+  "bytes": 12010
+ },
+ {
+  "file": "forums/github/theos_theos_141.md",
+  "origin": "https://github.com/theos/theos/issues/141",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "a6769f34cda2a60ca5b5c882a39ea309d220edf10f6089375fdab26867d7428e",
+  "bytes": 751
+ },
+ {
+  "file": "forums/github/theos_theos_418.md",
+  "origin": "https://github.com/theos/theos/issues/418",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "forum",
+  "sha256": "47971b14dcaf2e9235ac189fe0718756bd3b6ff3578e23f4c92e1aeb32c0c8db",
+  "bytes": 40342
+ },
+ {
+  "file": "forums/github/INDEX.json",
+  "origin": "https://github.com",
+  "retrieved": "2026-12-21",
+  "commit": null,
+  "kind": "data",
+  "sha256": "5812b9d5627063d665c07d9c12d2f1ae9d71e1e17ee15ca42ac0c566c817b967",
+  "bytes": 15084
+ },
+ {
+  "file": "theme-engines/anemone-repo-Packages.txt",
+  "origin": "https://github.com/AnemoneTeam/anemone",
+  "retrieved": null,
+  "commit": "27f0f035deed090a8c7bfcb1293294d82a377793 2016-08-30",
+  "kind": "doc",
+  "sha256": "62a8cb6b4a89fd45ef9785a4d02f5592c7cb26a015be8c5ef58aaf5eb75b7ee4",
+  "bytes": 1260
+ },
+ {
+  "file": "theme-engines/anemone-oss-README.md",
+  "origin": "https://github.com/AnemoneTeam/Anemone-OSS",
+  "retrieved": null,
+  "commit": "11af91106575aeffb6835b5370deed59bda6d1f3 2017-05-31",
+  "kind": "doc",
+  "sha256": "d5bfe7bab73fb2a5e839dd96b24fda03904bb984f61e03f5fb46d7b07f78a94b",
+  "bytes": 2321
+ },
+ {
+  "file": "theme-engines/anemone-oss-Makefile",
+  "origin": "https://github.com/AnemoneTeam/Anemone-OSS",
+  "retrieved": null,
+  "commit": "11af91106575aeffb6835b5370deed59bda6d1f3 2017-05-31",
+  "kind": "doc",
+  "sha256": "aad6c400a43149b18625c82fad92245cf6236e95655489e9fe76fbfbc48e80b5",
+  "bytes": 968
+ },
+ {
+  "file": "theme-engines/odyssey-repo-Packages.txt",
+  "origin": "https://repo.theodyssey.dev/",
+  "retrieved": "2026-12-21T05:10:54.484Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "8f6ffd8620a0b5407ca0095547e794f237aa0082fef1dfa620d29bc4acae27dc",
+  "bytes": 13932
+ },
+ {
+  "file": "theme-engines/chariz-snowboard.md",
+  "origin": "https://chariz.com/get/snowboard",
+  "retrieved": "2026-12-21T05:10:59.429Z",
+  "commit": null,
+  "kind": "doc",
+  "sha256": "75ff1e39275030f524d4e58513e7252b8eddffb0cc7761c3bc7bc0b84e2bc110",
+  "bytes": 2430
+ },
+ {
+  "file": "theme-engines/chariz-snowboard-depiction.json",
+  "origin": "https://chariz.com/api/sileo/package/com.spark.snowboard/depiction.json",
+  "retrieved": "2026-12-21T05:10:59.429Z",
+  "commit": null,
+  "kind": "data",
+  "sha256": "6225dfdff2bb798d11bdca14d53aa16dc96c68a5531c926b40b8245dd2ea6256",
+  "bytes": 8187
+ },
+ {
+  "file": "theme-engines/canister-index.json",
+  "origin": "https://api.tale.me/v4/canister-services/jailbreak/package/search (Canister index)",
+  "retrieved": "2026-12-21T05:11:04.872Z",
+  "commit": null,
+  "kind": "data",
+  "sha256": "671c86c5666741648fb072303e4e8a4ae3d64ee78bd50dc23554017dc5d58670",
+  "bytes": 22371
+ },
+ {
   "file": "secondary/swift-1.0-deployment-target.md",
   "origin": "see file header",
   "retrieved": null,

@@ -127,6 +127,53 @@
    ]
   },
   {
+   "id": "DEPLOY-RANGE-XCODE14PLUS",
+   "category": "toolchain",
+   "statement": "Apple's official table gives each Xcode's iOS deployment-target range: Xcode 14.x iOS 11–16.x, 15.x iOS 12–17.x, 16.x iOS 15–18, 26.x iOS 15–26.x, 27.x iOS 15–27. Code that must run below a version's floor needs an older Xcode: iOS 11 → Xcode ≤ 14.3.1, iOS 12–14 → ≤ 15.4. For iOS ≤ 10, Apple's table has no row, so use Xcode ≤ 13.4.1 (bounded by ARCH-32BIT-END for 32-bit). Apple has revised this table: in March 2025 an Apple DTS engineer stated Xcode 16 supported deployment down to iOS 12 'as mentioned in' this page, which now says iOS 15–18. By September 2026 App Store Connect rejected MinimumOSVersion 12.0. Jailbreak and sideloaded builds skip App Store validation, so an older floor may still compile and run, but only the current table is Apple-supported. For iOS 12–14 targets, use Xcode 15.4.",
+   "applies": {},
+   "require": {
+    "see": "profile.build.xcode_deployment_ok (computed from sources/apple/support-xcode.json)"
+   },
+   "cite": [
+    {
+     "file": "apple/support-xcode.md",
+     "match": "\\| Xcode 14.0.x \\|"
+    },
+    {
+     "file": "apple/support-xcode.md",
+     "match": "iOS 11–16 iPadOS"
+    },
+    {
+     "file": "apple/support-xcode.md",
+     "match": "\\| Xcode 15.4 \\|"
+    },
+    {
+     "file": "apple/support-xcode.md",
+     "match": "iOS 12–17.5"
+    },
+    {
+     "file": "apple/support-xcode.md",
+     "match": "\\| Xcode 16.4 \\|"
+    },
+    {
+     "file": "apple/support-xcode.md",
+     "match": "iOS 15–18 iPadOS"
+    },
+    {
+     "file": "forums/apple/777027.md",
+     "match": "Xcode 16 supports deployment targets down to iOS 12 as mentioned in"
+    },
+    {
+     "file": "forums/apple/777027.md",
+     "match": "sates iOS 15 as the minimum deployment target"
+    },
+    {
+     "file": "forums/apple/845219.md",
+     "match": "The value provided for the key MinimumOSVersion '12.0' is not acceptable"
+    }
+   ]
+  },
+  {
    "id": "ARCH-ARM64-MIN",
    "category": "architecture",
    "statement": "arm64 (A7–A11) binaries need a deployment target of iOS 5.1.1 or later (Xcode 5.0 said iOS 6; Xcode 5.0.1 lowered it to 5.1.1). Xcode 5.1 added arm64 to the default architectures.",
@@ -314,7 +361,7 @@
   {
    "id": "LANG-SWIFT-FLOOR",
    "category": "language",
-   "statement": "Swift's floor is iOS 7. On iOS 7 through 12.1, Swift needs its runtime embedded in the app, or for tweaks the libswift package as a dependency (Theos: Depends: firmware (>= 12.2) | ${LIBSWIFT}). iOS 12.2+ ships the Swift runtime. Below iOS 7, Swift is impossible: use Objective-C.",
+   "statement": "Swift's floor is iOS 7 (Apple, Swift blog, July 2014; reconfirmed for Swift 2 by an Apple engineer's accepted forum answer). On iOS 7 through 12.1, Swift needs its runtime embedded in the app, or for tweaks the libswift package as a dependency (Theos: Depends: firmware (>= 12.2) | ${LIBSWIFT}). iOS 12.2+ ships the Swift runtime. Below iOS 7, Swift is impossible: use Objective-C.",
    "applies": {},
    "require": {
     "swift_allowed_if_ios_min": "7.0",
@@ -322,8 +369,8 @@
    },
    "cite": [
     {
-     "file": "secondary/swift-1.0-deployment-target.md",
-     "match": "target back to OS X Mavericks or iOS 7"
+     "file": "apple/swift-blog-2014-id2-compatibility.md",
+     "match": "you can target back to OS X Mavericks or iOS 7 with that same app"
     },
     {
      "file": "swift.org/abi-stability-and-apple.md",
@@ -332,6 +379,10 @@
     {
      "file": "theos.dev/Swift.md",
      "match": "The runtime is bundled with iOS as of iOS 12.2"
+    },
+    {
+     "file": "forums/apple/12611.md",
+     "match": "iOS 7 / OS X 10.9, same as Swift 1.0"
     }
    ]
   },
@@ -633,10 +684,10 @@
   {
    "id": "THEME-ENGINES",
    "category": "theming",
-   "statement": "Theme engines: WinterBoard covers iOS 2.0–9.3.6 (themes in /Library/Themes). Anemone and SnowBoard replace it from iOS 7.0. One source asset set gets packaged per engine (per CLAUDE.md).",
+   "statement": "Theme engines, each taken from its own repo or package index. WinterBoard: iOS 2.0–9.3.6. Anemone 2 (official repo, Depends firmware >= 6.0; developer describes it as an iOS 7–10 engine): rootful, Substrate. Anemone 3 (Odyssey repo): iOS 11+, needs libhooker (Chimera/Odyssey/Taurine-era jailbreaks), rootful iphoneos-arm only. SnowBoard 2.0.6 (Chariz, current): iPhone/iPad/iPod touch on iOS 13.0–26.0, rootless and rootful builds; the latest version notes say iOS 16–26. Earlier SnowBoard releases for older iOS are not archived. One source asset set is packaged per engine (per CLAUDE.md).",
    "applies": {},
    "require": {
-    "engine_by_ios": "<=6.x WinterBoard; 7.0-9.3.6 WinterBoard or Anemone/SnowBoard; >=10 Anemone/SnowBoard"
+    "engine_by_ios": "<=5.x WinterBoard; 6.x WinterBoard (Anemone 2 installable); 7.0-9.3.6 WinterBoard or Anemone 2; 10.x Anemone 2; 11-12.x Anemone 3 (libhooker jailbreak); 13-14.x Anemone 3 (libhooker) or SnowBoard; >=15 SnowBoard"
    },
    "cite": [
     {
@@ -650,6 +701,30 @@
     {
      "file": "theapplewiki/main/WinterBoard.wiki",
      "match": "WinterBoard themes are installed to"
+    },
+    {
+     "file": "theme-engines/anemone-repo-Packages.txt",
+     "match": "Depends: firmware \\(>=6.0\\), mobilesubstrate"
+    },
+    {
+     "file": "theme-engines/anemone-oss-README.md",
+     "match": "a theming engine for iOS 7 - 10"
+    },
+    {
+     "file": "theme-engines/odyssey-repo-Packages.txt",
+     "match": "Depends: firmware \\(>=11.0\\), org.coolstar.libhooker"
+    },
+    {
+     "file": "theme-engines/chariz-snowboard.md",
+     "match": "Supports iPhone, iPad, and iPod touch running iOS 13.0 to 26.0"
+    },
+    {
+     "file": "theme-engines/chariz-snowboard.md",
+     "match": "Supports iOS 16 to 26 on both rootless and rootful jailbreaks"
+    },
+    {
+     "file": "theme-engines/canister-index.json",
+     "match": "com.spark.snowboard"
     }
    ]
   },

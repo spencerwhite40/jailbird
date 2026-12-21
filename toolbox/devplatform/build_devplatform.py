@@ -63,6 +63,12 @@ for k, v in avail.items():
     if ios and ios.get("introducedAt"): fw.append((v.get("title") or k, ios["introducedAt"], ios.get("deprecatedAt")))
 debug_list = sorted(((v, d["ios_min_debug"]) for v, d in floor.items() if not d.get("ambiguous")), key=lambda x: V(x[0]))
 
+SUP = json.load(open(os.path.join(S, "apple/support-xcode.json")))
+def dep_range(row, os_name="iOS"):
+    m = re.search(os_name + r"\s+([0-9.]+)\s*[–-]\s*([0-9.]+)", row["Deployment Targets"].replace("\xa0", " "))
+    return (m.group(1), m.group(2)) if m else None
+XC_DEP = [(r["Xcode Version"].replace("Xcode", "").replace("*", "").strip(), dep_range(r)) for r in SUP]
+
 def norm_arch(a):
     a = (a or "").split(".")[0]
     return {"armv8": "arm64"}.get(a, a)
@@ -90,6 +96,9 @@ def profile(arch, ios):
     if le(ios, "4.1"): b["ARCHS_must_include"] = "armv6"; R("ARCH-ARMV6-SLICE-IOS41")
     if V(ios) < (4, 3): b["xcode"] = "<= 4.4.1 (Xcode 4.5+ cannot target below iOS 4.3)"; R("DEPLOY-MIN-XCODE45")
     b["IPHONEOS_DEPLOYMENT_TARGET"] = ios
+    ok = [x for x, rg in XC_DEP if rg and ge(ios, rg[0])]
+    b["xcode_deployment_ok_14plus"] = ok or "none of Xcode 14+ (their iOS floors are 11/12/15): use Xcode <= 13.4.1"
+    R("DEPLOY-RANGE-XCODE14PLUS")
     if ge(ios, "15.0"): b["note"] = "deployment target >= 15 emits chained fixups — only valid because this device is on iOS >= 15"
     R("LINK-CHAINED-FIXUPS")
     # language
@@ -133,8 +142,10 @@ def profile(arch, ios):
     # theming
     eng = []
     if le(ios, "9.3.6"): eng.append("WinterBoard")
-    if ge(ios, "7.0"): eng += ["Anemone", "SnowBoard"]
-    p["theming"] = {"engines": eng, "note": "Anemone/SnowBoard upper iOS limits not yet sourced"}; R("THEME-ENGINES")
+    if ge(ios, "6.0") and V(ios) < (11,): eng.append("Anemone 2" + (" (installable per Depends; developer targets iOS 7-10)" if V(ios) < (7,) else ""))
+    if ge(ios, "11.0") and V(ios) < (15,): eng.append("Anemone 3 (libhooker jailbreaks only, rootful)")
+    if ge(ios, "13.0") and le(ios, "26.0"): eng.append("SnowBoard 2.x")
+    p["theming"] = {"engines": eng}; R("THEME-ENGINES")
     # network
     N = p["network"]
     N["lets_encrypt_X1_trusted"] = ge(ios, "10.0"); N["lets_encrypt_X2_trusted"] = ge(ios, "16.0")
@@ -171,6 +182,28 @@ json.dump(by_device, open(os.path.join(HERE, "dev_platform_by_device.json"), "w"
 print("citations verified:", len(verified), "| debug floors:", len(floor), "| profiles:", len(profiles), "| devices:", len(by_device), "| rows:", sum(len(d["versions"]) for d in by_device.values()))
 
 # ---------- 4. DEV_PLATFORM.md ----------
+FORUMS = {}
+fa = os.path.join(S, "forums/apple/INDEX.json")
+if os.path.exists(fa):
+    def relevant(t):
+        body = open(os.path.join(S, t["file"]), encoding="utf-8").read().lower()
+        qs = [l for l in body.split("\n") if l.startswith("found by searches:")]
+        qs = qs[0][len("found by searches:"):].split(";") if qs else []
+        for q in qs:
+            words = [w for w in re.findall(r"[a-z0-9+_.']+", q.lower()) if len(w) > 3 and w not in ("older", "newer", "build", "device", "target")]
+            if not words or "(named" in q: return True
+            if sum(w in body for w in words) / len(words) >= 0.75: return True
+        return False
+    for t in sorted(json.load(open(fa)), key=lambda t: (not t["accepted_by_apple"], -t["apple_posts"])):
+        if not relevant(t): continue
+        for rid in t["rules"]:
+            FORUMS.setdefault(rid if rid in {x["id"] for x in rules} else {"DEPLOY-MIN": "DEPLOY-RANGE-XCODE14PLUS"}.get(rid, rid), []).append(
+                "Apple Forums %s: %s — `sources/%s`%s" % (t["thread"], t["title"][:90], t["file"], (" · Apple answer accepted" if t["accepted_by_apple"] else (" · %d Apple post(s)" % t["apple_posts"] if t["apple_posts"] else ""))))
+fg = os.path.join(S, "forums/github/INDEX.json")
+if os.path.exists(fg):
+    for t in sorted(json.load(open(fg)), key=lambda t: -t["comments"]):
+        for rid in t["rules"]:
+            FORUMS.setdefault(rid, []).append("GitHub %s: %s — `sources/%s` (%d comments)" % (t["issue"].split("github.com/")[1], t["title"][:90], t["file"], t["comments"]))
 cites = {}
 for c in verified: cites.setdefault(c["rule"], []).append(c)
 out = ["# Dev platform: how to build for any device in the fleet", "",
@@ -195,9 +228,15 @@ for r in rules:
     if r.get("applies"): out.append("Applies when: `%s`" % json.dumps(r["applies"]))
     out.append("Require: `%s`" % json.dumps(r["require"]))
     out.append("")
+    disc = FORUMS.get(r["id"], [])
     for c in cites.get(r["id"], []):
         q = c["quote"].replace("|", "/")
         out.append("- `sources/%s:%d`%s — %s" % (c["file"], c["line"], (" (" + c["origin"] + ")") if c.get("origin") else "", q[:300] + ("…" if len(q) > 300 else "")))
+    if disc:
+        out.append("")
+        out.append("Developer discussion (archived; context, not authority):")
+        for d in disc[:8]:
+            out.append("- " + d)
     out.append("")
 # era table
 out += ["## Cheat sheet by CPU and iOS major", "", "| CPU | iOS | ARCHS | Xcode window | Swift | UI | Package scheme(s) | Let's Encrypt OK |", "|---|---|---|---|---|---|---|---|"]
@@ -208,9 +247,8 @@ for key, p in sorted(profiles.items(), key=lambda kv: (["armv6", "armv7", "armv7
     seen.add(k2)
     out.append("| %s | %s.x | %s | %s | %s | %s | %s | %s |" % (p["arch"], V(p["ios"])[0], p["build"]["ARCHS"], p["build"]["xcode"], p["language"]["swift"].split(",")[0].split(" —")[0], p["frameworks"]["ui"].split(" (")[0], ", ".join(s.split(" (")[0] for s in p["tweak"]["schemes"]), "yes" if p["network"]["lets_encrypt_X1_trusted"] else "**no**"))
 out += ["", "## Known gaps (not yet sourced)", "",
-        "- Anemone and SnowBoard upper iOS limits and rootless support: their own docs are not captured (The Apple Wiki has no page for either).",
-        "- Swift's iOS 7 floor rests on a secondary source until Apple's 2014 Swift blog page is captured (`sources/secondary/`).",
-        "- The lowest deployment target each Xcode 14+ accepts for arm64 (commonly said to be iOS 11/12) is not asserted: no captured Apple text states it. Until sourced, build old-iOS arm64 targets with an Xcode whose notes debug that iOS.",
+        "- SnowBoard releases before the current 2.x (for iOS below 13) are not archived; the current package supports iOS 13.0–26.0.",
+        "- Apple's support table starts at Xcode 14; deployment floors for Xcode 4.5–13 come from their release notes where stated (4.5: iOS 4.3; 5.0.1 arm64: 5.1.1; 9: no 32-bit slice at iOS 11).",
         "- Dopamine's README (current main) lists arm64 support for iOS 15–18.7.1; older Dopamine releases were A12+ only. Check the release you install.",
         "- tvOS, watchOS, audioOS (Apple TV, Watch, HomePod) profiles are not generated yet; this layer covers iPhone, iPad and iPod touch.", ""]
 open(os.path.join(HERE, "DEV_PLATFORM.md"), "w").write("\n".join(out))

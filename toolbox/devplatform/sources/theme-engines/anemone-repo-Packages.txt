@@ -1,0 +1,21 @@
+Source: https://github.com/AnemoneTeam/anemone (repo/Packages.bz2, Anemone's official APT repo)
+Commit: 27f0f035deed090a8c7bfcb1293294d82a377793 2016-08-30
+
+Package: com.anemonetheming.anemone
+Version: 1.1-212
+Architecture: iphoneos-arm
+Maintainer: AnemoneTeam <info@anemonetheming.com>
+Installed-Size: 6036
+Depends: firmware (>=6.0), mobilesubstrate, com.rpetrich.rocketbootstrap, pincrush
+Replaces: org.coolstar.themelib, anemoneteam.anemone, org.coolstar.classicdock, winterboard, org.coolstar.classicbadges, org.coolstar.customclock, com.codethemed.iconbundles, com.idd.iconomatic
+Provides: org.coolstar.themelib, anemoneteam.anemone, org.coolstar.classicdock, winterboard, org.coolstar.classicbadges, org.coolstar.customclock, com.codethemed.iconbundles, com.idd.iconomatic
+Conflicts: org.coolstar.themelib, anemoneteam.anemone, winterboard, org.coolstar.customclock, com.codethemed.iconbundles, com.idd.iconomatic
+Filename: ./com.anemonetheming.anemone_1.1-212_iphoneos-arm.deb
+Size: 1768470
+MD5sum: fe61b8c6bcdae35b0011b4281f659fe7
+SHA1: 2e96d5022482cb90c96b12e5d7e609c6f114cd7b
+Section: Tweaks
+Description: An awesome theme manager!
+Author: AnemoneTeam <info@anemonetheming.com>
+Depiction: https://anemonetheming.com/nightly/anemone.html
+Name: Anemone

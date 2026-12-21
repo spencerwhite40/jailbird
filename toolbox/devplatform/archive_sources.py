@@ -13,13 +13,13 @@ from bs4 import BeautifulSoup
 CAP, SRC, OUT = sys.argv[1:4]
 index = []
 
-def h(p): return hashlib.sha256(open(p, "rb").read()).hexdigest()
+def sha(p): return hashlib.sha256(open(p, "rb").read()).hexdigest()
 
 def write(rel, text, origin, retrieved=None, commit=None, kind="doc"):
     p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(text)
-    index.append({"file": rel, "origin": origin, "retrieved": retrieved, "commit": commit, "kind": kind, "sha256": h(p), "bytes": os.path.getsize(p)})
+    index.append({"file": rel, "origin": origin, "retrieved": retrieved, "commit": commit, "kind": kind, "sha256": sha(p), "bytes": os.path.getsize(p)})
 
 def slug(s): return re.sub(r"[^A-Za-z0-9._-]+", "_", s).strip("_")[:120]
 
@@ -82,7 +82,10 @@ def html_md(html, url):
     soup = BeautifulSoup(html, "html.parser")
     for tag in soup(["script", "style", "nav", "header", "footer", "noscript", "svg"]): tag.decompose()
     main = soup.find("article") or soup.find("main") or soup.find(id="contents") or soup.body or soup
-    return "Source: %s\n\n" % url + H2T.handle(str(main)).strip() + "\n"
+    text = H2T.handle(str(main)).strip()
+    if len(text) < 1500 and soup.body is not None:
+        text = H2T.handle(str(soup.body)).strip()
+    return "Source: %s\n\n" % url + text + "\n"
 
 # ---------- Apple (captured via Chrome) ----------
 ab = json.load(open(os.path.join(CAP, "jb_apple_docs_bundle.json"), encoding="utf-8"))
@@ -167,6 +170,104 @@ for repo, name in (("Sileo_Sileo", "Sileo"), ("zbrateam_Zebra", "Zebra")):
     facts[name] = {"IPHONEOS_DEPLOYMENT_TARGET values in project.pbxproj": tg, "commit": git_meta(os.path.join(SRC, repo))}
 write("package-managers/deployment_targets.json", json.dumps(facts, indent=1), "project.pbxproj of Sileo and Zebra", kind="data")
 
+
+# ---------- round 2 captures (only if present) ----------
+def cap(name):
+    p = os.path.join(CAP, name)
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
+
+b2 = cap("jb_apple_bundle2.json")
+if b2:
+    h = b2["pages"]["https://developer.apple.com/support/xcode/"]
+    soup = BeautifulSoup(h, "html.parser")
+    table = []
+    for t in soup.find_all("table"):
+        rows = [[c.get_text(" ", strip=True).replace("\xa0", " ") for c in r.find_all(["td", "th"])] for r in t.find_all("tr")]
+        hdr = rows[0]
+        for r in rows[1:]:
+            if len(r) == len(hdr): table.append(dict(zip(hdr, r)))
+    md = ["# Apple: Xcode minimum requirements and supported SDKs", "", "Source: https://developer.apple.com/support/xcode/", "Retrieved: %s" % b2["retrieved"], "",
+          "| " + " | ".join(table[0].keys()) + " |", "|" + "---|" * len(table[0])]
+    md += ["| " + " | ".join(v.replace("|", "/") for v in r.values()) + " |" for r in table]
+    write("apple/support-xcode.md", "\n".join(md) + "\n\n---\n\nFull page text:\n\n" + html_md(h, "https://developer.apple.com/support/xcode/"), "https://developer.apple.com/support/xcode/", b2["retrieved"])
+    write("apple/support-xcode.json", json.dumps(table, indent=1, ensure_ascii=False), "https://developer.apple.com/support/xcode/", b2["retrieved"], kind="data")
+    for k, j in b2["docc"].items():
+        if isinstance(j, dict):
+            url = "https://developer.apple.com/documentation/" + k
+            write("apple/docc/%s.md" % k, "Source: %s\nRetrieved: %s\n\n" % (url, b2["retrieved"]) + docc_md(k, j), url, b2["retrieved"])
+
+wb = cap("jb_wayback_swiftblog.json")
+if wb:
+    for url, v in wb["pages"].items():
+        write("apple/swift-blog-2014-id2-compatibility.md", "Snapshot: %s\n" % v["snapshot"] + html_md(v["html"], url), url, "2014-07-23 (Wayback snapshot)")
+
+# Apple Developer Forums: question + every reply from the page's QAPage JSON-LD, authors/badges from the HTML
+fo_path = os.path.join(CAP, "jb_apple_forums.json")
+if os.path.exists(fo_path):
+    fo = json.load(open(fo_path, encoding="utf-8"))
+    rule_of = {}
+    for q, v in fo["search"].items():
+        for i in v["ids"]: rule_of.setdefault(i, set()).add(v["rule"])
+    idx = []
+    for tid, t in sorted(fo["threads"].items(), key=lambda kv: int(kv[0])):
+        soup = BeautifulSoup(t["html"], "html.parser")
+        title = (soup.select_one("h1") or soup.select_one("title")).get_text(" ", strip=True)
+        posts = []
+        for sec in soup.select("section.content-post"):
+            a = sec.select_one(".content-post-author-name")
+            badges = sorted({b.get_text(" ", strip=True) for b in sec.select('[class*="badge"], .author-name-group span') if b.get_text(strip=True)})
+            body = sec.select_one(".post-content") or sec.select_one(".content")
+            when = sec.select_one("time")
+            posts.append({"author": a.get_text(" ", strip=True) if a else "?", "apple": "Apple" in badges, "accepted": "Accepted Answer" in badges,
+                          "badges": [b for b in badges if b not in ("OP",)], "date": when.get("datetime") if when else None,
+                          "text": H2T.handle(str(body)).strip() if body else ""})
+        rules_t = sorted(rule_of.get(tid, set()) | {t.get("rule")} - {None})
+        md = ["# %s" % title, "", "Source: %s" % t["url"], "Retrieved: %s" % fo["retrieved"], "Relevant rules: %s" % ", ".join(rules_t), "Found by searches: %s" % "; ".join(sorted(set(t["queries"]))), ""]
+        for i, p_ in enumerate(posts):
+            tag = (" — **Apple (%s)**" % ", ".join(b for b in p_["badges"] if b != "Apple") if p_["apple"] else "") + (" — ✅ accepted answer" if p_["accepted"] else "")
+            md += ["## %s: %s%s%s" % ("Question" if i == 0 else "Reply %d" % i, p_["author"], tag, (" — " + p_["date"]) if p_["date"] else ""), "", p_["text"], ""]
+        rel = "forums/apple/%s.md" % tid
+        write(rel, "\n".join(md), t["url"], fo["retrieved"], kind="forum")
+        idx.append({"thread": tid, "title": title, "file": rel, "rules": rules_t, "apple_posts": sum(p_["apple"] for p_ in posts), "accepted_by_apple": any(p_["apple"] and p_["accepted"] for p_ in posts), "posts": len(posts)})
+    write("forums/apple/INDEX.json", json.dumps(idx, indent=1), "https://developer.apple.com/forums", fo["retrieved"], kind="data")
+
+# GitHub issue discussions (developers of Theos, palera1n, Dopamine, roothide, Procursus)
+gi = "/tmp/ghs/issues.json"
+if os.path.exists(gi):
+    issues = json.load(open(gi))
+    gidx = []
+    for url, it in issues.items():
+        key = url.split("github.com/")[1].replace("/issues/", "_").replace("/", "_")
+        cf = os.path.join("/tmp/ghs/c", url.split("github.com/")[1].replace("/", "_") + "_comments.json")
+        comments = json.load(open(cf)) if os.path.exists(cf) else []
+        if isinstance(comments, dict): comments = []
+        md = ["# %s" % it["title"], "", "Source: %s" % url, "State: %s · opened %s by %s" % (it["state"], it["created"], it["user"]), "Relevant rules: %s" % ", ".join(sorted(set(it["rules"]))), "", "## Issue (%s)" % it["user"], "", it["body"] or "", ""]
+        for c in comments:
+            md += ["## %s (%s) — %s" % (c["user"]["login"], c.get("author_association", ""), c["created_at"]), "", c.get("body") or "", ""]
+        rel = "forums/github/%s.md" % key
+        write(rel, "\n".join(md), url, "2026-12-21", kind="forum")
+        gidx.append({"issue": url, "title": it["title"], "file": rel, "rules": sorted(set(it["rules"])), "comments": len(comments), "comments_complete": len(comments) == it["comments_count"]})
+    write("forums/github/INDEX.json", json.dumps(gidx, indent=1), "https://github.com", "2026-12-21", kind="data")
+
+# Theme engines: their own repos/package indexes
+te = []
+an = os.path.join(SRC, "AnemoneTeam_anemone/repo/Packages.bz2")
+if os.path.exists(an):
+    import bz2
+    write("theme-engines/anemone-repo-Packages.txt", "Source: https://github.com/AnemoneTeam/anemone (repo/Packages.bz2, Anemone's official APT repo)\nCommit: %s\n\n" % git_meta(os.path.join(SRC, "AnemoneTeam_anemone")) + bz2.open(an).read().decode("utf-8", "replace"), "https://github.com/AnemoneTeam/anemone", commit=git_meta(os.path.join(SRC, "AnemoneTeam_anemone")))
+for f, dest in (("AnemoneTeam_Anemone-OSS/README.md", "theme-engines/anemone-oss-README.md"), ("AnemoneTeam_Anemone-OSS/Makefile", "theme-engines/anemone-oss-Makefile")):
+    pth = os.path.join(SRC, f)
+    if os.path.exists(pth): write(dest, "Source: https://github.com/AnemoneTeam/Anemone-OSS/blob/master/%s\n\n" % f.split("/", 1)[1] + open(pth).read(), "https://github.com/AnemoneTeam/Anemone-OSS", commit=git_meta(os.path.join(SRC, "AnemoneTeam_Anemone-OSS")))
+od = cap("jb_repo_odyssey.json")
+if od: write("theme-engines/odyssey-repo-Packages.txt", "Source: %sPackages (Anemone 3's publishing repo)\nRetrieved: %s\n\n%s\n\n--- Release ---\n%s" % (od["repo"], od["retrieved"], od["Packages"], od["Release"]), od["repo"], od["retrieved"])
+ch = cap("jb_chariz_snowboard.json")
+if ch:
+    for u, h in ch["pages"].items():
+        if u.endswith("/get/snowboard"): write("theme-engines/chariz-snowboard.md", html_md(h, u), u, ch["retrieved"])
+        else: write("theme-engines/chariz-snowboard-depiction.json", h, u, ch["retrieved"], kind="data")
+ca = cap("jb_canister_theme_engines.json")
+if ca: write("theme-engines/canister-index.json", json.dumps(ca, indent=1), ca["source"], ca["retrieved"], kind="data")
+
 # ---------- secondary sources (kept until the primary page is captured) ----------
 SEC = os.path.join(os.path.dirname(OUT), "secondary_sources")
 for f in sorted(glob.glob(os.path.join(SEC, "*.md"))):
@@ -174,7 +275,7 @@ for f in sorted(glob.glob(os.path.join(SEC, "*.md"))):
 
 # ---------- Xcode release table (xcodereleases/data) ----------
 shutil.copy(os.path.join(os.path.dirname(OUT), "xcode_releases.json"), os.path.join(OUT, "xcodereleases_xcode_releases.json"))
-index.append({"file": "xcodereleases_xcode_releases.json", "origin": "https://github.com/xcodereleases/data", "commit": git_meta(os.path.join(SRC, "xcodereleases_data")), "kind": "data", "sha256": h(os.path.join(OUT, "xcodereleases_xcode_releases.json"))})
+index.append({"file": "xcodereleases_xcode_releases.json", "origin": "https://github.com/xcodereleases/data", "commit": git_meta(os.path.join(SRC, "xcodereleases_data")), "kind": "data", "sha256": sha(os.path.join(OUT, "xcodereleases_xcode_releases.json"))})
 
 json.dump(index, open(os.path.join(OUT, "SOURCES.json"), "w"), indent=1)
 groups = {}
