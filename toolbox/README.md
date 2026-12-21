@@ -133,7 +133,9 @@ so no recipe depends on a server that can disappear. Four layers:
    Linux folder (~19 GB of iDroid/OpenELEC/etc. images for old devices). Same storage dependency as 3.
 
 Layers 3 and 4 are blocked only on disk space. When the AI server's storage is online, they are
-the first archive job, ahead of any new feature work on the toolbox.
+the first archive job, ahead of any new feature work on the toolbox. The jobs are built and wait for that disk:
+`archive_fill kind=ipsw` (layer 3), `archive_fill kind=github` over `toolbox/vault/github_tool_repos.json` plus
+`repo_mirror` for APT repos (layer 4), and `toolbox/vault/legacy_archives_missing.json` for the MEGA folders.
 
 ## Adding a tool
 

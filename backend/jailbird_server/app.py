@@ -136,6 +136,13 @@ class MirrorIn(BaseModel):
     limit: Optional[int] = Field(default=None, ge=1, le=1_000_000)
 
 
+class ArchiveIn(BaseModel):
+    kind: str = Field(pattern="^(github|ipsw)$")
+    targets: Optional[list[str]] = Field(default=None, max_length=500)
+    dry_run: bool = True
+    max_gb: float = Field(default=50, gt=0, le=100000)
+
+
 class StopIn(BaseModel):
     reason: str = Field(default="", max_length=500)
 
@@ -265,6 +272,8 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
     app.state.firmware = Firmware(settings)
     from .mirror import Mirror, MirrorError
     app.state.mirror = Mirror(settings)
+    from .archive import Archiver, ArchiveError
+    app.state.archiver = Archiver(settings, app.state.firmware)
     started = datetime.now(timezone.utc)
 
     @app.middleware("http")
@@ -1107,6 +1116,22 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
     @app.get("/v1/admin/mirror")
     def repo_mirror_jobs(actor: str = Depends(admin)):
         return app.state.mirror.list_jobs()
+
+    @app.post("/v1/admin/archive/fill")
+    def archive_fill(body: ArchiveIn, actor: str = Depends(admin)):
+        try:
+            job = app.state.archiver.start(body.kind, body.targets, body.dry_run, body.max_gb)
+        except ArchiveError as e:
+            raise HTTPException(400, str(e))
+        if not body.dry_run:
+            with session(settings) as s:
+                audit(s, actor, "archive.fill", job["id"], kind=body.kind, max_gb=body.max_gb)
+                s.commit()
+        return job
+
+    @app.get("/v1/admin/archive/jobs")
+    def archive_jobs(actor: str = Depends(admin)):
+        return app.state.archiver.list_jobs()
 
     @app.get("/v1/admin/control")
     def control_status(actor: str = Depends(admin)):

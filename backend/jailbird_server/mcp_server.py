@@ -374,6 +374,23 @@ def repo_mirror_jobs() -> list[dict[str, Any]]:
     return backend.get("/v1/admin/mirror")
 
 
+@mcp.tool(annotations=CHANGE)
+def archive_fill(kind: str, targets: list[str] | None = None, dry_run: bool = True, max_gb: float = 50) -> dict[str, Any]:
+    """Run an archive job on the home server (toolbox/README.md, archive completeness plan). kind=github: every
+    release asset of every tool repo (toolbox/vault/github_tool_repos.json, or targets as owner/repo), checked
+    against GitHub's published digest, into the vault (layer 4). kind=ipsw: every IPSW for the given models (or
+    all in firmware_links.json), checked against published hashes, into data/firmware (layer 3). dry_run (default)
+    counts files and bytes first; max_gb caps one run, and it always leaves 20 GB (or 5% of the disk) free. Resumable."""
+    return backend.post("/v1/admin/archive/fill", json={"kind": kind, "targets": targets, "dry_run": dry_run,
+                                                         "max_gb": max_gb})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def archive_jobs() -> list[dict[str, Any]]:
+    """Archive jobs: planned files and bytes, stored, already held, missing repos/models, failures."""
+    return backend.get("/v1/admin/archive/jobs")
+
+
 @mcp.tool(annotations=READ_ONLY)
 def fleet_alerts() -> dict[str, Any]:
     """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery

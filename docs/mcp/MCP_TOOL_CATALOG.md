@@ -172,7 +172,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `vault.add` | Add a new tool/version with source, hash and environment_setup (built: `vault_import` checks a folder against `toolbox/vault/vault_index.json`: verified stored, truncated/corrupt refused, unknown only on request) | change |
 | `vault.publish` | Upload to the vault's storage (GitHub release today, AI server later) | change |
 | `archive.status` | Completeness per layer (tools, dependencies, every IPSW, every version) (built) | read |
-| `archive.fill` | Run the next archive job (bulk IPSWs, all versions) when storage allows | change |
+| `archive.fill` | **Built** (`archive_fill` kind=github: every release asset of every tool repo, checked against GitHub's digest, into the vault; kind=ipsw: every IPSW per model with published hashes; byte budget and disk reserve; `archive_jobs`). | change |
 
 ### `knowledge` — everything the project knows
 | Tool | What it does | Risk |
