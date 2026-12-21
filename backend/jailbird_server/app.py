@@ -115,6 +115,13 @@ class AgentIn(BaseModel):
     command: str = Field(pattern="^(status|info|respring|safemode|theme-sync|checkin)$")
 
 
+class SourceIn(BaseModel):
+    action: str = Field(pattern="^(add|remove)$")
+    name: str = Field(min_length=1, max_length=41)
+    url: Optional[str] = Field(default=None, max_length=500)
+    update: bool = True
+
+
 class StopIn(BaseModel):
     reason: str = Field(default="", max_length=500)
 
@@ -736,6 +743,23 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         out = run_on_device(device_id, cmd, 120, actor, f"agent.{body.command}")
         return {"device_id": out["device_id"], "command": argv, "exit_status": out["exit_status"],
                 "output": out["stdout"][-20000:]}
+
+    @app.post("/v1/admin/devices/{device_id}/sources")
+    def device_sources(device_id: str, body: SourceIn, actor: str = Depends(admin)):
+        from . import devicectl as dc
+        with session(settings) as s:
+            scheme = _get(s, device_id).package_scheme
+        if not scheme:
+            scheme = jb_verify_device(device_id, actor)["package_scheme"]
+        try:
+            cmd = dc.source_command(body.action, scheme, body.name, body.url)
+        except dc.DeviceCtlError as e:
+            raise HTTPException(400, str(e))
+        if body.update:
+            cmd += " && apt-get update 2>&1 | tail -n 20"
+        out = run_on_device(device_id, cmd, 600, actor, f"pkg.source_{body.action}", name=body.name, url=body.url)
+        return {"device_id": out["device_id"], "scheme": scheme, "exit_status": out["exit_status"],
+                "output": out["stdout"][-8000:]}
 
     @app.post("/v1/admin/devices/{device_id}/proc")
     def device_proc(device_id: str, body: ProcIn, actor: str = Depends(admin)):

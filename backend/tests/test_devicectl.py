@@ -116,6 +116,8 @@ class ProcursusDevice(FakeDevice):
             process.stdout.write("  PID USER %CPU %MEM COMM\n  77 mobile 1.0 2.0 SpringBoard\n")
         elif "killall" in cmd:
             pass
+        elif "ark-home.list" in cmd:
+            process.stdout.write("deb http://192.168.1.10:8080/repo/ ./\n")
         elif "ark safemode" in cmd:
             process.stdout.write("safe mode\n")
         else:
@@ -204,3 +206,25 @@ def test_agent_commands(settings, lab):
     assert r["exit_status"] == 0 and r["output"] == "safe mode\n" and dev.commands[-1].endswith("ark safemode 2>&1")
     assert c.post(f"/v1/admin/devices/{did}/agent", headers=h, json={"command": "rm -rf"}).status_code == 422
     assert c.get("/v1/admin/audit", headers=h, params={"action": "agent."}).json()[0]["action"] == "agent.safemode"
+
+
+def test_source_command():
+    add = dc.source_command("add", "iphoneos-arm64", "home", "https://192.168.1.10:8443/repo")
+    assert "/var/jb/etc/apt/sources.list.d/ark-home.list" in add and "'deb https://192.168.1.10:8443/repo/ ./'" in add
+    out = subprocess.run(["sh", "-n", "-c", add], capture_output=True)
+    assert out.returncode == 0
+    assert "rm -f /etc/apt/sources.list.d/ark-home.list" in dc.source_command("remove", "iphoneos-arm", "home")
+    for bad in (("add", "Home", "https://x"), ("add", "h", "ftp://x"), ("add", "h", "https://x/$(id)"), ("drop", "h", None)):
+        with pytest.raises(dc.DeviceCtlError):
+            dc.source_command(bad[0], "iphoneos-arm", bad[1], bad[2])
+
+
+def test_sources_api(settings, lab):
+    c, h, did, dev = lab
+    with session(settings) as s:
+        d = s.get(Device, did); d.package_scheme = "iphoneos-arm"; s.add(d); s.commit()
+    r = c.post(f"/v1/admin/devices/{did}/sources", headers=h, json={"action": "add", "name": "home",
+               "url": "http://192.168.1.10:8080/repo/", "update": False})
+    assert r.status_code == 200 and "ark-home.list" in dev.commands[-1]
+    assert c.post(f"/v1/admin/devices/{did}/sources", headers=h, json={"action": "add", "name": "home",
+                  "url": "javascript:x"}).status_code == 400

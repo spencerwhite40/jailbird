@@ -339,6 +339,16 @@ def device_agent(device: str, command: str) -> dict[str, Any]:
     return backend.post(f"/v1/admin/devices/{device}/agent", json={"command": command})
 
 
+@mcp.tool(annotations=CHANGE)
+def pkg_sources(device: str, action: str, name: str, url: str | None = None, update: bool = True) -> dict[str, Any]:
+    """Add or remove an apt repository on a device, in a file the backend owns (sources.list.d/ark-<name>.list,
+    under /var/jb on rootless). Typical: add the home ARK repo (https://<server>:8443/repo/ on iOS 10+,
+    http://<server>:8080/repo/ on iOS 2-9). update runs apt-get update after. The package managers' own lists
+    are never edited."""
+    return backend.post(f"/v1/admin/devices/{device}/sources",
+                        json={"action": action, "name": name, "url": url, "update": update})
+
+
 @mcp.tool(annotations=READ_ONLY)
 def fleet_alerts() -> dict[str, Any]:
     """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery

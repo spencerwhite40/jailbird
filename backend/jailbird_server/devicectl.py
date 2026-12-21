@@ -208,3 +208,25 @@ def parse_ps(out: str) -> list[dict[str, Any]]:
         if len(parts) == 5 and parts[0].isdigit():
             rows.append({"pid": int(parts[0]), "user": parts[1], "cpu": parts[2], "mem": parts[3], "command": parts[4]})
     return rows
+
+
+# --- sources (repos) -------------------------------------------------------------------------------------------
+URL_RE = re.compile(r"^https?://[A-Za-z0-9.\-]+(:\d{1,5})?(/[A-Za-z0-9._~\-/]*)?$")
+NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,40}$")
+
+
+def source_command(action: str, scheme: str | None, name: str, url: str | None = None) -> str:
+    """Add or remove an apt source in a file the backend owns (sources.list.d/ark-<name>.list), never touching
+    the package managers' own lists. Flat repos (like the ARK repo) are written `deb <url> ./`."""
+    if not NAME_RE.match(name or ""):
+        raise DeviceCtlError("source name: lowercase letters, digits and -")
+    path = f"{prefix(scheme)}/etc/apt/sources.list.d/ark-{name}.list"
+    if action == "add":
+        if not url or not URL_RE.match(url):
+            raise DeviceCtlError("source url must be http(s)://host[:port]/path")
+        line = f"deb {url.rstrip('/')}/ ./"
+        return (env(scheme) + f"mkdir -p {shlex.quote(path.rsplit('/', 1)[0])} && "
+                f"printf '%s\\n' {shlex.quote(line)} > {shlex.quote(path)} && cat {shlex.quote(path)}")
+    if action == "remove":
+        return env(scheme) + f"rm -f {shlex.quote(path)} && echo removed {shlex.quote(path)}"
+    raise DeviceCtlError("action is add or remove")

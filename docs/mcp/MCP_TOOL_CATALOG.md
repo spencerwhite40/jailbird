@@ -121,7 +121,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | --- | --- | --- |
 | `pkg.list` / `pkg.search` | **Built** (`pkg_query`: list/search/show/sources over SSH, scheme-aware paths). | read |
 | `pkg.install` / `pkg.remove` / `pkg.upgrade` | **Built** (`pkg_change`: update/install/remove/upgrade, apt simulation first by default, plan returned). | change |
-| `pkg.sources` | Add/remove repos on a device | change |
+| `pkg.sources` | **Built** (`pkg_sources`: add/remove repos in backend-owned sources.list.d/ark-<name>.list, scheme-aware, apt update after). | change |
 | `repo.list` | Published and staged packages in the ARK repo (id, version, scheme, sha256) | read |
 | `repo.build` | Build .debs for every package scheme (iphoneos-arm/arm64/arm64e) from a theme.json or package.json source, into staging | change |
 | `repo.upload` | Stage a prebuilt .deb (dev pipeline output, mirrored package) | change |
