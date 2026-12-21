@@ -2781,5 +2781,37 @@
   "sha256": "c6893a632efbaf1fe1253836f50c6ff6ade41e67301457af31e6d46e616e56f3",
   "from": "https://apt.procurs.us/ (every file outside /pool/: dists indexes for 1800/1900/2000/3000/appletvos/big_sur/iphoneos, bootstraps, binpacks, configs, Toolchain12_5.tzst), snapshot 2026-12-21",
   "verify": "store-only zip with procursus/MANIFEST.sha256 of all 497 files; testzip clean and every manifest hash re-checked on the laptop"
+ },
+ {
+  "asset": "g3__saurik-telesphoreo-apt-2026-12-21-part1of5.zip",
+  "pc_path": "g3\\saurik-telesphoreo-apt-2026-12-21-part1of5.zip",
+  "bytes": 1275937121,
+  "sha256": "4790067fbd3dcf8979058805f7e2fa58dd21f8b5914f901ea0afd95daabc4f1c",
+  "from": "https://apt.saurik.com/ (Telesphoreo/Cydia: dists indexes + debs via cache.saurik.com), snapshot 2026-12-21; first 1267 files in path order (/aaaa .. /debs/iphone-gcc_4.2-20090304); 148 debs also matched the repo's own Packages MD5/size",
+  "verify": "store-only zip with MANIFEST sha256 per file; testzip clean and every manifest hash re-checked on the laptop; toolbox/vault/verify_apt_snapshot.py checks debs against Packages once all parts are in"
+ },
+ {
+  "asset": "g3__saurik-telesphoreo-apt-2026-12-21-b01of12.zip",
+  "pc_path": "g3\\saurik-telesphoreo-apt-2026-12-21-b01of12.zip",
+  "bytes": 348648698,
+  "sha256": "40d3123fd34b3afc6c609525f2771cd6ca7b69b1ee1f460c8981d3204ff4b183",
+  "from": "https://apt.saurik.com/ (Telesphoreo/Cydia: dists indexes + debs via cache.saurik.com), snapshot 2026-12-21; remaining files, 350 MB batches, batch 1 of 12",
+  "verify": "store-only zip with MANIFEST sha256 per file; testzip clean and every manifest hash re-checked on the laptop; toolbox/vault/verify_apt_snapshot.py checks debs against Packages once all parts are in"
+ },
+ {
+  "asset": "g3__saurik-telesphoreo-apt-2026-12-21-b02of12.zip",
+  "pc_path": "g3\\saurik-telesphoreo-apt-2026-12-21-b02of12.zip",
+  "bytes": 349468277,
+  "sha256": "7860aeff123faaae253032871f7a328781820acf13835b4df2424b781ad7f967",
+  "from": "https://apt.saurik.com/ (Telesphoreo/Cydia: dists indexes + debs via cache.saurik.com), snapshot 2026-12-21; batch 2 of 12",
+  "verify": "store-only zip with MANIFEST sha256 per file; testzip clean and every manifest hash re-checked on the laptop; toolbox/vault/verify_apt_snapshot.py checks debs against Packages once all parts are in"
+ },
+ {
+  "asset": "g3__saurik-telesphoreo-apt-2026-12-21-b03of12.zip",
+  "pc_path": "g3\\saurik-telesphoreo-apt-2026-12-21-b03of12.zip",
+  "bytes": 354237705,
+  "sha256": "c6a7f3639c7f17864f9c004cc81fb764c13f4a0952283784ac3abd96bccfc4cd",
+  "from": "https://apt.saurik.com/ (Telesphoreo/Cydia: dists indexes + debs via cache.saurik.com), snapshot 2026-12-21; batch 3 of 12",
+  "verify": "store-only zip with MANIFEST sha256 per file; testzip clean and every manifest hash re-checked on the laptop; toolbox/vault/verify_apt_snapshot.py checks debs against Packages once all parts are in"
  }
 ]
