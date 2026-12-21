@@ -75,11 +75,63 @@ MAC_LINUX_ROUTES = {"powdersn0w", "dra_v6", "touch4_ios7", "touch3_ipad1_ios6_7"
                     "a12a13_tethered"}
 
 
-def recipe_traits(r):
-    text = " ".join(s["text"] + " " + " ".join(s.get("details", [])) for v in r.get("variants", []) for s in v["steps"])
+VER = r"\d+\.\d+(?:\.\d+)?"
+
+
+def _vk(v):
+    return tuple(int(x) for x in v.split("."))[:3] + (0,) * (3 - len(v.split(".")))
+
+
+def variant_applies(name, version, soc, host_os):
+    """Does a guide tab apply to this iOS version, chip and host? Tab names look like
+    'TrollRestore (15.8.7 to 15.8.8 / 16.7 RC (20H18) / 17.0 / A8(X) 15.7.2 to 15.8.6, macOS/Windows)'."""
+    n = name or ""
+    hosts_named = [h for h, rx in (("macos", r"\bmac(OS)?\b|OS X"), ("windows", r"\bWindows\b"), ("linux", r"\bLinux\b")) if re.search(rx, n, re.I)]
+    if host_os and hosts_named and host_os not in hosts_named:
+        return False
+    if not version:
+        return True
+    segs = re.split(r"\s*/\s*|,\s*", re.sub(r"^[^(]*\(|\)\s*$", "", n)) if "(" in n else re.split(r"\s*/\s*", n)
+    found_any = False
+    for seg in segs:
+        chip = re.findall(r"\bA\d+X?\b|\bM\d\b", seg)
+        rng = re.search(rf"({VER})\s*(?:to|-|–)\s*({VER})", seg)
+        single = re.findall(rf"(?<![\d.])({VER})(?![\d.])", seg)
+        if not rng and not single:
+            continue
+        found_any = True
+        if chip and soc:
+            dn = re.match(r"A(\d+)", soc or "")
+            nums = [int(re.match(r"A(\d+)", c).group(1)) for c in chip if re.match(r"A(\d+)", c)]
+            if dn and nums:
+                d = int(dn.group(1))
+                if re.search(r"and later|\+", seg):
+                    chip_ok = d >= min(nums)
+                elif re.search(r"A\d+X?(?:\(X\))?\s*to\s*A\d+", seg):
+                    chip_ok = min(nums) <= d <= max(nums)
+                else:
+                    chip_ok = d in nums
+                if not chip_ok:
+                    continue
+        if rng and _vk(rng.group(1)) <= _vk(version) <= _vk(rng.group(2)):
+            return True
+        if not rng and version in single:
+            return True
+    return not found_any
+
+
+def pick_variants(r, version=None, soc=None, host_os=None):
+    vs = r.get("variants", [])
+    ok = [v for v in vs if variant_applies(v["name"], version, soc, host_os)]
+    return (ok, True) if ok else (vs, False)
+
+
+def recipe_traits(r, variants=None):
+    variants = r.get("variants", []) if variants is None else variants
+    text = " ".join(s["text"] + " " + " ".join(s.get("details", [])) for v in variants for s in v["steps"])
     tool, route = r.get("tool"), r.get("route")
-    itunes = sorted({x for v in r.get("variants", []) for x in v["host_env"].get("itunes_versions", [])})
-    flags = sorted({x for v in r.get("variants", []) for x in v["host_env"].get("flags", [])} | set(r.get("host_env_page", {}).get("flags", [])))
+    itunes = sorted({x for v in variants for x in v["host_env"].get("itunes_versions", [])})
+    flags = sorted({x for v in variants for x in v["host_env"].get("flags", [])})
     hosts = sorted({h for v in r.get("variants", []) for h in v.get("host_os", [])})
     return {
         "tool": tool, "route": route,
@@ -89,7 +141,7 @@ def recipe_traits(r):
         "mac_linux_only": tool in MAC_LINUX_ONLY or route in MAC_LINUX_ROUTES or (hosts and "windows" not in hosts and "device_only" not in hosts),
         "itunes_versions": itunes,
         "flags": flags,
-        "host_variants": [v["name"] for v in r.get("variants", [])],
+        "host_variants": [v["name"] for v in variants],
         "sideload": "sideloader" in flags or bool(re.search(r"\.ipa\b|Sideloadly|AltStore", text)),
         "trollstore": "trollstore" in flags,
         "safari": r.get("via_safari") or "safari_on_device" in flags and not re.search(r"Sideloadly", text),
@@ -103,8 +155,9 @@ def item(text, source, confidence, **kw):
 
 
 def resolve(host, recipe, device):
-    T = recipe_traits(recipe)
     D = device or {}
+    chosen, matched = pick_variants(recipe, D.get("ios_version"), D.get("soc"), host.get("host_os"))
+    T = recipe_traits(recipe, chosen)
     hos = host.get("host_os")
     amd = host.get("cpu_vendor") == "amd" or "amd" in (host.get("usb_controller_vendors") or [])
     apple_si = hos == "macos" and host.get("arch") == "arm64"
@@ -165,8 +218,8 @@ def resolve(host, recipe, device):
             setup.append(item("Old macOS: before running, confirm this build supports it: `otool -l <binary> | grep -A3 -E 'LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX'` shows the minimum macOS. If it's newer than this Mac, use an older release of the tool or another host. (Legacy iOS Kit states macOS 10.11+.)",
                               "binary metadata; Legacy iOS Kit README", "unverified"))
 
-    # 4. Gatekeeper on macOS
-    if hos == "macos":
+    # 4. Gatekeeper on macOS (only when a computer-side tool actually runs)
+    if hos == "macos" and not (T["safari"] and not T["sideload"] and not T["needs_dfu"]):
         setup.append(item("Unsigned old tools: right-click > Open, or `sudo xattr -c <tool folder>/*` if macOS says the developer can't be verified.",
                           "ios.cfw.guide p0sixspwn/palera1n guides", "documented"))
 
@@ -221,7 +274,8 @@ def resolve(host, recipe, device):
 
     order = {"retry": 0, "env_fix": 1, "variant_switch": 2, "hardware_fix": 3, "host_switch": 4, "warning": 4, "recipe_switch": 5, "route_switch": 6}
     ladder.sort(key=lambda x: order.get(x.get("rung"), 9))
-    return {"recipe": recipe["id"], "host": {k: host.get(k) for k in ("label", "host_os", "os_version", "arch", "cpu_vendor")},
+    return {"recipe": recipe["id"], "variants_chosen": [v["name"] for v in chosen], "variant_match": matched,
+            "steps": [{"variant": v["name"], "steps": v["steps"]} for v in chosen], "host": {k: host.get(k) for k in ("label", "host_os", "os_version", "arch", "cpu_vendor")},
             "device": D, "traits": T, "blockers": blockers, "setup": setup, "device_steps": device_steps, "fallback_ladder": ladder,
             "runnable_as_is": not blockers}
 
@@ -229,7 +283,9 @@ def resolve(host, recipe, device):
 def to_md(p):
     L = [f"### {p['recipe']} on {p['host'].get('label') or p['host'].get('host_os')}"
          + (f" for {p['device'].get('identifier')}" if p['device'].get('identifier') else ""),
-         f"Runnable as-is: **{'yes' if p['runnable_as_is'] else 'no'}**"]
+         f"Runnable as-is: **{'yes' if p['runnable_as_is'] else 'no'}**",
+         "Guide variant: " + ("; ".join(p.get("variants_chosen") or []) or "n/a")
+         + ("" if p.get("variant_match", True) else " (no variant matched this iOS/chip/host exactly: review)")]
     for name, key in (("Blockers", "blockers"), ("Setup (in order)", "setup"), ("At the device", "device_steps"), ("If it fails, try next", "fallback_ladder")):
         if p[key]:
             L.append(f"**{name}**")
