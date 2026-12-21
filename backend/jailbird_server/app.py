@@ -111,6 +111,10 @@ class HostExecIn(BaseModel):
     dry_run: bool = False
 
 
+class AgentIn(BaseModel):
+    command: str = Field(pattern="^(status|info|respring|safemode|theme-sync|checkin)$")
+
+
 class StopIn(BaseModel):
     reason: str = Field(default="", max_length=500)
 
@@ -722,6 +726,16 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         else:
             res["output"] = out["stdout"][-20000:]
         return res
+
+    @app.post("/v1/admin/devices/{device_id}/agent")
+    def device_agent(device_id: str, body: AgentIn, actor: str = Depends(admin)):
+        """Run an ARK agent command on the device over SSH (the agent is the one that knows the device's paths)."""
+        argv = {"status": "ark status", "info": "ark info", "respring": "ark respring", "safemode": "ark safemode",
+                "theme-sync": "ark theme sync --respring", "checkin": "ark checkin"}[body.command]
+        cmd = "PATH=/var/jb/usr/bin:/var/jb/bin:/usr/bin:/bin:/usr/sbin:/sbin; export PATH; " + argv + " 2>&1"
+        out = run_on_device(device_id, cmd, 120, actor, f"agent.{body.command}")
+        return {"device_id": out["device_id"], "command": argv, "exit_status": out["exit_status"],
+                "output": out["stdout"][-20000:]}
 
     @app.post("/v1/admin/devices/{device_id}/proc")
     def device_proc(device_id: str, body: ProcIn, actor: str = Depends(admin)):

@@ -116,6 +116,8 @@ class ProcursusDevice(FakeDevice):
             process.stdout.write("  PID USER %CPU %MEM COMM\n  77 mobile 1.0 2.0 SpringBoard\n")
         elif "killall" in cmd:
             pass
+        elif "ark safemode" in cmd:
+            process.stdout.write("safe mode\n")
         else:
             process.exit(127)
             return
@@ -194,3 +196,11 @@ def test_mcp_surface():
         mcp_server.pkg_query("x", action="install")
     with pytest.raises(ValueError):
         mcp_server.pkg_change("x", action="list")
+
+
+def test_agent_commands(settings, lab):
+    c, h, did, dev = lab
+    r = c.post(f"/v1/admin/devices/{did}/agent", headers=h, json={"command": "safemode"}).json()
+    assert r["exit_status"] == 0 and r["output"] == "safe mode\n" and dev.commands[-1].endswith("ark safemode 2>&1")
+    assert c.post(f"/v1/admin/devices/{did}/agent", headers=h, json={"command": "rm -rf"}).status_code == 422
+    assert c.get("/v1/admin/audit", headers=h, params={"action": "agent."}).json()[0]["action"] == "agent.safemode"

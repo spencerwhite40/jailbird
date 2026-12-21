@@ -89,7 +89,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `jb.verify` | **Built** (`jb_verify`: root, bootstrap markers, package managers, dpkg/apt, roothide jbroot, scheme of record, ARK agent). | read |
 | `jb.rejailbreak` | Restore the jailbreak after a reboot (semi-tethered/semi-untethered) | change |
 | `jb.untether_check` | Confirm a device survives reboot without help | change |
-| `jb.safe_mode` / `jb.disable_tweaks` | Recover from a tweak crash loop | change |
+| `jb.safe_mode` / `jb.disable_tweaks` | **Safe mode built** (`device_agent safemode`; also `respring`, `theme-sync`, `checkin`, `status` through the ARK agent over SSH). | change |
 | `jb.remove` | Remove the jailbreak (rootless removal / restore-rootfs) | irreversible |
 | `jb.update_watch` | **Built** (`jb_update_watch`, schedule kind `routes`: re-plans devices, snapshots the route on each, reports and notifies changes). | read |
 

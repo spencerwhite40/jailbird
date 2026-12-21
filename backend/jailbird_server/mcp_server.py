@@ -331,6 +331,14 @@ def host_retire(host: str) -> dict[str, Any]:
     return backend.post(f"/v1/admin/hosts/{host}/retire")
 
 
+@mcp.tool(annotations=CHANGE)
+def device_agent(device: str, command: str) -> dict[str, Any]:
+    """Run an ARK agent command on an enrolled device over SSH. command: status | info | checkin (report now) |
+    theme-sync (apply the assigned theme and respring) | respring | safemode (crash SpringBoard into
+    Substrate/ElleKit safe mode to recover from a bad tweak). Audited."""
+    return backend.post(f"/v1/admin/devices/{device}/agent", json={"command": command})
+
+
 @mcp.tool(annotations=READ_ONLY)
 def fleet_alerts() -> dict[str, Any]:
     """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery
