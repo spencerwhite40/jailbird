@@ -25,5 +25,18 @@ async def serve(settings: Settings, http_legacy: bool = True) -> None:
     await asyncio.gather(*(s.serve() for s in servers))
 
 
+def _file_logging(settings: Settings) -> None:
+    """Also keep the server log in the data folder (rotated, 5 x 2 MB) so backend_logs can read it."""
+    import logging
+    from logging.handlers import RotatingFileHandler
+    d = settings.data_dir / "logs"
+    d.mkdir(parents=True, exist_ok=True)
+    h = RotatingFileHandler(d / "backend.log", maxBytes=2_000_000, backupCount=5, encoding="utf-8")
+    h.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    for name in ("uvicorn", "uvicorn.error", "uvicorn.access", "jailbird"):
+        logging.getLogger(name).addHandler(h)
+
+
 def run(settings: Settings, http_legacy: bool = True) -> None:
+    _file_logging(settings)
     asyncio.run(serve(settings, http_legacy))

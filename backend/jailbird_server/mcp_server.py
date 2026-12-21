@@ -287,6 +287,19 @@ def jb_update_watch(select: str = "all", host: str = "generic-windows-amd-deskto
 
 
 @mcp.tool(annotations=READ_ONLY)
+def backend_status() -> dict[str, Any]:
+    """The home backend itself: version, uptime, listener ports, kill-switch state, fleet size, recurring jobs and
+    their last result, storage used by vault/firmware/blobs/repo/database, free disk, notification channel."""
+    return backend.get("/v1/admin/status")
+
+
+@mcp.tool(annotations=READ_ONLY)
+def backend_logs(lines: int = 200, match: str | None = None) -> dict[str, Any]:
+    """Tail of the backend's own log (data/logs/backend.log), optionally only lines containing `match`."""
+    return backend.get("/v1/admin/logs", lines=lines, match=match)
+
+
+@mcp.tool(annotations=READ_ONLY)
 def fleet_alerts() -> dict[str, Any]:
     """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery
     worn below the health threshold, held on charge at full for days (always-plugged nodes: swelling risk),

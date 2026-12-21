@@ -185,7 +185,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `backend`, `audit`, `control`, `notify`, `schedule`
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `backend.status` / `backend.deploy` / `backend.logs` | The project's own home-hosted backend (start, stop, update, logs) | read / change |
+| `backend.status` / `backend.deploy` / `backend.logs` | **Status and logs built** (`backend_status`: uptime, listeners, kill switch, fleet, schedules, storage per area, free disk; `backend_logs`: rotated data/logs/backend.log tail with filter). Deploy = the setup scripts. | read / change |
 | `audit.query` / `audit.replay` | **Query built** (`audit_query`: action prefix, device, actor, days). | read / per action |
 | `control.stop_all` / `control.autonomy` | **Kill switch built** (`control_stop_all`, `control_status`; every admin change refused with 423, reads and check-ins keep working; only the owner resumes, via CLI or Command Center). | change |
 | `notify.send` | **Built** (`notify_send`: info/action/decision/physical/critical; always in the audit log, delivered by ntfy or webhook once Spencer picks a channel in settings.json `notify`; the scheduler notifies on critical alerts and signing changes; works during a stop). | change |

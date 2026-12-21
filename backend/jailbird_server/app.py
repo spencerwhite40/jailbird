@@ -222,6 +222,7 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
     master = security.load_or_create_master_key(settings)
     from .firmware import Firmware, FirmwareError
     app.state.firmware = Firmware(settings)
+    started = datetime.now(timezone.utc)
 
     @app.middleware("http")
     async def home_network_only(request: Request, call_next):
@@ -868,6 +869,46 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
                 audit(s, actor, "jb.route_changed", None, devices=[{"name": r["name"], "changed": r["changed"]} for r in changed])
             s.commit()
         return {"count": len(rows), "changed": len(changed), "devices": rows}
+
+    @app.get("/v1/admin/status")
+    def backend_status(actor: str = Depends(admin)):
+        """The backend itself: version, uptime, listeners, kill switch, fleet and storage use per area."""
+        from .models import Schedule
+
+        def size(p) -> int:
+            if not p.exists():
+                return 0
+            if p.is_file():
+                return p.stat().st_size
+            return sum(f.stat().st_size for f in p.rglob("*") if f.is_file())
+        with session(settings) as s:
+            devices = s.exec(select(Device)).all()
+            schedules = s.exec(select(Schedule).where(Schedule.enabled == True)).all()  # noqa: E712
+        d = settings.data_dir
+        import shutil as _sh
+        disk = _sh.disk_usage(d if d.exists() else d.parent)
+        return {"version": __version__, "started": started.isoformat(),
+                "uptime_seconds": int((datetime.now(timezone.utc) - started).total_seconds()),
+                "listeners": {"https": settings.https_port, "http_legacy": settings.http_port, "bind": settings.bind_host},
+                "data_dir": str(d), "control": control.status(settings),
+                "fleet": {"devices": len(devices), "active": sum(1 for x in devices if not x.revoked)},
+                "schedules": [{"kind": x.kind, "every_minutes": x.every_minutes, "last_run": x.last_run and x.last_run.isoformat(),
+                               "ok": (x.last_result or {}).get("ok")} for x in schedules],
+                "storage_bytes": {k: size(d / k) for k in ("vault", "firmware", "blobs", "repo", "theme_store", "logs")}
+                | {"database": size(settings.db_path)},
+                "disk": {"total": disk.total, "free": disk.free},
+                "notify_channel": (settings.notify or {}).get("kind") or "audit-only"}
+
+    @app.get("/v1/admin/logs")
+    def backend_logs(lines: int = Query(default=200, ge=1, le=5000), match: Optional[str] = None,
+                     actor: str = Depends(admin)):
+        p = settings.data_dir / "logs" / "backend.log"
+        if not p.exists():
+            return {"lines": [], "note": "no log file yet (it starts with `jailbird serve`)"}
+        from collections import deque
+        with p.open(encoding="utf-8", errors="replace") as f:
+            tail = deque((ln.rstrip("\n") for ln in f if not match or match.lower() in ln.lower()), maxlen=lines)
+        return {"lines": list(tail)}
 
     @app.get("/v1/admin/control")
     def control_status(actor: str = Depends(admin)):
