@@ -21,22 +21,23 @@ Per-version corrections are in build_matrix.py OVERRIDES and listed at the botto
 | PPJailbreak | 0 | 352 | label only | AppleDB tool-level label only |
 | TaiG | 0 | 352 | label only | AppleDB tool-level label only |
 | Pangu | 24 | 68 | confirmed | ios.cfw.guide installing-pangu7: 'Pangu7 is an untethered jailbreak' |
-| redsn0w | 16 | 135 | label only | AppleDB tool-level label only |
-| PwnageTool | 22 | 51 | confirmed | ios.cfw.guide docs/en_US/jailbreak/installing-pwnagetool.md states 'untethered' |
+| PwnageTool | 25 | 54 | confirmed | ios.cfw.guide docs/en_US/jailbreak/installing-pwnagetool.md states 'untethered' |
+| redsn0w | 16 | 140 | label only | AppleDB tool-level label only |
 | JailbreakMe 3.0 | 25 | 0 | confirmed | ios.cfw.guide using-jailbreakme-saffron: 'JailbreakMe Saffron is an untethered jailbreak' |
 | g1lbertJB | 0 | 204 | confirmed | ios.cfw.guide docs/en_US/jailbreak/unused-on-guide-path/installing-g1lbertjb.md states 'untethered' |
+| evasi0n | 4 | 133 | confirmed | ios.cfw.guide installing-evasi0n6: 'Evasi0n is an untethered jailbreak' |
+| greenpois0n | 17 | 1 | confirmed | ios.cfw.guide docs/en_US/jailbreak/installing-greenpois0n.md states 'untethered' |
 | Home Depot | 0 | 171 | confirmed | 9.1-9.3.4: ios.cfw.guide installing-homedepot + AppleDB note: untethered through add-on package on 9.1-9.3.4 |
+| unthredeh4il | 10 | 63 | label only | AppleDB tool-level label only |
 | Antares | 15 | 0 | confirmed | ios.cfw.guide docs/en_US/jailbreak/installing-antares.md states 'untethered' |
-| greenpois0n | 14 | 1 | confirmed | ios.cfw.guide docs/en_US/jailbreak/installing-greenpois0n.md states 'untethered' |
 | JailbreakMe 2.0 | 14 | 0 | confirmed | ios.cfw.guide using-jailbreakme-star: 'JailbreakMe Star is an untethered jailbreak' |
-| evasi0n | 0 | 133 | confirmed | ios.cfw.guide installing-evasi0n6: 'Evasi0n is an untethered jailbreak' |
 | Pangu8 | 0 | 131 | label only | AppleDB tool-level label only |
-| limera1n | 10 | 8 | confirmed | ios.cfw.guide installing-limera1n: 'untethered jailbreak in most cases' |
-| sn0wbreeze | 0 | 107 | label only | AppleDB tool-level label only |
-| unthredeh4il | 0 | 57 | label only | AppleDB tool-level label only |
+| limera1n | 10 | 9 | confirmed | ios.cfw.guide installing-limera1n: 'untethered jailbreak in most cases' |
+| sn0wbreeze | 0 | 109 | label only | AppleDB tool-level label only |
+| p0sixspwn | 2 | 27 | confirmed | ios.cfw.guide docs/en_US/jailbreak/installing-p0sixspwn.md states 'untethered' |
 | unthredera1n | 0 | 33 | label only | AppleDB tool-level label only |
+| EtasonATV | 3 | 0 | label only | AppleDB tool-level label only |
 | Absinthe | 0 | 27 | confirmed | ios.cfw.guide docs/en_US/jailbreak/unused-on-guide-path/installing-absinthe.md states 'untethered' |
-| p0sixspwn | 0 | 27 | confirmed | ios.cfw.guide docs/en_US/jailbreak/installing-p0sixspwn.md states 'untethered' |
 | etasonJB | 0 | 19 | confirmed | ios.cfw.guide docs/en_US/jailbreak/unused-on-guide-path/installing-etasonjb.md states 'untethered' |
 | QuickPwn | 0 | 19 | label only | AppleDB tool-level label only |
 | cinject | 0 | 15 | label only | AppleDB tool-level label only |

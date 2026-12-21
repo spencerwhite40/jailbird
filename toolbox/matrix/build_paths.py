@@ -61,12 +61,14 @@ names = {r["device"]: r["device_name"] for r in rows}
 links = {}           # device -> build -> info
 signed = {}          # device -> set(builds)
 OTA_TARGETS = {"6.1.3", "8.4.1", "10.3.3"}
-for osdir in ("iOS", "iPadOS"):
+for osdir in ("iOS", "iPadOS", "tvOS", "watchOS", "audioOS", "bridgeOS", "iPodOS"):
     for p in glob.glob(os.path.join(APPLEDB, "osFiles", osdir, "**", "*.json"), recursive=True):
         d = load(p)
         if d.get("internal"):
             continue
-        b, ver = d["build"], d.get("version")
+        b, ver = d.get("build"), d.get("version")
+        if not b:
+            continue
         s = d.get("signed")
         if s:
             for dev in (d.get("deviceMap", []) if s is True else s):
@@ -293,8 +295,13 @@ def rank(o):
     return (o["_overall"], REQ_RANK[o["requires"]], METHOD_RANK[o["method"]], tuple(-x for x in vkey(o["target_version"])))
 
 
+ROUTE_FAMILIES = ("iPhone", "iPad", "iPod touch")   # route rules were written for these only
+fam_of = {r["device"]: r["family"] for r in rows}
 paths = {}
 for dev in sorted(release):
+    if fam_of.get(dev) not in ROUTE_FAMILIES:
+        paths[dev] = []
+        continue
     ps = paths_for(dev)
     ps.sort(key=rank)
     paths[dev] = ps
@@ -359,7 +366,7 @@ for dev in sorted(paths, key=lambda d: (devfam[d], d)):
     anyp = next((o for o in ps if o["recipe"]), None)
     # best you can get by simply staying on some version (if the device is already there)
     stays = [r for r in release[dev] if r["recipe"]]
-    best_stay = min(stays, key=lambda r: (TIER[r["recipe_type"]], tuple(-x for x in vkey(r["version"])))) if stays else None
+    best_stay = min(stays, key=lambda r: (TIER.get(r["recipe_type"], 4), tuple(-x for x in vkey(r["version"])))) if stays else None
     line = f"**{names[dev]}** ({dev}, {soc[dev]}): "
     if best_stay:
         line += f"if already on a jailbreakable version, stay (best: {best_stay['recipe']}, {best_stay['recipe_type']}). "

@@ -1,7 +1,8 @@
 # Jailbreak coverage: universal recipe matrix
 
-The hub maps **any** iOS device on **any** iOS version to the best available
-jailbreak recipe. It is not scoped to devices Spencer owns. The data lives in
+The hub maps **any** Apple device (iPhone, iPad, iPod touch, Apple TV, Apple Watch, HomePod, T2) on
+**any** firmware version to the best available jailbreak recipe. iPod classic/nano and Android: see
+`matrix/OTHER_FAMILIES.md`. It is not scoped to devices Spencer owns. The data lives in
 `toolbox/matrix/`:
 
 | File | What it is |
@@ -75,9 +76,10 @@ iPhone 11 Pro 18.x and 26.0.1 → Dopamine; iPhone 16 Pro → none.
 
 ## Coverage snapshot (release builds, AppleDB @ 2026-12-20)
 
-- 14,203 device × release-build combinations; 10,211 have a recipe (72%).
-- Best recipe tier: 1,621 untethered, 8,568 semi-untethered, 22 semi-tethered.
-- 3,992 combinations have no public jailbreak (mostly A14+ on iOS 17.4+ and anything on iOS 27).
+- 290 devices; 60,486 device × firmware combinations (18,590 release builds); 11,573 release combos have a recipe.
+- iPhone/iPad/iPod touch: 14,203 release combos, 10,211 with a recipe. Best tier: 1,829 untethered (1,813 confirmed by the tool's own guide/README), 8,360 semi-untethered, 22 semi-tethered.
+- Apple TV 256/393, T2 1,028/1,036, HomePod 32/219, Apple Watch 46/2,739 (proof-of-concept only).
+- Every tool the matrix ever picks has executable steps (`recipes/recipes.json`).
 
 ## Not modeled yet
 

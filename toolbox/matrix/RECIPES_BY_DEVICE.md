@@ -4,6 +4,375 @@ Generated from AppleDB @ 034f0e54f8b6a7da2a4a9b8437722ce8692fbc84 2026-12-20. Ra
 Each line is a run of consecutive iOS versions that share the same best recipe. Full detail and alternatives: `jailbreak_matrix.json`.
 
 
+## Apple TV
+
+**Apple TV (1st generation)** (AppleTV1,1, Pentium M)
+- 1.0 - 3.0.2: Patchstick (unknown)
+
+**Apple TV 4K (2nd generation)** (AppleTV11,1, A12)
+- 14.5 - 27.3: no public jailbreak
+
+**Apple TV 4K (3rd generation) Wi-Fi + Ethernet** (AppleTV14,1, A15)
+- 16.0 - 27.3: no public jailbreak
+
+**Apple TV 4K (4th generation)** (AppleTV18,1, A19)
+- 27.0 - 27.3: no public jailbreak
+
+**Apple TV (2nd generation)** (AppleTV2,1, A4)
+- 4.0: greenpois0n (untethered)
+- 4.1: PwnageTool (untethered)
+- 4.1.1: greenpois0n (untethered)
+- 4.2: unthredeh4il (untethered)
+- 4.2.1 - 4.2.2: PwnageTool (untethered)
+- 4.3 - 5.0.2: unthredeh4il (untethered)
+- 5.1 - 5.2: evasi0n (untethered)
+- 5.2.1 - 5.3: p0sixspwn (untethered)
+- 6.0 - 6.2: opensn0w (tethered)
+- 6.2.1: Seas0nPass (tethered)
+
+**Apple TV (3rd generation)** (AppleTV3,1, A5)
+- 5.0 - 5.3: no public jailbreak
+- 6.0 - 6.2: Blackb0x (unknown)
+- 7.0 - 7.2: no public jailbreak
+- 7.2.1 - 7.3.1: Blackb0x (unknown)
+- 7.4: EtasonATV (untethered)
+- 7.5 - 7.9: Blackb0x (unknown)
+
+**Apple TV (3rd generation, Rev A)** (AppleTV3,2, A5)
+- 5.2 - 5.3: no public jailbreak
+- 6.0 - 6.2: Blackb0x (unknown)
+- 7.0 - 7.2: no public jailbreak
+- 7.2.1 - 7.3.1: Blackb0x (unknown)
+- 7.4 - 7.5: EtasonATV (untethered)
+- 7.6 - 7.9: Blackb0x (unknown)
+
+**Apple TV HD (4th generation)** (AppleTV5,3, A8)
+- 9.0 - 9.2.2: no public jailbreak
+- 10.0 - 10.1: LiberTV (semi-untethered)
+- 10.1.1 - 10.2.1: no public jailbreak
+- 10.2.2: backr00m (semi-untethered)
+- 11.0 - 11.4.1: ElectraTV (semi-untethered)
+- 12.0 - 13.4.5: unc0verTV (semi-untethered)
+- 13.4.6 - 14.7: checkra1n (semi-tethered)
+- 15.0 - 26.6.1: palera1n (semi-tethered)
+
+**Apple TV 4K (1st generation)** (AppleTV6,2, A10X)
+- 11.0 - 11.4.1: ElectraTV (semi-untethered)
+- 12.0 - 13.4.5: unc0verTV (semi-untethered)
+- 13.4.6 - 14.7: checkra1n (semi-tethered)
+- 15.0 - 26.6.1: palera1n (semi-tethered)
+
+
+## Apple Watch
+
+**Apple Watch (1st generation) (38mm)** (Watch1,1, S1)
+- 1.0 - 2.2.2: no public jailbreak
+- 3.0 - 3.2.3: OverCl0ck (unknown)
+- 4.0 - 4.3.2: no public jailbreak
+
+**Apple Watch (1st generation) (42mm)** (Watch1,2, S1)
+- 1.0 - 2.2.2: no public jailbreak
+- 3.0 - 3.2.3: OverCl0ck (unknown)
+- 4.0 - 4.3.2: no public jailbreak
+
+**Apple Watch Series 2 (38mm)** (Watch2,3, S2)
+- 3.0 - 3.2.3: OverCl0ck (unknown)
+- 4.0 - 6.3.1: no public jailbreak
+
+**Apple Watch Series 2 (42mm)** (Watch2,4, S2)
+- 3.0 - 3.2.3: OverCl0ck (unknown)
+- 4.0 - 6.3.1: no public jailbreak
+
+**Apple Watch Series 1 (38mm)** (Watch2,6, S1P)
+- 3.0 - 3.2.3: OverCl0ck (unknown)
+- 4.0 - 6.3.1: no public jailbreak
+
+**Apple Watch Series 1 (42mm)** (Watch2,7, S1P)
+- 3.0 - 3.2.3: OverCl0ck (unknown)
+- 4.0 - 6.3.1: no public jailbreak
+
+**Apple Watch Series 3 (GPS + Cellular, 38mm)** (Watch3,1, S3)
+- 4.0 - 4.0.1: no public jailbreak
+- 4.1: jelbrekTime (unknown)
+- 4.2 - 8.8.2: no public jailbreak
+
+**Apple Watch Series 3 (GPS + Cellular, 42mm)** (Watch3,2, S3)
+- 4.0 - 4.0.1: no public jailbreak
+- 4.1: jelbrekTime (unknown)
+- 4.2 - 8.8.2: no public jailbreak
+
+**Apple Watch Series 3 (GPS, 38mm)** (Watch3,3, S3)
+- 4.0: no public jailbreak
+- 4.1: jelbrekTime (unknown)
+- 4.2 - 8.8.2: no public jailbreak
+
+**Apple Watch Series 3 (GPS, 42mm)** (Watch3,4, S3)
+- 4.0: no public jailbreak
+- 4.1: jelbrekTime (unknown)
+- 4.2 - 8.8.2: no public jailbreak
+
+**Apple Watch Series 4 (GPS, 40mm)** (Watch4,1, S4)
+- 5.0 - 10.6.2: no public jailbreak
+
+**Apple Watch Series 4 (GPS, 44mm)** (Watch4,2, S4)
+- 5.0 - 10.6.2: no public jailbreak
+
+**Apple Watch Series 4 (GPS + Cellular, 40mm)** (Watch4,3, S4)
+- 5.0 - 10.6.2: no public jailbreak
+
+**Apple Watch Series 4 (GPS + Cellular, 44mm)** (Watch4,4, S4)
+- 5.0 - 10.6.2: no public jailbreak
+
+**Apple Watch Series 5 (GPS, 40mm)** (Watch5,1, S5)
+- 6.0 - 10.6.2: no public jailbreak
+
+**Apple Watch SE (1st generation, GPS, 44mm)** (Watch5,10, S5)
+- 7.0 - 10.6.2: no public jailbreak
+
+**Apple Watch SE (1st generation, GPS + Cellular, 40mm)** (Watch5,11, S5)
+- 7.0 - 10.6.2: no public jailbreak
+
+**Apple Watch SE (1st generation, GPS + Cellular, 44mm)** (Watch5,12, S5)
+- 7.0 - 10.6.2: no public jailbreak
+
+**Apple Watch Series 5 (GPS, 44mm)** (Watch5,2, S5)
+- 6.0 - 10.6.2: no public jailbreak
+
+**Apple Watch Series 5 (GPS + Cellular, 40mm)** (Watch5,3, S5)
+- 6.0 - 10.6.2: no public jailbreak
+
+**Apple Watch Series 5 (GPS + Cellular, 44mm)** (Watch5,4, S5)
+- 6.0 - 10.6.2: no public jailbreak
+
+**Apple Watch SE (1st generation, GPS, 40mm)** (Watch5,9, S5)
+- 7.0 - 10.6.2: no public jailbreak
+
+**Apple Watch Series 6 (GPS, 40mm)** (Watch6,1, S6)
+- 7.0 - 26.6.1: no public jailbreak
+
+**Apple Watch SE (2nd generation, GPS, 40mm)** (Watch6,10, S8)
+- 9.0 - 26.6.1: no public jailbreak
+
+**Apple Watch SE (2nd generation, GPS, 44mm)** (Watch6,11, S8)
+- 9.0 - 26.6.1: no public jailbreak
+
+**Apple Watch SE (2nd generation, GPS + Cellular, 40mm)** (Watch6,12, S8)
+- 9.0 - 26.6.1: no public jailbreak
+
+**Apple Watch SE (2nd generation, GPS + Cellular, 44mm)** (Watch6,13, S8)
+- 9.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Series 8 (GPS, 41mm)** (Watch6,14, S8)
+- 9.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Series 8 (GPS, 45mm)** (Watch6,15, S8)
+- 9.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Series 8 (GPS + Cellular, 41mm)** (Watch6,16, S8)
+- 9.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Series 8 (GPS + Cellular, 45mm)** (Watch6,17, S8)
+- 9.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Ultra** (Watch6,18, S8)
+- 9.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Series 6 (GPS, 44mm)** (Watch6,2, S6)
+- 7.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Series 6 (GPS + Cellular, 40mm)** (Watch6,3, S6)
+- 7.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Series 6 (GPS + Cellular, 44mm)** (Watch6,4, S6)
+- 7.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Series 7 (GPS, 41mm)** (Watch6,6, S7)
+- 8.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Series 7 (GPS, 45mm)** (Watch6,7, S7)
+- 8.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Series 7 (GPS + Cellular, 41mm)** (Watch6,8, S7)
+- 8.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Series 7 (GPS + Cellular, 45mm)** (Watch6,9, S7)
+- 8.0 - 26.6.1: no public jailbreak
+
+**Apple Watch Series 9 (GPS, 41mm)** (Watch7,1, S9)
+- 10.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 10 (GPS + Cellular, 42mm)** (Watch7,10, S10)
+- 11.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 10 (GPS + Cellular, 46mm)** (Watch7,11, S10)
+- 11.0 - 27.3: no public jailbreak
+
+**Apple Watch Ultra 3** (Watch7,12, S10)
+- 26.0 - 27.3: no public jailbreak
+
+**Apple Watch SE 3 (GPS, 40mm)** (Watch7,13, S10)
+- 26.0 - 27.3: no public jailbreak
+
+**Apple Watch SE 3 (GPS, 44mm)** (Watch7,14, S10)
+- 26.0 - 27.3: no public jailbreak
+
+**Apple Watch SE 3 (GPS + Cellular, 40mm)** (Watch7,15, S10)
+- 26.0 - 27.3: no public jailbreak
+
+**Apple Watch SE 3 (GPS + Cellular, 44mm)** (Watch7,16, S10)
+- 26.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 11 (GPS, 42mm)** (Watch7,17, S10)
+- 26.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 11 (GPS, 46mm)** (Watch7,18, S10)
+- 26.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 11 (GPS + Cellular, 42mm)** (Watch7,19, S10)
+- 26.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 9 (GPS, 45mm)** (Watch7,2, S9)
+- 10.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 11 (GPS + Cellular, 46mm)** (Watch7,20, S10)
+- 26.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 9 (GPS + Cellular, 41mm)** (Watch7,3, S9)
+- 10.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 9 (GPS + Cellular, 45mm)** (Watch7,4, S9)
+- 10.0 - 27.3: no public jailbreak
+
+**Apple Watch Ultra 2** (Watch7,5, S9)
+- 10.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 10 (GPS, 42mm)** (Watch7,8, S10)
+- 11.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 10 (GPS, 46mm)** (Watch7,9, S10)
+- 11.0 - 27.3: no public jailbreak
+
+**Apple Watch Ultra 4** (Watch8,1, S11)
+- 27.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 12 (GPS, 42mm)** (Watch8,2, S11)
+- 27.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 12 (GPS, 46mm)** (Watch8,3, S11)
+- 27.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 12 (GPS + Cellular, 42mm)** (Watch8,4, S11)
+- 27.0 - 27.3: no public jailbreak
+
+**Apple Watch Series 12 (GPS + Cellular, 46mm)** (Watch8,5, S11)
+- 27.0 - 27.3: no public jailbreak
+
+
+## HomePod
+
+**HomePod (1st generation)** (AudioAccessory1,1, A8)
+- 11.0.2 - 12.4: no public jailbreak
+- 13.2 - 14.7: checkra1n (semi-tethered)
+- 15.0 - 27.3: no public jailbreak
+
+**HomePod (1st generation, Unknown Model)** (AudioAccessory1,2, A8)
+- 11.2.5 - 12.4: no public jailbreak
+- 13.2 - 14.7: checkra1n (semi-tethered)
+- 15.0 - 16.6: no public jailbreak
+
+**HomePod mini 2** (AudioAccessory11,1, S10)
+- 27.0 - 27.3: no public jailbreak
+
+**HomePod mini** (AudioAccessory5,1, S5)
+- 14.1 - 27.3: no public jailbreak
+
+**HomePod (2nd generation)** (AudioAccessory6,1, S7)
+- 16.0 - 27.3: no public jailbreak
+
+
+## iBridge
+
+**T2 (iMacPro1,1)** (iBridge2,1, T2)
+- 2.0: checkra1n (semi-tethered)
+- 2.0: no public jailbreak
+- 2.0.1 - 2.3.2: checkra1n (semi-tethered)
+- 2.4.1: no public jailbreak
+- 3.0 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (MacBookPro15,4)** (iBridge2,10, T2)
+- 3.5 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (Unknown)** (iBridge2,11, T2)
+- 4.4 - 4.5: checkra1n (semi-tethered)
+
+**T2 (MacBookAir8,2)** (iBridge2,12, T2)
+- 3.5 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (Unknown)** (iBridge2,13, T2)
+- 4.4: checkra1n (semi-tethered)
+
+**T2 (MacBookPro16,1)** (iBridge2,14, T2)
+- 4.1 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (MacBookAir9,1)** (iBridge2,15, T2)
+- 4.3 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (MacBookPro16,2)** (iBridge2,16, T2)
+- 4.4 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (iMac20,1)** (iBridge2,19, T2)
+- 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (iMac20,2)** (iBridge2,20, T2)
+- 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (MacBookPro16,3)** (iBridge2,21, T2)
+- 4.4 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (MacBookPro16,4)** (iBridge2,22, T2)
+- 4.5 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (MacBookPro15,1)** (iBridge2,3, T2)
+- 2.4.1: checkra1n (semi-tethered)
+- 2.4.1: no public jailbreak
+- 3.0 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (MacBookPro15,2)** (iBridge2,4, T2)
+- 2.4.1: checkra1n (semi-tethered)
+- 2.4.1: no public jailbreak
+- 3.0 - 3.4: checkra1n (semi-tethered)
+- 3.4: no public jailbreak
+- 3.5 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (Macmini8,1)** (iBridge2,5, T2)
+- 3.0 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (MacPro7,1)** (iBridge2,6, T2)
+- 4.0 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (MacBookPro15,3)** (iBridge2,7, T2)
+- 3.1 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+**T2 (MacBookAir8,1)** (iBridge2,8, T2)
+- 3.1 - 4.6: checkra1n (semi-tethered)
+- 5.0.1 - 11.0: palera1n (semi-tethered)
+
+
 ## iPad
 
 **iPad** (iPad1,1, A4)

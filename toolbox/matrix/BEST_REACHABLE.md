@@ -5,6 +5,112 @@ For each device: the best place to end up, comparing every restore route (downgr
 Full route list per device: `paths_by_device.json`.
 
 
+## Apple TV
+
+**Apple TV (1st generation)** (AppleTV1,1, Pentium M): if already on a jailbreakable version, stay (best: Patchstick, unknown). No requirement-free restore route to a jailbreakable version
+**Apple TV 4K (2nd generation)** (AppleTV11,1, A12): No requirement-free restore route; no public jailbreak
+**Apple TV 4K (3rd generation) Wi-Fi + Ethernet** (AppleTV14,1, A15): No requirement-free restore route; no public jailbreak
+**Apple TV 4K (4th generation)** (AppleTV18,1, A19): No requirement-free restore route; no public jailbreak
+**Apple TV (2nd generation)** (AppleTV2,1, A4): if already on a jailbreakable version, stay (best: p0sixspwn, untethered). No requirement-free restore route to a jailbreakable version
+**Apple TV (3rd generation)** (AppleTV3,1, A5): if already on a jailbreakable version, stay (best: EtasonATV, untethered). No requirement-free restore route to a jailbreakable version
+**Apple TV (3rd generation, Rev A)** (AppleTV3,2, A5): if already on a jailbreakable version, stay (best: EtasonATV, untethered). No requirement-free restore route to a jailbreakable version
+**Apple TV HD (4th generation)** (AppleTV5,3, A8): if already on a jailbreakable version, stay (best: unc0verTV, semi-untethered). No requirement-free restore route to a jailbreakable version
+**Apple TV 4K (1st generation)** (AppleTV6,2, A10X): if already on a jailbreakable version, stay (best: unc0verTV, semi-untethered). No requirement-free restore route to a jailbreakable version
+
+## Apple Watch
+
+**Apple Watch (1st generation) (38mm)** (Watch1,1, S1): if already on a jailbreakable version, stay (best: OverCl0ck, unknown). No requirement-free restore route to a jailbreakable version
+**Apple Watch (1st generation) (42mm)** (Watch1,2, S1): if already on a jailbreakable version, stay (best: OverCl0ck, unknown). No requirement-free restore route to a jailbreakable version
+**Apple Watch Series 2 (38mm)** (Watch2,3, S2): if already on a jailbreakable version, stay (best: OverCl0ck, unknown). No requirement-free restore route to a jailbreakable version
+**Apple Watch Series 2 (42mm)** (Watch2,4, S2): if already on a jailbreakable version, stay (best: OverCl0ck, unknown). No requirement-free restore route to a jailbreakable version
+**Apple Watch Series 1 (38mm)** (Watch2,6, S1P): if already on a jailbreakable version, stay (best: OverCl0ck, unknown). No requirement-free restore route to a jailbreakable version
+**Apple Watch Series 1 (42mm)** (Watch2,7, S1P): if already on a jailbreakable version, stay (best: OverCl0ck, unknown). No requirement-free restore route to a jailbreakable version
+**Apple Watch Series 3 (GPS + Cellular, 38mm)** (Watch3,1, S3): if already on a jailbreakable version, stay (best: jelbrekTime, unknown). No requirement-free restore route to a jailbreakable version
+**Apple Watch Series 3 (GPS + Cellular, 42mm)** (Watch3,2, S3): if already on a jailbreakable version, stay (best: jelbrekTime, unknown). No requirement-free restore route to a jailbreakable version
+**Apple Watch Series 3 (GPS, 38mm)** (Watch3,3, S3): if already on a jailbreakable version, stay (best: jelbrekTime, unknown). No requirement-free restore route to a jailbreakable version
+**Apple Watch Series 3 (GPS, 42mm)** (Watch3,4, S3): if already on a jailbreakable version, stay (best: jelbrekTime, unknown). No requirement-free restore route to a jailbreakable version
+**Apple Watch Series 4 (GPS, 40mm)** (Watch4,1, S4): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 4 (GPS, 44mm)** (Watch4,2, S4): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 4 (GPS + Cellular, 40mm)** (Watch4,3, S4): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 4 (GPS + Cellular, 44mm)** (Watch4,4, S4): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 5 (GPS, 40mm)** (Watch5,1, S5): No requirement-free restore route; no public jailbreak
+**Apple Watch SE (1st generation, GPS, 44mm)** (Watch5,10, S5): No requirement-free restore route; no public jailbreak
+**Apple Watch SE (1st generation, GPS + Cellular, 40mm)** (Watch5,11, S5): No requirement-free restore route; no public jailbreak
+**Apple Watch SE (1st generation, GPS + Cellular, 44mm)** (Watch5,12, S5): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 5 (GPS, 44mm)** (Watch5,2, S5): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 5 (GPS + Cellular, 40mm)** (Watch5,3, S5): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 5 (GPS + Cellular, 44mm)** (Watch5,4, S5): No requirement-free restore route; no public jailbreak
+**Apple Watch SE (1st generation, GPS, 40mm)** (Watch5,9, S5): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 6 (GPS, 40mm)** (Watch6,1, S6): No requirement-free restore route; no public jailbreak
+**Apple Watch SE (2nd generation, GPS, 40mm)** (Watch6,10, S8): No requirement-free restore route; no public jailbreak
+**Apple Watch SE (2nd generation, GPS, 44mm)** (Watch6,11, S8): No requirement-free restore route; no public jailbreak
+**Apple Watch SE (2nd generation, GPS + Cellular, 40mm)** (Watch6,12, S8): No requirement-free restore route; no public jailbreak
+**Apple Watch SE (2nd generation, GPS + Cellular, 44mm)** (Watch6,13, S8): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 8 (GPS, 41mm)** (Watch6,14, S8): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 8 (GPS, 45mm)** (Watch6,15, S8): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 8 (GPS + Cellular, 41mm)** (Watch6,16, S8): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 8 (GPS + Cellular, 45mm)** (Watch6,17, S8): No requirement-free restore route; no public jailbreak
+**Apple Watch Ultra** (Watch6,18, S8): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 6 (GPS, 44mm)** (Watch6,2, S6): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 6 (GPS + Cellular, 40mm)** (Watch6,3, S6): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 6 (GPS + Cellular, 44mm)** (Watch6,4, S6): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 7 (GPS, 41mm)** (Watch6,6, S7): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 7 (GPS, 45mm)** (Watch6,7, S7): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 7 (GPS + Cellular, 41mm)** (Watch6,8, S7): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 7 (GPS + Cellular, 45mm)** (Watch6,9, S7): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 9 (GPS, 41mm)** (Watch7,1, S9): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 10 (GPS + Cellular, 42mm)** (Watch7,10, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 10 (GPS + Cellular, 46mm)** (Watch7,11, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch Ultra 3** (Watch7,12, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch SE 3 (GPS, 40mm)** (Watch7,13, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch SE 3 (GPS, 44mm)** (Watch7,14, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch SE 3 (GPS + Cellular, 40mm)** (Watch7,15, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch SE 3 (GPS + Cellular, 44mm)** (Watch7,16, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 11 (GPS, 42mm)** (Watch7,17, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 11 (GPS, 46mm)** (Watch7,18, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 11 (GPS + Cellular, 42mm)** (Watch7,19, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 9 (GPS, 45mm)** (Watch7,2, S9): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 11 (GPS + Cellular, 46mm)** (Watch7,20, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 9 (GPS + Cellular, 41mm)** (Watch7,3, S9): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 9 (GPS + Cellular, 45mm)** (Watch7,4, S9): No requirement-free restore route; no public jailbreak
+**Apple Watch Ultra 2** (Watch7,5, S9): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 10 (GPS, 42mm)** (Watch7,8, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 10 (GPS, 46mm)** (Watch7,9, S10): No requirement-free restore route; no public jailbreak
+**Apple Watch Ultra 4** (Watch8,1, S11): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 12 (GPS, 42mm)** (Watch8,2, S11): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 12 (GPS, 46mm)** (Watch8,3, S11): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 12 (GPS + Cellular, 42mm)** (Watch8,4, S11): No requirement-free restore route; no public jailbreak
+**Apple Watch Series 12 (GPS + Cellular, 46mm)** (Watch8,5, S11): No requirement-free restore route; no public jailbreak
+
+## HomePod
+
+**HomePod (1st generation)** (AudioAccessory1,1, A8): if already on a jailbreakable version, stay (best: checkra1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**HomePod (1st generation, Unknown Model)** (AudioAccessory1,2, A8): if already on a jailbreakable version, stay (best: checkra1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**HomePod mini 2** (AudioAccessory11,1, S10): No requirement-free restore route; no public jailbreak
+**HomePod mini** (AudioAccessory5,1, S5): No requirement-free restore route; no public jailbreak
+**HomePod (2nd generation)** (AudioAccessory6,1, S7): No requirement-free restore route; no public jailbreak
+
+## iBridge
+
+**T2 (iMacPro1,1)** (iBridge2,1, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (MacBookPro15,4)** (iBridge2,10, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (Unknown)** (iBridge2,11, T2): if already on a jailbreakable version, stay (best: checkra1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (MacBookAir8,2)** (iBridge2,12, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (Unknown)** (iBridge2,13, T2): if already on a jailbreakable version, stay (best: checkra1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (MacBookPro16,1)** (iBridge2,14, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (MacBookAir9,1)** (iBridge2,15, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (MacBookPro16,2)** (iBridge2,16, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (iMac20,1)** (iBridge2,19, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (iMac20,2)** (iBridge2,20, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (MacBookPro16,3)** (iBridge2,21, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (MacBookPro16,4)** (iBridge2,22, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (MacBookPro15,1)** (iBridge2,3, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (MacBookPro15,2)** (iBridge2,4, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (Macmini8,1)** (iBridge2,5, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (MacPro7,1)** (iBridge2,6, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (MacBookPro15,3)** (iBridge2,7, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+**T2 (MacBookAir8,1)** (iBridge2,8, T2): if already on a jailbreakable version, stay (best: palera1n, semi-tethered). No requirement-free restore route to a jailbreakable version
+
 ## iPad
 
 **iPad** (iPad1,1, A4): if already on a jailbreakable version, stay (best: Aquila, untethered). Route with no requirements → signed_restore to 5.1.1, Aquila (untethered)

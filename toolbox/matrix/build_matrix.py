@@ -45,17 +45,24 @@ def vkey(v):
 
 # --- devices -----------------------------------------------------------------
 devices = {}
-for fam in ("iPhone", "iPad", "iPod touch"):
+FAMILIES = ("iPhone", "iPad", "iPod touch", "Apple TV", "Apple Watch", "HomePod", "iBridge",
+            "iPod", "iPod nano", "iPod mini", "iPod Shuffle")
+for fam in FAMILIES:
     for p in glob.glob(os.path.join(APPLEDB, "deviceFiles", fam, "*.json")):
         d = load(p)
-        devices[d["identifier"]] = {
-            "identifier": d["identifier"], "name": d.get("name"), "family": fam,
-            "soc": d.get("soc"), "arch": d.get("arch"),
-        }
+        ids = d.get("identifier")
+        for ident in (ids if isinstance(ids, list) else [ids]):
+            if not ident:
+                continue
+            devices[ident] = {
+                "identifier": ident, "name": d.get("name"), "family": fam,
+                "soc": d.get("soc") if isinstance(d.get("soc"), (str, type(None))) else ", ".join(d.get("soc")),
+                "arch": d.get("arch") if isinstance(d.get("arch"), (str, type(None))) else ", ".join(d.get("arch")),
+            }
 
 # --- firmwares -----------------------------------------------------------------
 firmwares = {}  # (device, build) -> fw record
-for osdir in ("iOS", "iPadOS"):
+for osdir in ("iOS", "iPadOS", "tvOS", "watchOS", "audioOS", "bridgeOS", "iPodOS"):
     for p in glob.glob(os.path.join(APPLEDB, "osFiles", osdir, "**", "*.json"), recursive=True):
         d = load(p)
         if d.get("internal"):
