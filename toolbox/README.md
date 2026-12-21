@@ -37,8 +37,13 @@ firmware image, it belongs in blob storage instead.
 
 ## Structure
 
-One folder per device/iOS-era target, named after the device + iOS the tool
-targets (e.g. `ipod-touch-4-ios6/`). Each tool file sits alongside its entry in
+Most tools sit in a folder per device/iOS-era target, named after the device +
+iOS the tool targets (e.g. `ipod-touch-4-ios6/`). Tools that are shared across
+an exploit generation or across the whole toolbox instead of one device get
+their own folder: `checkm8-era/` for the A9-A11 bootrom-exploit toolchain
+(palera1n, pongoOS, ipwnder_lite — these three work together, not standalone),
+`shared-tools/` for device-agnostic dependencies used across most entries here
+(libirecovery, ElleKit). Each tool file sits alongside its entry in
 `manifest.json` at the repo root. A tool can have more than one entry —
 e.g. a prebuilt installer *and* a source checkout, when the source is worth
 keeping for rebuilding or for documenting a toolchain requirement.
@@ -73,6 +78,20 @@ resolved (re-chunking so chunk boundaries don't land on a zip signature is the
 most likely fix, or re-exporting as a non-zip container), those four entries
 are tracked in `manifest.json` as `INCOMPLETE` with their partial chunks held
 outside the repo — nothing broken gets committed.
+
+**Re-checked 2026-12-20, later same day:** retried all 5 previously-blocked
+chunk IDs — all 5 failed identically again. Not transient/rate-limiting; this
+is a stable, reproducible block. Same session, a sweep of Drive turned up a
+newer batch of procurement (palera1n, pongoOS, libirecovery, ElleKit,
+ipwnder_lite) that hadn't been checked for before — five of those came through
+as single unchunked files and are now committed. A sixth (`palera1n-v1.4.2-source`,
+an older version, superseded by the v2.4 source that did come through clean)
+hit the exact same first-chunk block as the Dopamine builds — further
+confirming the pattern is about chunk content, not these specific files.
+**Lesson for next time:** don't assume a Drive procurement pass is exhaustive
+or static — it's worth re-sweeping Drive for new folders/files before
+reporting something as "still missing," since Duet appears to add material
+between sessions without flagging it.
 
 ## Adding a tool
 
