@@ -284,6 +284,12 @@ def main() -> None:
     wallpaper(1290, 2796).save(OUT / "ark-wallpaper.png")
     import json
     theme_source(HERE.parent / "themes" / "ark")
+    res = HERE.parent / "hub" / "app" / "Resources"   # ARK app icons, every size iOS 3 through current asks for
+    res.mkdir(parents=True, exist_ok=True)
+    for name, px in (("Icon", 57), ("Icon@2x", 114), ("Icon-60@2x", 120), ("Icon-60@3x", 180), ("Icon-72", 72),
+                     ("Icon-72@2x", 144), ("Icon-76", 76), ("Icon-76@2x", 152), ("Icon-83.5@2x", 167),
+                     ("Icon-Small", 29), ("Icon-Small@2x", 58), ("Icon-Small@3x", 87)):
+        ark_mark(px).convert("RGB").save(res / f"{name}.png")
     (HERE.parent / "backend" / "jailbird_server" / "repo" / "assets").mkdir(exist_ok=True)
     for n in ("CydiaIcon.png", "CydiaIcon@2x.png"):
         (HERE.parent / "backend" / "jailbird_server" / "repo" / "assets" / n).write_bytes((OUT / n).read_bytes())

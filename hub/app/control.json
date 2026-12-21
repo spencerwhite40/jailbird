@@ -1,0 +1,11 @@
+{
+  "Package": "com.arkproject.app",
+  "Name": "ARK",
+  "Version": "1.0.0",
+  "Section": "System",
+  "Author": "ARK Project",
+  "Maintainer": "ARK Project",
+  "Depends": "com.arkproject.agent (>= 1.1.0), uikittools",
+  "Description": "The ARK app: your device's status in the ARK Project fleet, pairing, check-in, theme sync and\nactivation (WinterBoard/Anemone; SnowBoard via its settings), respring and safe mode, in one terminal-styled\nscreen. Runs the ARK Agent through a setuid helper that only accepts its allow-listed commands.",
+  "Tag": "purpose::uikit, role::enduser"
+}

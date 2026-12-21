@@ -1,0 +1,9 @@
+Package: com.arkproject.app
+Name: ARK
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: The ARK app: device status in the ARK Project fleet, pairing, check-in, theme sync and activation, respring and safe mode.
+Maintainer: ARK Project
+Author: ARK Project
+Section: System
+Depends: com.arkproject.agent (>= 1.1.0), uikittools

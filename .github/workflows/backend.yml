@@ -98,6 +98,27 @@ jobs:
           jailbird init
           jailbird repo build ../themes/ark --publish
           jailbird repo build ../hub/agent --publish
+      - name: Toolchain for the ARK app (clang + ld64.lld + ldid + iPhoneOS SDK)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lld-18 clang-18 libplist-dev libssl-dev > /dev/null
+          echo "/usr/lib/llvm-18/bin" >> "$GITHUB_PATH"
+          git clone -q --depth 1 https://github.com/ProcursusTeam/ldid.git "$RUNNER_TEMP/ldid-src"
+          g++ -O2 -std=c++17 -DLDID_VERSION='"ci"' "$RUNNER_TEMP/ldid-src/ldid.cpp" -o "$RUNNER_TEMP/ldid" \
+              $(pkg-config --cflags --libs libplist-2.0) -lcrypto
+          git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/theos/sdks "$RUNNER_TEMP/sdks"
+          cd "$RUNNER_TEMP/sdks" && git sparse-checkout init --no-cone && printf '%s\n' \
+            "/iPhoneOS14.5.sdk/usr/include/" "/iPhoneOS14.5.sdk/usr/lib/*.tbd" "/iPhoneOS14.5.sdk/usr/lib/system/*.tbd" \
+            "/iPhoneOS14.5.sdk/System/Library/Frameworks/*.framework/Headers/" \
+            "/iPhoneOS14.5.sdk/System/Library/Frameworks/*.framework/*.tbd" "/iPhoneOS14.5.sdk/SDKSettings.*" \
+            > .git/info/sparse-checkout && git checkout -q HEAD
+      - name: Build the ARK app (arm64 rootful iOS 7+, rootless iOS 15+) into the repo
+        working-directory: backend
+        env:
+          JAILBIRD_DATA: ${{ runner.temp }}/ark
+        run: |
+          python3 ../hub/app/build_app.py --sdk "$RUNNER_TEMP/sdks/iPhoneOS14.5.sdk" --ldid "$RUNNER_TEMP/ldid" \
+              --clang clang-18 --out "$RUNNER_TEMP/app" --deb
+          for f in "$RUNNER_TEMP"/app/*.deb; do jailbird repo add "$f" --publish > /dev/null; done
           jailbird repo status
       - name: Verify with dpkg and apt
         env:
@@ -110,6 +131,7 @@ jobs:
             O="-oDir::Etc=$A/etc -oDir::State::Lists=$A/lists -oDir::Cache=$A/cache -oDir::State::status=$A/state/status -oAPT::Architecture=$arch -oAPT::Architectures=$arch -oDebug::NoLocking=1"
             apt-get $O update > /dev/null
             apt-cache $O show com.arkproject.theme com.arkproject.agent | grep -E "^(Package|Architecture):"
+            [ "$arch" = iphoneos-arm64e ] || apt-cache $O show com.arkproject.app | grep -E "^(Package|Architecture):"
           done
       - uses: actions/upload-artifact@v4
         with:

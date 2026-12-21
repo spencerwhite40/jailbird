@@ -1,0 +1,5 @@
+#!/bin/sh
+P=""; [ -x /var/jb/usr/libexec/arkhelper ] && P=/var/jb
+chown root:wheel $P/usr/libexec/arkhelper && chmod 4755 $P/usr/libexec/arkhelper
+uicache >/dev/null 2>&1 || su mobile -c uicache >/dev/null 2>&1
+exit 0

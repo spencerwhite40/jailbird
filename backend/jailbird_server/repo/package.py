@@ -9,6 +9,7 @@ Package source folder:
                  rootless builds move it under /var/jb automatically (rule TWEAK-ROOTLESS);
                  roothide keeps jbroot-relative paths (rule TWEAK-ROOTHIDE).
   scripts/       optional maintainer scripts (preinst, postinst, prerm, postrm; extrainst_ for old Cydia).
+  "modes": {"usr/libexec/helper": "4755"}   optional: explicit file modes (octal strings), e.g. setuid helpers
   "templated": ["usr/bin/*", "Library/LaunchDaemons/*.plist"]   optional: files (globs, relative to layout/)
                  in which @PREFIX@ becomes the scheme's install prefix ("" rootful/roothide, "/var/jb" rootless)
                  and @ARCH@ the Debian architecture. Maintainer scripts are always templated. Needed for
@@ -84,6 +85,10 @@ def build_package(root: Path, schemes: list[str] | None = None, mtime: int = 0) 
         raise PackageError("layout/ is empty")
     scripts = {p.name: p.read_text() for p in sorted((root / "scripts").glob("*"))} if (root / "scripts").is_dir() else {}
     templated = m.get("templated") or []
+    modes = {k.strip("/"): int(v, 8) for k, v in (m.get("modes") or {}).items()}
+    for k, v in modes.items():
+        if not 0 <= v <= 0o7777:
+            raise PackageError(f"bad mode for {k}")
     out = {}
     for name in wanted:
         if name not in m.get("schemes", list(SCHEMES)):
@@ -99,7 +104,7 @@ def build_package(root: Path, schemes: list[str] | None = None, mtime: int = 0) 
         for rel, data in payload:
             tpl = any(fnmatch.fnmatch(rel, g) for g in templated)
             data = _normalize(rel, data, tpl)
-            files.append(DebFile(sch.path(rel), sub(data) if tpl else data, _mode(rel, data)))
+            files.append(DebFile(sch.path(rel), sub(data) if tpl else data, modes.get(rel, _mode(rel, data))))
         scr = {k: sub(v.encode()).decode() for k, v in scripts.items()}
         out[name] = build(DebSpec(control=control, files=files, scripts=scr, mtime=mtime))
     return out
