@@ -61,8 +61,9 @@ blob storage instead, and for the `environment_setup` field each entry carries.
 Phase gates in the spec ("Phase 1 live", "Phase 2 live") mean deployed on the home server; code for a later phase
 may be built and tested ahead of that, but nothing is called live until it runs there against a real device.
 
-**Still out of scope until their phase:** feature flags, the Desktop Command Center UI and remote agent (Phase 5),
-the jailbreak playbook system (Phase 6), anything Android.
+| 5. Remote agent + Command Center | **v1 built.** Desktop decision: the Command Center is a local web app (`jailbird desktop`, 127.0.0.1 + per-launch session token), same package as backend and MCP, so it runs on any OS; a native wrapper can come later around the same page. Fleet, pairing, USB diagnostics (pymobiledevice3, `usb` extra) recorded into health history, jailbreak plans, theme push, and a Claude Code pane (`claude -p` stream-json, resumable). Remote control: `ssh_run` (backend key installed at pairing, pinned host keys). MCP `device_*`/`diag_*`/`ssh_*`. Still to work out with Spencer: network plan for away-from-home, battery safety for always-plugged nodes. |
+
+**Still out of scope until their phase:** feature flags, the jailbreak playbook system (Phase 6), anything Android.
 
 **Waiting on real hardware (record each run in `toolbox/hosts/test_log.jsonl`):** install the agent + app from the
 repo on one device per era (iOS 6 rootful, iOS 7-14 rootful, iOS 15+ rootless, roothide), pair, check in, push a

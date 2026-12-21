@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARK Command Center</title>
+<style>
+  :root { --bk:#050906; --g:#33FF66; --hi:#B4FFC4; --mid:#1FBE4E; --dim:#125C28; --line:#0e3a1b; --err:#ff6b6b; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bk); color: var(--g);
+    font: 13px/1.45 ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+  header { display: flex; align-items: baseline; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+  header b { font-size: 22px; letter-spacing: 2px; }
+  header b::after { content: "\2588"; margin-left: 4px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  header span { color: var(--mid); }
+  header .st { margin-left: auto; color: var(--dim); }
+  main { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.2fr) minmax(360px, 1.2fr);
+    gap: 1px; background: var(--line); height: calc(100% - 52px); }
+  section { background: var(--bk); overflow: auto; padding: 12px 14px; }
+  h2 { font-size: 12px; font-weight: normal; color: var(--mid); margin: 14px 0 6px; text-transform: lowercase; }
+  h2::before { content: "> "; }
+  h2:first-child { margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { text-align: left; padding: 3px 6px 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: normal; }
+  tr.row { cursor: pointer; }
+  tr.row:hover, tr.row.sel { background: #0b2614; }
+  .muted { color: var(--dim); }
+  .warn { color: var(--err); }
+  button { background: var(--dim); color: var(--g); border: 0; padding: 5px 10px; font: inherit; cursor: pointer; }
+  button:hover { background: var(--mid); color: var(--bk); }
+  button:disabled { opacity: .5; cursor: default; }
+  input, select, textarea { background: #071109; color: var(--g); border: 1px solid var(--dim); font: inherit;
+    padding: 4px 6px; }
+  input:focus, textarea:focus { outline: 1px solid var(--mid); }
+  .row2 { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 4px 0; }
+  .row2 input { flex: 1; min-width: 90px; }
+  pre { white-space: pre-wrap; word-break: break-word; margin: 6px 0; color: var(--hi); }
+  .kv td:first-child { color: var(--dim); width: 38%; }
+  .code { font-size: 22px; letter-spacing: 3px; color: var(--hi); }
+  #chat { display: flex; flex-direction: column; height: 100%; }
+  #log { flex: 1; overflow: auto; border: 1px solid var(--line); padding: 8px; }
+  #log .you { color: var(--mid); margin-top: 10px; }
+  #log .you::before { content: "$ "; }
+  #log .tool { color: var(--dim); }
+  #log .txt { color: var(--hi); white-space: pre-wrap; }
+  #ask { display: flex; gap: 6px; margin-top: 8px; }
+  #ask textarea { flex: 1; height: 54px; resize: vertical; }
+  svg.spark { width: 100%; height: 54px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header><b>ARK</b><span>P R O J E C T &middot; command center</span><span class="st" id="st">connecting...</span></header>
+<main>
+  <section>
+    <h2>fleet</h2>
+    <div class="row2"><input id="sel" placeholder="selector: all | os&lt;10 | chip=A9 | seen_within=1d" value="all">
+      <button onclick="loadFleet()">list</button></div>
+    <table id="fleet"><thead><tr><th>name</th><th>model</th><th>iOS</th><th>batt</th><th>seen</th></tr></thead><tbody></tbody></table>
+    <h2>pair a device</h2>
+    <div class="row2"><input id="pname" placeholder="device name"><button onclick="pairDev()">pairing code</button></div>
+    <div id="pairout" class="muted">On the device: install ARK Agent from the repo, then <b>ark enroll &lt;server&gt; &lt;code&gt;</b> (or use the ARK app).</div>
+    <h2>plugged into this machine (usb)</h2>
+    <div class="row2"><button onclick="loadUsb()">scan</button></div>
+    <div id="usb" class="muted">-</div>
+  </section>
+  <section>
+    <h2>device</h2>
+    <div id="dev" class="muted">select a device</div>
+    <h2>battery health history</h2>
+    <svg class="spark" id="spark" viewBox="0 0 300 54" preserveAspectRatio="none"></svg>
+    <h2>jailbreak plan</h2>
+    <div class="row2"><input id="ptarget" placeholder="device or model (iPhone8,4)"><input id="pver" placeholder="iOS" style="max-width:80px">
+      <select id="phost"><option>generic-windows-amd-desktop</option><option>galaxybook-windows</option><option>tower-windows</option>
+        <option>macbook-air-10.12.6</option><option>generic-apple-silicon-mac</option><option>generic-linux-live-usb-intel</option></select>
+      <button onclick="planIt()">plan</button></div>
+    <pre id="plan" class="muted"></pre>
+    <h2>themes</h2>
+    <div class="row2"><input id="tsrc" placeholder="theme source folder on the server (…/themes/ark)">
+      <input id="tsel" value="all" style="max-width:110px"><label><input type="checkbox" id="tresp"> respring</label>
+      <button onclick="pushTheme()">push</button></div>
+    <pre id="themes" class="muted"></pre>
+  </section>
+  <section>
+    <div id="chat">
+      <h2>claude code</h2>
+      <div id="log"><div class="muted">Claude Code runs in the repo with the jailbird MCP tools: ask it to plan, diagnose, pair, push, or operate a device.</div></div>
+      <div id="ask"><textarea id="q" placeholder="ask Claude (ctrl+enter to send)"></textarea><button id="send" onclick="ask()">send</button></div>
+      <div class="row2 muted"><span id="sess">new conversation</span><button onclick="sessionId=null;sess.textContent='new conversation'">new</button></div>
+    </div>
+  </section>
+</main>
+<script>
+const TOKEN = location.hash.slice(1);
+let sessionId = null, current = null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, {...opts, headers: {"X-ARK-Session": TOKEN, "Content-Type": "application/json", ...(opts.headers || {})}});
+  const body = r.headers.get("content-type")?.includes("json") ? await r.json() : await r.text();
+  if (!r.ok) throw new Error(body.detail || body || r.status);
+  return body;
+}
+function ago(ts) {
+  if (!ts) return "never";
+  const s = (Date.now() - Date.parse(ts.endsWith("Z") || ts.includes("+") ? ts : ts + "Z")) / 1000;
+  return s < 90 ? `${s|0}s` : s < 5400 ? `${s/60|0}m` : s < 172800 ? `${s/3600|0}h` : `${s/86400|0}d`;
+}
+async function loadFleet() {
+  try {
+    const f = await api(`/api/fleet?select=${encodeURIComponent($("sel").value || "all")}`);
+    $("st").textContent = `${f.count} device(s)`;
+    $("fleet").tBodies[0].innerHTML = f.devices.map(d => `<tr class="row${d.id===current?' sel':''}" onclick="openDev('${d.id}')">
+      <td>${esc(d.name)}${d.revoked ? ' <span class="warn">revoked</span>' : ''}</td><td>${esc(d.product_type || "-")}</td>
+      <td>${esc(d.os_version || "-")}</td><td>${d.battery_level ?? "-"}${d.battery_health ? ` / ${d.battery_health}%` : ""}</td>
+      <td>${ago(d.last_seen)}</td></tr>`).join("") || `<tr><td colspan=5 class="muted">no devices yet: pair one</td></tr>`;
+  } catch (e) { $("st").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
+}
+async function openDev(id) {
+  current = id; loadFleet();
+  try {
+    const {device: d, history: h} = await api(`/api/device/${id}`);
+    const rows = [["name", d.name], ["model", d.product_type], ["chip", d.chip], ["iOS", `${d.os_version || "-"} (${d.os_build || "-"})`],
+      ["scheme", d.package_scheme], ["jailbreak", d.jailbreak], ["battery", `${d.battery_level ?? "-"}% · health ${d.battery_health ?? "-"}% · ${d.battery_cycles ?? "-"} cycles`],
+      ["last seen", `${ago(d.last_seen)} via ${d.last_transport || "-"}`], ["packages", (d.packages || []).length],
+      ["theme", d.extra?.theme ? JSON.stringify(d.extra.theme) : "-"], ["ssh", d.extra?.ssh_hostkey ? "host key pinned" : "not yet used"]];
+    $("dev").innerHTML = `<table class="kv">${rows.map(([k, v]) => `<tr><td>${k}</td><td>${esc(v ?? "-")}</td></tr>`).join("")}</table>`;
+    $("ptarget").value = d.name; $("pver").value = d.os_version || "";
+    const pts = (h.points || []).filter(p => p.battery_health != null || p.battery_level != null).reverse();
+    const vals = pts.map(p => p.battery_health ?? p.battery_level);
+    if (vals.length > 1) {
+      const lo = Math.min(...vals) - 2, hi = Math.max(...vals) + 2;
+      const path = vals.map((v, i) => `${i ? "L" : "M"}${(i / (vals.length - 1) * 300).toFixed(1)},${(54 - (v - lo) / (hi - lo) * 50 - 2).toFixed(1)}`).join(" ");
+      $("spark").innerHTML = `<path d="${path}" fill="none" stroke="#33FF66" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+    } else $("spark").innerHTML = `<text x="6" y="30" fill="#125C28" font-size="10">not enough readings yet</text>`;
+  } catch (e) { $("dev").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
+}
+async function pairDev() {
+  try {
+    const p = await api("/api/pair", {method: "POST", body: JSON.stringify({name: $("pname").value || null})});
+    $("pairout").innerHTML = `<div class="code">${esc(p.code)}</div><div class="muted">single use, until ${esc(p.expires_at.slice(11, 16))} UTC · ${esc(p.on_device)}</div>`;
+  } catch (e) { $("pairout").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
+}
+async function loadUsb() {
+  $("usb").textContent = "scanning...";
+  try {
+    const u = await api("/api/usb");
+    if (!u.available) { $("usb").innerHTML = `<span class="warn">${esc(u.error)}</span>`; return; }
+    $("usb").innerHTML = u.devices.length ? u.devices.map(d => `<div class="row2"><span>${esc(d.udid)} (${esc(d.connection)})</span>
+      <button onclick="diag('${esc(d.udid)}', this)">full diagnostics</button></div>`).join("") : "nothing plugged in";
+  } catch (e) { $("usb").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
+}
+async function diag(udid, btn) {
+  btn.disabled = true; btn.textContent = "reading...";
+  try {
+    const r = await api(`/api/usb/${encodeURIComponent(udid)}/diag`, {method: "POST"});
+    const i = r.identity, b = r.battery;
+    $("usb").innerHTML += `<pre>${esc(i.DeviceName)} · ${esc(i.ProductType)} · iOS ${esc(i.ProductVersion)} (${esc(i.BuildVersion)})
+battery ${b.level ?? "-"}% · health ${b.health_percent ?? "-"}% · ${b.cycle_count ?? "-"} cycles · ${b.temperature ?? "-"}°C
+plan: ${esc(JSON.stringify(r.jb_plan?.plan || r.knowledge || "-"))}
+fleet: ${esc(r.fleet?.enrolled ? "recorded on " + r.fleet.name : (r.fleet?.note || r.fleet))}
+crash reports: ${(r.crash_reports || []).length}</pre>`;
+    loadFleet();
+  } catch (e) { $("usb").innerHTML += `<div class="warn">${esc(e.message)}</div>`; }
+  btn.disabled = false; btn.textContent = "full diagnostics";
+}
+async function planIt() {
+  $("plan").textContent = "planning...";
+  try {
+    const p = await api(`/api/plan?target=${encodeURIComponent($("ptarget").value)}&version=${encodeURIComponent($("pver").value)}&host=${encodeURIComponent($("phost").value)}`);
+    const steps = (p.steps || []).map(s => `  ${s.phase}: ${s.tool || s.route || ""} ${s.recipe ? "(" + s.recipe + ")" : ""}`).join("\n");
+    $("plan").textContent = `${JSON.stringify(p.plan || p.result)}\n${steps}`;
+  } catch (e) { $("plan").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
+}
+async function loadThemes() {
+  try {
+    const t = await api("/api/themes");
+    $("themes").textContent = [...(t.sources.themes || []).map(s => `source ${s.name} ${s.version}  ${s.source}`),
+      ...t.assignments.slice(0, 8).map(a => `push   ${a.name} ${a.version} -> ${a.selector}${a.active ? "" : " (withdrawn)"}`)].join("\n") || "no themes yet";
+    if (!$("tsrc").value && t.sources.themes?.length) $("tsrc").value = t.sources.themes[0].source;
+  } catch (e) { $("themes").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
+}
+async function pushTheme() {
+  try {
+    const r = await api("/api/themes/push", {method: "POST", body: JSON.stringify({source: $("tsrc").value, select: $("tsel").value || "all", respring: $("tresp").checked})});
+    $("themes").textContent = `pushed ${r.name} ${r.version} to ${r.targets.length} device(s); they apply it at their next check-in`;
+    setTimeout(loadThemes, 1500);
+  } catch (e) { $("themes").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
+}
+async function ask() {
+  const q = $("q").value.trim(); if (!q) return;
+  $("q").value = ""; $("send").disabled = true;
+  const log = $("log");
+  log.insertAdjacentHTML("beforeend", `<div class="you">${esc(q)}</div>`);
+  try {
+    const r = await fetch("/api/claude", {method: "POST", headers: {"X-ARK-Session": TOKEN, "Content-Type": "application/json"},
+      body: JSON.stringify({prompt: q, session_id: sessionId})});
+    if (!r.ok) throw new Error((await r.json()).detail);
+    const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const {done, value} = await reader.read(); if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const line = buf.slice(0, i); buf = buf.slice(i + 2);
+        if (!line.startsWith("data: ")) continue;
+        let ev; try { ev = JSON.parse(line.slice(6)); } catch { log.insertAdjacentHTML("beforeend", `<div class="tool">${esc(line.slice(6))}</div>`); continue; }
+        if (ev.session_id) { sessionId = ev.session_id; $("sess").textContent = `conversation ${sessionId.slice(0, 8)}`; }
+        if (ev.type === "assistant") for (const c of ev.message?.content || []) {
+          if (c.type === "text") log.insertAdjacentHTML("beforeend", `<div class="txt">${esc(c.text)}</div>`);
+          if (c.type === "tool_use") log.insertAdjacentHTML("beforeend", `<div class="tool">&gt; ${esc(c.name)} ${esc(JSON.stringify(c.input).slice(0, 160))}</div>`);
+        }
+        if (ev.type === "result" && ev.is_error) log.insertAdjacentHTML("beforeend", `<div class="warn">${esc(ev.result)}</div>`);
+        if (ev.type === "ark_done" && ev.exit_status) log.insertAdjacentHTML("beforeend", `<div class="warn">claude exited ${ev.exit_status}</div>`);
+        log.scrollTop = log.scrollHeight;
+      }
+    }
+  } catch (e) { log.insertAdjacentHTML("beforeend", `<div class="warn">${esc(e.message)}</div>`); }
+  $("send").disabled = false; loadFleet();
+}
+$("q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) ask(); });
+if (!TOKEN) $("st").innerHTML = '<span class="warn">open the link printed by `jailbird desktop`</span>';
+else { loadFleet(); loadThemes(); setInterval(loadFleet, 30000); }
+</script>
+</body>
+</html>

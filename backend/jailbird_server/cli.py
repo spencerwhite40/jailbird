@@ -13,6 +13,7 @@
   repo add FILE.deb [--publish]    stage (and publish) a prebuilt .deb
   repo publish [FILE ...]  publish staged packages and regenerate Packages/Release
   repo remove PACKAGE [--version V] [--arch A]   move published .debs to trash/ and regenerate
+  desktop [--port P] [--no-browser]   ARK Command Center on this machine (local web app, opens your browser)
   cert regen               re-issue the server certificate (e.g. after the machine's IP changes)
   where                    print the data folder
 """
@@ -80,6 +81,9 @@ def main(argv: list[str] | None = None) -> int:
     rr.add_argument("package")
     rr.add_argument("--version")
     rr.add_argument("--arch")
+    dk = sub.add_parser("desktop")
+    dk.add_argument("--port", type=int, default=8765)
+    dk.add_argument("--no-browser", action="store_true")
     cr = sub.add_parser("cert").add_subparsers(dest="ccmd", required=True)
     cr.add_parser("regen")
     sub.add_parser("where")
@@ -159,6 +163,9 @@ def main(argv: list[str] | None = None) -> int:
                     if matches(d, terms):
                         print(f"{d.id}  {d.name:24} {d.product_type or '-':12} iOS {d.os_version or '-':8} "
                               f"last_seen={d.last_seen} revoked={d.revoked}")
+    elif a.cmd == "desktop":
+        from .desktop.server import run as run_desktop
+        run_desktop(a.port, not a.no_browser)
     elif a.cmd == "repo":
         from pathlib import Path
         from .repo.service import BuildError, RepoService

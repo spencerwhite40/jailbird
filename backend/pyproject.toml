@@ -28,10 +28,11 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["jailbird_server", "jailbird_server.repo"]
+packages = ["jailbird_server", "jailbird_server.repo", "jailbird_server.desktop"]
 
 [tool.setuptools.package-data]
 "jailbird_server.repo" = ["assets/*.png"]
+"jailbird_server.desktop" = ["index.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
