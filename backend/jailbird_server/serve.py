@@ -12,7 +12,10 @@ from .tls import ensure_certs
 
 async def serve(settings: Settings, http_legacy: bool = True) -> None:
     _, crt, key = ensure_certs(settings)
-    servers = [uvicorn.Server(uvicorn.Config(create_app(settings, "https"), host=settings.bind_host,
+    main = create_app(settings, "https")
+    from .scheduler import start
+    start(settings, main.state.firmware)          # recurring jobs (blobs, signing watch, alerts)
+    servers = [uvicorn.Server(uvicorn.Config(main, host=settings.bind_host,
                                              port=settings.https_port, ssl_certfile=crt, ssl_keyfile=key,
                                              log_level="info", proxy_headers=False))]
     if http_legacy:

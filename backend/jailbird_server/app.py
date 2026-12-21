@@ -83,6 +83,12 @@ class BlobsIn(BaseModel):
     dry_run: bool = False
 
 
+class ScheduleIn(BaseModel):
+    kind: str = Field(pattern="^(blobs|signing|alerts)$")
+    every_minutes: int = Field(default=1440, ge=15, le=60 * 24 * 30)
+    select: str = Field(default="all", min_length=1, max_length=500)
+
+
 class StopIn(BaseModel):
     reason: str = Field(default="", max_length=500)
 
@@ -780,6 +786,49 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
                 audit(s, actor, "fw.blobs_save", d.id, versions=versions, new_files=out["new_files"])
                 s.commit()
         return out
+
+    @app.get("/v1/admin/schedules")
+    def schedules_list(actor: str = Depends(admin)):
+        from .models import Schedule
+        with session(settings) as s:
+            return [x.model_dump(mode="json") for x in s.exec(select(Schedule).order_by(Schedule.created_at))]
+
+    @app.post("/v1/admin/schedules")
+    def schedules_add(body: ScheduleIn, actor: str = Depends(admin)):
+        from .models import Schedule
+        try:
+            selectors.parse(body.select)
+        except selectors.SelectorError as e:
+            raise HTTPException(400, str(e))
+        with session(settings) as s:
+            sch = Schedule(kind=body.kind, every_minutes=body.every_minutes, select=body.select)
+            s.add(sch)
+            audit(s, actor, "schedule.add", sch.id, **body.model_dump())
+            s.commit()
+            s.refresh(sch)
+            return sch.model_dump(mode="json")
+
+    @app.post("/v1/admin/schedules/{sid}/remove")
+    def schedules_remove(sid: str, actor: str = Depends(admin)):
+        from .models import Schedule
+        with session(settings) as s:
+            sch = s.get(Schedule, sid)
+            if not sch:
+                raise HTTPException(404, "no such schedule")
+            sch.enabled = False
+            s.add(sch)
+            audit(s, actor, "schedule.remove", sid, kind=sch.kind)
+            s.commit()
+            return {"id": sid, "enabled": False}
+
+    @app.post("/v1/admin/schedules/{sid}/run")
+    def schedules_run(sid: str, actor: str = Depends(admin)):
+        from .models import Schedule
+        from . import scheduler
+        with session(settings) as s:
+            if not s.get(Schedule, sid):
+                raise HTTPException(404, "no such schedule")
+        return scheduler.run_now(settings, app.state.firmware, sid).model_dump(mode="json")
 
     @app.get("/v1/admin/control")
     def control_status(actor: str = Depends(admin)):

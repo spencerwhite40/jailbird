@@ -242,6 +242,33 @@ def fw_blobs_list(device: str) -> dict[str, Any]:
     return backend.get(f"/v1/admin/devices/{device}/blobs")
 
 
+@mcp.tool(annotations=CHANGE)
+def schedule_add(kind: str, every_minutes: int = 1440, select: str = "all") -> dict[str, Any]:
+    """Add a recurring backend job. kind: blobs (save SHSH blobs for every signed version not yet saved, for
+    matching devices with an ECID on record), signing (signing snapshot; changes are recorded in the audit log as
+    schedule.signing_changed), alerts (critical fleet alerts recorded as schedule.alert). Runs inside
+    `jailbird serve`, at most every 15 minutes, paused while the kill switch is on."""
+    return backend.post("/v1/admin/schedules", json={"kind": kind, "every_minutes": every_minutes, "select": select})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def schedule_list() -> list[dict[str, Any]]:
+    """Recurring jobs: kind, interval, selector, enabled, last run, next run and the last result."""
+    return backend.get("/v1/admin/schedules")
+
+
+@mcp.tool(annotations=CHANGE)
+def schedule_remove(schedule_id: str) -> dict[str, Any]:
+    """Disable a recurring job (kept, with its history)."""
+    return backend.post(f"/v1/admin/schedules/{schedule_id}/remove")
+
+
+@mcp.tool(annotations=CHANGE)
+def schedule_run(schedule_id: str) -> dict[str, Any]:
+    """Run a recurring job now and return its result."""
+    return backend.post(f"/v1/admin/schedules/{schedule_id}/run")
+
+
 @mcp.tool(annotations=READ_ONLY)
 def fleet_alerts() -> dict[str, Any]:
     """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery

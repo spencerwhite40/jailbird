@@ -132,3 +132,17 @@ class PlaybookRun(SQLModel, table=True):
     actor: str = "admin"
     notes: str = ""
     step_results: list[Any] = Field(default_factory=list, sa_column=Column(JSON))
+
+
+class Schedule(SQLModel, table=True):
+    """A recurring backend job (spec: schedule.*): blob saving while versions are signed, the signing watch, fleet
+    alerts. Runs inside `jailbird serve`; paused while the kill switch is on."""
+    id: str = Field(default_factory=new_id, primary_key=True)
+    kind: str = Field(index=True)                   # blobs | signing | alerts
+    every_minutes: int = 1440
+    select: str = "all"
+    enabled: bool = True
+    created_at: datetime = Field(default_factory=utcnow)
+    last_run: Optional[datetime] = None
+    next_run: datetime = Field(default_factory=utcnow, index=True)
+    last_result: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))

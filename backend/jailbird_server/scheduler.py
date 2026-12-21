@@ -1,0 +1,129 @@
+"""Recurring jobs inside the backend process. One thread wakes every minute, runs whatever is due, writes the
+result onto the schedule and into the audit log. Everything a job does goes through the same modules the API
+uses, so a scheduled run and a manual one behave the same.
+
+Kinds
+- blobs    save SHSH blobs for every currently signed version not yet saved, for each matching device whose
+           ECID is on record (the reason to schedule it: signing windows close without notice)
+- signing  fleet signing snapshot; when what Apple signs for a model changes, it is recorded as a
+           `schedule.signing_changed` audit event with what opened and what closed
+- alerts   fleet alerts; critical ones are recorded as a `schedule.alert` audit event
+"""
+from __future__ import annotations
+
+import threading
+from datetime import timedelta
+from typing import Any
+
+from sqlmodel import select
+
+from . import alerts, blobs, control, selectors
+from .config import Settings
+from .db import session
+from .models import AuditEvent, Device, Schedule, utcnow
+
+KINDS = ("blobs", "signing", "alerts")
+
+
+def _devices(s, sel: str) -> list[Device]:
+    terms = selectors.parse(sel)
+    return [d for d in s.exec(select(Device).where(Device.revoked == False)) if selectors.matches(d, terms)]  # noqa: E712
+
+
+def run_job(settings: Settings, firmware, sch: Schedule) -> dict[str, Any]:
+    with session(settings) as s:
+        devs = _devices(s, sch.select)
+        for d in devs:
+            s.expunge(d)
+    if sch.kind == "alerts":
+        with session(settings) as s:
+            out = alerts.evaluate(s, settings.alerts)
+            for a in out["alerts"]:
+                if a["severity"] == "critical":
+                    s.add(AuditEvent(actor="scheduler", action="schedule.alert", target=a["device_id"], detail=a))
+            s.commit()
+        return {"counts": out["counts"]}
+    if sch.kind == "signing":
+        snap = firmware.fleet_signing(devs)
+        now = {r["identifier"]: sorted(r["signed_now"]) for r in snap["devices"] if r.get("identifier")}
+        before = (sch.last_result or {}).get("signed", {})
+        changes = []
+        for ident, signed in now.items():
+            if ident in before and before[ident] != signed:
+                changes.append({"identifier": ident, "opened": sorted(set(signed) - set(before[ident])),
+                                "closed": sorted(set(before[ident]) - set(signed))})
+        if changes:
+            with session(settings) as s:
+                for c in changes:
+                    s.add(AuditEvent(actor="scheduler", action="schedule.signing_changed", target=c["identifier"], detail=c))
+                s.commit()
+        return {"signed": now, "changes": changes, "errors": snap["errors"]}
+    if sch.kind == "blobs":
+        saved, skipped = [], []
+        for d in devs:
+            try:
+                have = {b.get("version") for b in blobs.listing(settings, d)["blobs"]}
+                info = firmware.device(d.product_type)
+                want = sorted({f["version"] for f in info["firmwares"] if f["signed"]} - have)
+                if not want:
+                    continue
+                out = blobs.save(settings, d, want)
+                saved.append({"device": d.name, "versions": want, "new_files": out["new_files"]})
+            except Exception as e:  # noqa: BLE001 - one device's problem shouldn't stop the rest
+                skipped.append({"device": d.name, "reason": str(e)[:300]})
+        if saved:
+            with session(settings) as s:
+                s.add(AuditEvent(actor="scheduler", action="fw.blobs_save", detail={"saved": saved}))
+                s.commit()
+        return {"saved": saved, "skipped": skipped}
+    raise ValueError(f"unknown kind {sch.kind}")
+
+
+def tick(settings: Settings, firmware, now=None) -> list[str]:
+    """Run every due, enabled schedule once. Returns the ids that ran."""
+    if control.stopped(settings):
+        return []
+    now = now or utcnow()
+    with session(settings) as s:
+        due = [x.id for x in s.exec(select(Schedule).where(Schedule.enabled == True, Schedule.next_run <= now))]  # noqa: E712
+    ran = []
+    for sid in due:
+        run_now(settings, firmware, sid, now)
+        ran.append(sid)
+    return ran
+
+
+def run_now(settings: Settings, firmware, sid: str, now=None) -> Schedule:
+    now = now or utcnow()
+    with session(settings) as s:
+        sch = s.get(Schedule, sid)
+        s.expunge(sch)
+    try:
+        result = {"ok": True, **run_job(settings, firmware, sch)}
+    except Exception as e:  # noqa: BLE001 - stored on the schedule
+        result = {"ok": False, "error": str(e)[:500]}
+    if sch.kind == "signing" and not result.get("ok"):
+        result["signed"] = (sch.last_result or {}).get("signed", {})   # keep the baseline across a failed run
+    with session(settings) as s:
+        sch = s.get(Schedule, sid)
+        sch.last_run, sch.next_run, sch.last_result = now, now + timedelta(minutes=sch.every_minutes), result
+        s.add(sch)
+        s.add(AuditEvent(actor="scheduler", action=f"schedule.run.{sch.kind}", target=sch.id,
+                         detail={k: v for k, v in result.items() if k != "signed"}))
+        s.commit()
+        s.refresh(sch)
+        s.expunge(sch)
+        return sch
+
+
+def start(settings: Settings, firmware, interval: float = 60) -> threading.Event:
+    stop = threading.Event()
+
+    def loop():
+        while not stop.wait(interval):
+            try:
+                tick(settings, firmware)
+            except Exception:  # noqa: BLE001 - the loop must survive anything
+                pass
+    threading.Thread(target=loop, name="ark-scheduler", daemon=True).start()
+    return stop

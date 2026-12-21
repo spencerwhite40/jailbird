@@ -189,7 +189,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `audit.query` / `audit.replay` | **Query built** (`audit_query`: action prefix, device, actor, days). | read / per action |
 | `control.stop_all` / `control.autonomy` | **Kill switch built** (`control_stop_all`, `control_status`; every admin change refused with 423, reads and check-ins keep working; only the owner resumes, via CLI or Command Center). | change |
 | `notify.send` | Push a message to Spencer (phone) — action done, decision needed, physical step needed | change |
-| `schedule.add` / `schedule.list` / `schedule.remove` | Recurring jobs: blob saving, signing watch, cert refresh, health snapshots, re-jailbreak checks | change |
+| `schedule.add` / `schedule.list` / `schedule.remove` | **Built** (`schedule_add`/`_list`/`_remove`/`_run`): blobs while signed, signing watch (changes audited as `schedule.signing_changed`), alerts; runs inside `jailbird serve`, paused by the kill switch. Cert refresh, health snapshots, re-jailbreak come with their tools. | change |
 
 ### `android` (reserved, later)
 `adb.*`, `fastboot.*`, `magisk.*` — same patterns, added when the first Android device joins.
