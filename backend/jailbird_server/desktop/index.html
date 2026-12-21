@@ -143,6 +143,10 @@ async function loadOps() {
       `fleet ${st.fleet.active}/${st.fleet.devices}   disk free ${gb(st.disk.free)}`,
       "storage: " + Object.entries(st.storage_bytes).map(([k, v]) => `${k} ${gb(v)}`).join("  "), "", "schedules:"];
     for (const x of o.schedules.filter(x => x.enabled)) lines.push(`  ${x.kind} every ${x.every_minutes} min  last ${x.last_run || "never"}  ${x.last_result?.ok === false ? "FAILED" : ""}`);
+    lines.push("", "hosts:");
+    for (const x of o.hosts) lines.push(`  ${x.name} (${x.os}) ${x.user}@${x.address}:${x.port}  ${x.hostkey ? "key pinned" : "not contacted yet"}`);
+    for (const j of o.mirrors) lines.push(`mirror ${j.base} ${j.state}: ${j.stored} stored, ${j.already} held, ${j.failed_count} failed of ${j.packages}`);
+    for (const j of o.fw_jobs) lines.push(`ipsw ${j.identifier} ${j.buildid} ${j.state} ${gb(j.done_bytes)}`);
     lines.push("", "recent actions:");
     for (const e of o.audit) lines.push(`  ${e.at.slice(5, 16)} ${e.action} ${e.target ? e.target.slice(0, 12) : ""} ${e.actor}`);
     $("ops").textContent = lines.join("\n");

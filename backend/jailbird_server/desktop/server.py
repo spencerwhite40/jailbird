@@ -86,7 +86,9 @@ def create_desktop(session_token: str | None = None, claude_bin: str | None = No
     @app.get("/api/ops", dependencies=[Depends(auth)])
     def ops():
         return {"status": call(tools.backend_status), "schedules": call(tools.schedule_list),
-                "audit": call(tools.audit_query, None, None, None, None, 15)}
+                "audit": call(tools.audit_query, None, None, None, None, 15),
+                "hosts": call(tools.host_list)["hosts"], "mirrors": call(tools.repo_mirror_jobs)[:5],
+                "fw_jobs": call(tools.fw_jobs)[:5]}
 
     @app.get("/api/signing", dependencies=[Depends(auth)])
     def signing(select: str = "all"):
