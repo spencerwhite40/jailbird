@@ -52,6 +52,24 @@ class SshIn(BaseModel):
     dry_run: bool = False
 
 
+class SshGroupIn(BaseModel):
+    select: str = Field(min_length=1)
+    command: str = Field(min_length=1, max_length=20000)
+    timeout: float = Field(default=60, gt=0, le=3600)
+    dry_run: bool = False
+
+
+class FileGetIn(BaseModel):
+    path: str = Field(min_length=1, max_length=1024)
+
+
+class FilePutIn(BaseModel):
+    path: str = Field(min_length=1, max_length=1024)
+    content_b64: str
+    mode: Optional[str] = Field(default=None, pattern="^[0-7]{3,4}$")
+    dry_run: bool = False
+
+
 class SshSettingsIn(BaseModel):
     ssh_host: Optional[str] = Field(default=None, max_length=255)
     ssh_port: Optional[int] = Field(default=None, ge=1, le=65535)
@@ -475,9 +493,7 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
             s.commit()
             return {"enrolled": True, "device_id": dev.id, "name": dev.name}
 
-    @app.post("/v1/admin/devices/{device_id}/ssh")
-    def device_ssh(device_id: str, body: SshIn, actor: str = Depends(admin)):
-        from . import remote
+    def ssh_target(device_id: str):
         with session(settings) as s:
             d = _get(s, device_id)
             extra = dict(d.extra or {})
@@ -488,8 +504,52 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
                 host = last.remote_addr if last else None
             if not host:
                 raise HTTPException(409, "no address for this device yet: it hasn't checked in (or set ssh_host)")
-            port, user, pinned = int(extra.get("ssh_port", 22)), extra.get("ssh_user", "root"), extra.get("ssh_hostkey")
-            dev_id = d.id
+            return d.id, host, int(extra.get("ssh_port", 22)), extra.get("ssh_user", "root"), extra.get("ssh_hostkey")
+
+    def pin_if_new(dev_id: str, pinned, fp):
+        if not pinned and fp:
+            with session(settings) as s:
+                d = s.get(Device, dev_id)
+                d.extra = {**(d.extra or {}), "ssh_hostkey": fp}
+                s.add(d)
+                s.commit()
+
+    @app.post("/v1/admin/devices/{device_id}/files/get")
+    def device_file_get(device_id: str, body: FileGetIn, actor: str = Depends(admin)):
+        from . import remote
+        dev_id, host, port, user, pinned = ssh_target(device_id)
+        try:
+            out = remote.get_file(settings, host, port, user, pinned, body.path)
+        except remote.RemoteError as e:
+            raise HTTPException(502, str(e))
+        pin_if_new(dev_id, pinned, out["host_key"])
+        with session(settings) as s:
+            audit(s, actor, "ssh.file_get", dev_id, path=body.path, bytes=len(out["data"]))
+            s.commit()
+        return {"path": body.path, "bytes": len(out["data"]), "content_b64": base64.b64encode(out["data"]).decode()}
+
+    @app.post("/v1/admin/devices/{device_id}/files/put")
+    def device_file_put(device_id: str, body: FilePutIn, actor: str = Depends(admin)):
+        from . import remote
+        dev_id, host, port, user, pinned = ssh_target(device_id)
+        data = base64.b64decode(body.content_b64)
+        if body.dry_run:
+            return {"dry_run": True, "device_id": dev_id, "path": body.path, "bytes": len(data)}
+        try:
+            out = remote.put_file(settings, host, port, user, pinned, body.path, data,
+                                  int(body.mode, 8) if body.mode else None)
+        except remote.RemoteError as e:
+            raise HTTPException(502, str(e))
+        pin_if_new(dev_id, pinned, out["host_key"])
+        with session(settings) as s:
+            audit(s, actor, "ssh.file_put", dev_id, path=body.path, bytes=len(data), backup=out["backup"])
+            s.commit()
+        return {k: v for k, v in out.items() if k != "host_key"}
+
+    @app.post("/v1/admin/devices/{device_id}/ssh")
+    def device_ssh(device_id: str, body: SshIn, actor: str = Depends(admin)):
+        from . import remote
+        dev_id, host, port, user, pinned = ssh_target(device_id)
         target = {"device_id": dev_id, "host": host, "port": port, "user": user}
         if body.dry_run:
             return {"dry_run": True, **target, "command": body.command, "pinned_host_key": pinned}
@@ -508,6 +568,41 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
             audit(s, actor, "ssh.run", dev_id, command=body.command, exit_status=out["exit_status"], **target)
             s.commit()
         return {**target, **out}
+
+    @app.post("/v1/admin/ssh/group")
+    def ssh_group(body: SshGroupIn, actor: str = Depends(admin)):
+        """Same command on every non-revoked device matching a fleet selector, one after another."""
+        from . import remote
+        try:
+            terms = selectors.parse(body.select)
+        except selectors.SelectorError as e:
+            raise HTTPException(400, str(e))
+        with session(settings) as s:
+            ids = [d.id for d in s.exec(select(Device).where(Device.revoked == False))  # noqa: E712
+                   if selectors.matches(d, terms)]
+        results = []
+        for did in ids:
+            try:
+                dev_id, host, port, user, pinned = ssh_target(did)
+            except HTTPException as e:
+                results.append({"device_id": did, "error": e.detail})
+                continue
+            if body.dry_run:
+                results.append({"device_id": dev_id, "host": host, "would_run": body.command})
+                continue
+            try:
+                out = remote.run(settings, host, port, user, body.command, body.timeout, pinned)
+                pin_if_new(dev_id, pinned, out.get("host_key"))
+                results.append({"device_id": dev_id, "host": host, **{k: v for k, v in out.items() if k != "host_key"}})
+            except remote.RemoteError as e:
+                results.append({"device_id": dev_id, "host": host, "error": str(e)})
+        if not body.dry_run:
+            with session(settings) as s:
+                audit(s, actor, "ssh.group", body.select, command=body.command,
+                      results=[{"device_id": r["device_id"], "exit_status": r.get("exit_status"),
+                                "error": r.get("error")} for r in results])
+                s.commit()
+        return {"selector": body.select, "count": len(results), "dry_run": body.dry_run, "results": results}
 
     @app.post("/v1/admin/devices/{device_id}/ssh/settings")
     def device_ssh_settings(device_id: str, body: SshSettingsIn, actor: str = Depends(admin)):

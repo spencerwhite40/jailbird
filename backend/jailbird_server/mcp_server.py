@@ -152,6 +152,47 @@ def ssh_run(target: str, command: str, timeout: float = 60, dry_run: bool = Fals
                                                                 "dry_run": dry_run})
 
 
+@mcp.tool(annotations=DESTRUCTIVE)
+def ssh_run_group(select: str, command: str, timeout: float = 60, dry_run: bool = True) -> dict[str, Any]:
+    """Run one root command on every enrolled device matching a fleet selector ('all', 'os<10', 'chip=A9'), one
+    after another; per-device exit status/output or error. dry_run defaults to TRUE here (lists the targets): pass
+    dry_run=False to actually run it. Audited."""
+    return backend.post("/v1/admin/ssh/group", json={"select": select, "command": command, "timeout": timeout,
+                                                     "dry_run": dry_run})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def ssh_file_get(target: str, path: str, save_to: str | None = None) -> dict[str, Any]:
+    """Read a file from an enrolled device over SFTP (as root). save_to: write it to this path on this machine and
+    return only the size; otherwise text files come back as text (binary as base64). Limit 50 MB."""
+    import base64
+    out = backend.post(f"/v1/admin/devices/{target}/files/get", json={"path": path})
+    data = base64.b64decode(out["content_b64"])
+    if save_to:
+        with open(os.path.expanduser(save_to), "wb") as f:
+            f.write(data)
+        return {"path": path, "bytes": len(data), "saved_to": save_to}
+    try:
+        return {"path": path, "bytes": len(data), "text": data.decode("utf-8")}
+    except UnicodeDecodeError:
+        return {"path": path, "bytes": len(data), "content_b64": out["content_b64"]}
+
+
+@mcp.tool(annotations=CHANGE)
+def ssh_file_put(target: str, path: str, text: str | None = None, from_file: str | None = None,
+                 mode: str | None = None, dry_run: bool = False) -> dict[str, Any]:
+    """Write a file on an enrolled device over SFTP (as root), from text or a local file on this machine. An existing
+    file is first renamed to <path>.ark-bak-<timestamp> (the backup is returned), and the new content is written to a
+    temp name and moved into place. mode: octal like 644 or 755."""
+    import base64
+    if (text is None) == (from_file is None):
+        raise RuntimeError("give exactly one of text or from_file")
+    data = text.encode() if text is not None else open(os.path.expanduser(from_file), "rb").read()
+    return backend.post(f"/v1/admin/devices/{target}/files/put",
+                        json={"path": path, "content_b64": base64.b64encode(data).decode(), "mode": mode,
+                              "dry_run": dry_run})
+
+
 @mcp.tool(annotations=CHANGE)
 def ssh_settings(target: str, host: str | None = None, port: int | None = None, user: str | None = None,
                  forget_hostkey: bool = False) -> dict[str, Any]:

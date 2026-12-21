@@ -61,7 +61,7 @@ class FakeDevice:
             self.server = self.loop.run_until_complete(asyncssh.create_server(
                 asyncssh.SSHServer, "127.0.0.1", self.port, server_host_keys=[self.host_key],
                 authorized_client_keys=asyncssh.import_authorized_keys(self.authorized),
-                process_factory=self._handle))
+                process_factory=self._handle, sftp_factory=True))
             self.ready.set()
             self.loop.run_forever()
         threading.Thread(target=run, daemon=True).start()
@@ -172,3 +172,37 @@ def test_agent_installs_backend_key(settings, token, tmp_path):
     assert keys[0] == "ssh-ed25519 AAAAOWNERKEY owner@laptop"          # the owner's own keys are kept
     assert keys[1] == remote.keypair(settings)[1] and len(keys) == 2   # old ARK key replaced, not stacked
     assert oct(sshd.stat().st_mode)[-3:] == "700" and oct((sshd / "authorized_keys").stat().st_mode)[-3:] == "600"
+
+
+def test_files_and_group(settings, token, tmp_path):
+    import base64
+    c = TestClient(create_app(settings, "https"), client=("127.0.0.1", 1))
+    h = {"Authorization": f"Bearer {token}"}
+    devs = []
+    for name in ("a", "b"):
+        p = pair(c, token, name=name)
+        out = pairing.open_sealed(p["code"], "ab" * 16, enroll(c, p["code"], "ab" * 16, os_version="15.0").json())
+        devs.append(out["DEVICE_ID"])
+    with session(settings) as s:
+        s.add(CheckIn(device_id=devs[0], transport="https", remote_addr="127.0.0.1"))
+        s.commit()
+    port = _free_port()
+    c.post(f"/v1/admin/devices/{devs[0]}/ssh/settings", json={"ssh_port": port}, headers=h)
+    fake = FakeDevice(remote.keypair(settings)[1], port).start()
+    target = tmp_path / "prefs.plist"
+    target.write_text("old")
+    try:
+        put = c.post(f"/v1/admin/devices/{devs[0]}/files/put", headers=h,
+                     json={"path": str(target), "content_b64": base64.b64encode(b"new").decode(), "mode": "644"}).json()
+        assert target.read_text() == "new" and put["backup"] and open(put["backup"]).read() == "old"
+        got = c.post(f"/v1/admin/devices/{devs[0]}/files/get", headers=h, json={"path": str(target)}).json()
+        assert base64.b64decode(got["content_b64"]) == b"new"
+        assert c.post(f"/v1/admin/devices/{devs[0]}/files/get", headers=h,
+                      json={"path": str(tmp_path / "nope")}).status_code == 502
+        dry = c.post("/v1/admin/ssh/group", headers=h, json={"select": "os>=15", "command": "echo hi", "dry_run": True}).json()
+        assert dry["count"] == 2 and not fake.commands
+        res = c.post("/v1/admin/ssh/group", headers=h, json={"select": "os>=15", "command": "echo hi"}).json()
+        by = {r["device_id"]: r for r in res["results"]}
+        assert by[devs[0]]["stdout"] == "hi\n" and "no address" in by[devs[1]]["error"]
+    finally:
+        fake.stop()

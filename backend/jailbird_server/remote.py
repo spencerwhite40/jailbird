@@ -82,5 +82,68 @@ def run(settings: Settings, host: str, port: int, user: str, command: str, timeo
     return asyncio.run(_run(settings, host, port, user, command, timeout, pinned))
 
 
+MAX_FILE = 50_000_000
+
+
+async def _connect(settings: Settings, host: str, port: int, user: str, pinned: str | None, seen: dict):
+    keyfile, _ = keypair(settings)
+
+    class Pin(asyncssh.SSHClient):
+        def validate_host_public_key(self, host_, addr, port_, key):  # noqa: N802
+            seen["fp"] = fingerprint(key)
+            return pinned is None or seen["fp"] == pinned
+
+    try:
+        conn, _ = await asyncio.wait_for(asyncssh.create_connection(
+            Pin, host, port, username=user, client_keys=[keyfile], known_hosts=(), agent_path=None, config=None,
+            preferred_auth="publickey"), timeout=20)
+        return conn
+    except asyncssh.HostKeyNotVerifiable:
+        raise RemoteError(f"host key changed for {host}:{port}; refusing (clear the pin after a re-image)") from None
+    except (OSError, asyncio.TimeoutError, asyncssh.Error) as e:
+        raise RemoteError(f"can't reach {user}@{host}:{port}: {e}") from None
+
+
+async def _get(settings, host, port, user, pinned, path) -> dict:
+    seen: dict = {}
+    async with await _connect(settings, host, port, user, pinned, seen) as conn:
+        async with conn.start_sftp_client() as sftp:
+            try:
+                st = await sftp.stat(path)
+            except asyncssh.SFTPError as e:
+                raise RemoteError(f"{path}: {e.reason}") from None
+            if st.size and st.size > MAX_FILE:
+                raise RemoteError(f"{path} is {st.size} bytes (limit {MAX_FILE})")
+            async with sftp.open(path, "rb") as f:
+                data = await f.read()
+    return {"data": data, "host_key": seen.get("fp")}
+
+
+async def _put(settings, host, port, user, pinned, path, data: bytes, mode: int | None) -> dict:
+    import time
+    seen: dict = {}
+    backup = None
+    async with await _connect(settings, host, port, user, pinned, seen) as conn:
+        async with conn.start_sftp_client() as sftp:
+            if await sftp.exists(path):
+                backup = f"{path}.ark-bak-{time.strftime('%Y%m%d%H%M%S')}"
+                await sftp.rename(path, backup)
+            tmp = path + ".ark-tmp"
+            async with sftp.open(tmp, "wb") as f:
+                await f.write(data)
+            if mode is not None:
+                await sftp.chmod(tmp, mode)
+            await sftp.rename(tmp, path)
+    return {"written": path, "bytes": len(data), "backup": backup, "host_key": seen.get("fp")}
+
+
+def get_file(settings, host, port, user, pinned, path) -> dict:
+    return asyncio.run(_get(settings, host, port, user, pinned, path))
+
+
+def put_file(settings, host, port, user, pinned, path, data, mode=None) -> dict:
+    return asyncio.run(_put(settings, host, port, user, pinned, path, data, mode))
+
+
 def quote(argv: list[str]) -> str:
     return " ".join(shlex.quote(a) for a in argv)

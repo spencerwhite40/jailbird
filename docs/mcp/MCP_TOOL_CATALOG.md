@@ -108,7 +108,8 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | --- | --- | --- |
 | `ssh.exec` | Run a command on a device or host (classified by the server: read/change/destructive). Built for devices: `ssh_run` (backend's own key, installed by the agent at pairing; host key pinned on first use, changes refused; marked destructive until per-command classification lands) | varies |
 | `ssh.shell` | Interactive session (streamed) | varies |
-| `ssh.files` | Push/pull/edit files, with automatic backup before overwrite | change |
+| `ssh.group` | Same command across a fleet selector (built: `ssh_run_group`, dry run by default, per-device results, audited) | destructive |
+| `ssh.files` | Push/pull/edit files, with automatic backup before overwrite (built for devices: `ssh_file_get`, `ssh_file_put` over SFTP; overwrite = rename to `.ark-bak-<ts>` then atomic write) | change |
 | `ssh.processes` | List, kill, restart processes and daemons (launchctl) | change |
 | `ssh.tunnel` | USB tunnel (iproxy) or Wi-Fi discovery to reach a device | read |
 | `ssh.keys` | Install/rotate SSH keys on a target (from the local vault). Built: pairing installs the backend key (tagged `ark-project`, replaced on re-pair); `ssh_settings` sets host/port/user or clears a host-key pin | change |
