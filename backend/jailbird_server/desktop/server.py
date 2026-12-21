@@ -83,6 +83,15 @@ def create_desktop(session_token: str | None = None, claude_bin: str | None = No
             return call(tools.backend.post, "/v1/admin/control/resume")
         raise HTTPException(404)
 
+    @app.get("/api/ops", dependencies=[Depends(auth)])
+    def ops():
+        return {"status": call(tools.backend_status), "schedules": call(tools.schedule_list),
+                "audit": call(tools.audit_query, None, None, None, None, 15)}
+
+    @app.get("/api/signing", dependencies=[Depends(auth)])
+    def signing(select: str = "all"):
+        return call(tools.fw_signing_watch, select)
+
     @app.get("/api/alerts", dependencies=[Depends(auth)])
     def alerts():
         return call(tools.fleet_alerts)

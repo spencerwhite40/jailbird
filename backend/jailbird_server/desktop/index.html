@@ -83,6 +83,9 @@
       <input id="tsel" value="all" style="max-width:110px"><label><input type="checkbox" id="tresp"> respring</label>
       <button onclick="pushTheme()">push</button></div>
     <pre id="themes" class="muted"></pre>
+    <h2>operations</h2>
+    <div class="row2"><button onclick="loadOps()">status / schedules / audit</button><button onclick="loadSigning()">signing watch</button></div>
+    <pre id="ops" class="muted"></pre>
   </section>
   <section>
     <div id="chat">
@@ -131,6 +134,28 @@ async function loadControl() {
 async function toggleStop() {
   try { await api(`/api/control/${stopped ? "resume" : "stop"}`, {method: "POST"}); } catch (e) {}
   loadControl();
+}
+function gb(n) { return (n / 1e9).toFixed(1) + " GB"; }
+async function loadOps() {
+  try {
+    const o = await api("/api/ops"), st = o.status;
+    const lines = [`backend ${st.version}  up ${Math.round(st.uptime_seconds / 60)} min  ${st.control.stopped ? "STOPPED" : "running"}  notify: ${st.notify_channel}`,
+      `fleet ${st.fleet.active}/${st.fleet.devices}   disk free ${gb(st.disk.free)}`,
+      "storage: " + Object.entries(st.storage_bytes).map(([k, v]) => `${k} ${gb(v)}`).join("  "), "", "schedules:"];
+    for (const x of o.schedules.filter(x => x.enabled)) lines.push(`  ${x.kind} every ${x.every_minutes} min  last ${x.last_run || "never"}  ${x.last_result?.ok === false ? "FAILED" : ""}`);
+    lines.push("", "recent actions:");
+    for (const e of o.audit) lines.push(`  ${e.at.slice(5, 16)} ${e.action} ${e.target ? e.target.slice(0, 12) : ""} ${e.actor}`);
+    $("ops").textContent = lines.join("\n");
+  } catch (e) { $("ops").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
+}
+async function loadSigning() {
+  $("ops").textContent = "asking Apple's signing status...";
+  try {
+    const r = await api(`/api/signing?select=${encodeURIComponent($("sel").value || "all")}`);
+    $("ops").textContent = r.devices.map(d => d.identifier
+      ? `${d.name}: iOS ${d.os_version} ${d.current_signed ? "still signed" : "not signed"}; signed now: ${d.signed_now.join(", ") || "none"}`
+      : `${d.name}: ${d.note || d.error}`).join("\n") + (r.errors.length ? "\n" + r.errors.map(e => `${e.name}: ${e.error}`).join("\n") : "") || "no devices";
+  } catch (e) { $("ops").innerHTML = `<span class="warn">${esc(e.message)}</span>`; }
 }
 async function loadAlerts() {
   try {

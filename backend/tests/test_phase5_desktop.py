@@ -72,3 +72,15 @@ def test_claude_pane_streams(desk):
     r2 = c.post("/api/claude", json={"prompt": "again", "session_id": events[0]["session_id"]}, headers=h)
     assert '"resumed": true' in r2.text
     assert c.post("/api/claude", json={"prompt": "x", "session_id": "bad id!"}, headers=h).status_code == 422
+
+
+def test_ops_control_and_alerts(desk):
+    c, h = desk
+    o = c.get("/api/ops", headers=h).json()
+    assert o["status"]["control"]["stopped"] is False and o["schedules"] == []
+    assert c.post("/api/control/stop", headers=h).json()["stopped"]
+    assert c.get("/api/control", headers=h).json()["reason"] == "stopped from the Command Center"
+    assert c.post("/api/control/resume", headers=h).json()["stopped"] is False     # the owner's console can resume
+    assert c.post("/api/control/other", headers=h).status_code == 404
+    assert c.get("/api/alerts", headers=h).json()["count"] == 0
+    assert c.get("/api/signing", headers=h).json() == {"devices": [], "errors": []}
