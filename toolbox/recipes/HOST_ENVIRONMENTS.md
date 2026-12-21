@@ -1,0 +1,743 @@
+# Host environments per recipe
+
+What the *computer* side needs for each recipe: OS and versions, iTunes version, runtimes, 32-bit/compat-mode quirks.
+Extracted from the guide text (heuristic). `Verified` lines were checked by hand.
+Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Legacy iOS Kit wiki @ bc6f6cca78a6d0dda6b256135197d84cd54d519e 2026-12-14.
+
+## 4039  `jb-4039`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Absinthe  `jb-absinthe-installing-absinthe`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-absinthe
+- Variant **default**: macos names: Catalina; macos versions: 10.12; windows versions: 8.1, XP; flags: needs_32bit_or_old_os, wine_unsupported, safari_on_device; steps: 2 computer / 3 at device / 3 either
+
+## Ac1dsn0w  `jb-ac1dsn0w`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Amethyst  `jb-amethyst-installing-amethyst`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-amethyst
+- Variant **default**: flags: sideloader, safari_on_device; steps: 1 computer / 11 at device / 6 either
+
+## Antares  `jb-antares-installing-antares`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-antares
+- Variant **macOS**: host: macos; steps: 0 computer / 0 at device / 3 either
+- Variant **Linux**: host: linux; steps: 3 computer / 0 at device / 2 either
+- Variant **Windows**: host: windows; steps: 2 computer / 1 at device / 8 either
+
+## AppTapp Installer  `jb-apptapp-installer`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Aquila  `jb-aquila-installing-aquila`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-aquila
+- Variant **default**: host: macos/windows; flags: needs_32bit_or_old_os; steps: 0 computer / 0 at device / 2 either
+
+## ayakurume  `jb-ayakurume`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## backr00m  `jb-backr00m-installing-backr00m`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-backr00m
+- Variant **default**: flags: sideloader; steps: 2 computer / 1 at device / 5 either
+
+## bakera1n  `jb-bakera1n`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Blackb0x  `jb-blackb0x-installing-blackb0x`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-blackb0x
+- Variant **A1378, A1469**: macos names: Catalina; macos versions: 10.11; steps: 1 computer / 1 at device / 4 either
+- Variant **A1427**: macos names: Catalina; macos versions: 10.11; steps: 1 computer / 2 at device / 5 either
+  - Requirement: Intel-based Mac running macOS 10.11 or later.
+  - Requirement: The latest version of [Blackb0x](https://github.com/NSSpiral/Blackb0x/releases/tag/0.6.2)
+  - Requirement: A non-Siri enabled Apple TV aluminum remote:
+
+## blackra1n  `jb-blackra1n`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Breezy  `jb-breezy`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Carbon  `jb-carbon-using-carbon`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/using-carbon
+- Variant **default**: flags: needs_32bit_or_old_os, safari_on_device; steps: 0 computer / 3 at device / 4 either
+
+## checkra1n  `jb-checkra1n-installing-odysseyra1n`
+- Status: guide_has_no_numbered_steps
+- Source: https://ios.cfw.guide/installing-odysseyra1n
+
+## checkra1n  `jb-checkra1n-installing-odysseyra1n-a8x-a9x`
+- Status: guide_has_no_numbered_steps
+- Source: https://ios.cfw.guide/installing-odysseyra1n-a8x-a9x
+
+## Chimera  `jb-chimera-installing-chimera`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-chimera
+- Variant **default**: flags: needs_32bit_or_old_os, sideloader, safari_on_device; steps: 1 computer / 20 at device / 9 either
+
+## ChimeraTV  `jb-chimeratv-installing-chimeratv`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-chimeratv
+- Variant **default**: flags: sideloader; steps: 2 computer / 2 at device / 6 either
+
+## cinject  `jb-cinject`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Coalfire  `jb-coalfire`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## daibutsu  `jb-daibutsu-installing-daibutsu`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-daibutsu
+- Variant **default**: flags: sideloader, safari_on_device; steps: 2 computer / 7 at device / 4 either
+
+## Def1nit3lyN0tAJa1lbr3akTool  `jb-def1nit3lyn0taja1lbr3aktool-installing-notajb`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-notajb
+- Variant **default**: flags: sideloader, trollstore; steps: 1 computer / 10 at device / 9 either
+  - Requirement: The latest version of [PlumeImpactor](https://github.com/khcrysalis/PlumeImpactor/releases/latest)
+  - Requirement: The latest version of [iTunes](https://www.apple.com/itunes/download/win64) if on Windows.
+  - Requirement: The latest version of [TrollInstallerX](https://github.com/alfiecg24/TrollInstallerX/releases/latest/download/TrollInstallerX.ipa)
+
+## Dopamine  `jb-dopamine-installing-dopamine`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-dopamine
+- Variant **iOS/iPadOS 16.7 to 16.7.16 / 17.0.1 to 18.7.1 / 26.0 to 26.0.1**: flags: sideloader, trollstore; steps: 1 computer / 16 at device / 7 either
+- Variant **iOS/iPadOS 15.0 to 16.6.1 / 16.7 RC (20H18) / 17.0**: flags: sideloader, trollstore; steps: 1 computer / 30 at device / 13 either
+
+## Dopamine  `jb-dopamine-installing-dopamine-trollstore`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-dopamine-trollstore
+- Variant **TrollRestore (15.8.7 to 15.8.8 / 16.7 RC (20H18) / 17.0 / A8(X) 15.7.2 to 15.8.6, macOS/Windows)**: host: macos/windows; macos names: Sonoma; flags: needs_32bit_or_old_os, python3, trollstore; steps: 0 computer / 4 at device / 7 either
+- Variant **TrollRestore (15.8.7 to 15.8.8 / 16.7 RC (20H18) / 17.0 / A8(X) 15.7.2 to 15.8.6, Linux)**: host: linux; flags: python3, trollstore; steps: 4 computer / 4 at device / 4 either
+- Variant **TrollInstallerX (16.0 to 16.6.1 / A9(X) and later 15.7 to 15.8.6 / A9(X) to A11 15.5 to 15.6.1)**: flags: sideloader, trollstore; steps: 1 computer / 7 at device / 6 either
+- Variant **TrollHelperOTA (15.0 to 15.4.1 / A12 and later 15.5 to 15.6.1)**: flags: trollstore, safari_on_device; steps: 0 computer / 6 at device / 1 either
+- Variant **TrollInstallerMDC (A8(X) 15.5 to 15.7.1)**: flags: sideloader, trollstore; steps: 1 computer / 8 at device / 7 either
+  - Requirement: The latest version of [python3](https://www.python.org/downloads)
+  - Requirement: The latest version of [iTunes](https://www.apple.com/itunes/download/win64) if on Windows.
+  - Requirement: The latest version of [TrollRestore](https://github.com/JJTech0130/TrollRestore/releases) for your platform.
+  - Requirement: For Windows, this will be `TrollRestore.exe`
+  - Requirement: For Apple Silicon Macs, this will be `TrollRestore_macOS_arm64.zip`
+  - Requirement: For Intel-based Macs, this will be `TrollRestore_macOS_amd64.zip`
+
+## doubleh3lix  `jb-doubleh3lix-using-doubleh3lix-ipa`
+- Status: needs_authoring (Guide /using-doubleh3lix-ipa not found in ios.cfw.guide en_US)
+
+## doubleh3lix  `jb-doubleh3lix-using-tns`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/using-tns
+- Variant **default**: flags: safari_on_device; steps: 0 computer / 5 at device / 3 either
+  - Requirement: Note that the TotallyNotSpyware jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
+
+## Electra  `jb-electra-installing-electra`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-electra
+- Variant **default**: flags: sideloader; steps: 1 computer / 16 at device / 4 either
+
+## ElectraTV  `jb-electratv-installing-electratv`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-electratv
+- Variant **default**: flags: sideloader; steps: 2 computer / 1 at device / 5 either
+
+## EtasonATV  `jb-etasonatv`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## etasonJB  `jb-etasonjb-installing-etasonjb`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-etasonjb
+- Variant **default**: flags: needs_32bit_or_old_os, sideloader, safari_on_device; steps: 2 computer / 7 at device / 4 either
+
+## evasi0n  `jb-evasi0n-installing-evasi0n6`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-evasi0n6
+- Variant **default**: host: macos/windows/linux; macos versions: 10.5; windows versions: XP; flags: needs_32bit_or_old_os, safari_on_device; steps: 1 computer / 4 at device / 5 either
+
+## evasi0n7  `jb-evasi0n7-installing-evasi0n7`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-evasi0n7
+- Variant **default**: host: windows; windows versions: 7; flags: needs_32bit_or_old_os, safari_on_device; steps: 2 computer / 4 at device / 3 either
+
+## EverPwnage  `jb-everpwnage-installing-everpwnage`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-everpwnage
+- Variant **default**: flags: needs_32bit_or_old_os, sideloader; steps: 2 computer / 4 at device / 3 either
+
+## extra_recipe  `jb-extra-recipe`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Fugu  `jb-fugu`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Fugu14  `jb-fugu14`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Fugu15  `jb-fugu15`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## g0blin  `jb-g0blin`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## g1lbertJB  `jb-g1lbertjb-installing-g1lbertjb`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-g1lbertJB
+- Variant **default**: host: macos/windows; macos versions: 10.11; windows versions: 10; flags: needs_32bit_or_old_os, safari_on_device; steps: 1 computer / 4 at device / 3 either
+
+## Geeksn0w  `jb-geeksn0w`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## greeng0blin  `jb-greeng0blin`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## greengr4ss  `jb-greengr4ss`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## greenpois0n  `jb-greenpois0n-installing-greenpois0n`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-greenpois0n
+- Variant **macOS**: host: macos; macos names: Catalina; macos versions: 10.11; windows versions: XP; flags: needs_32bit_or_old_os, wine_unsupported; steps: 2 computer / 3 at device / 3 either
+- Variant **Windows**: host: windows; macos names: Catalina; macos versions: 10.11; windows versions: 7, 8, Vista, XP; itunes versions: 10.7; flags: needs_32bit_or_old_os, wine_unsupported, itunes_uninstall_reinstall; steps: 4 computer / 4 at device / 6 either
+  - Requirement: You will need a computer running macOS 10.11 or older or Windows XP - 8.1. Wine will not work.
+
+## h3lix  `jb-h3lix-installing-h3lix`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-h3lix
+- Variant **default**: flags: needs_32bit_or_old_os, sideloader, safari_on_device; steps: 5 computer / 10 at device / 7 either
+  - Requirement: Note that the h3lix jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
+
+## Home Depot  `jb-home-depot-installing-homedepot`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-homedepot
+- Variant **default**: flags: needs_32bit_or_old_os, sideloader, safari_on_device; steps: 6 computer / 10 at device / 8 either
+  - Requirement: Note that the HomeDepot jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
+
+## iBrickr  `jb-ibrickr`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## iDemocracy  `jb-idemocracy`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## iJailbreak  `jb-ijailbreak`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## iLiberty+  `jb-iliberty`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## iNdependence  `jb-independence`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## iPlus  `jb-iplus`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## JailbreakMe 2.0  `jb-jailbreakme-2-0-using-jailbreakme-star`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/using-jailbreakme-star
+- Variant **default**: host: macos; macos names: Catalina; flags: safari_on_device; steps: 0 computer / 8 at device / 9 either
+
+## JailbreakMe 3.0  `jb-jailbreakme-3-0-using-jailbreakme-saffron`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/using-jailbreakme-saffron
+- Variant **default**: macos names: Catalina; flags: safari_on_device; steps: 0 computer / 5 at device / 2 either
+
+## JailbreakMe 4.0  `jb-jailbreakme-4-0-using-jailbreakme-4-0`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/using-jailbreakme-4-0
+- Variant **default**: host: device_only; flags: needs_32bit_or_old_os, safari_on_device; steps: 0 computer / 5 at device / 2 either
+
+## JailbreakMe AppSnapp  `jb-jailbreakme-appsnapp`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## JBMe  `jb-jbme`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## jelbrekTime  `jb-jelbrektime`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## kfund  `jb-kfund`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## kok3shi9  `jb-kok3shi9-installing-kok3shi9`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-kok3shi9
+- Variant **default**: flags: needs_32bit_or_old_os, sideloader, safari_on_device; steps: 1 computer / 11 at device / 9 either
+
+## kok3shiX  `jb-kok3shix-installing-kok3shix`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-kok3shiX
+- Variant **default**: flags: needs_32bit_or_old_os, sideloader; steps: 2 computer / 4 at device / 3 either
+  - Requirement: Note that the kok3shiX jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
+
+## Legacy iOS Kit  `jb-legacy-ios-kit`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## LiberiOS  `jb-liberios`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## LiberTV  `jb-libertv-installing-libertv`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-libertv
+- Variant **default**: flags: sideloader; steps: 2 computer / 1 at device / 5 either
+
+## limera1n  `jb-limera1n-installing-limera1n`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-limera1n
+- Variant **default**: macos names: Mojave; windows versions: 8; flags: needs_32bit_or_old_os, safari_on_device; steps: 1 computer / 4 at device / 7 either
+
+## Lyncis  `jb-lyncis-using-lyncis`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/using-lyncis
+- Variant **default**: flags: needs_32bit_or_old_os, safari_on_device; steps: 0 computer / 2 at device / 1 either
+
+## mach_portal  `jb-mach-portal`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## meowbrek2  `jb-meowbrek2-installing-meowbrek2`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-meowbrek2
+- Variant **TrollHelperOTA (15.0 to 15.4.1)**: flags: trollstore, safari_on_device; steps: 0 computer / 5 at device / 1 either
+- Variant **TrollInstallerMDC (15.5 to 15.7.1)**: flags: sideloader, trollstore; steps: 3 computer / 6 at device / 5 either
+- Variant **TrollMisaka (15.7.2 to 15.8.3)**: flags: sideloader, trollstore, safari_on_device; steps: 2 computer / 12 at device / 9 either
+  - Requirement: The Tips app installed to your device
+  - Requirement: The latest version of [Sideloadly](https://sideloadly.io/)
+  - Requirement: The latest version of [iTunes](https://www.apple.com/itunes/download/win32) if on Windows
+  - Requirement: The latest version of [TrollInstallerMDC](https://dhinakg.github.io/apps.html)
+  - Requirement: The Tips app installed to your device
+  - Requirement: The latest version of [AltServer](http://altstore.io/)
+
+## Meridian  `jb-meridian-using-meridian-ipa`
+- Status: needs_authoring (Guide /using-meridian-ipa not found in ios.cfw.guide en_US)
+
+## Meridian  `jb-meridian-using-tns`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/using-tns
+- Variant **default**: flags: safari_on_device; steps: 0 computer / 5 at device / 3 either
+  - Requirement: Note that the TotallyNotSpyware jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
+
+## mineekJB  `jb-mineekjb`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## nathanlr  `jb-nathanlr-installing-nathanlr`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-nathanlr
+- Variant **TrollInstallerX (16.5.1 to 16.6.1)**: flags: sideloader, trollstore; steps: 1 computer / 7 at device / 6 either
+- Variant **TrollRestore (16.7 RC (20H18)/17.0, macOS/Windows)**: host: macos/windows; macos names: Sonoma; flags: needs_32bit_or_old_os, python3, trollstore; steps: 0 computer / 4 at device / 7 either
+- Variant **TrollRestore (16.7 RC (20H18)/17.0, Linux)**: host: linux; flags: python3, trollstore; steps: 4 computer / 4 at device / 4 either
+  - Requirement: The latest version of [PlumeImpactor](https://github.com/khcrysalis/PlumeImpactor/releases/latest)
+  - Requirement: The latest version of [iTunes](https://www.apple.com/itunes/download/win64) if on Windows.
+  - Requirement: The latest version of [TrollInstallerX](https://github.com/alfiecg24/TrollInstallerX/releases/latest/download/TrollInstallerX.ipa)
+  - Requirement: The latest version of [python3](https://www.python.org/downloads)
+  - Requirement: The latest version of [iTunes](https://www.apple.com/itunes/download/win64) if on Windows.
+  - Requirement: The latest version of [TrollRestore](https://github.com/JJTech0130/TrollRestore/releases) for your platform.
+
+## Odyssey  `jb-odyssey-installing-odyssey`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-odyssey
+- Variant **default**: flags: sideloader; steps: 1 computer / 14 at device / 8 either
+
+## openpwnage  `jb-openpwnage-installing-openpwnage`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-openpwnage
+- Variant **default**: flags: sideloader, safari_on_device; steps: 2 computer / 7 at device / 4 either
+  - Requirement: Note that the openpwnage jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
+
+## opensn0w  `jb-opensn0w`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## orangesn0w  `jb-orangesn0w`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## OverCl0ck  `jb-overcl0ck`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## p0insettia  `jb-p0insettia`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## p0laris  `jb-p0laris-installing-p0laris`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-p0laris
+- Variant **default**: flags: sideloader, safari_on_device; steps: 1 computer / 9 at device / 5 either
+  - Requirement: Note that the p0laris jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
+
+## p0sixspwn  `jb-p0sixspwn-installing-p0sixspwn`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-p0sixspwn
+- Variant **macOS Sierra or older**: host: macos; macos names: Catalina, Sierra; macos versions: 10.12; windows versions: XP; flags: needs_32bit_or_old_os, wine_unsupported; steps: 2 computer / 0 at device / 3 either
+- Variant **macOS High Sierra and newer**: host: macos; macos names: Catalina, High Sierra; macos versions: 10.12; windows versions: XP; flags: needs_32bit_or_old_os, wine_unsupported; steps: 4 computer / 0 at device / 3 either
+- Variant **Windows**: host: macos/windows; macos names: Catalina; macos versions: 10.12; windows versions: 10, 7, 8, Vista, XP; itunes versions: 11.1.5; flags: needs_32bit_or_old_os, compat_mode, wine_unsupported, itunes_uninstall_reinstall; steps: 5 computer / 1 at device / 11 either
+  - Requirement: You will need a computer running macOS 10.12 Sierra or older or Windows XP or newer. Wine will not work.
+- Verified: The macOS app (p0sixspwn-v1.0.8-mac.zip) is a 32-bit Intel (Mach-O i386) binary only. It cannot run on macOS 10.15 Catalina or later, or on any Apple Silicon Mac. (binary inspected with `file` (toolbox/ipod-touch-4-ios6/p0sixspwn-v1.0.8-mac.zip))
+
+## palera1n  `jb-palera1n-installing-palera1n`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-palera1n
+- Variant **macOS**: host: macos; flags: linux_live_usb; steps: 3 computer / 2 at device / 1 either
+- Variant **Linux**: host: linux; flags: virtual_machine, linux_live_usb; steps: 6 computer / 2 at device / 1 either
+
+## palera1n  `jb-palera1n-installing-palera1n-atv`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-palera1n-atv
+- Variant **macOS**: host: macos; steps: 4 computer / 5 at device / 4 either
+- Variant **Linux**: host: linux; flags: virtual_machine; steps: 7 computer / 5 at device / 4 either
+- Variant **palen1x (Windows)**: host: windows; flags: virtual_machine, linux_live_usb; steps: 5 computer / 6 at device / 9 either
+  - Requirement: An Apple TV Siri remote (any generation)
+  - Requirement: If you have an Apple TV HD, you will need only a USB-C cable.
+  - Requirement: If you have an Apple TV 4K, you will need these three cables:
+  - Requirement: A GoldenEye or Foxlink X892 cable
+  - Requirement: An Alex DCSD cable (needed to enter DFU mode; using a Lightning cable with the GoldenEye cable on its own won't work)
+  - Requirement: A standard Lightning cable
+
+## Pangu  `jb-pangu-installing-pangu7`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-pangu7
+- Variant **macOS**: host: macos/windows; macos versions: 10.14, 10.9; windows versions: XP; flags: needs_32bit_or_old_os, safari_on_device; steps: 1 computer / 6 at device / 6 either
+- Variant **Windows**: host: macos/windows; macos versions: 10.14, 10.9; windows versions: XP; flags: needs_32bit_or_old_os, safari_on_device; steps: 0 computer / 12 at device / 10 either
+  - Requirement: You will need a computer running Windows XP and newer or a Mac running Mac OS X 10.9 Mavericks to macOS 10.14 Mojave and the appropriate Pangu.
+
+## Pangu8  `jb-pangu8`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Pangu9  `jb-pangu9-installing-pangu9`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-pangu9
+- Variant **default**: host: macos; macos versions: 10.14; flags: needs_32bit_or_old_os, safari_on_device; steps: 1 computer / 7 at device / 8 either
+  - Requirement: You will need a Mac running macOS 10.14 Mojave or earlier in order to use pangu9.
+
+## Pangu933  `jb-pangu933-installing-pangu933`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-pangu933
+- Variant **default**: flags: sideloader, safari_on_device; steps: 1 computer / 11 at device / 8 either
+  - Requirement: Note that the Pangu933 jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot, which luckily does not require the application to be installed. You will be instructed on how to do this.
+
+## Patchstick  `jb-patchstick-installing-patchstick`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-patchstick
+- Variant **default**: host: macos; macos names: Catalina; macos versions: 10.8; flags: needs_32bit_or_old_os; steps: 4 computer / 1 at device / 8 either
+  - Requirement: A computer with at least one free USB-A port
+  - Requirement: A USB-A flash drive with a capacity between 1GB and 64GB
+  - Requirement: macOS 10.8 to 10.13
+
+## Phœnix  `jb-ph-nix-installing-phoenix`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-phoenix
+- Variant **default**: flags: sideloader, safari_on_device; steps: 1 computer / 9 at device / 5 either
+  - Requirement: Note that the Phœnix jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
+
+## PPJailbreak  `jb-ppjailbreak`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## purplera1n  `jb-purplera1n`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Pusher  `jb-pusher`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## PwnageTool  `jb-pwnagetool-installing-pwnagetool`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-pwnagetool
+- Variant **default**: host: macos; macos names: Mavericks; flags: needs_32bit_or_old_os; steps: 2 computer / 2 at device / 14 either
+
+## QuickFreedom  `jb-quickfreedom`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## QuickPwn  `jb-quickpwn`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## RageBreak  `jb-ragebreak`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## redsn0w  `jb-redsn0w`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## redsn0w Lite  `jb-redsn0w-lite`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## redTool  `jb-redtool`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## rootlessJB4  `jb-rootlessjb4`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Saïgon  `jb-sa-gon`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Seas0nPass  `jb-seas0npass`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## sn0wbreeze  `jb-sn0wbreeze`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Socket  `jb-socket-installing-socket`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-socket
+- Variant **default**: flags: needs_32bit_or_old_os, sideloader, safari_on_device; steps: 1 computer / 9 at device / 5 either
+
+## sockH3lix  `jb-sockh3lix-installing-sockh3lix`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-sockh3lix
+- Variant **default**: flags: sideloader, safari_on_device; steps: 1 computer / 9 at device / 5 either
+  - Requirement: Note that the sockH3lix jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
+
+## Soft Upgrade  `jb-soft-upgrade`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Spirit  `jb-spirit`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## SpiritNET  `jb-spiritnet`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## TaiG  `jb-taig`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Taurine  `jb-taurine-installing-taurine`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-taurine
+- Variant **TrollHelperOTA (A12 and later)**: flags: trollstore, safari_on_device; steps: 0 computer / 6 at device / 1 either
+- Variant **TrollInstallerX (A11 and earlier)**: flags: sideloader, trollstore; steps: 1 computer / 5 at device / 6 either
+  - Requirement: The latest version of [PlumeImpactor](https://github.com/khcrysalis/PlumeImpactor/releases/latest)
+  - Requirement: The latest version of [iTunes](https://www.apple.com/itunes/download/win64) if on Windows.
+  - Requirement: The latest version of [TrollInstallerX](https://github.com/alfiecg24/TrollInstallerX/releases/latest/download/TrollInstallerX.ipa)
+
+## tetherbootX32  `jb-tetherbootx32`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## to.panga  `jb-to-panga`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## TotallyNotSpyware  `jb-totallynotspyware-using-tns`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/using-tns
+- Variant **default**: flags: safari_on_device; steps: 0 computer / 5 at device / 3 either
+  - Requirement: Note that the TotallyNotSpyware jailbreak is not “persistent” (meaning it does not remain installed after a reboot). You will need to re-run the exploit after every reboot. You will be instructed on how to do this.
+
+## touchFree  `jb-touchfree`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## unc0ver  `jb-unc0ver-installing-unc0ver`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-unc0ver
+- Variant **default**: flags: sideloader, trollstore; steps: 2 computer / 7 at device / 6 either
+
+## unc0ver  `jb-unc0ver-installing-unc0ver-fugu14`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-unc0ver-fugu14
+- Variant **default**: flags: needs_32bit_or_old_os, sideloader, trollstore; steps: 5 computer / 11 at device / 7 either
+
+## unc0ver  `jb-unc0ver-installing-unc0ver-trollstore`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-unc0ver-trollstore
+- Variant **TrollHelperOTA (A12 and later)**: flags: needs_32bit_or_old_os, trollstore, safari_on_device; steps: 0 computer / 6 at device / 1 either
+- Variant **TrollInstallerX (A11 and earlier)**: flags: needs_32bit_or_old_os, sideloader, trollstore; steps: 1 computer / 5 at device / 6 either
+  - Requirement: The latest version of [PlumeImpactor](https://github.com/khcrysalis/PlumeImpactor/releases/latest)
+  - Requirement: The latest version of [iTunes](https://www.apple.com/itunes/download/win64) if on Windows.
+  - Requirement: The latest version of [TrollInstallerX](https://github.com/alfiecg24/TrollInstallerX/releases/latest/download/TrollInstallerX.ipa)
+
+## unc0ver  `jb-unc0ver-installing-unc0ver-trollstore`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-unc0ver-trollstore
+- Variant **TrollHelperOTA (A12 and later)**: flags: needs_32bit_or_old_os, trollstore, safari_on_device; steps: 0 computer / 6 at device / 1 either
+- Variant **TrollInstallerX (A11 and earlier)**: flags: needs_32bit_or_old_os, sideloader, trollstore; steps: 1 computer / 5 at device / 6 either
+  - Requirement: The latest version of [PlumeImpactor](https://github.com/khcrysalis/PlumeImpactor/releases/latest)
+  - Requirement: The latest version of [iTunes](https://www.apple.com/itunes/download/win64) if on Windows.
+  - Requirement: The latest version of [TrollInstallerX](https://github.com/alfiecg24/TrollInstallerX/releases/latest/download/TrollInstallerX.ipa)
+
+## unc0ver dark  `jb-unc0ver-dark`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## unc0verTV  `jb-unc0vertv-installing-unc0vertv`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-unc0vertv
+- Variant **default**: flags: sideloader; steps: 2 computer / 2 at device / 6 either
+
+## unofficialsn0w  `jb-unofficialsn0w`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Untetherizer  `jb-untetherizer`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## unthredeh4il  `jb-unthredeh4il`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## unthredera1n  `jb-unthredera1n`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## Whitera1n  `jb-whitera1n`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## WinPwn  `jb-winpwn`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## wiNstaller  `jb-winstaller`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## wtfis  `jb-wtfis-installing-wtfis`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-wtfis
+- Variant **default**: flags: sideloader, safari_on_device; steps: 2 computer / 7 at device / 4 either
+
+## XinaA15  `jb-xinaa15-installing-xinaa15`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/installing-xinaa15
+- Variant **default**: flags: trollstore, safari_on_device; steps: 0 computer / 13 at device / 6 either
+
+## Yalu  `jb-yalu`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## ZiPhone  `jb-ziphone`
+- Status: needs_authoring (No install guide on ios.cfw.guide; steps must be written from the tool's own docs)
+
+## a12a13_tethered  `route-a12a13-tethered-a12-a13-tethered`
+- Status: guide_has_no_numbered_steps
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/A12-A13-Tethered
+  - Requirement: This is a tethered restore/downgrade. You will need a PC/Mac and a usbliter8-compatible board to pwn the device and boot iOS after every reboot or power-off.
+
+## a12a13_tethered  `route-a12a13-tethered-usbliter8`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/usbliter8
+- Variant **default**: steps: 1 computer / 4 at device / 5 either
+
+## blobless_legacy  `route-blobless-legacy-restore-iphone-4-and-older`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Restore-iPhone-4-and-older
+- Variant **default**: flags: needs_32bit_or_old_os; steps: 1 computer / 3 at device / 8 either
+
+## blobs_32bit  `route-blobs-32bit-restore-32-bit-device`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Restore-32-bit-Device
+- Variant **default**: host: macos; flags: needs_32bit_or_old_os; steps: 2 computer / 7 at device / 16 either
+
+## blobs_32bit  `route-blobs-32bit-saving-shsh-blobs`
+- Status: guide_has_no_numbered_steps
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Saving-SHSH-blobs
+
+## dra_v6  `route-dra-v6-dra-v6`
+- Status: guide_has_no_numbered_steps
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/DRA-v6
+  - Requirement: iPad 2 (all models except iPad2,4)
+  - Requirement: iPad 2 cellular support is experimental and may have very low success rates booting
+  - Requirement: iPhone 4S
+  - Requirement: iPod touch 4
+  - Requirement: iOS 6.1.5 for iPod touch 4
+  - Requirement: iOS 9.3.5 for iPad 2 and iPhone 4S
+
+## dra_v6  `route-dra-v6-restore-32-bit-device`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Restore-32-bit-Device
+- Variant **default**: host: macos; flags: needs_32bit_or_old_os; steps: 2 computer / 7 at device / 16 either
+
+## futurerestore  `route-futurerestore-futurerestore`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/futurerestore
+- Variant **default**: flags: trollstore; steps: 4 computer / 4 at device / 21 either
+  - Requirement: Blobs saved for the version you want to restore to
+  - Requirement: These blobs must be for **your** device only; you cannot use other people's blobs
+  - Requirement: A jailbroken device **or** an A10-A11 device on 15.0-15.1.1
+
+## futurerestore  `route-futurerestore-futurerestore`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/futurerestore
+- Variant **default**: flags: needs_32bit_or_old_os; steps: 7 computer / 1 at device / 13 either
+  - Requirement: A7/A8/A9/A10/A11 device (checkm8 arm64 devices)
+  - Requirement: SHSH blobs for target iOS version
+  - Requirement: IPSW file for target iOS version
+  - Requirement: - There is also the option to set the nonce generator of your device manually. You will need to do this if you want to restore with the "Pwned Restore Option" disabled.
+
+## ota_downgrade  `route-ota-downgrade-ota-downgrade`
+- Status: guide_has_no_numbered_steps
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/OTA-Downgrade
+
+## ota_downgrade  `route-ota-downgrade-restore-32-bit-device`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Restore-32-bit-Device
+- Variant **default**: host: macos; flags: needs_32bit_or_old_os; steps: 2 computer / 7 at device / 16 either
+
+## ota_downgrade  `route-ota-downgrade-restore-a7-device-to-ios-10-3-3`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Restore-A7-Device-to-iOS-10.3.3
+- Variant **default**: host: macos; steps: 0 computer / 1 at device / 4 either
+
+## powdersn0w  `route-powdersn0w-powdersn0w`
+- Status: guide_has_no_numbered_steps
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/powdersn0w
+  - Requirement: iOS 5.1 for iPad 1 and iPod touch 3
+  - Requirement: iOS 7.1.1 for iPhone 4
+  - Requirement: iOS 9.3.5 for other supported A5/A6(X) devices
+
+## powdersn0w  `route-powdersn0w-restore-32-bit-device`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Restore-32-bit-Device
+- Variant **default**: host: macos; flags: needs_32bit_or_old_os; steps: 2 computer / 7 at device / 16 either
+
+## powdersn0w  `route-powdersn0w-restore-iphone-4-and-older`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Restore-iPhone-4-and-older
+- Variant **default**: flags: needs_32bit_or_old_os; steps: 1 computer / 3 at device / 8 either
+
+## signed_restore  `route-signed-restore-updating-blobless`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/updating-blobless
+- Variant **default**: flags: needs_32bit_or_old_os; steps: 1 computer / 18 at device / 17 either
+  - Requirement: A device you are able to jailbreak and install packages to
+  - Requirement: Check Get Started if you are unsure
+  - Requirement: A backup of your device through iCloud
+
+## tethered_32bit  `route-tethered-32bit-checkm8-a5`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/checkm8-a5
+- Variant **default**: steps: 1 computer / 4 at device / 4 either
+  - Requirement: 1. You will need a "Micro USB 2 in 1 OTG Y cable", one that has the following ports:
+
+## tethered_32bit  `route-tethered-32bit-restore-downgrade`
+- Status: guide_has_no_numbered_steps
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/Restore-Downgrade
+
+## touch3_ipad1_ios6_7  `route-touch3-ipad1-ios6-7-touch3-ios6`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/touch3-ios6
+- Variant **default**: steps: 2 computer / 1 at device / 5 either
+
+## touch4_ios7  `route-touch4-ios7-touch4-ios7`
+- Status: parsed_from_guide
+- Source: https://github.com/LukeZGD/Legacy-iOS-Kit/wiki/touch4-ios7
+- Variant **default**: steps: 2 computer / 2 at device / 9 either
+
+## turdus_merula_blobs  `route-turdus-merula-blobs-turdusmerula-linux`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/turdusmerula-linux
+- Variant **A9(X) devices**: flags: needs_32bit_or_old_os, virtual_machine; steps: 10 computer / 4 at device / 2 either
+- Variant **A10(X) devices**: flags: needs_32bit_or_old_os, virtual_machine; steps: 9 computer / 2 at device / 2 either
+  - Requirement: shsh2 blobs saved for the version you want to restore to
+  - Requirement: These blobs must be for **your** device only; you cannot use other people's blobs
+  - Requirement: If you are trying to restore to iPadOS 16.0 or later, you also need to have saved cryptex1 information for the version you want to restore to within your shsh2 blobs
+  - Requirement: An A9(X) or A10(X) device
+
+## turdus_merula_blobs  `route-turdus-merula-blobs-turdusmerula-macos`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/turdusmerula-macos
+- Variant **A9(X) devices**: macos versions: 10.12; flags: needs_32bit_or_old_os; steps: 6 computer / 4 at device / 4 either
+- Variant **A10(X) devices**: macos versions: 10.12; flags: needs_32bit_or_old_os; steps: 6 computer / 2 at device / 3 either
+  - Requirement: shsh2 blobs saved for the version you want to restore to
+  - Requirement: These blobs must be for **your** device only; you cannot use other people's blobs
+  - Requirement: If you are trying to restore to iPadOS 16.0 or later, you also need to have saved cryptex1 information for the version you want to restore to within your shsh2 blobs
+  - Requirement: An A9(X) or A10(X) device
+  - Requirement: macOS 10.12 or later
+
+## turdus_merula_tethered  `route-turdus-merula-tethered-turdusmerula-tethered-linux`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/turdusmerula-tethered-linux
+- Variant **A9(X) devices**: host: windows/linux; macos versions: 10.12; flags: needs_32bit_or_old_os, virtual_machine; steps: 8 computer / 7 at device / 2 either
+- Variant **A10(X) devices**: host: windows/linux; macos versions: 10.12; flags: needs_32bit_or_old_os, virtual_machine; steps: 7 computer / 3 at device / 2 either
+  - Requirement: An A9(X) or A10(X) device
+  - Requirement: macOS 10.12 or later
+
+## turdus_merula_tethered  `route-turdus-merula-tethered-turdusmerula-tethered-macos`
+- Status: parsed_from_guide
+- Source: https://ios.cfw.guide/turdusmerula-tethered-macos
+- Variant **A9(X) devices**: macos versions: 10.12; flags: needs_32bit_or_old_os; steps: 4 computer / 7 at device / 4 either
+- Variant **A10(X) devices**: macos versions: 10.12; flags: needs_32bit_or_old_os; steps: 4 computer / 3 at device / 3 either
+  - Requirement: An A9(X) or A10(X) device
+  - Requirement: macOS 10.12 or later
+
