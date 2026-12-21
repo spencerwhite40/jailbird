@@ -42,6 +42,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `fleet.register` / `fleet.update` / `fleet.retire` | Add, edit or retire a record (incl. `platform`: ios/android). Built: `fleet_register` (one-time pairing code → `ark enroll` on the device, JBP1-sealed), `fleet_retire` (revoke) | change |
 | `fleet.select` | Resolve a group selector to targets | read |
 | `fleet.health_history` | Battery/temperature/storage/crash trends over time | read |
+| `fleet.alerts` | **Built** (`fleet_alerts`). Worst-first list: battery hot (warn/critical), worn, held on charge at full for days (always-plugged nodes), low and unplugged, devices gone silent; thresholds are owner settings | read |
 | `fleet.notes` | Per-device pitfalls and history (the playbook's memory), read/append | change |
 
 ### `device` — any iOS device over USB, no jailbreak needed
@@ -210,7 +211,7 @@ tools from the archive (Crackulous, Clutch-style decryptors are archived for his
 | Stuck in recovery / dead device | `device.detect` → `diag.chip` → `fw.list` → `fw.restore` (irreversible gate) |
 | Save blobs before Apple stops signing | `fw.signing_watch` → `fw.blobs_save` → `schedule.add` |
 | Downgrade or upgrade to a jailbreakable version | `fw.list` → `fw.blobs_list` → `jb.plan` → `fw.restore` |
-| Battery / hardware health check | `diag.battery` / `diag.components` / `diag.compare` → `fleet.health_history` |
+| Battery / hardware health check | `fleet.alerts` → `diag.battery` / `diag.components` / `diag.compare` → `fleet.health_history` |
 | Recover photos or data from an old device | `device.backup` → `device.backup_extract` / `device.files` (DCIM) |
 | Build and ship a tweak or app to the fleet | `dev.platform` → `dev.build` → `repo.build` → `repo.publish` → `pkg.install` / `dev.deploy` |
 | Free-cert app about to expire | `schedule` → `dev.cert_refresh` |

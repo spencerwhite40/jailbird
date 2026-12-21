@@ -32,6 +32,8 @@ class Settings:
     theme_dirs: list[str] = field(default_factory=list)
     # Append playbook runs to the repo's toolbox/hosts/test_log.jsonl (the evidence lives with the code).
     log_runs_to_repo: bool = True
+    # Fleet alert thresholds (alerts.DEFAULTS lists the keys); only the keys set here override.
+    alerts: dict = field(default_factory=dict)
 
     @property
     def db_path(self) -> Path:

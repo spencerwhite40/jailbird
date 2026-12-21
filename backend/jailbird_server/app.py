@@ -467,6 +467,13 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
                                 "battery_cycles": r.battery_cycles, "battery_temperature_c": r.battery_temperature_c,
                                 "charging": r.charging, "transport": r.transport} for r in rows]}
 
+    @app.get("/v1/admin/alerts")
+    def fleet_alerts(actor: str = Depends(admin)):
+        """Battery heat/wear, always-on-charge, low battery and silent devices, from what they already report."""
+        from . import alerts
+        with session(settings) as s:
+            return alerts.evaluate(s, settings.alerts)
+
     @app.post("/v1/admin/usb-reading")
     def usb_reading(body: CheckInIn, actor: str = Depends(admin)):
         """A USB read (identity, battery, diagnostics) from the machine the device is plugged into. Stored as a

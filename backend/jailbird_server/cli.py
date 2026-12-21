@@ -99,6 +99,7 @@ def main(argv: list[str] | None = None) -> int:
     dk.add_argument("--no-browser", action="store_true")
     cr = sub.add_parser("cert").add_subparsers(dest="ccmd", required=True)
     cr.add_parser("regen")
+    sub.add_parser("alerts")
     sub.add_parser("where")
     a = p.parse_args(argv)
 
@@ -176,6 +177,14 @@ def main(argv: list[str] | None = None) -> int:
                     if matches(d, terms):
                         print(f"{d.id}  {d.name:24} {d.product_type or '-':12} iOS {d.os_version or '-':8} "
                               f"last_seen={d.last_seen} revoked={d.revoked}")
+    elif a.cmd == "alerts":
+        from . import alerts
+        with session(settings) as s:
+            out = alerts.evaluate(s, settings.alerts)
+        if not out["alerts"]:
+            print("no alerts")
+        for x in out["alerts"]:
+            print(f"{x['severity']:8} {x['name']:24} {x['rule']:16} {x['message']}")
     elif a.cmd == "vault":
         from . import vault
         try:

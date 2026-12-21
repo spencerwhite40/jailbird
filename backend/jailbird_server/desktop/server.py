@@ -70,6 +70,10 @@ def create_desktop(session_token: str | None = None, claude_bin: str | None = No
     def fleet(select: str = "all"):
         return call(tools.fleet_list, select)
 
+    @app.get("/api/alerts", dependencies=[Depends(auth)])
+    def alerts():
+        return call(tools.fleet_alerts)
+
     @app.get("/api/device/{device}", dependencies=[Depends(auth)])
     def device(device: str):
         return {"device": call(tools.fleet_get, device), "history": call(tools.fleet_health_history, device, 90)}

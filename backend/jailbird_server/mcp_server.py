@@ -125,6 +125,15 @@ def fleet_health_history(device: str, days: int = 30) -> dict[str, Any]:
     return backend.get(f"/v1/admin/devices/{device}/history", days=days)
 
 
+@mcp.tool(annotations=READ_ONLY)
+def fleet_alerts() -> dict[str, Any]:
+    """Everything in the fleet that needs attention, worst first: battery too hot (warn/critical), battery
+    worn below the health threshold, held on charge at full for days (always-plugged nodes: swelling risk),
+    low battery not charging, and devices that stopped checking in. Thresholds are owner settings
+    (settings.json `alerts`), returned with the result. Run this first when asked how the fleet is doing."""
+    return backend.get("/v1/admin/alerts")
+
+
 @mcp.tool(annotations=CHANGE)
 def fleet_register(name: str | None = None, ttl_minutes: int = 15) -> dict[str, Any]:
     """Add a device to the fleet: creates a one-time pairing code (single use, expires after ttl_minutes).
