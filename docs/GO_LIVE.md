@@ -44,6 +44,22 @@ then without `--dry-run`. **Check:** `jailbird vault verify` → no corrupt blob
 engine (the ARK app does WinterBoard/Anemone; SnowBoard: Settings > SnowBoard). **Check:** after the next
 check-in, `ark status` on the device shows the theme; respring shows it.
 
+## 6. Recurring jobs and host computers
+
+Once one device is paired, turn on the jobs that protect the fleet (MCP `schedule_add`, or the Command Center's
+Claude pane):
+
+| Job | Interval | Why |
+| --- | --- | --- |
+| `alerts` | 15 min | battery heat, held-at-full nodes, silent devices |
+| `signing` | 60 min | a closing signing window is recorded and notified |
+| `blobs` | 1440 min | SHSH blobs for every signed version, per device with an ECID on record (one `diag_full` over USB) |
+| `routes` | 1440 min | a better jailbreak route after a toolbox update |
+
+Register each computer that runs jailbreak tools with `host_add` (it prints the backend's public key and where
+to put it), then `jb_prepare` can stage verified files on it. Pick a phone notification channel in
+`settings.json` → `notify` (ntfy or a webhook); until then everything lands in the audit log.
+
 ## What's verified where
 
 | Piece | Verified in this repo | Needs a real device |
@@ -53,3 +69,5 @@ check-in, `ark status` on the device shows the theme; respring shows it.
 | ARK app + arkhelper | builds, links, signs (arm64) in CI | UI, setuid, uicache, SnowBoard enable |
 | USB tools | against pymobiledevice3's own types | a plugged-in device |
 | SSH remote | against a real SSH/SFTP server in tests | OpenSSH on the device |
+| Firmware, blobs, scheduler | against a mock of the IPSW API and a stand-in tsschecker | Apple's live API, real tsschecker |
+| Hosts, jb_prepare | SSH/SFTP stand-in, real 29 MB Aquila file hashed end to end | OpenSSH on Windows/macOS |
