@@ -214,7 +214,8 @@ def resolve(host, recipe, device):
             mv = tuple(int(x) for x in str(host.get("os_version", "99")).split(".")[:2])
         except ValueError:
             mv = (99,)
-        if mv < (10, 15):
+        known_ok = any("minimum macOS 10.8" in hf.get("fact", "") for hf in recipe.get("host_facts_verified", [])) and mv >= (10, 8)
+        if mv < (10, 15) and not known_ok:
             setup.append(item("Old macOS: before running, confirm this build supports it: `otool -l <binary> | grep -A3 -E 'LC_BUILD_VERSION|LC_VERSION_MIN_MACOSX'` shows the minimum macOS. If it's newer than this Mac, use an older release of the tool or another host. (Legacy iOS Kit states macOS 10.11+.)",
                               "binary metadata; Legacy iOS Kit README", "unverified"))
 

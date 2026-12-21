@@ -30,6 +30,10 @@ def git_rev(p):
 
 # --- hand-verified host facts (override / add to what parsing finds) ----------------------
 HOST_FACTS = {
+    "palera1n": [
+        {"fact": "macOS build (palera1n-macos-x86_64 v2.4) declares minimum macOS 10.8 (LC_VERSION_MIN_MACOSX): runs on Intel Macs from 10.8, including 10.12.6.",
+         "verified": "binary inspection of toolbox/releases/palera1n/palera1n-macos-x86_64"},
+    ],
     "redsn0w": [
         {"fact": "32-bit Intel binary: will not run on macOS 10.15 Catalina or later. USB issues may occur on macOS 10.11+ and Windows 10+.",
          "verified": "The Apple Wiki, Redsn0w page"},

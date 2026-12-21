@@ -414,6 +414,7 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
 - Source: https://ios.cfw.guide/installing-palera1n
 - Variant **macOS**: host: macos; flags: linux_live_usb; steps: 3 computer / 2 at device / 1 either
 - Variant **Linux**: host: linux; flags: virtual_machine, linux_live_usb; steps: 6 computer / 2 at device / 1 either
+- Verified: macOS build (palera1n-macos-x86_64 v2.4) declares minimum macOS 10.8 (LC_VERSION_MIN_MACOSX): runs on Intel Macs from 10.8, including 10.12.6. (binary inspection of toolbox/releases/palera1n/palera1n-macos-x86_64)
 
 ## palera1n  `jb-palera1n-installing-palera1n-atv`
 - Status: parsed_from_guide
@@ -427,6 +428,7 @@ Sources: ios.cfw.guide @ b04b6ef7861b69994e4c356443bfd09cb9293e41 2026-12-20, Le
   - Requirement: A GoldenEye or Foxlink X892 cable
   - Requirement: An Alex DCSD cable (needed to enter DFU mode; using a Lightning cable with the GoldenEye cable on its own won't work)
   - Requirement: A standard Lightning cable
+- Verified: macOS build (palera1n-macos-x86_64 v2.4) declares minimum macOS 10.8 (LC_VERSION_MIN_MACOSX): runs on Intel Macs from 10.8, including 10.12.6. (binary inspection of toolbox/releases/palera1n/palera1n-macos-x86_64)
 
 ## Pangu  `jb-pangu-installing-pangu7`
 - Status: parsed_from_guide

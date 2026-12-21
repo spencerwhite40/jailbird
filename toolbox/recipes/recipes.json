@@ -13103,6 +13103,12 @@
       "either": 1
      }
     }
+   ],
+   "host_facts_verified": [
+    {
+     "fact": "macOS build (palera1n-macos-x86_64 v2.4) declares minimum macOS 10.8 (LC_VERSION_MIN_MACOSX): runs on Intel Macs from 10.8, including 10.12.6.",
+     "verified": "binary inspection of toolbox/releases/palera1n/palera1n-macos-x86_64"
+    }
    ]
   },
   {
@@ -13839,6 +13845,12 @@
       "device_user": 6,
       "either": 9
      }
+    }
+   ],
+   "host_facts_verified": [
+    {
+     "fact": "macOS build (palera1n-macos-x86_64 v2.4) declares minimum macOS 10.8 (LC_VERSION_MIN_MACOSX): runs on Intel Macs from 10.8, including 10.12.6.",
+     "verified": "binary inspection of toolbox/releases/palera1n/palera1n-macos-x86_64"
     }
    ]
   },

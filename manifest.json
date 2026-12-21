@@ -88,16 +88,16 @@
       "version": "3.0.13",
       "kind": "prebuilt-ipa",
       "platform": "ios",
-      "filename": null,
-      "sha256": "pending — 2 of 10 parts (part001, part010) could not be downloaded from Drive this session",
+      "filename": "toolbox/releases/dopamine/Dopamine.ipa",
+      "sha256": "3664edd737cc672af5d9036d2d1513fb1d50784f0c0cfd49cc6e651b8c665e14",
       "size_bytes": 55422988,
       "source_url": "GitHub opa334/Dopamine, procured via Drive cataloging effort",
-      "archived_date": null,
+      "archived_date": "2026-12-20",
       "untethered": false,
       "environment_setup": "Sideload via Sideloadly/AltStore/TrollStore. This is the direct-install path for Spencer's 11 Pro on iOS 18.2 — no downgrade needed.",
       "automatable": false,
-      "notes": "INCOMPLETE. 8 of 10 chunks pulled; part001 and part010 (first and last) repeatedly failed — same first/last-chunk pattern as dopamine-2.4.9. Same file (55,422,988 bytes) is available directly from the official GitHub release, which bypasses the Drive chunk block.",
-      "staging_note": "Partial chunks held outside the repo (not committed) pending the missing pieces — see notes."
+      "notes": "COMPLETE: fetched from the official GitHub release (the Drive copy's chunks were blocked; Defender also blocked it until a folder exclusion was added).",
+      "staging_note": null
     },
     {
       "id": "dopamine-3.0.13-source",
@@ -578,32 +578,73 @@
       "used_for": "Blob restores (Legacy iOS Kit ships its own newer fork)",
       "verification": "exact size match to GitHub release metadata; SHA-256 identical on Spencer's PC and after transfer",
       "environment_setup": "See toolbox/recipes/recipes.json for this tool and toolbox/hosts/resolve_env.py for the host plan."
+    },
+    {
+      "id": "dopamine-3.0.13-dopamine.ipa",
+      "tool": "Dopamine 3.0.13",
+      "version": "3.0.13",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/dopamine/Dopamine.ipa",
+      "sha256": "3664edd737cc672af5d9036d2d1513fb1d50784f0c0cfd49cc6e651b8c665e14",
+      "size_bytes": 55422988,
+      "source_url": "https://github.com/opa334/Dopamine/releases/download/3.0.13/Dopamine.ipa",
+      "archived_date": "2026-12-20",
+      "verification": "exact size match to GitHub release metadata; SHA-256 identical on Spencer's PC (after Defender exclusion) and after transfer"
+    },
+    {
+      "id": "dopamine-3.0.13-dopamine.tipa",
+      "tool": "Dopamine 3.0.13 (.tipa = identical bytes, TrollStore extension)",
+      "version": "3.0.13",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/dopamine/Dopamine.tipa",
+      "sha256": "3664edd737cc672af5d9036d2d1513fb1d50784f0c0cfd49cc6e651b8c665e14",
+      "size_bytes": 55422988,
+      "source_url": "https://github.com/opa334/Dopamine/releases/download/3.0.13/Dopamine.tipa",
+      "archived_date": "2026-12-20",
+      "verification": "exact size match to GitHub release metadata; SHA-256 identical on Spencer's PC (after Defender exclusion) and after transfer"
+    },
+    {
+      "id": "palera1n-v2.4-palera1n-macos-x86_64",
+      "tool": "palera1n v2.4 macOS Intel",
+      "version": "v2.4",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/palera1n/palera1n-macos-x86_64",
+      "sha256": "a1a798c4b9d9f0c74794f7d8c3bd3a4c01eee1c874b4980096d26e9403293047",
+      "size_bytes": 4853824,
+      "source_url": "https://github.com/palera1n/palera1n/releases/download/v2.4/palera1n-macos-x86_64",
+      "archived_date": "2026-12-20",
+      "verification": "exact size match to GitHub release metadata; SHA-256 identical on Spencer's PC (after Defender exclusion) and after transfer",
+      "host_facts": "Mach-O x86_64, LC_VERSION_MIN_MACOSX 10.8: runs on macOS 10.8+ Intel (incl. the MacBook Air on 10.12.6)"
+    },
+    {
+      "id": "trollinstallerx-1.0.3-trollinstallerx.ipa",
+      "tool": "TrollInstallerX 1.0.3",
+      "version": "1.0.3",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/trollinstallerx/TrollInstallerX.ipa",
+      "sha256": "7107251c6db1ca5536526d00d902956f4e7d1c9159d085ab5aed332dd097734e",
+      "size_bytes": 6889214,
+      "source_url": "https://github.com/alfiecg24/TrollInstallerX/releases/download/1.0.3/TrollInstallerX.ipa",
+      "archived_date": "2026-12-20",
+      "verification": "exact size match to GitHub release metadata; SHA-256 identical on Spencer's PC (after Defender exclusion) and after transfer"
+    },
+    {
+      "id": "trollinstallerx-1.0.3-trollinstallerx-20d50.ipa",
+      "tool": "TrollInstallerX 1.0.3 (20D50 variant)",
+      "version": "1.0.3",
+      "kind": "release-asset",
+      "filename": "toolbox/releases/trollinstallerx/TrollInstallerX-20D50.ipa",
+      "sha256": "49a225a35f51fd12e3b1b04d2b146bac0ba30eb08c23d083e84025ea62fbec17",
+      "size_bytes": 27098183,
+      "source_url": "https://github.com/alfiecg24/TrollInstallerX/releases/download/1.0.3/TrollInstallerX-20D50.ipa",
+      "archived_date": "2026-12-20",
+      "verification": "exact size match to GitHub release metadata; SHA-256 identical on Spencer's PC (after Defender exclusion) and after transfer"
     }
   ],
   "pending": [
     {
       "file": "amethyst/Amethyst.ipa",
       "status": "Downloaded to Spencer's PC (C:\\Users\\sw980\\Downloads\\jailbird-toolbox); 116 MB exceeds GitHub's 100 MB limit, needs blob storage or Git LFS"
-    },
-    {
-      "file": "dopamine/Dopamine.ipa",
-      "status": "Blocked by Windows Defender on Spencer's PC after download"
-    },
-    {
-      "file": "dopamine/Dopamine.tipa",
-      "status": "Blocked by Windows Defender on Spencer's PC after download"
-    },
-    {
-      "file": "palera1n/palera1n-macos-x86_64",
-      "status": "Blocked by Windows Defender on Spencer's PC after download"
-    },
-    {
-      "file": "trollinstallerx/TrollInstallerX.ipa",
-      "status": "Blocked by Windows Defender on Spencer's PC after download"
-    },
-    {
-      "file": "trollinstallerx/TrollInstallerX-20D50.ipa",
-      "status": "Blocked by Windows Defender on Spencer's PC after download"
     }
   ]
 }

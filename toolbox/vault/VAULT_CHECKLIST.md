@@ -4,8 +4,8 @@ Every file the picked recipes need, for the hosts in use (Windows x64, Intel Mac
 
 ## Status after the 2026-12-20 vault run
 
-- **In the repo (23 files, 428 MB, SHA-256 verified end to end):** pwnerblu Dopamine, Aquila, Antares (Win/macOS/Linux), EverPwnage, wtfis, Taurine 1.1.7-3, unc0ver 5.2.0, palera1n Linux, palen1x ISO, Blackb0x, Legacy iOS Kit, TrollStore (all 4), TrollRestore (Win/macOS/Linux), futurerestore (Win/macOS).
-- **Blocked by Windows Defender on the PC:** Dopamine 3.0.13 .ipa + .tipa, palera1n macOS x86_64, TrollInstallerX (both). Need a Defender exclusion + restore from Protection history.
+- **In the repo (28 files, ~517 MB, SHA-256 verified end to end):** pwnerblu Dopamine, Aquila, Antares (Win/macOS/Linux), EverPwnage, wtfis, Taurine 1.1.7-3, unc0ver 5.2.0, palera1n Linux, palen1x ISO, Blackb0x, Legacy iOS Kit, TrollStore (all 4), TrollRestore (Win/macOS/Linux), futurerestore (Win/macOS).
+- **Unblocked and in the repo (Defender folder exclusion added by Spencer, re-downloaded):** Dopamine 3.0.13 .ipa + .tipa (identical bytes), palera1n macOS x86_64 (min macOS 10.8), TrollInstallerX (both).
 - **On the PC only:** Amethyst.ipa (116 MB, over GitHub's 100 MB limit): needs blob storage or Git LFS.
 
 ## Group 1: GitHub releases (17 tools, 714 MB) - downloadable from Spencer's PC now
