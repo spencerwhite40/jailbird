@@ -189,7 +189,7 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `audit.query` / `audit.replay` | **Query built** (`audit_query`: action prefix, device, actor, days). | read / per action |
 | `control.stop_all` / `control.autonomy` | **Kill switch built** (`control_stop_all`, `control_status`; every admin change refused with 423, reads and check-ins keep working; only the owner resumes, via CLI or Command Center). | change |
 | `notify.send` | **Built** (`notify_send`: info/action/decision/physical/critical; always in the audit log, delivered by ntfy or webhook once Spencer picks a channel in settings.json `notify`; the scheduler notifies on critical alerts and signing changes; works during a stop). | change |
-| `schedule.add` / `schedule.list` / `schedule.remove` | **Built** (`schedule_add`/`_list`/`_remove`/`_run`): blobs while signed, signing watch (changes audited as `schedule.signing_changed`), alerts; runs inside `jailbird serve`, paused by the kill switch. Cert refresh, health snapshots, re-jailbreak come with their tools. | change |
+| `schedule.add` / `schedule.list` / `schedule.remove` | **Built** (`schedule_add`, `schedule_list`, `schedule_remove`, `schedule_run`): blobs while signed, signing watch (changes audited as `schedule.signing_changed`), alerts; runs inside `jailbird serve`, paused by the kill switch. Cert refresh, health snapshots, re-jailbreak come with their tools. | change |
 
 ### `android` (reserved, later)
 `adb.*`, `fastboot.*`, `magisk.*` — same patterns, added when the first Android device joins.
