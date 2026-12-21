@@ -1,7 +1,7 @@
 {
   "Package": "com.arkproject.agent",
   "Name": "ARK Agent",
-  "Version": "1.1.0",
+  "Version": "1.1.1",
   "Section": "System",
   "Author": "ARK Project",
   "Maintainer": "ARK Project",

@@ -18,7 +18,7 @@ set -u
 PREFIX="@PREFIX@"
 CONF_DIR="${ARK_CONF_DIR:-$PREFIX/etc/ark}"
 CONF="$CONF_DIR/ark.conf"
-VERSION="1.1.0"
+VERSION="1.1.1"
 PATH="$PREFIX/usr/local/bin:$PREFIX/usr/bin:$PREFIX/bin:$PREFIX/usr/sbin:$PREFIX/sbin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 export PATH
 
@@ -62,10 +62,11 @@ jailbreak() {
 major() { echo "${1%%.*}"; }
 
 packages_json() {
-  # [{"name":"x","version":"y"},...] from dpkg; tabs separate fields, quotes escaped
-  dpkg-query -W -f='${Package}\t${Version}\t${Status}\n' 2>/dev/null | grep 'install ok installed$' \
+  # [{"name":"x","version":"y"},...] from dpkg; tabs separate fields, quotes escaped; [] when dpkg has nothing
+  p=$(dpkg-query -W -f='${Package}\t${Version}\t${Status}\n' 2>/dev/null | grep 'install ok installed$' \
     | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/^\([^	]*\)	\([^	]*\)	.*$/{"name":"\1","version":"\2"}/' \
-    | tr '\n' ',' | sed -e 's/,$//' -e 's/^/[/' -e 's/$/]/'
+    | tr '\n' ',' | sed -e 's/,$//')
+  printf '[%s]' "$p"
 }
 
 theme_json() {
