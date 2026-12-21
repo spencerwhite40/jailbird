@@ -44,12 +44,14 @@ def test_long_hostname_cert(settings, monkeypatch):
     """CI on macOS: hostnames longer than 64 chars broke certificate creation (CommonName limit)."""
     import socket as _s
     from cryptography import x509
-    long = "Mac-" + "x" * 70 + ".local"
+    long = "runner-" + "x" * 50 + ".gha." + "y" * 20 + ".local"   # > 64 chars total, valid DNS labels
     monkeypatch.setattr(_s, "gethostname", lambda: long)
     _, crt, _ = ensure_certs(settings)
-    cert = x509.load_pem_x509_certificate(crt.read_bytes())
+    cert = x509.load_pem_x509_certificate(Path(crt).read_bytes())
     sans = cert.extensions.get_extension_for_class(x509.SubjectAlternativeName).value.get_values_for_type(x509.DNSName)
-    assert long in sans and f"{long}.local" not in sans
+    assert len(long) > 64 and long in sans and f"{long}.local" not in sans
+    monkeypatch.setattr(_s, "gethostname", lambda: "bad_" + "z" * 70)   # invalid label: skipped, not a crash
+    ensure_certs(settings, regenerate_server=True)
 
 
 def test_code_format():

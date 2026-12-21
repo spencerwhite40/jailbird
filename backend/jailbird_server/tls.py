@@ -29,7 +29,7 @@ def local_ips() -> list[str]:
     try:
         for info in socket.getaddrinfo(socket.gethostname(), None):
             ips.add(info[4][0].split("%")[0])
-    except OSError:
+    except (OSError, UnicodeError):   # hostname that isn't valid DNS (e.g. a label over 63 chars)
         pass
     try:  # the address this machine uses to reach the LAN
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
@@ -70,7 +70,8 @@ def ensure_certs(settings: Settings, regenerate_server: bool = False) -> tuple[s
         k = ec.generate_private_key(ec.SECP256R1())
         host = socket.gethostname()
         sans: list[x509.GeneralName] = [x509.DNSName("localhost")]
-        if host and host != "localhost":
+        valid = lambda h: all(0 < len(lbl) <= 63 and lbl.isascii() for lbl in h.split("."))  # noqa: E731
+        if host and host != "localhost" and valid(host):
             sans += [x509.DNSName(host)] + ([x509.DNSName(f"{host}.local")] if not host.endswith(".local") else [])
         for ip in local_ips():
             try:
