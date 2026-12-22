@@ -162,3 +162,12 @@ class Host(SQLModel, table=True):
     hostkey: Optional[str] = None
     added_at: datetime = Field(default_factory=utcnow)
     retired: bool = False
+
+
+class LogNote(SQLModel, table=True):
+    """ARKOS day log: one signed line. The day's automatic facts are computed, never stored."""
+    id: Optional[int] = Field(default=None, primary_key=True)
+    at: datetime = Field(default_factory=utcnow, index=True)
+    who: str
+    text: str
+    source: str = "os"                                         # os:<addr> | admin:<label>

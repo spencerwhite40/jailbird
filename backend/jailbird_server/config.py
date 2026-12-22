@@ -42,6 +42,9 @@ class Settings:
     # app removal): "allow" (default) or "dry_run_only" (they only ever report what they would do). Set it with
     # `jailbird control autonomy ...`; the MCP server cannot change it.
     autonomy: dict = field(default_factory=lambda: {"destructive": "allow"})
+    # ARKOS (what people see on a device): {"site_name": "...", "day_one": "YYYY-MM-DD" (day 1 of the day log),
+    # "counters": {"Rain": "YYYY-MM-DD", ...} (days-since counters)}. Set with the arkos_settings tool.
+    arkos: dict = field(default_factory=dict)
 
     @property
     def db_path(self) -> Path:

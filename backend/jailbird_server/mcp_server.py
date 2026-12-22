@@ -925,6 +925,43 @@ def host_profiles() -> list[dict[str, Any]]:
     return kn.host_profiles()
 
 
+# ---------------- ARKOS: what people see on a device ----------------
+@mcp.tool(annotations=READ_ONLY)
+def arkos_home() -> dict[str, Any]:
+    """The ARKOS home board as data: day number, the site headline (all ok / N faults, worst first), notes today,
+    which areas are not built yet, and the ARKOS settings. People see the same thing at /os/ on any device."""
+    return backend.get("/v1/admin/os/home")
+
+
+@mcp.tool(annotations=READ_ONLY)
+def arkos_network() -> dict[str, Any]:
+    """The ARKOS network screen as data: every device with role, user, battery, battery health, last heard and its
+    alerts, plus how many were heard today. Same rows as /os/network."""
+    return backend.get("/v1/admin/os/network")
+
+
+@mcp.tool(annotations=READ_ONLY)
+def arkos_log_read(day: str | None = None) -> dict[str, Any]:
+    """The day log for one day (YYYY-MM-DD, default today): day number since day 1, tally groups for the month,
+    the day's automatic facts, signed notes, and the days-since counters."""
+    return backend.get("/v1/admin/os/log", day=day)
+
+
+@mcp.tool(annotations=CHANGE)
+def arkos_log_add(who: str, text: str) -> dict[str, Any]:
+    """Add one signed line to today's day log (who: up to 24 characters, text: up to 280). Audited. Returns today's log."""
+    return backend.post("/v1/admin/os/log", json={"who": who, "text": text})
+
+
+@mcp.tool(annotations=CHANGE)
+def arkos_settings(site_name: str | None = None, day_one: str | None = None,
+                   counters: dict[str, str | None] | None = None) -> dict[str, Any]:
+    """Set ARKOS settings: site_name, day_one (YYYY-MM-DD, day 1 of the day log; set it once), and days-since
+    counters ({"Rain": "2026-12-16"}; a null date removes that counter). Only the fields given change. Audited."""
+    body = {k: v for k, v in {"site_name": site_name, "day_one": day_one, "counters": counters}.items() if v is not None}
+    return backend.post("/v1/admin/os/settings", json=body)
+
+
 def main() -> None:
     logging.getLogger("httpx").setLevel(logging.WARNING)
     mcp.run("stdio")

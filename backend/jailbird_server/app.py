@@ -1,7 +1,7 @@
 """HTTP API. Two listeners share this code:
   https       - everything (admin API for the desktop/MCP + device check-in)
-  http-legacy - only /v1/health, /v1/checkin, /v1/enroll (JBP1, sealed) and the APT repo (/repo/), for devices
-                that can't validate modern TLS.
+  http-legacy - only /v1/health, /v1/checkin, /v1/enroll (JBP1, sealed), the APT repo (/repo/) and the ARKOS
+                screens (/os/), for devices that can't validate modern TLS.
                 Admin tokens never travel over it.
 """
 from __future__ import annotations
@@ -282,7 +282,7 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         if not is_allowed(host, settings.extra_allowed_cidrs):
             return JSONResponse({"detail": "home network only"}, status_code=403)
         if legacy and request.url.path not in ("/v1/health", "/v1/checkin", "/v1/enroll", "/v1/device/theme") \
-                and not request.url.path.startswith(("/repo/", "/assets/")):
+                and not request.url.path.startswith(("/repo/", "/assets/", "/os/")) and request.url.path != "/os":
             return JSONResponse({"detail": "not available on the legacy listener"}, status_code=404)
         if request.method != "GET" and request.url.path.startswith("/v1/admin/") \
                 and not request.url.path.startswith(("/v1/admin/control/", "/v1/admin/notify")) and control.stopped(settings):
@@ -1466,5 +1466,8 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         with session(settings) as s:
             rows = s.exec(q.order_by(AuditEvent.at.desc()).limit(limit)).all()
             return [r.model_dump(mode="json") for r in rows]
+
+    from .arkos import routes as arkos_routes
+    arkos_routes.register(app, settings, admin, audit)
 
     return app

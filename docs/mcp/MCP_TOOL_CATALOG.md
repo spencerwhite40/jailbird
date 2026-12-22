@@ -191,6 +191,20 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 | `notify.send` | **Built** (`notify_send`: info/action/decision/physical/critical; always in the audit log, delivered by ntfy or webhook once Spencer picks a channel in settings.json `notify`; the scheduler notifies on critical alerts and signing changes; works during a stop). | change |
 | `schedule.add` / `schedule.list` / `schedule.remove` | **Built** (`schedule_add`, `schedule_list`, `schedule_remove`, `schedule_run`): blobs while signed, signing watch (changes audited as `schedule.signing_changed`), alerts; runs inside `jailbird serve`, paused by the kill switch. Cert refresh, health snapshots, re-jailbreak come with their tools. | change |
 
+### `arkos` — what people see on a device
+
+ARKOS is the on-device system: the same screens served to any browser at home (`/os/`), wrapped by the ARK app on
+jailbroken devices. Spec: `docs/ARKOS.md`.
+
+| Tool | What it does | Risk |
+| --- | --- | --- |
+| `arkos.home` | **Built** (`arkos_home`). The home board as data: day number, site headline, notes today, areas not built yet, settings | read |
+| `arkos.network` | **Built** (`arkos_network`). Every device with role, user, battery, health, last heard and its alerts | read |
+| `arkos.log_read` | **Built** (`arkos_log_read`). One day of the day log: day number, tally, automatic facts, notes, days-since counters | read |
+| `arkos.log_add` | **Built** (`arkos_log_add`). Add one signed line to today's log | change |
+| `arkos.settings` | **Built** (`arkos_settings`). Site name, day 1, days-since counters | change |
+| `arkos.people` / `arkos.messages` / `arkos.stores` / `arkos.ask` | Not built. One per area, each lands with its slice (docs/ARKOS.md, build order) | — |
+
 ### `android` (reserved, later)
 `adb.*`, `fastboot.*`, `magisk.*` — same patterns, added when the first Android device joins.
 
