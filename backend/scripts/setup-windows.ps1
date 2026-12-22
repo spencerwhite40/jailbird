@@ -45,6 +45,7 @@ foreach ($src in @('themes\ark', 'hub\agent')) {
   $path = Join-Path $repoRoot $src
   if (Test-Path $path) { & $jb repo build $path --publish | Out-Null; Write-Host "Repo: published $src" }
 }
+& $jb schedules defaults   # alerts, signing watch, blobs, better routes, tool releases (run inside `jailbird serve`)
 
 # 5. Register the MCP server with Claude Code for this project, if Claude Code is installed
 $mcp = Join-Path $backend '.venv\Scripts\jailbird-mcp.exe'

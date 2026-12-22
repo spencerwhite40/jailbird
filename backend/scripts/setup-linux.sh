@@ -23,6 +23,7 @@ JB="$BACKEND/.venv/bin/jailbird"
 for src in themes/ark hub/agent; do
   [ -d "$REPO/$src" ] && "$JB" repo build "$REPO/$src" --publish > /dev/null && echo "Repo: published $src"
 done
+"$JB" schedules defaults   # alerts, signing watch, blobs, better routes, tool releases
 echo "ARK app packages come from the CI artifact 'ark-repo':  $JB repo add <file.deb> --publish"
 
 if command -v claude >/dev/null; then
