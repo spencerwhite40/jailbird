@@ -78,7 +78,27 @@ jobs:
           & $py backend\tools\checkin_stub.py --url http://127.0.0.1:8080 --device $out.device_id --secret $out.secret --os 6.1.6 --battery 75
           if ($LASTEXITCODE -ne 0) { throw "legacy check-in failed" }
           & $jb device list
+          # ARKOS: the screens people open in a browser, on the legacy listener an old device would use
+          & $jb os day-one 2026-12-23
+          $home_page = (Invoke-WebRequest -UseBasicParsing -Uri http://127.0.0.1:8080/os/).Content
+          if ($home_page -notmatch 'ARK://home' -or $home_page -notmatch 'ci-device|all ok|note') { throw "ARKOS home did not render" }
+          $net = (Invoke-WebRequest -UseBasicParsing -Uri http://127.0.0.1:8080/os/network).Content
+          if ($net -notmatch 'ci-device') { throw "ARKOS network screen does not list the device" }
+          & $jb backup
+          if ($LASTEXITCODE -ne 0) { throw "backup failed" }
           Stop-Process -Id $p.Id
+      - name: One-file installer (what Spencer downloads and runs)
+        shell: pwsh
+        env:
+          JAILBIRD_DATA: ${{ runner.temp }}\jbdata2
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'ark-install'
+          powershell -ExecutionPolicy Bypass -File backend\scripts\Install-ARK.ps1 -Dir $dir -NoAutostart -NoLaunch
+          if ($LASTEXITCODE -ne 0) { throw "installer failed" }
+          if (-not (Test-Path (Join-Path ([Environment]::GetFolderPath('Desktop')) 'ARK Command Center.lnk'))) { throw "no desktop shortcut" }
+          $page = (Invoke-WebRequest -UseBasicParsing -Uri http://127.0.0.1:8080/os/).Content
+          if ($page -notmatch 'ARK://home') { throw "the installed server does not serve ARKOS" }
+          Get-Process jailbird -ErrorAction SilentlyContinue | Stop-Process -Force
 
   ark-repo:
     # Builds the whole ARK repo (theme + agent, every scheme) the way the home server does, checks it with the
