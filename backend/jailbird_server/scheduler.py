@@ -10,6 +10,10 @@ Kinds
 - alerts   fleet alerts; critical ones are recorded as a `schedule.alert` audit event
 - tools    newest release tag of every repo in toolbox/vault/github_tool_repos.json; a new release is recorded as
            `knowledge.tool_release` and notified (then archive_fill kind=github picks it up)
+- arkos    ARKOS open items: tells the person on call about each new NEEDS SOMEONE or SOS item, and everyone once
+           one has gone untaken past the escalation time; also drops sensor readings older than 400 days
+- backup   copies the database and settings (arkos/backup.py), and on to the second drive when one is set
+- library  indexes new and changed files in the library folders for Ask
 - routes   re-plan every matching device; a changed best route (new tool/exploit in the toolbox) is recorded
            as `jb.route_changed` and notified
 """
@@ -26,7 +30,7 @@ from .config import Settings
 from .db import session
 from .models import AuditEvent, Device, Schedule, utcnow
 
-KINDS = ("blobs", "signing", "alerts", "routes", "tools")
+KINDS = ("blobs", "signing", "alerts", "routes", "tools", "arkos", "backup", "library")
 
 
 def _devices(s, sel: str) -> list[Device]:
@@ -39,6 +43,25 @@ def run_job(settings: Settings, firmware, sch: Schedule) -> dict[str, Any]:
         devs = _devices(s, sch.select)
         for d in devs:
             s.expunge(d)
+    if sch.kind == "arkos":
+        from .arkos import board, sensors
+        fresh = Settings.load(settings.data_dir)
+        with session(settings) as s:
+            sent = board.notify_new(s, settings, fresh.arkos or {}, fresh.alerts,
+                                    lambda title, message, level: _notify(settings, title, message, level))
+            sent["readings_dropped"] = sensors.prune(s)
+            s.commit()
+        return sent
+    if sch.kind == "backup":
+        from .arkos import backup
+        out = backup.run(settings)
+        if out["copy_error"]:
+            _notify(settings, "ARK: backup not copied to the second drive", out["copy_error"], "action")
+        return out
+    if sch.kind == "library":
+        from .arkos import library
+        out = library.index(settings)
+        return {k: out[k] for k in ("documents", "passages", "added", "updated", "removed", "missing_folders")}
     if sch.kind == "alerts":
         with session(settings) as s:
             out = alerts.evaluate(s, settings.alerts)

@@ -59,23 +59,43 @@ Roles come from what a device reports and what an admin assigns, never from a de
 | Sentry | An old phone with a camera, on power | Reports to the network screen |
 | Compute | Steam Deck or a newer phone | Answers Ask when the server is down |
 
-## Build order
+## What is built
 
-1. **Slice 1 — built.** Home board, network screen, day log at the Basic level; `arkos_home`, `arkos_network`,
-   `arkos_log_read`, `arkos_log_add`, `arkos_settings`.
-2. People board and messages (sign-out, overdue alert, channels).
-3. Stores (items, use, add, count, days left, ages).
-4. Ask, search only (full-text search of the library with sources), then the server model, then peer devices.
-5. The ARK app shell per iOS era: home screen replacement, sign-in, hardware SOS, offline cache.
-6. A Pi post serving the same screens, with a LoRa radio.
-7. Event and repair log, upkeep.
-8. Systems: sensor boards, then the inverter link.
-9. LoRa between posts, handhelds, position.
-10. Sentry cameras, store-point scanning, Standard and Full levels.
+Everything below is served at `/os/` on both listeners at the Basic level, has an admin API under `/v1/admin/os/`
+and `arkos_*` MCP tools, and is covered by `backend/tests/test_arkos*.py`.
+
+| Area | Built | Module |
+| --- | --- | --- |
+| Home board | One headline per area, worst lit; SOS banner on every page; SIMPLE home for the simple level; day and night screens | `core.py`, `html.py` |
+| Sign-in | People with levels (admin, full, simple) and PINs (hashed, slowed after wrong guesses); signed cookie sessions that work over the legacy listener; open mode until the first person is added | `auth.py` |
+| People | Sign-out with place and return time, back, one more hour, overdue after a grace period | `people.py` |
+| Messages | ALL, FAMILY, EMERGENCY and direct channels, unread counts | `messages.py` |
+| SOS and open items | SOS without sign-in; three levels; take and all-clear; told to the person on call, then everyone after the escalation time | `board.py` |
+| Stores | Items, use/add/count events, derived quantity, days left after 14 days of history, low and expiring, undo, count by shelf, find, history, logging with or without names | `stores.py` |
+| Ask | Full-text index of the library folders and the site log; passages with sources; optional short answer from a local model, from the passages only; safety topics show sources first | `library.py` |
+| Site | Sensor readings intake with per-sensor tokens, limits, stale detection, days left for stocks that run down; upkeep jobs; event and repair log | `sensors.py`, `upkeep.py` |
+| Day log | Day number, tally, facts gathered from every area, signed notes, days-since counters | `core.py` |
+| Backups | Integrity-checked copy of the records, kept N deep, copied to a second drive; restore | `backup.py` |
+
+## Build order from here
+
+1. **The ARK app shell per iOS era**: home screen replacement, hidden stock apps, hardware SOS (three-second hold,
+   five-second cancel), offline cache, sign-in at the lock screen. Needs real devices.
+2. **A Pi post** serving the same screens from its own copy of the records, with a LoRa radio. Records already
+   carry random ids and an origin so two nodes can be merged. Needs the Pi and radios.
+3. **Packages screen**: install from the ARK repo through the agent, so the stock package manager stays hidden.
+   Needs a real device.
+4. **Sensor boards and the inverter link**: the receiving half is built (`POST /v1/reading`). Needs the boards and
+   an inverter with an open data protocol.
+5. **LoRa between posts, handhelds, positions on the people board.** Needs the radios.
+6. **Peer compute for Ask** (Steam Deck or a newer phone answering when the server is down). Needs the hardware.
+7. **Standard and Full levels**: live updates, charts, maps, camera scanning.
+8. **Sentry cameras.**
 
 ## Waiting on real hardware
 
 - `/os/` opened on a real iOS 6 device over the legacy listener (the Basic level is written to old HTML rules but
-  has only been drawn by a current browser so far).
+  has only been drawn by a current browser so far). Sign-in there depends on the old browser keeping a cookie.
+- Ask with a real local model (the model client is tested against a stand-in, not a model).
 - Hardware-button SOS and home screen replacement, per iOS era.
 - Holding a station tablet's charge between 40% and 60%.

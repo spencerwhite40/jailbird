@@ -194,16 +194,38 @@ scenario isn't covered until the checklist at the bottom maps it to tools.
 ### `arkos` — what people see on a device
 
 ARKOS is the on-device system: the same screens served to any browser at home (`/os/`), wrapped by the ARK app on
-jailbroken devices. Spec: `docs/ARKOS.md`.
+jailbroken devices. Spec: `docs/ARKOS.md`. ARKOS watches the site; no tool here switches power, fuel or water.
 
 | Tool | What it does | Risk |
 | --- | --- | --- |
-| `arkos.home` | **Built** (`arkos_home`). The home board as data: day number, site headline, notes today, areas not built yet, settings | read |
+| `arkos.home` | **Built** (`arkos_home`). The home board as data: day number, one headline per area with the worst flagged, open SOS and NEEDS SOMEONE counts, settings | read |
 | `arkos.network` | **Built** (`arkos_network`). Every device with role, user, battery, health, last heard and its alerts | read |
+| `arkos.alerts` | **Built** (`arkos_alerts`). Everything open at three levels: sos, needs (overdue person, critical device alert, sensor out of range), note (stock, upkeep, silent sensor) | read |
+| `arkos.alert_ack` | **Built** (`arkos_alert_ack`). Take an open item for someone; `close` ends an SOS and posts All clear | change |
+| `arkos.people` | **Built** (`arkos_people`). People and the sign-out board: in, out, where, due back, overdue | read |
+| `arkos.person_set` | **Built** (`arkos_person_set`). Add or change a person: level admin/full/simple, PIN (hashed, never returned), family, active | change |
+| `arkos.trip` | **Built** (`arkos_trip`). Sign someone out (place, back by), back in, or one more hour | change |
+| `arkos.messages` | **Built** (`arkos_messages`). Read ALL, FAMILY, EMERGENCY or a direct channel | read |
+| `arkos.message_send` | **Built** (`arkos_message_send`). Post to a channel as a named sender | change |
+| `arkos.stores` | **Built** (`arkos_stores`). Stock by category and item: on hand, par, shelf, expiry, days left, days since counted | read |
+| `arkos.stock_item_set` | **Built** (`arkos_stock_item_set`). Add or change an item (category, unit, shelf, par, expiry, retire) | change |
+| `arkos.stock_log` | **Built** (`arkos_stock_log`). Record a use, an addition or a count; quantities are derived from these events | change |
+| `arkos.stock_history` | **Built** (`arkos_stock_history`). Who took, added or counted what | read |
+| `arkos.upkeep` | **Built** (`arkos_upkeep`). Upkeep jobs by urgency | read |
+| `arkos.upkeep_set` | **Built** (`arkos_upkeep_set`). Add or change a job, or mark it done today | change |
+| `arkos.events` | **Built** (`arkos_events`). The site's event and repair log | read |
+| `arkos.event_add` | **Built** (`arkos_event_add`). Add an event or a repair | change |
+| `arkos.sensors` | **Built** (`arkos_sensors`). Every sensor: latest value, age, state, days left for a stock that runs down | read |
+| `arkos.sensor_set` | **Built** (`arkos_sensor_set`). Add or change a sensor and its limits; returns its token once | change |
+| `arkos.ask` | **Built** (`arkos_ask`). Passages from the library and the site log that match a question, plus a short answer from a local model when one is set and the passages contain it | read |
+| `arkos.library_status` | **Built** (`arkos_library_status`). What the Ask index holds | read |
+| `arkos.library_index` | **Built** (`arkos_library_index`). Index new and changed library files | change |
 | `arkos.log_read` | **Built** (`arkos_log_read`). One day of the day log: day number, tally, automatic facts, notes, days-since counters | read |
 | `arkos.log_add` | **Built** (`arkos_log_add`). Add one signed line to today's log | change |
-| `arkos.settings` | **Built** (`arkos_settings`). Site name, day 1, days-since counters | change |
-| `arkos.people` / `arkos.messages` / `arkos.stores` / `arkos.ask` | Not built. One per area, each lands with its slice (docs/ARKOS.md, build order) | — |
+| `arkos.settings` | **Built** (`arkos_settings`). Site name, day 1, counters, on call, on watch, places, grace and escalation times, stock logging by name, library folders, local model, backup drive | change |
+| `backend.backup` | **Built** (`backend_backup`, `backend_backups`). Copy the records now (integrity-checked, second drive when set); list the copies | change / read |
+| `arkos.packages` | Not built. An ARKOS screen that installs from the ARK repo through the agent, so the stock package manager stays hidden. Needs a real device | — |
+| `arkos.position` | Not built. Positions from LoRa handhelds. Needs the radios | — |
 
 ### `android` (reserved, later)
 `adb.*`, `fastboot.*`, `magisk.*` — same patterns, added when the first Android device joins.

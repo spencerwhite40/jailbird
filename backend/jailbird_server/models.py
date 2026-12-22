@@ -171,3 +171,135 @@ class LogNote(SQLModel, table=True):
     who: str
     text: str
     source: str = "os"                                         # os:<addr> | admin:<label>
+
+
+# ---------------- ARKOS (docs/ARKOS.md). Everything a person enters is its own dated row with a random id and an
+# origin, so rows written on two nodes that could not see each other can later be merged without overwriting.
+class Person(SQLModel, table=True):
+    id: str = Field(default_factory=new_id, primary_key=True)
+    name: str = Field(index=True, unique=True)
+    level: str = "full"                                        # admin | full | simple
+    family: bool = False
+    pin_salt: Optional[str] = None                             # no PIN: simple level only
+    pin_hash: Optional[str] = None
+    failed: int = 0
+    locked_until: Optional[datetime] = None
+    active: bool = True
+    last_seen: Optional[datetime] = None
+    created_at: datetime = Field(default_factory=utcnow)
+
+
+class Trip(SQLModel, table=True):
+    """A sign-out: who left, for where, due back when."""
+    id: str = Field(default_factory=new_id, primary_key=True)
+    person: str = Field(index=True)
+    place: str
+    with_whom: str = ""
+    left_at: datetime = Field(default_factory=utcnow, index=True)
+    back_by: datetime
+    returned_at: Optional[datetime] = Field(default=None, index=True)
+    origin: str = "server"
+
+
+class Message(SQLModel, table=True):
+    id: str = Field(default_factory=new_id, primary_key=True)
+    at: datetime = Field(default_factory=utcnow, index=True)
+    channel: str = Field(index=True)                           # ALL | FAMILY | EMERGENCY | dm:<a>|<b> (names sorted)
+    sender: str
+    text: str
+    origin: str = "server"
+
+
+class ReadMark(SQLModel, table=True):
+    id: str = Field(primary_key=True)                          # <person>|<channel>
+    at: datetime = Field(default_factory=utcnow)
+
+
+class SosCall(SQLModel, table=True):
+    id: str = Field(default_factory=new_id, primary_key=True)
+    at: datetime = Field(default_factory=utcnow, index=True)
+    who: str
+    where_text: str = ""
+    source: str = ""
+    acked_by: Optional[str] = None
+    acked_at: Optional[datetime] = None
+    closed_by: Optional[str] = None
+    closed_at: Optional[datetime] = Field(default=None, index=True)
+    origin: str = "server"
+
+
+class AlertState(SQLModel, table=True):
+    """When a NEEDS SOMEONE or SOS item was first seen, who took it, and what has been notified."""
+    key: str = Field(primary_key=True)
+    first_seen: datetime = Field(default_factory=utcnow)
+    acked_by: Optional[str] = None
+    acked_at: Optional[datetime] = None
+    notified_at: Optional[datetime] = None
+    escalated_at: Optional[datetime] = None
+
+
+class StockItem(SQLModel, table=True):
+    id: str = Field(default_factory=new_id, primary_key=True)
+    name: str = Field(index=True)
+    category: str = Field(index=True)
+    unit: str = ""
+    shelf: str = Field(default="", index=True)
+    par: Optional[float] = None
+    expires: Optional[str] = None                              # YYYY-MM-DD
+    active: bool = True
+    created_at: datetime = Field(default_factory=utcnow)
+
+
+class StockEvent(SQLModel, table=True):
+    """use | add | count. Quantity on hand is derived: the latest count, plus adds, minus uses after it."""
+    id: str = Field(default_factory=new_id, primary_key=True)
+    item_id: str = Field(index=True)
+    at: datetime = Field(default_factory=utcnow, index=True)
+    kind: str
+    qty: float
+    who: str = ""
+    undone_at: Optional[datetime] = None
+    origin: str = "server"
+
+
+class SiteEvent(SQLModel, table=True):
+    """The site's own history: things that happened, repairs made, upkeep done. Ask reads it."""
+    id: str = Field(default_factory=new_id, primary_key=True)
+    at: datetime = Field(default_factory=utcnow, index=True)
+    kind: str = "event"                                        # event | repair | upkeep
+    title: str
+    text: str = ""
+    equipment: str = ""
+    who: str = ""
+    origin: str = "server"
+
+
+class UpkeepJob(SQLModel, table=True):
+    id: str = Field(default_factory=new_id, primary_key=True)
+    name: str = Field(index=True)
+    every_days: int = 30
+    last_done: Optional[str] = None                            # YYYY-MM-DD
+    note: str = ""
+    active: bool = True
+
+
+class Sensor(SQLModel, table=True):
+    """Anything that reports a number: a tank level board, a freezer probe, an inverter bridge."""
+    id: str = Field(default_factory=new_id, primary_key=True)
+    key: str = Field(index=True, unique=True)                  # e.g. water.tank, shed.temp, power.battery
+    name: str
+    area: str = "site"                                         # power | water | temp | site
+    unit: str = ""
+    low: Optional[float] = None                                # NEEDS SOMEONE below this
+    high: Optional[float] = None                               # ... or above this
+    stale_minutes: int = 30
+    depletes: bool = False                                     # a stock that runs down: show days left
+    token_sha256: str = ""
+    active: bool = True
+
+
+class Reading(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    sensor_id: str = Field(index=True)
+    at: datetime = Field(default_factory=utcnow, index=True)
+    value: float

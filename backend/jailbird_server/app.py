@@ -1,7 +1,7 @@
 """HTTP API. Two listeners share this code:
   https       - everything (admin API for the desktop/MCP + device check-in)
-  http-legacy - only /v1/health, /v1/checkin, /v1/enroll (JBP1, sealed), the APT repo (/repo/) and the ARKOS
-                screens (/os/), for devices that can't validate modern TLS.
+  http-legacy - only /v1/health, /v1/checkin, /v1/enroll (JBP1, sealed), the APT repo (/repo/), the ARKOS
+                screens (/os/) and sensor readings (/v1/reading), for devices that can't validate modern TLS.
                 Admin tokens never travel over it.
 """
 from __future__ import annotations
@@ -86,8 +86,8 @@ class BlobsIn(BaseModel):
 
 
 class ScheduleIn(BaseModel):
-    kind: str = Field(pattern="^(blobs|signing|alerts|routes|tools)$")
-    every_minutes: int = Field(default=1440, ge=15, le=60 * 24 * 30)
+    kind: str = Field(pattern="^(blobs|signing|alerts|routes|tools|arkos|backup|library)$")
+    every_minutes: int = Field(default=1440, ge=1, le=60 * 24 * 30)   # below 15 only for arkos (checked in the route)
     select: str = Field(default="all", min_length=1, max_length=500)
 
 
@@ -281,7 +281,7 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         host = request.client.host if request.client else None
         if not is_allowed(host, settings.extra_allowed_cidrs):
             return JSONResponse({"detail": "home network only"}, status_code=403)
-        if legacy and request.url.path not in ("/v1/health", "/v1/checkin", "/v1/enroll", "/v1/device/theme") \
+        if legacy and request.url.path not in ("/v1/health", "/v1/checkin", "/v1/enroll", "/v1/device/theme", "/v1/reading") \
                 and not request.url.path.startswith(("/repo/", "/assets/", "/os/")) and request.url.path != "/os":
             return JSONResponse({"detail": "not available on the legacy listener"}, status_code=404)
         if request.method != "GET" and request.url.path.startswith("/v1/admin/") \
@@ -920,6 +920,8 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
         except selectors.SelectorError as e:
             raise HTTPException(400, str(e))
         with session(settings) as s:
+            if body.every_minutes < 15 and body.kind != "arkos":
+                raise HTTPException(422, "at most every 15 minutes (only the arkos job may run every minute)")
             sch = Schedule(kind=body.kind, every_minutes=body.every_minutes, select=body.select)
             s.add(sch)
             audit(s, actor, "schedule.add", sch.id, **body.model_dump())
@@ -1467,7 +1469,8 @@ def create_app(settings: Settings, listener: str = "https") -> FastAPI:
             rows = s.exec(q.order_by(AuditEvent.at.desc()).limit(limit)).all()
             return [r.model_dump(mode="json") for r in rows]
 
-    from .arkos import routes as arkos_routes
-    arkos_routes.register(app, settings, admin, audit)
+    from .arkos import admin as arkos_admin, routes as arkos_routes
+    arkos_routes.register(app, settings, audit, master)
+    arkos_admin.register(app, settings, admin, audit)
 
     return app

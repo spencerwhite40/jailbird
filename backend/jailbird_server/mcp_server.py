@@ -47,7 +47,11 @@ mcp = MCPServer(
         "history), device_crash_reports, device_apps, device_screenshot, device_power (confirm required). "
         "ssh_run runs a root command on a device over SSH (audited, host key pinned); jb_verify, pkg_query, "
         "pkg_change (apt, dry run first), proc_list/proc_control do the common ones safely. audit_query searches "
-        "the action log. control_stop_all is the kill switch (only the owner resumes). Devices: fleet_register makes a pairing code for `ark enroll`; fleet_retire revokes a device."
+        "the action log. control_stop_all is the kill switch (only the owner resumes). Devices: fleet_register makes a pairing code for `ark enroll`; fleet_retire revokes a device. "
+        "ARKOS is what people see on a device (/os/ in any browser at home): arkos_home is the board, arkos_alerts "
+        "everything open (SOS, NEEDS SOMEONE, notes), arkos_people/arkos_trip the sign-out board, arkos_messages, "
+        "arkos_stores/arkos_stock_log the storehouse, arkos_ask the library and site log, arkos_upkeep, arkos_events, "
+        "arkos_sensors, arkos_log_read the day log; backend_backup copies the records."
     ),
 )
 
@@ -247,8 +251,10 @@ def schedule_add(kind: str, every_minutes: int = 1440, select: str = "all") -> d
     """Add a recurring backend job. kind: blobs (save SHSH blobs for every signed version not yet saved, for
     matching devices with an ECID on record), routes (re-plan devices; a better jailbreak route is recorded and
     notified), tools (new releases of the archived tools' GitHub repos, recorded and notified), signing (signing snapshot; changes are recorded in the audit log as
-    schedule.signing_changed), alerts (critical fleet alerts recorded as schedule.alert). Runs inside
-    `jailbird serve`, at most every 15 minutes, paused while the kill switch is on."""
+    schedule.signing_changed), alerts (critical fleet alerts recorded as schedule.alert), arkos (tells the person on
+    call about new ARKOS open items and everyone once one goes untaken; may run every minute), backup (copies the
+    records), library (indexes new library files for Ask). Runs inside `jailbird serve`, at most every 15 minutes
+    (arkos: every minute), paused while the kill switch is on."""
     return backend.post("/v1/admin/schedules", json={"kind": kind, "every_minutes": every_minutes, "select": select})
 
 
@@ -925,11 +931,12 @@ def host_profiles() -> list[dict[str, Any]]:
     return kn.host_profiles()
 
 
-# ---------------- ARKOS: what people see on a device ----------------
+# ---------------- ARKOS: what people see on a device (docs/ARKOS.md) ----------------
 @mcp.tool(annotations=READ_ONLY)
 def arkos_home() -> dict[str, Any]:
-    """The ARKOS home board as data: day number, the site headline (all ok / N faults, worst first), notes today,
-    which areas are not built yet, and the ARKOS settings. People see the same thing at /os/ on any device."""
+    """The ARKOS home board as data: day number, one headline per area (people, messages, site, stores, ask, day log)
+    with the worst one flagged, how many SOS and NEEDS SOMEONE items are open, and the ARKOS settings. People see
+    the same thing at /os/ on any device."""
     return backend.get("/v1/admin/os/home")
 
 
@@ -955,11 +962,193 @@ def arkos_log_add(who: str, text: str) -> dict[str, Any]:
 
 @mcp.tool(annotations=CHANGE)
 def arkos_settings(site_name: str | None = None, day_one: str | None = None,
-                   counters: dict[str, str | None] | None = None) -> dict[str, Any]:
-    """Set ARKOS settings: site_name, day_one (YYYY-MM-DD, day 1 of the day log; set it once), and days-since
-    counters ({"Rain": "2026-12-16"}; a null date removes that counter). Only the fields given change. Audited."""
-    body = {k: v for k, v in {"site_name": site_name, "day_one": day_one, "counters": counters}.items() if v is not None}
+                   counters: dict[str, str | None] | None = None, on_call: str | None = None, on_watch: str | None = None,
+                   places: list[str] | None = None, grace_minutes: int | None = None, escalate_minutes: int | None = None,
+                   stores_by_name: bool | None = None, library_dirs: list[str] | None = None,
+                   model: dict[str, Any] | None = None, backup_dir: str | None = None,
+                   backup_keep: int | None = None) -> dict[str, Any]:
+    """Set ARKOS settings; only the fields given change. site_name; day_one (YYYY-MM-DD, day 1 of the day log, set
+    once); counters (days-since, {"Rain": "2026-12-16"}, a null date removes one); on_call (who gets NEEDS SOMEONE
+    items first); on_watch (shown on the people board); places (the sign-out list); grace_minutes (before someone
+    late becomes overdue, default 15); escalate_minutes (before an untaken item goes to everyone, default 10);
+    stores_by_name (false logs stock use without names); library_dirs (folders Ask indexes); model ({"url": base URL
+    of a local OpenAI-compatible server, "name": model} lets Ask write a short answer from the passages; {} turns it
+    off); backup_dir (a second place every backup is copied to, e.g. a removable drive); backup_keep. Audited."""
+    body = {k: v for k, v in locals().items() if v is not None}
     return backend.post("/v1/admin/os/settings", json=body)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def arkos_people() -> dict[str, Any]:
+    """Everyone set up on the site (name, level admin/full/simple, family, has a PIN, last seen) and the people
+    board: who is in, who is out, where they said they were going, due back, and who is overdue."""
+    return backend.get("/v1/admin/os/people")
+
+
+@mcp.tool(annotations=CHANGE)
+def arkos_person_set(name: str, level: str | None = None, pin: str | None = None, family: bool | None = None,
+                     active: bool | None = None) -> dict[str, Any]:
+    """Add or change a person. level: admin (PIN of 6+ digits), full (PIN of 4+ digits) or simple (TALK, READ and SOS
+    only; may have no PIN). pin: digits only; it is stored hashed and never returned. family: may read the FAMILY
+    channel. active=false removes them from sign-in without deleting what they wrote. Adding the first person ends
+    open mode: from then on writing needs a sign-in. Audited (never the PIN)."""
+    body = {k: v for k, v in {"name": name, "level": level, "pin": pin, "family": family, "active": active}.items() if v is not None}
+    return backend.post("/v1/admin/os/people", json=body)
+
+
+@mcp.tool(annotations=CHANGE)
+def arkos_trip(person: str, action: str, place: str = "", back_by: str = "", with_whom: str = "") -> dict[str, Any]:
+    """Sign someone out or back in on the people board. action: leave (needs place and back_by as HH:MM local time),
+    back, or later (one more hour). Returns the board. Audited."""
+    return backend.post("/v1/admin/os/trip", json={"person": person, "action": action, "place": place,
+                                                   "back_by": back_by, "with_whom": with_whom})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def arkos_messages(channel: str = "ALL", limit: int = 50) -> dict[str, Any]:
+    """Read a channel, oldest first: ALL, FAMILY, EMERGENCY, or a direct channel dm:<name>|<name> (names in
+    alphabetical order). Messages live on the site server; this reads them as an admin can."""
+    return backend.get("/v1/admin/os/messages", channel=channel, limit=limit)
+
+
+@mcp.tool(annotations=CHANGE)
+def arkos_message_send(channel: str, sender: str, text: str) -> dict[str, Any]:
+    """Post a message to a channel as `sender` (up to 500 characters). Audited."""
+    return backend.post("/v1/admin/os/messages", json={"channel": channel, "sender": sender, "text": text})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def arkos_alerts() -> dict[str, Any]:
+    """Everything open on the site, worst first, at three levels: sos (someone called for help), needs (NEEDS
+    SOMEONE: an overdue person, a critical device alert, a sensor out of range) and note (low or expiring stock,
+    upkeep due, a sensor not reporting, lesser device alerts). Each sos/needs item has a key, how long it has been
+    open, who took it, and whether it has passed to everyone."""
+    return backend.get("/v1/admin/os/alerts")
+
+
+@mcp.tool(annotations=CHANGE)
+def arkos_alert_ack(key: str, who: str, close: bool = False) -> dict[str, Any]:
+    """Take an open sos or needs item for `who` (key from arkos_alerts), so everyone sees someone has it.
+    close=true on an SOS also ends it and posts "All clear" to EMERGENCY. Audited."""
+    return backend.post("/v1/admin/os/alerts", json={"key": key, "who": who, "close": close})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def arkos_stores(category: str | None = None, shelf: str | None = None) -> dict[str, Any]:
+    """The storehouse: per category the items, how many are low or expiring, which runs out first and in how many
+    days, and how old the oldest count is; then every item (optionally one category or one shelf) with quantity on
+    hand, par, shelf, expiry, days left and days since it was counted. days_left is null until there are 14 days of
+    recorded use."""
+    return backend.get("/v1/admin/os/stores", category=category, shelf=shelf)
+
+
+@mcp.tool(annotations=CHANGE)
+def arkos_stock_item_set(name: str = "", item_id: str | None = None, category: str | None = None, unit: str | None = None,
+                         shelf: str | None = None, par: float | None = None, expires: str | None = None,
+                         active: bool | None = None) -> dict[str, Any]:
+    """Add or change a stock item (found by item_id, else by name). category: food, water, fuel, medical, parts,
+    tools, seed or trade goods. par: the level below which it shows as low. expires: YYYY-MM-DD ("" clears it).
+    active=false retires it. Quantities are never set here: record a count with arkos_stock_log. Audited."""
+    body = {k: v for k, v in locals().items() if v is not None}
+    return backend.post("/v1/admin/os/stores/item", json=body)
+
+
+@mcp.tool(annotations=CHANGE)
+def arkos_stock_log(item: str, kind: str, qty: float, who: str = "", confirm: bool = False) -> dict[str, Any]:
+    """Record a stock event for an item (id or exact name). kind: use (taken), add (stocked) or count (the shelf holds
+    exactly this now). Taking more than the shelf holds is refused with 409 unless confirm=true. Every event is its
+    own row; the quantity on hand is derived, so nothing is overwritten. Returns the item's new status. Audited."""
+    return backend.post("/v1/admin/os/stores/log", json={"item": item, "kind": kind, "qty": qty, "who": who, "confirm": confirm})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def arkos_stock_history(item: str | None = None, limit: int = 100) -> list[dict[str, Any]]:
+    """Who took, added or counted what, newest first; for one item (id or exact name) or everything."""
+    return backend.get("/v1/admin/os/stores/history", item=item, limit=limit)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def arkos_upkeep() -> list[dict[str, Any]]:
+    """Upkeep jobs, most urgent first: how often, last done, due date, days until due, overdue or never done."""
+    return backend.get("/v1/admin/os/upkeep")
+
+
+@mcp.tool(annotations=CHANGE)
+def arkos_upkeep_set(name: str, every_days: int | None = None, last_done: str | None = None, note: str | None = None,
+                     active: bool | None = None, done_by: str | None = None) -> list[dict[str, Any]]:
+    """Add or change an upkeep job (by name): every_days, last_done (YYYY-MM-DD), note, active. done_by=<name> marks
+    it done today and writes an upkeep line into the event log. Returns the job list. Audited."""
+    body = {k: v for k, v in locals().items() if v is not None}
+    return backend.post("/v1/admin/os/upkeep", json=body)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def arkos_events(limit: int = 100, kind: str | None = None, equipment: str | None = None) -> list[dict[str, Any]]:
+    """The site's event and repair log, newest first; kind: event, repair or upkeep; equipment: exact name.
+    Ask reads this log, so "has this happened before" has an answer."""
+    return backend.get("/v1/admin/os/events", limit=limit, kind=kind, equipment=equipment)
+
+
+@mcp.tool(annotations=CHANGE)
+def arkos_event_add(title: str, kind: str = "event", text: str = "", equipment: str = "", who: str = "") -> dict[str, Any]:
+    """Add a line to the event and repair log: kind event or repair, a short title, details, the equipment it
+    concerns, who did it. Audited."""
+    return backend.post("/v1/admin/os/events", json={"kind": kind, "title": title, "text": text, "equipment": equipment, "who": who})
+
+
+@mcp.tool(annotations=READ_ONLY)
+def arkos_sensors() -> list[dict[str, Any]]:
+    """Every site sensor with its latest value, how old the reading is, its state (ok, low, high, stale, never),
+    days left for a stock that runs down, and the last day of values."""
+    return backend.get("/v1/admin/os/sensors")
+
+
+@mcp.tool(annotations=CHANGE)
+def arkos_sensor_set(key: str, name: str | None = None, area: str | None = None, unit: str | None = None,
+                     low: float | None = None, high: float | None = None, stale_minutes: int | None = None,
+                     depletes: bool | None = None, active: bool | None = None, new_token: bool = False) -> dict[str, Any]:
+    """Add or change a sensor (key like water.tank or power.battery). area: power, water, temp or site. low/high:
+    outside them it becomes a NEEDS SOMEONE item. stale_minutes: silence longer than this is noted. depletes=true
+    for a stock that runs down (tank, propane) so days left is shown. A new sensor (or new_token=true) returns its
+    token ONCE: the board sends POST /v1/reading {"key", "value"} with header X-Sensor-Token. Audited."""
+    body = {k: v for k, v in locals().items() if v is not None}
+    return backend.post("/v1/admin/os/sensors", json=body)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def arkos_ask(q: str) -> dict[str, Any]:
+    """Ask the site's library and its own log. Returns the matching passages with their sources (library documents,
+    repairs, events, day-log notes), and, when a local model is configured and found the answer in those passages,
+    a short answer citing them. answered_by says which; found=false means nothing matched. careful=true marks a
+    medical or electrical topic where the source should be read before any summary."""
+    return backend.get("/v1/admin/os/ask", q=q)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def arkos_library_status() -> dict[str, Any]:
+    """How many documents and passages the Ask index holds, which folders it reads, and whether full-text search is on."""
+    return backend.get("/v1/admin/os/library")
+
+
+@mcp.tool(annotations=CHANGE)
+def arkos_library_index(full: bool = False) -> dict[str, Any]:
+    """Index the library folders for Ask (text, Markdown and HTML files): only new and changed files, or everything
+    with full=true. Returns counts and any folder that is missing. Audited."""
+    return backend.post(f"/v1/admin/os/library/index?full={'true' if full else 'false'}")
+
+
+@mcp.tool(annotations=CHANGE)
+def backend_backup() -> dict[str, Any]:
+    """Copy the records now: the database and settings into <data>/backups/ark-<time>/, checked for integrity, and
+    on to backup_dir when one is set (copy_error says why if that drive is missing). Old copies beyond backup_keep
+    are removed. Restoring is `jailbird restore <folder>` with the server stopped. Audited."""
+    return backend.post("/v1/admin/backup")
+
+
+@mcp.tool(annotations=READ_ONLY)
+def backend_backups() -> list[dict[str, Any]]:
+    """The backups on the server, newest first."""
+    return backend.get("/v1/admin/backup")
 
 
 def main() -> None:

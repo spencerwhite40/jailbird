@@ -36,3 +36,20 @@ Each one has the code built to the point where only the choice is missing. Pick 
 - **Legacy Archives (MEGA), 44 folders, about 46 GB**: Chrome is asking for Claude in Chrome permission on
   mega.nz again; allow it once, or fetch on the AI server (`toolbox/vault/legacy_archives_missing.json`).
 - **Layer 3 and 4 jobs** (`archive_fill`): start when the AI server's disk is online.
+
+## 5. ARKOS choices for the people who will use it
+
+Each is a setting (`arkos_settings`), with the default shown. None blocks anything.
+
+| Choice | Default | Why it is yours |
+| --- | --- | --- |
+| Stock use logged by name (`stores_by_name`) | on | "Who took what" helps find mistakes and can cause resentment |
+| Who is on call for NEEDS SOMEONE items (`on_call`) | nobody named | Untaken items go to everyone after `escalate_minutes` (10) |
+| Grace before someone late is overdue (`grace_minutes`) | 15 | Shorter is safer and noisier |
+| The sign-out places (`places`) | North field, Creek, Barn, Woodlot, Gate | Should be the real places on the land |
+| A local model for Ask (`model`) | none: Ask shows the matching passages | Needs the AI server running an OpenAI-compatible endpoint |
+| Second drive for backups (`backup_dir`) | none | A copy that leaves the server |
+
+People should be told two things plainly: messages are kept on the site server, where an admin with access could
+read them; and a phone away from the buildings cannot send an SOS (the radio can).
+

@@ -12,7 +12,6 @@ from .. import alerts
 from ..models import AuditEvent, CheckIn, Device, LogNote, utcnow
 
 AREAS = ("people", "messages", "site", "stores", "ask")
-NOT_BUILT = ("people", "messages", "stores", "ask")       # dimmed on the home board until their slice lands
 MAX_NOTE = 280
 MAX_WHO = 24
 
@@ -110,6 +109,19 @@ def daylog(s, cfg: dict, day: date | None = None) -> dict[str, Any]:
     actions = sum(1 for e in events if not e.action.startswith("arkos."))
     if actions:
         facts.append(("Admin actions", str(actions)))
+    from ..models import Message, SiteEvent, StockEvent, Trip
+    trips = s.exec(select(Trip).where(Trip.left_at >= start, Trip.left_at < end)).all()
+    if trips:
+        facts.append(("Went out", ", ".join(sorted({t.person for t in trips}))[:60]))
+    uses = s.exec(select(StockEvent).where(StockEvent.at >= start, StockEvent.at < end, StockEvent.kind == "use",
+                                           StockEvent.undone_at == None)).all()  # noqa: E711
+    if uses:
+        facts.append(("Taken from stores", f"{len(uses)} time" + ("" if len(uses) == 1 else "s")))
+    msgs = s.exec(select(Message).where(Message.at >= start, Message.at < end)).all()
+    if msgs:
+        facts.append(("Messages", str(len(msgs))))
+    for ev in s.exec(select(SiteEvent).where(SiteEvent.at >= start, SiteEvent.at < end).order_by(SiteEvent.at)).all()[:6]:
+        facts.append((ev.kind.capitalize(), ev.title[:40]))
     since = []
     for name, when in sorted((cfg.get("counters") or {}).items()):
         d0 = parse_day(when)
@@ -134,18 +146,68 @@ def add_note(s, who: str, text: str, source: str) -> LogNote:
     return n
 
 
-def home(s, cfg: dict, alert_settings: dict | None) -> dict[str, Any]:
-    net = network(s, alert_settings)
+def home(s, cfg: dict, alert_settings: dict | None, name: str | None = None, level: str = "none",
+         family: bool = False, settings=None) -> dict[str, Any]:
+    """The home board: one headline per area, the worst one lit."""
+    from . import board, messages, people, stores
     log = daylog(s, cfg)
-    c = net["counts"]
-    faults = sum(int(v) for v in c.values())
-    if net["total"] == 0:
-        site = {"state": "no devices", "line": "pair one from the network screen", "alert": False}
-    elif faults:
-        first = net["alerts"][0]
-        site = {"state": f"{faults} fault" + ("" if faults == 1 else "s"),
-                "line": f"{first.get('name', '?')}: {str(first.get('rule', '?')).replace('_', ' ')}", "alert": True}
+    g = board.gather(s, cfg, alert_settings)
+    items = g["items"]
+
+    def worst(area: str):
+        mine = [i for i in items if i["area"] == area]
+        return mine[0] if mine else None
+
+    pb = people.board(s, cfg)
+    sos = [i for i in items if i["level"] == "sos"]
+    if pb["total"] == 0:
+        ppl = {"state": "not set up", "line": "an admin adds people", "alert": False, "dim": not sos}
+    elif pb["overdue"]:
+        r = pb["overdue"][0]
+        ppl = {"state": f"{r['name']} overdue", "line": f"{r['place']}, due back {r['back_by']}", "alert": True}
     else:
-        site = {"state": "all ok", "line": f"{net['seen_today']} of {net['total']} devices heard today", "alert": False}
+        out = [r for r in pb["people"] if r["out"]]
+        line = ", ".join(f"{r['name']} out, back {r['back_by']}" for r in out[:2]) or "everyone is in"
+        ppl = {"state": f"{pb['in']} of {pb['total']} in", "line": line, "alert": False}
+    if sos:
+        ppl = {"state": sos[0]["title"], "line": sos[0]["line"], "alert": True}
+    chans = messages.channels_for(s, name, level, family)
+    new = sum(c["new"] for c in chans)
+    if name or level == "open":
+        parts = [f"{c['label']} {c['new']}" for c in chans if c["new"]][:3]
+        msg = {"state": f"{new} new" if new else "no new", "line": ", ".join(parts) or "nothing unread", "alert": False}
+    else:
+        msg = {"state": "sign in", "line": "to see your messages", "alert": False}
+    site_items = [i for i in items if i["area"] in ("systems", "network")]
+    hot = [i for i in site_items if i["level"] != "note"]
+    net = network(s, alert_settings)
+    if hot:
+        site = {"state": f"{len(hot)} need" + ("s" if len(hot) == 1 else "") + " someone", "line": hot[0]["title"], "alert": True}
+    elif site_items:
+        site = {"state": f"{len(site_items)} note" + ("" if len(site_items) == 1 else "s"), "line": site_items[0]["title"], "alert": False}
+    else:
+        line = f"{net['seen_today']} of {net['total']} devices heard today" if net["total"] else "no devices or sensors yet"
+        site = {"state": "all ok", "line": line, "alert": False}
+    sm = stores.summary(s)
+    if sm["items"] == 0:
+        st = {"state": "not set up", "line": "add the first item", "alert": False}
+    elif sm["low"]:
+        st = {"state": f"{len(sm['low'])} low", "line": ", ".join(r["name"] for r in sm["low"][:3]), "alert": any(r["out"] for r in sm["low"])}
+    else:
+        timed = [c for c in sm["categories"] if c["days_left"] is not None]
+        first = min(timed, key=lambda c: c["days_left"]) if timed else None
+        st = {"state": "all stocked", "line": f"{first['first_out']} first, in {first['days_left']} d" if first else f"{sm['items']} items",
+              "alert": False}
+    panels = [
+        {"title": "PEOPLE", "href": "/os/alerts" if sos else "/os/people", **ppl},
+        {"title": "MESSAGES", "href": "/os/talk", **msg},
+        {"title": "SITE", "href": "/os/site", **site},
+        {"title": "STORES", "href": "/os/stores", **st},
+        {"title": "ASK", "href": "/os/ask", "state": "ask or search", "line": "the library and the site log", "alert": False},
+        {"title": "DAY LOG", "href": "/os/log", "state": f"DAY {log['day']}" if log["day"] else "DAY -",
+         "line": f"{log['weekday']} {log['date']} - {len(log['notes'])} note" + ("" if len(log["notes"]) == 1 else "s") + " today",
+         "alert": False},
+    ]
     return {"site_name": cfg.get("site_name") or "ARK", "day": log["day"], "date": log["date"], "weekday": log["weekday"],
-            "site": site, "notes_today": len(log["notes"]), "not_built": list(NOT_BUILT)}
+            "panels": panels, "notes_today": len(log["notes"]), "alerts": g["counts"]["sos"] + g["counts"]["needs"],
+            "counts": g["counts"], "site": site, "not_built": []}

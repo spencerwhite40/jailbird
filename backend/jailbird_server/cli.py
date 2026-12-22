@@ -111,6 +111,25 @@ def main(argv: list[str] | None = None) -> int:
     ca = ct.add_parser("autonomy")
     ca.add_argument("klass", nargs="?", choices=["destructive"])
     ca.add_argument("mode", nargs="?", choices=["allow", "dry_run_only"])
+    sub.add_parser("backup")
+    rs = sub.add_parser("restore")
+    rs.add_argument("folder")
+    lb = sub.add_parser("library").add_subparsers(dest="lcmd", required=True)
+    li = lb.add_parser("index")
+    li.add_argument("--full", action="store_true")
+    lb.add_parser("status")
+    osp = sub.add_parser("os").add_subparsers(dest="ocmd", required=True)
+    od = osp.add_parser("day-one")
+    od.add_argument("date", help="YYYY-MM-DD: day 1 of the day log")
+    on = osp.add_parser("site-name")
+    on.add_argument("name")
+    op = osp.add_parser("person")
+    op.add_argument("name")
+    op.add_argument("--level", choices=["admin", "full", "simple"], default="full")
+    op.add_argument("--pin", help="digits; asked for if left out (not for the simple level)")
+    op.add_argument("--family", action="store_true")
+    op.add_argument("--remove", action="store_true")
+    osp.add_parser("people")
     sub.add_parser("where")
     a = p.parse_args(argv)
 
@@ -188,9 +207,63 @@ def main(argv: list[str] | None = None) -> int:
                     if matches(d, terms):
                         print(f"{d.id}  {d.name:24} {d.product_type or '-':12} iOS {d.os_version or '-':8} "
                               f"last_seen={d.last_seen} revoked={d.revoked}")
+    elif a.cmd == "backup":
+        from .arkos import backup
+        from .db import get_engine
+        get_engine(settings)
+        out = backup.run(settings)
+        with session(settings) as s:
+            s.add(AuditEvent(actor="cli", action="backup.run", detail={"folder": out["folder"], "copied_to": out["copied_to"]}))
+            s.commit()
+        print(json.dumps(out, indent=2))
+    elif a.cmd == "restore":
+        from pathlib import Path
+        from .arkos import backup
+        print("Stop `jailbird serve` first. Restoring over a running server loses what it writes meanwhile.")
+        print(json.dumps(backup.restore(settings, Path(a.folder)), indent=2))
+    elif a.cmd == "library":
+        from .arkos import library
+        print(json.dumps(library.index(settings, full=a.full) if a.lcmd == "index" else library.status(settings), indent=2))
+    elif a.cmd == "os":
+        from .arkos import core as oscore, people as ospeople
+        from .db import get_engine
+        from .models import Person
+        get_engine(settings)
+        if a.ocmd in ("day-one", "site-name"):
+            if a.ocmd == "day-one" and not oscore.parse_day(a.date):
+                raise SystemExit("the date is YYYY-MM-DD")
+            settings.arkos = {**(settings.arkos or {}), **({"day_one": a.date} if a.ocmd == "day-one" else {"site_name": a.name})}
+            settings.save()
+            with session(settings) as s:
+                s.add(AuditEvent(actor="cli", action="arkos.settings", detail=dict(settings.arkos)))
+                s.commit()
+            print(json.dumps(settings.arkos, indent=2))
+        elif a.ocmd == "people":
+            with session(settings) as s:
+                for person in s.exec(select(Person).order_by(Person.name)):
+                    print(f"{person.name:24} {person.level:7} family={person.family} active={person.active} "
+                          f"pin={'yes' if person.pin_hash else 'no'}")
+        else:
+            pin = a.pin
+            if not a.remove and pin is None and a.level != "simple":
+                import getpass
+                pin = getpass.getpass(f"PIN for {a.name} ({'6+' if a.level == 'admin' else '4+'} digits): ")
+            with session(settings) as s:
+                try:
+                    if a.remove:
+                        person = ospeople.set_person(s, a.name, active=False)
+                    else:
+                        person = ospeople.set_person(s, a.name, a.level, pin, a.family or None, True)
+                except ValueError as e:
+                    raise SystemExit(str(e))
+                s.add(AuditEvent(actor="cli", action="arkos.person.set", target=person.id,
+                                 detail={"name": person.name, "level": person.level, "active": person.active}))
+                s.commit()
+                print(f"{'removed' if a.remove else 'saved'}: {person.name} ({person.level})")
     elif a.cmd == "schedules":
         from .models import Schedule
-        defaults = [("alerts", 15), ("signing", 60), ("blobs", 1440), ("routes", 1440), ("tools", 720)]
+        defaults = [("alerts", 15), ("signing", 60), ("blobs", 1440), ("routes", 1440), ("tools", 720),
+                    ("arkos", 1), ("backup", 1440), ("library", 360)]
         with session(settings) as s:
             have = {x.kind for x in s.exec(select(Schedule).where(Schedule.enabled == True))}  # noqa: E712
             if a.scmd == "defaults":

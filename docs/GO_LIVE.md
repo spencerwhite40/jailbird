@@ -60,10 +60,35 @@ Claude pane):
 | `blobs` | 1440 min | SHSH blobs for every signed version, per device with an ECID on record (one `diag_full` over USB) |
 | `routes` | 1440 min | a better jailbreak route after a toolbox update |
 | `tools` | 720 min | a new release of any archived tool |
+| `arkos` | 1 min | tells the person on call about new ARKOS open items, and everyone once one goes untaken |
+| `backup` | 1440 min | copies the records (and on to the second drive when `backup_dir` is set) |
+| `library` | 360 min | indexes new library files for Ask |
 
 Register each computer that runs jailbreak tools with `host_add` (it prints the backend's public key and where
 to put it), then `jb_prepare` can stage verified files on it. Pick a phone notification channel in
 `settings.json` → `notify` (ntfy or a webhook); until then everything lands in the audit log.
+
+## 7. ARKOS (what people see on a device)
+
+ARKOS needs nothing installed on a device: open `http://<server>:8080/os/` in any browser on the home network (or
+`https://<server>:8443/os/` on a device that trusts the home CA). Until the first person is added the site is in
+open mode: anyone at home can write, signing with a typed name. Set it up from the server:
+
+| Step | Command |
+| --- | --- |
+| Day 1 of the day log | `jailbird os day-one 2026-12-23` |
+| Site name | `jailbird os site-name "Bear Run"` |
+| First admin (asks for a PIN of 6+ digits) | `jailbird os person Sam --level admin --family` |
+| Everyone else (PIN of 4+ digits) | `jailbird os person Ada --level full` |
+| Children and guests (TALK, READ and SOS only, no PIN) | `jailbird os person Guest --level simple` |
+| Library for Ask | put text, Markdown or HTML files in `<data>/library/`, then `jailbird library index` |
+| A copy of the records | `jailbird backup` (nightly by the `backup` job; `jailbird restore <folder>` with the server stopped) |
+
+Stock items, upkeep jobs and events are entered on the screens themselves (STORES → ADD ITEM, SITE → UPKEEP), or
+with the `arkos_*` MCP tools. Sensor boards are added with `arkos_sensor_set`, which returns the token the board
+sends with each reading to `POST /v1/reading`.
+**Check:** `/os/` shows DAY 1, the people board lists everyone, and signing in on a phone shows that person's name
+in the top corner.
 
 ## What's verified where
 
