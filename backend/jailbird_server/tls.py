@@ -24,13 +24,33 @@ def _write_key(path, key):
         pass
 
 
+_IPS: list[str] | None = None
+
+
+def _resolve_hostname(out: set, timeout: float = 3.0) -> None:
+    """Addresses the hostname resolves to, given up after `timeout`: on some Macs the lookup goes to mDNS and
+    takes ~30 s, which would stall every certificate check."""
+    import threading
+    found: list[str] = []
+
+    def work():
+        try:
+            for info in socket.getaddrinfo(socket.gethostname(), None):
+                found.append(info[4][0].split("%")[0])
+        except (OSError, UnicodeError):   # hostname that isn't valid DNS (e.g. a label over 63 chars)
+            pass
+    t = threading.Thread(target=work, daemon=True)
+    t.start()
+    t.join(timeout)
+    out.update(found)
+
+
 def local_ips() -> list[str]:
+    global _IPS
+    if _IPS is not None:
+        return list(_IPS)
     ips = {"127.0.0.1"}
-    try:
-        for info in socket.getaddrinfo(socket.gethostname(), None):
-            ips.add(info[4][0].split("%")[0])
-    except (OSError, UnicodeError):   # hostname that isn't valid DNS (e.g. a label over 63 chars)
-        pass
+    _resolve_hostname(ips)
     try:  # the address this machine uses to reach the LAN
         s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         s.connect(("10.255.255.255", 1))
@@ -38,7 +58,8 @@ def local_ips() -> list[str]:
         s.close()
     except OSError:
         pass
-    return sorted(ips)
+    _IPS = sorted(ips)
+    return list(_IPS)
 
 
 def ensure_certs(settings: Settings, regenerate_server: bool = False) -> tuple[str, str, str]:
