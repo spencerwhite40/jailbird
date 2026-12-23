@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-23",
+ "where": "Spencer's PC, Downloads/jailbird-toolbox (layer4/github, layer4/saurik, mega)",
+ "hash_list": "toolbox/vault/archive_hashes_2026-12-23.tsv (sha256, bytes, path)",
+ "github": {
+  "files": 1754,
+  "bytes": 24570922063,
+  "expected": 1754,
+  "size_checked": 1754,
+  "sha256_checked_against_github_digest": 284,
+  "mismatches": 0,
+  "note": "36 of the 47 listed repos publish release assets. 46 duplicate files in wrongly named folders from the first script version are left out of the list and still on disk."
+ },
+ "saurik": {
+  "files": 14288,
+  "bytes": 5190784530,
+  "debs": 6174,
+  "deb_structure_checked": 6174,
+  "cut_off_pending_refetch": [
+   "python_2.5.1-1_darwin-arm.deb",
+   "python_2.5.1-2_darwin-arm.deb",
+   "python_2.5.1-4_iphoneos-arm.deb",
+   "python_2.5.1-5_darwin-arm.deb",
+   "python_2.5.1-5_iphoneos-arm.deb",
+   "python_2.5.1-5p_iphoneos-arm.deb",
+   "python_2.5.1-6_darwin-arm.deb",
+   "python_2.5.1-7_darwin-arm.deb",
+   "python_2.5.1-8_darwin-arm.deb",
+   "python_2.5.1-9__darwin-arm.deb",
+   "rhino_1.6R7-1_iphoneos-arm.deb",
+   "rhino_1.6R7-2_darwin-arm.deb",
+   "samba_3.2.7-1_iphoneos-arm.deb",
+   "samba_3.2.7-2_iphoneos-arm.deb",
+   "samba_3.2.7-3_iphoneos-arm.deb",
+   "samba_3.2.7-4_iphoneos-arm.deb",
+   "system-cmds_433.4-11_iphoneos-arm.deb",
+   "system-cmds_433.4-12_iphoneos-arm.deb",
+   "system-cmds_433.4-7_iphoneos-arm.deb"
+  ],
+  "note": "Packages indexes carry MD5 only, so listed debs were checked by size (735 of 747; 2 of the 19 cut-off files were caught this way) and every deb by ar structure against file size. /paid/ is skipped on purpose."
+ },
+ "mega": {
+  "files": 1496,
+  "bytes": 46391296857,
+  "folders": 44,
+  "folders_matching_index_files_and_bytes": 44,
+  "note": "The 44 Legacy Archives folders that were missing, fetched with MEGAcmd as plain folders; the earlier 164 are zips in g3."
+ }
+}

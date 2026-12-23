@@ -6,19 +6,10 @@
    "b02of12",
    "b03of12"
   ],
-  "to_fetch": [
-   "b04of12",
-   "b05of12",
-   "b06of12",
-   "b07of12",
-   "b08of12",
-   "b09of12",
-   "b10of12",
-   "b11of12",
-   "b12of12"
-  ],
+  "to_fetch": [],
   "how": "toolbox/vault/snapshot_saurik_apt.js: paste into a page's console on one site where Chrome allows automatic downloads (Site settings > Automatic downloads > Allow for that site), run window.__runSaurik(i) for i = 4..11 one after another. Batches are recomputed deterministically from the live index, so the numbering matches.",
   "why_paused": "Chrome blocks a second automatic download per site; rotating sites to get around that was stopped. Needs the owner to allow automatic downloads for one site, or a server-side fetch from the home server.",
-  "simplest": "Once the home server runs: repo_mirror base=https://apt.saurik.com/ dists=['ios', 'tangelo', 'tangelo-3.7', 'tangelo-0.9'] (dry_run first). It stores every deb the indexes list, verified, with no browser involved."
+  "simplest": "Once the home server runs: repo_mirror base=https://apt.saurik.com/ dists=['ios', 'tangelo', 'tangelo-3.7', 'tangelo-0.9'] (dry_run first). It stores every deb the indexes list, verified, with no browser involved.",
+  "superseded": "2026-12-23: the whole apt.saurik.com tree was fetched directly on the PC (14,307 files, 5.4 GB, layer4/saurik). 19 debs were cut off and are being re-fetched (fix-saurik.ps1); see archive_verification_2026-12-23.json. The zipped batches are no longer needed."
  }
 }

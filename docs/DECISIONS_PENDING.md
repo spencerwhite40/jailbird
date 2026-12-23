@@ -33,8 +33,8 @@ Each one has the code built to the point where only the choice is missing. Pick 
 
 - **Saurik/Telesphoreo repo, batches 4 to 12**: run `repo_mirror` from the home server (no browser), or allow
   *Automatic downloads* for one site in Chrome and run `toolbox/vault/snapshot_saurik_apt.js` there.
-- **Legacy Archives (MEGA), 44 folders, about 46 GB**: Chrome is asking for Claude in Chrome permission on
-  mega.nz again; allow it once, or fetch on the AI server (`toolbox/vault/legacy_archives_missing.json`).
+- **Legacy Archives (MEGA), 44 folders, about 46 GB**: done 2026-12-23 with MEGAcmd on the PC (`get-mega.ps1`); all 44 match the
+  index by file count and bytes. Hashes in `toolbox/vault/archive_hashes_2026-12-23.tsv`.
 - **Layer 3 and 4 jobs** (`archive_fill`): start when the AI server's disk is online.
 
 ## 5. ARKOS choices for the people who will use it
